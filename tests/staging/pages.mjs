@@ -72,6 +72,14 @@ async function visitAll(addresses, look) {
   }));
 }
 const isDrawn = async page => (await page.getByRole('main').getByRole('heading', { level: 1 }).count() ? [] : ['no main heading']);
+/* In the application, the heading of a page in the menu stands in the bar above it, and the one that the page draws into its content is hidden.
+   So two things are asked: the content drew its heading, which a script may do after the page has loaded, and the person sees one. */
+const isShown = async page => {
+  /* A list of the framework has a title of its own in place of a heading, marked as the same thing, see TextGrid.ts. */
+  const drawn = page.locator('main h1, main .lz-in-content');
+  await drawn.first().waitFor({ state: 'attached', timeout: 10_000 }).catch(() => {});
+  return [...(await drawn.count() ? [] : ['no heading in the content']), ...(await page.getByRole('heading', { level: 1 }).count() ? [] : ['no heading to be seen'])];
+};
 
 if (part === 'library') {
   /* Every page that this commit built, so a page that did not reach the server is found too. The page of a component must really draw it. */
@@ -97,7 +105,7 @@ if (part === 'library') {
   say('signing in as admin', isIn ? [] : ['refused']);
   const map = fs.readFileSync(path.join(ROOT, 'docs/STAGING-MAP.md'), 'utf8');
   const addresses = [...new Set([...map.matchAll(/^\| [^|]+ \| \[(\/[^\]]*)\]\(/gm)].map(([, address]) => address))].filter(address => !address.startsWith('/account/sign'));
-  if (isIn) await visitAll(addresses, isDrawn);
+  if (isIn) await visitAll(addresses, isShown);
 }
 
 await browser.close();
