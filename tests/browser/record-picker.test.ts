@@ -128,16 +128,15 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', lang => {
     await page.getByRole('tab', { name: more.codes }).click();
     /* With a zero at the start, some in Arabic digits, one twice, one of a hidden product and one of nothing. */
     const codes = [...Array.from({ length: 4995 }, (_, at) => String(at + 1).padStart(6, '0')), 'nothing'].map((one, at) => (at % 2 ? one : one.replaceAll(/\d/g, digit => String.fromCharCode(0x660 + Number(digit)))));
-    /* It is not frozen until the last code: each part of the search is drawn. A time would only measure how busy this machine is. */
+    /* It is not frozen until the last code: each part of the search reaches the page. A time, or a count of drawn frames, would only measure how busy this machine is. */
     await page.evaluate(() => {
       const seen = new Set<string>();
       (globalThis as unknown as { seen: Set<string> }).seen = seen;
       const look = () => {
         const now = document.querySelector('dialog [role=progressbar], dialog progress');
         if (now) seen.add(now.getAttribute('aria-valuenow') ?? String((now as HTMLProgressElement).value));
-        requestAnimationFrame(look);
       };
-      look();
+      new MutationObserver(look).observe(document.body, { subtree: true, childList: true, attributes: true });
     });
     /* As a paste does it, at once. `fill` types line after line and takes half a minute. */
     await page.getByRole('textbox', { name: more.paste }).evaluate((area: HTMLTextAreaElement, text) => {
