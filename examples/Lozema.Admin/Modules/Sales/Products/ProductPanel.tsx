@@ -6,8 +6,9 @@ import type { RetrieveResponse } from '@serenity-is/corelib';
 import { useEffect, useState, type ReactNode } from 'react';
 import { ask, momentText, reader, say } from '../../Shared/page.tsx';
 import { categoryOf, StockText } from './ProductsGrid.tsx';
+import { hasMark } from './rowMarks.tsx';
 import { StatusBadge } from './StatusBadge.tsx';
-import { CURRENCY, hasMark, nameIn, type PageData, type Product } from './products.ts';
+import { CURRENCY, nameIn, type PageData, type Product } from './products.ts';
 
 const number = (value: number) => <span className="lz-num">{formatNumber(value, reader)}</span>;
 

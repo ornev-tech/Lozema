@@ -47,8 +47,6 @@ export const STOCK_LOOK: Record<string, { tone: Tone; icon: IconName }> = { low:
 /** Without an English name the Arabic one is shown. */
 export const nameIn = (language: string, one: { ArabicName?: string | undefined; EnglishName?: string | undefined }): string => (language === 'en' ? one.EnglishName : undefined) ?? one.ArabicName ?? '';
 
-export const hasMark = ({ Marks = '' }: Product, kind: 'flag' | 'favorite'): boolean => Marks.split(',').includes(kind);
-
 /** The server takes 100 products in one request. */
 export const MOST = 100;
 export const inParts = <Item,>(items: readonly Item[]): Item[][] => Array.from({ length: Math.ceil(items.length / MOST) }, (_, i) => items.slice(i * MOST, (i + 1) * MOST));

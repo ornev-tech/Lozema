@@ -934,8 +934,7 @@
    "shows": [
     "open",
     "filtered",
-    "details",
-    "empty"
+    "details"
    ]
   },
   "near": "LZ-FRM-04 lists only the errors of a form",
@@ -983,15 +982,11 @@
   "required": {
    "purpose": "Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category",
    "shows": [
-    "two",
-    "axes,",
-    "one",
-    "axis,",
-    "stacked,",
-    "below",
-    "zero,",
-    "cut,",
-    "reading,",
+    "stacked",
+    "one-axis",
+    "below-zero",
+    "cut",
+    "reading",
     "empty"
    ]
   },

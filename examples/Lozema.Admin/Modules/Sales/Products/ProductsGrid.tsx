@@ -1,14 +1,13 @@
 /** @jsxImportSource react */
 import { formatMoney, formatNumber } from '@lozema/core';
 import { Badge } from '@lozema/react';
-import { RecordMark } from '@lozema/react/record-marks';
 import { ColumnSelection, GridRowSelectionMixin, type ListResponse } from '@serenity-is/corelib';
 import type { Column, GridOptions } from '@serenity-is/sleekgrid';
 import { ListGrid, type ListLayout } from '@lozema/bridge/list-grid';
 import { ask, drawn, groupTitle, momentText, reader, say, zone } from '../../Shared/page.tsx';
 import { StatusBadge } from './StatusBadge.tsx';
 import { toRequest, type Filters } from './productFilters.ts';
-import { CURRENCY, hasMark, nameIn, STOCK_LOOK, type PageData, type Product } from './products.ts';
+import { CURRENCY, nameIn, STOCK_LOOK, type PageData, type Product } from './products.ts';
 
 /** How many products are chosen, and how many of them stand on this page. */
 export interface Chosen { count: number; onPage: number }
@@ -77,10 +76,9 @@ export class ProductsGrid extends ListGrid<Product, Filters, Options> {
         open.setAttribute('aria-haspopup', 'dialog');
         open.textContent = nameIn(reader.language, item);
         open.addEventListener('click', () => onOpen(item));
-        if (!item.Marks) return open;
-        const cell = document.createDocumentFragment();
-        cell.append(open, ' ', drawn(<>{hasMark(item, 'favorite') ? <RecordMark quiet kind="favorite" /> : null}{hasMark(item, 'flag') ? <RecordMark quiet kind="flagged" /> : null}</>));
-        return cell;
+        /* Loaded with the first product that has a mark. */
+        if (item.Marks) void import('./rowMarks.tsx').then(({ rowMarks }) => open.after(' ', rowMarks(item)));
+        return open;
       } },
       { field: 'Code', name: productTitle('Code'), width: 130, minWidth: 112, format: ({ item }) => drawn(<span className="lz-num" dir="ltr">{item?.Code}</span>) },
       { field: english ? 'CategoryEnglishName' : 'CategoryArabicName', name: productTitle('CategoryId'), width: 150, minWidth: 117, format: ({ item }) => item ? drawn(<bdi>{categoryOf(item)}</bdi>) : '' },
