@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { formatNumber } from '@lozema/core';
+import { formatNumber, type Reader } from '@lozema/core';
 import { useMemo, useRef, useState, type PointerEvent } from 'react';
 import { colorOf, MOST_SERIES } from '../charts/marks';
 import { useWidth } from '../charts/useWidth';
@@ -70,6 +70,10 @@ const refuse = (points: readonly ScatterPoint[], groups: readonly { id: string }
   if (lost) throw new RangeError(`"${lost.name}" has the group "${lost.group}", which is not among \`groups\`.`);
 };
 
+const groupNameOf = (groups: readonly { id: string; name: string }[], point: ScatterPoint) => groups.find(group => group.id === point.group)?.name;
+const factsOf = ({ x, y, size }: Pick<ScatterChartProps, 'x' | 'y' | 'size'>, point: ScatterPoint) => [[x, point.x], [y, point.y], ...(size ? [[size, point.size]] : [])] as [ScatterAxis, number | undefined][];
+const textOf = (axis: Pick<ScatterAxis, 'format'>, value: number | undefined, reader: Reader, missing: string) => (value === undefined ? missing : axis.format ? axis.format(value) : formatNumber(value, reader));
+
 /** Points by two values, to see whether they go together, and which ones stand apart. With `size` as bubbles. */
 export function ScatterChart({ title, summary, pointName, points, x, y, size, groups = NO_GROUPS, onSelect, height = 320 }: ScatterChartProps) {
   refuse(points, groups);
@@ -111,23 +115,25 @@ export function ScatterChart({ title, summary, pointName, points, x, y, size, gr
   }, [placed, hidden, ticksX, ticksY, gutter, width, height, isRtl]);
   /* The large ones first, so that none covers a small one. */
   const picture = useMemo(() => spots.toSorted((a, b) => b.radius - a.radius).map(({ point, place, radius, left, top }) => <path key={point.id} d={shapeAt(place, left, top, radius)} fill={colorOf(place)} stroke={colorOf(place)} className="lz-scatter-point" />), [spots]);
+  /* A thousand rows of numbers, which neither reading a point nor hiding a group changes. */
+  const table = useMemo(() => {
+    const cellsOf = (point: ScatterPoint) => [point.name, ...(groups.length ? [groupNameOf(groups, point)] : []), ...factsOf({ x, y, size }, point).map(([axis, value]) => textOf(axis, value, reader, own.missing))];
+    return <DataTable title={title} heads={[pointName, ...(groups.length ? [own.group] : []), x.title, y.title, ...(size ? [size.title] : [])]} rows={points.map(point => ({ id: point.id, cells: cellsOf(point) }))} />;
+  }, [points, groups, x, y, size, title, pointName, reader, own]);
   if (!points.length) return <p className="lz-chart-none lz-muted">{own.none}</p>;
 
   const turned = (along: number) => (isRtl ? width - along : along);
   const atX = (index: number) => turned(gutter + (index / (ticksX.length - 1)) * (width - gutter - EDGE * 2));
   const atY = (index: number) => TOP + (1 - index / (ticksY.length - 1)) * (height - TOP - BOTTOM);
-  const said = (axis: Pick<ScatterAxis, 'format'>, value: number | undefined) => (value === undefined ? own.missing : axis.format ? axis.format(value) : formatNumber(value, reader));
   const here = spots.findIndex(({ point }) => point.id === active);
   const spot = spots[here];
   const near = spot ? spots.filter(one => one !== spot && Math.hypot(one.left - spot.left, one.top - spot.top) < SAME) : [];
   const comma = isRtl ? '، ' : ', ';
   const nearNames = `${near.slice(0, MOST_NAMED).map(({ point }) => point.name).join(comma)}${near.length > MOST_NAMED ? `${comma}+${near.length - MOST_NAMED}` : ''}`;
-  const groupOf = (point: ScatterPoint) => groups.find(group => group.id === point.group)?.name;
-  const factsOf = (point: ScatterPoint) => [[x, point.x], [y, point.y], ...(size ? [[size, point.size]] : [])] as [ScatterAxis, number | undefined][];
   const readAt = (index: number) => {
     const point = spots[index]?.point;
     if (!point) return own.read;
-    return [`${point.name}${groupOf(point) ? ` (${groupOf(point)})` : ''}`, ...factsOf(point).map(([axis, value]) => `${axis.title}: ${said(axis, value)}`), ...(near.length ? [`${own.together}: ${nearNames}`] : [])].join(comma);
+    return [`${point.name}${groupNameOf(groups, point) ? ` (${groupNameOf(groups, point)})` : ''}`, ...factsOf({ x, y, size }, point).map(([axis, value]) => `${axis.title}: ${textOf(axis, value, reader, own.missing)}`), ...(near.length ? [`${own.together}: ${nearNames}`] : [])].join(comma);
   };
 
   /** Inside a bubble the smallest one counts. Otherwise the nearest point. */
@@ -188,14 +194,14 @@ export function ScatterChart({ title, summary, pointName, points, x, y, size, gr
         {spot ? (
           <div className="lz-chart-tip" style={side} aria-hidden="true">
             <strong><bdi>{spot.point.name}</bdi></strong>
-            {groupOf(spot.point) ? <div><bdi className="lz-muted">{groupOf(spot.point)}</bdi></div> : null}
-            {factsOf(spot.point).map(([axis, value]) => <div key={axis.title}><strong><bdi className="lz-num">{said(axis, value)}</bdi></strong> <bdi className="lz-muted">{axis.title}</bdi></div>)}
+            {groupNameOf(groups, spot.point) ? <div><bdi className="lz-muted">{groupNameOf(groups, spot.point)}</bdi></div> : null}
+            {factsOf({ x, y, size }, spot.point).map(([axis, value]) => <div key={axis.title}><strong><bdi className="lz-num">{textOf(axis, value, reader, own.missing)}</bdi></strong> <bdi className="lz-muted">{axis.title}</bdi></div>)}
             {near.length ? <div><bdi>{own.together}: {nearNames}</bdi></div> : null}
           </div>
         ) : null}
       </div>
       <div className="lz-combo-axes lz-scatter-along" aria-hidden="true"><bdi>{x.title}</bdi></div>
-      <DataTable title={title} heads={[pointName, ...(groups.length ? [own.group] : []), x.title, y.title, ...(size ? [size.title] : [])]} rows={points.map(point => ({ id: point.id, cells: [point.name, ...(groups.length ? [groupOf(point)] : []), ...factsOf(point).map(([axis, value]) => said(axis, value))] }))} />
+      {table}
     </figure>
   );
 }
