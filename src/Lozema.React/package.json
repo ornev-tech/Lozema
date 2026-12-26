@@ -17,6 +17,8 @@
     "./charts": { "types": "./charts/charts.ts", "default": "./dist/lozema-react-charts.js" },
     "./advanced-forms": { "types": "./advanced-forms/advanced-forms.ts", "default": "./dist/lozema-react-advanced-forms.js" },
     "./advanced-choices": { "types": "./advanced-choices/advanced-choices.ts", "default": "./dist/lozema-react-advanced-choices.js" },
+    "./conditions": { "types": "./conditions/conditions.ts", "default": "./dist/lozema-react-conditions.js" },
+    "./dynamic-dates": { "types": "./dynamic-dates/dynamic-dates.ts", "default": "./dist/lozema-react-dynamic-dates.js" },
     "./rich-text": { "types": "./rich-text/rich-text.ts", "default": "./dist/lozema-react-rich-text.js" },
     "./advanced-charts": { "types": "./advanced-data/advanced-charts.ts", "default": "./dist/lozema-react-advanced-charts.js" },
     "./advanced-records": { "types": "./advanced-data/advanced-records.ts", "default": "./dist/lozema-react-advanced-records.js" },

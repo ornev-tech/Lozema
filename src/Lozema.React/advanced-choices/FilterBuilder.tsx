@@ -2,8 +2,8 @@
 import { formatNumber } from '@lozema/core';
 import { useEffect, useRef, type ReactNode } from 'react';
 import { Button, DatePicker, Field, IconButton, MultiSelect, NumberInput, Select, TextInput, useReader } from '../index';
-import { firstValue, isConditionComplete, isGroup, needsValue, operatorsOf, type FilterCondition, type FilterField, type FilterGroup, type FilterValue } from './conditions';
-import { operatorNames, useWords, type Operator } from './words';
+import { firstValue, isConditionComplete, isGroup, needsValue, operatorNames, operatorsOf, type FilterCondition, type FilterField, type FilterGroup, type FilterValue, type Operator } from '../conditions/conditions';
+import { useWords } from './words';
 
 export interface FilterBuilderProps {
   fields: readonly FilterField[];

@@ -29,6 +29,7 @@ import * as Shell from '@lozema/react/shell';
 import * as Flow from '@lozema/react/diagram';
 import * as Documents from '@lozema/react/document-viewer';
 import * as Folders from '@lozema/react/file-manager';
+import * as Dates from '@lozema/react/dynamic-dates';
 import * as Formulas from '@lozema/react/formula';
 import * as Special from '@lozema/react/special-charts';
 import { useState } from 'react';
@@ -1080,3 +1081,14 @@ export const DocumentLarge = (({ t }) => <Viewed name={t('التقرير الس�
 export const DocumentUnknown: Sample = ({ t }) => <Documents.DocumentViewer name={t('المخطط.dwg', 'Floor plan.dwg')} src="#plan" height={460} />;
 
 export const DocumentEmpty = (({ t }) => <Viewed name={t('جديد.txt', 'New.txt')} make={() => new Blob([])} />) satisfies Sample;
+
+const PeriodScene = ({ t, value, ...rest }: Pick<Parameters<Sample>[0], 't'> & Partial<Dates.DynamicDateRangeProps>) => {
+  const [period, setPeriod] = useState(value ?? null);
+  return <L.Field group label={t('تاريخ الطلب', 'Order date')}><Dates.DynamicDateRange value={period} onChange={setPeriod} {...rest} /></L.Field>;
+};
+export const DynamicQuarter = (({ t }) => <PeriodScene t={t} value={{ kind: 'this', unit: 'quarter' }} />) satisfies Sample;
+export const DynamicAround = (({ t }) => <PeriodScene t={t} value={{ kind: 'around', before: 3, after: 10 }} />) satisfies Sample;
+export const DynamicBetween = (({ t }) => <PeriodScene t={t} value={{ kind: 'between', from: '2026-12-01', to: '2026-12-22' }} />) satisfies Sample;
+export const DynamicOwn = (({ t }) => <PeriodScene t={t} value={{ kind: 'between', from: '2026-07-01', to: '2027-06-30' }} own={[{ text: t('السنة المالية 2026/2027', 'Fiscal year 2026/2027'), rule: { kind: 'between', from: '2026-07-01', to: '2027-06-30' } }]} offers={['this-month', 'toDate-year', 'last']} />) satisfies Sample;
+export const DynamicOff = (({ t }) => <PeriodScene t={t} disabled value={{ kind: 'last', count: 3, unit: 'month' }} />) satisfies Sample;
+export const DynamicRead = (({ t }) => <PeriodScene t={t} readOnly value={{ kind: 'last', count: 3, unit: 'month' }} />) satisfies Sample;

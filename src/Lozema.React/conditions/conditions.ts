@@ -1,4 +1,8 @@
-import type { Operator } from './words';
+import { formatDate, formatNumber, type Reader } from '@lozema/core';
+import { operatorNames, sentences, type Operator } from './words';
+
+/* What a person asks of a list, without a component: FilterBuilder, FilterSet and RecordPicker share it. */
+export { operatorNames, type Operator } from './words';
 
 export interface FilterField {
   /** The name on the server, such as `CustomerName`. */
@@ -23,7 +27,7 @@ export interface FilterGroup {
 export type Criteria = readonly unknown[];
 
 export const operatorsOf: Record<FilterField['type'], readonly Operator[]> = {
-  text: ['contains', 'without', 'is', 'isNot', 'starts', 'empty', 'filled'],
+  text: ['contains', 'without', 'is', 'isNot', 'starts', 'ends', 'empty', 'filled'],
   number: ['is', 'isNot', 'more', 'atLeast', 'less', 'atMost', 'between', 'empty', 'filled'],
   date: ['on', 'before', 'after', 'between', 'empty', 'filled'],
   choice: ['oneOf', 'noneOf', 'empty', 'filled'],
@@ -45,9 +49,9 @@ export const isFilterComplete = ({ rules }: FilterGroup): boolean => rules.every
 const nextDay = (day: string) => new Date(Date.parse(`${day}T00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 /* The signs that mean something in a search pattern are searched as themselves. */
 const pattern = (text: string) => text.replace(/[!%_[]/g, '!$&');
-const like = (field: Criteria, operator: 'like' | 'not like', before: string, text: string): Criteria => {
+const like = (field: Criteria, operator: 'like' | 'not like', before: '' | '%', text: string, after: '' | '%' = '%'): Criteria => {
   const safe = pattern(text);
-  return [field, operator, `${before}${safe}%`, ...(safe === text ? [] : ['!'])];
+  return [field, operator, `${before}${safe}${after}`, ...(safe === text ? [] : ['!'])];
 };
 
 const conditionOf = ({ field: name, operator, value }: FilterCondition, type: FilterField['type']): Criteria => {
@@ -61,6 +65,7 @@ const conditionOf = ({ field: name, operator, value }: FilterCondition, type: Fi
     case 'contains': return like(field, 'like', '%', text);
     case 'without': return orMissing(like(field, 'not like', '%', text));
     case 'starts': return like(field, 'like', '', text);
+    case 'ends': return like(field, 'like', '%', text, '');
     case 'is': return [field, '=', type === 'text' ? text : value];
     case 'isNot': return orMissing([field, '!=', type === 'text' ? text : value]);
     case 'more': return [field, '>', value];
@@ -93,4 +98,28 @@ export const toCriteria = (filter: FilterGroup, fields: readonly FilterField[]):
       return conditionOf(rule, field.type);
     }).reduce((all, next) => (all && next ? [all, match === 'all' ? 'and' : 'or', next] : (all ?? next)), null);
   return join(filter);
+};
+
+/* A value keeps its own direction inside the sentence. */
+const apart = (text: string) => `\u2068${text}\u2069`;
+
+/** A condition in words, such as `Customer contains “Noor”`, for the active filters above a list. It has hidden direction marks: it is for showing, not for storing. */
+export const describeCondition = ({ field: name, operator, value }: FilterCondition, fields: readonly FilterField[], reader: Reader): string => {
+  const words = sentences[reader.language];
+  const field = fields.find(other => other.name === name);
+  if (!field) throw new Error(`The condition names the field "${name}", which is not in the list.`);
+  const fill = (sentence: string, ...parts: string[]) => {
+    const left = parts.values();
+    return sentence.replace(/#/g, () => left.next().value ?? '');
+  };
+  const show = (one: unknown) => apart(
+    field.type === 'number' ? formatNumber(Number(one), reader, { maximumFractionDigits: 6 })
+      : field.type === 'date' ? formatDate(String(one), reader)
+        : field.type === 'choice' ? field.items?.find(item => item.value === one)?.text ?? String(one)
+          : fill(words.text, String(one).trim()));
+  if (field.type === 'yesNo' && operator === 'is') return fill(value === false ? words.no : words.yes, field.text);
+  const compared = operatorNames[reader.language][operator];
+  if (!needsValue(operator)) return fill(words.without, field.text, compared);
+  if (operator === 'between' && Array.isArray(value)) return fill(words.without, field.text, fill(words.between, show(value[0]), show(value[1])));
+  return fill(words.whole, field.text, compared, Array.isArray(value) ? value.map(show).join(words.comma) : show(value));
 };

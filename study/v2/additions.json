@@ -848,5 +848,39 @@
   "references": [],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-28",
+  "en": "Dynamic date range",
+  "ar": "فترة متحركة",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The ready periods of the date range turn into two fixed dates at once, so a saved filter grows old",
+  "required": {
+   "purpose": "A period kept as a rule, such as the last 30 days or this quarter, with the dates that it gives today, and the same rule on the server",
+   "shows": [
+    "fixed",
+    "two-dates",
+    "own",
+    "error",
+    "disabled",
+    "read-only"
+   ]
+  },
+  "near": "LZ-DAT-02 keeps two fixed dates",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/dynamic-dates"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "DynamicDateRange",
+    "href": "https://ui5.github.io/webcomponents/components/DynamicDateRange/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
  }
 ]

@@ -37,6 +37,8 @@ export const additions = [
   add(25, 'Formula editor', 'Lozema.React/formula', 'whole', 'suggestions error no-result disabled read-only', 'Fields and functions as a formula, checked while typing, with a result for example values, and the same small safe language on the server'),
   add(26, 'File manager', 'Lozema.React/file-manager', 'whole', 'selected empty loading uploading failed error denied read-only', 'Folders and files of a server with rights: open, upload, rename, move by pulling or by a list, and delete, with the server side that checks each request', 'LZ-ADD-03 keeps the files of one record without folders'),
   add(27, 'Document viewer', 'Lozema.React/document-viewer', 'whole', 'sheets slides picture text loading broken error too-large unsupported empty', 'PDF, pictures and text inside the page, and the content of Word, Excel and PowerPoint files, read in the browser without a server', 'LZ-ADD-03 opens pictures and PDF of one record'),
+  /* Ordered on 2026-12-26 with the expansion of the components. */
+  add(28, 'Dynamic date range', 'Lozema.React/dynamic-dates', 'whole', 'fixed two-dates own error disabled read-only', 'A period kept as a rule, such as the last 30 days or this quarter, with the dates that it gives today, and the same rule on the server', 'LZ-DAT-02 keeps two fixed dates'),
 ];
 
 /** Which of them have no counterpart in the administration framework, by id, each with a reason of its own in Arabic and English. All others need an example for the framework or for C#. */

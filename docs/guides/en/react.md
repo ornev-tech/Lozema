@@ -88,6 +88,8 @@ Common components are in `@lozema/react`. Larger ones have a file of their own, 
 | `@lozema/react/special-charts` | Flows between groups, tree map, polar chart, choosing a period on a chart | `@lozema/core/special-charts.css` |
 | `@lozema/react/diagram` | Steps and the lines between them, to read or to change | `@lozema/core/diagram.css` |
 | `@lozema/react/tour` | A walk through a new page | `@lozema/core/tour.css` |
+| `@lozema/react/conditions` | The conditions without a component: criteria for the server, and each condition in words. `advanced-choices` has them too | - |
+| `@lozema/react/dynamic-dates` | Periods that move with the calendar. The server reads them with `DateRule` of the C# package | - |
 | `@lozema/react/formula` | Formulas from fields and functions. The server works them out with `Formula` of the C# package | `@lozema/core/formula.css` |
 | `@lozema/react/file-manager` | Folders and files of a server, see `MapLozemaFiles` in the [C# guide](csharp.md) | `@lozema/core/file-manager.css` |
 | `@lozema/react/document-viewer` | PDF, pictures, text, and what is in Word, Excel and PowerPoint files | `@lozema/core/document-viewer.css` |

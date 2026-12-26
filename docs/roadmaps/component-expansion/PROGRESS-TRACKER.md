@@ -6,9 +6,9 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 50 |
+| Planned | 48 |
 | In progress | 0 |
-| Built, not merged | 0 |
+| Built, not merged | 2 |
 | Merged into develop | 0 |
 | Verified | 0 |
 | Blocked | 0 |
@@ -18,8 +18,8 @@ A task is merged only with a pull request, and nothing is finished without evide
 | Task | Component | State | Pull request | Evidence |
 | --- | --- | --- | --- | --- |
 | [CX-01](IMPLEMENTATION-TASKS.md#cx-01) | Icon | Planned | - | - |
-| [CX-02](IMPLEMENTATION-TASKS.md#cx-02) | FilterBuilder | Planned | - | - |
-| [CX-03](IMPLEMENTATION-TASKS.md#cx-03) | DateRangePicker | Planned | - | - |
+| [CX-02](IMPLEMENTATION-TASKS.md#cx-02) | FilterBuilder | Built, not merged | - | `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven |
+| [CX-03](IMPLEMENTATION-TASKS.md#cx-03) | DateRangePicker | Built, not merged | - | `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels |
 | [CX-04](IMPLEMENTATION-TASKS.md#cx-04) | FilterBar | Planned | - | - |
 | [CX-05](IMPLEMENTATION-TASKS.md#cx-05) | SavedViews | Planned | - | - |
 | [CX-06](IMPLEMENTATION-TASKS.md#cx-06) | RecordPicker | Planned | - | - |

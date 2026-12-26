@@ -7,8 +7,8 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | Inventory | Entries | Built or different on purpose |
 | --- | --- | --- |
 | First | 172 | 172 |
-| Second | 27 | 27 |
-| Together, none counted twice | 199 | 199 |
+| Second | 28 | 28 |
+| Together, none counted twice | 200 | 200 |
 
 | Entry | Class | State | What it does | Closest entry of the 172 | Code | In other systems |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -39,6 +39,7 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | **LZ-ADD-25** Formula editor<br>محرر معادلات | Large | Built | Fields and functions as a formula, checked while typing, with a result for example values, and the same small safe language on the server | – | [formula](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/formula) | – |
 | **LZ-ADD-26** File manager<br>مدير ملفات | Large | Built | Folders and files of a server with rights: open, upload, rename, move by pulling or by a list, and delete, with the server side that checks each request | LZ-ADD-03 keeps the files of one record without folders | [file-manager](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/file-manager) | [DevExtreme: FileManager](https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/FileManager/Overview/) |
 | **LZ-ADD-27** Document viewer<br>عارض مستندات | Large | Built | PDF, pictures and text inside the page, and the content of Word, Excel and PowerPoint files, read in the browser without a server | LZ-ADD-03 opens pictures and PDF of one record | [document-viewer](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/document-viewer) | – |
+| **LZ-ADD-28** Dynamic date range<br>فترة متحركة | Recommended | Built | A period kept as a rule, such as the last 30 days or this quarter, with the dates that it gives today, and the same rule on the server | LZ-DAT-02 keeps two fixed dates | [dynamic-dates](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/dynamic-dates) | [SAP Fiori: DynamicDateRange](https://ui5.github.io/webcomponents/components/DynamicDateRange/) |
 
 ## What is missing
 
