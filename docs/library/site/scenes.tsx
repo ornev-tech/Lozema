@@ -2,6 +2,8 @@
 /* Examples of single states that the example of a component does not show. Which state each one stands for says states.mjs. */
 import * as L from '@lozema/react';
 import * as Arranged from '@lozema/react/arrange';
+import { matches } from '@lozema/core';
+import type * as AllIcons from '@lozema/core/icon-library';
 import { showToast } from '@lozema/react';
 import * as Choices from '@lozema/react/advanced-choices';
 import * as Advanced from '@lozema/react/advanced-forms';
@@ -34,7 +36,7 @@ import * as Filters from '@lozema/react/filter-set';
 import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
 import * as Special from '@lozema/react/special-charts';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { pictures } from './data/pictures';
 import { orderFiles, pageStorage } from './groups/attachments/storage';
 import { barcodeStream } from './groups/combined-fields/barcode-picture';
@@ -68,6 +70,43 @@ export const IconDirections: Sample = ({ t }) => (
     <L.Icon name="next" /> {t('السهم يتبع اتجاه الصفحة.', 'The arrow follows the direction of the page.')} <L.Icon name="clock" /> {t('الساعة لا تنقلب.', 'The clock does not turn.')}
   </p>
 );
+
+export const IconLibrary: Sample = ({ t }) => {
+  const at = L.useReader().language === 'ar' ? 0 : 1;
+  const [query, setQuery] = useState('');
+  const [group, setGroup] = useState('all');
+  const [groups, setGroups] = useState<readonly AllIcons.IconGroup[]>([]);
+  /* It holds every icon with its words, so it comes when somebody looks for one. */
+  useEffect(() => { void import('@lozema/core/icon-library').then(library => setGroups(library.iconGroups)); }, []);
+  const found = groups.filter(one => group === 'all' || one.id === group).flatMap(one => one.icons).filter(icon => matches(query, ...icon.words, icon.name));
+  const clear = () => { setQuery(''); setGroup('all'); };
+  return (
+    <>
+      <L.FilterBar search={query} onSearch={setQuery} placeholder={t('كلمة بالعربية أو الإنجليزية', 'A word in Arabic or English')} count={group === 'all' ? 0 : 1} onClear={clear}>
+        <L.Field label={t('المجموعة', 'Group')}><L.Select value={group} onChange={next => setGroup(next ?? 'all')} items={[{ value: 'all', text: t('كل المجموعات', 'All groups') }, ...groups.map(one => ({ value: one.id, text: one.title[at] }))]} /></L.Field>
+      </L.FilterBar>
+      <ul className="site-icons">{found.map(icon => <li key={icon.name} title={icon.words[at]}><L.Icon name={icon} /> <code className="lz-ltr">{icon.name}</code></li>)}</ul>
+      {found.length || !groups.length ? null : <L.EmptyState kind="noResults" />}
+    </>
+  );
+};
+
+export const IconOwn: Sample = ({ t }) => {
+  const gate = { name: 'farm.gate', path: 'M4 6v12M20 6v12M4 9h16M4 15h16' };
+  return (
+    <div className="lz-actions site-own-icon">
+      <L.Button icon={gate}>{t('البوابات', 'Gates')}</L.Button>
+    </div>
+  );
+};
+
+export const IconPickerGroups: Sample = ({ t }) => {
+  const [icon, setIcon] = useState<string | null>('box');
+  const [groups, setGroups] = useState<readonly AllIcons.IconGroup[]>([]);
+  /* It holds every icon with its words, so it comes when somebody looks for one. */
+  useEffect(() => { void import('@lozema/core/icon-library').then(library => setGroups(library.iconGroups)); }, []);
+  return <L.Field label={t('أيقونة التصنيف', 'Icon of the category')}><Advanced.IconPicker<string> groups={groups} value={icon} onChange={setIcon} /></L.Field>;
+};
 
 export const PrintRecord: Sample = ({ t }) => (
   <div className="site-paper">
@@ -419,6 +458,12 @@ export const ColumnFilterOn: Sample = ({ t }) => {
 export const SavedViewsShared: Sample = ({ t }) => {
   const [current, setCurrent] = useState<string | null>('late');
   return <Grids.SavedViews views={[{ id: 'today', name: t('طلبات اليوم', 'Orders of today') }, { id: 'late', name: t('المتأخرة', 'Late ones'), shared: true }]} current={current} first="late" changed={false} canShare onOpen={setCurrent} onFirst={async () => {}} onCreate={async () => {}} onSave={async () => {}} onRename={async () => {}} onRemove={async () => {}} />;
+};
+
+export const SavedViewsMany: Sample = ({ t }) => {
+  const [current, setCurrent] = useState<string | null>('1');
+  const [views, setViews] = useState<Grids.SavedView[]>(() => Array.from({ length: 12 }, (_, at) => ({ id: String(at + 1), name: `${t('طلبات الفرع', 'Orders of branch')} ${at + 1}`, favorite: at < 2, ...(at % 3 ? {} : { shared: true, owner: t('منى', 'Mona') }) })));
+  return <Grids.SavedViews views={views} current={current} first="1" changed={false} onOpen={setCurrent} onFavorite={async (id, favorite) => setViews(views.map(view => (view.id === id ? { ...view, favorite } : view)))} onCreate={async () => {}} onSave={async () => {}} onRename={async () => {}} onRemove={async () => {}} />;
 };
 
 export const ImportProblems: Sample = ({ t }) => {

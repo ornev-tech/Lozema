@@ -91,6 +91,7 @@ export function Pages({ page, open, children }: { page: string; open: (href: str
 | `@lozema/react/conditions` | الشروط بلا مكوّن: معايير للخادم، وكل شرط في جملة. وهي في `advanced-choices` أيضًا | - |
 | `@lozema/react/dynamic-dates` | فترات تتحرك مع التقويم. يقرؤها الخادم بالصنف `DateRule` من حزمة C# | - |
 | `@lozema/react/filter-set` | فلاتر يختارها المستخدم، للتضمين والاستبعاد | `@lozema/core/filter-set.css` |
+| `@lozema/react/view-content` | محتوى العرض المحفوظ: يُكتب نصًا للخادم ويُقرأ بأمان | - |
 | `@lozema/react/formula` | معادلات من الحقول والدوال. يحسبها الخادم بالصنف `Formula` من حزمة C# | `@lozema/core/formula.css` |
 | `@lozema/react/file-manager` | مجلدات وملفات على الخادم، انظر `MapLozemaFiles` في [دليل C#](csharp.md) | `@lozema/core/file-manager.css` |
 | `@lozema/react/document-viewer` | ملفات PDF والصور والنصوص، ومحتوى ملفات Word وExcel وPowerPoint | `@lozema/core/document-viewer.css` |
@@ -156,6 +157,32 @@ export const Tools = () => (
 ```
 
 الأيقونة زينة. النص بجانبها أو `label` الزر هو الذي يحمل الاسم. يعرض TypeScript أسماء كل الأيقونات.
+
+للأيقونات الأساسية، وهي 57، أسماء: `<Button icon="plus">`. ولموضوعات الوحدات 283 أيقونة أخرى للمال والأشخاص والمخزون والنقل والأماكن والإنتاج والصحة. استورد ما تعرضه فقط، وتترك أداة البناء الباقي:
+
+```tsx
+import { Button } from '@lozema/react';
+import { truck, wallet } from '@lozema/core/icons';
+
+export const Actions = () => (
+  <>
+    <Button icon={truck}>Ship</Button>
+    <Button icon={wallet}>Pay</Button>
+  </>
+);
+```
+
+أيقونتك الخاصة مسار واحد على شبكة من 24. أضف `turns: true` لما يشير إلى اتجاه القراءة، فينعكس في العربية:
+
+```tsx
+import type { IconDrawing } from '@lozema/core';
+
+export const gate: IconDrawing = { name: 'farm.gate', path: 'M4 6v12M20 6v12M4 9h16M4 15h16' };
+```
+
+- إذا جاء الاسم من البيانات فإن `registerIcons([truck, gate])` تعرّف هذه الأيقونات، وتعيدها `findIcon(name)`. وكلتاهما من `@lozema/core/icon-names`.
+- يعرض `IconPicker` المكتبة بالخاصية `groups={iconGroups}` من `@lozema/core/icon-library`. في هذا الملف كل الأيقونات بكلماتها العربية والإنجليزية.
+- على الخادم ترسم `LozemaIcons.Of("truck")` أي أيقونة من المكتبة، وتضيف `LozemaIcons.Add("farm.gate", path)` أيقونتك.
 
 ## سجلات في جدول البيانات
 

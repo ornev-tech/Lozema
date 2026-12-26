@@ -3,7 +3,7 @@
 export { ColorInput, type ColorInputProps, type ColorPreset } from './ColorInput';
 export type { PhoneProblem } from './countries';
 export { MonthPicker, MultiDatePicker, type MonthPickerProps, type MultiDatePickerProps } from './dates';
-export { IconPicker, type IconPickerProps } from './IconPicker';
+export { IconPicker, type IconPickerGroup, type IconPickerProps } from './IconPicker';
 export { InlineEdit, type InlineEditProps } from './InlineEdit';
 export { MaskedInput, type MaskedInputProps } from './MaskedInput';
 export { PhoneInput, type PhoneInputProps } from './PhoneInput';

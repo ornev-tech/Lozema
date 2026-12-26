@@ -101,9 +101,6 @@ svg > .lz-behind {
   display: grid;
   gap: var(--lozema-space-2);
 }
-.lz-funnel p {
-  margin: 0;
-}
 .lz-funnel-name {
   display: flex;
   flex-wrap: wrap;
@@ -413,6 +410,9 @@ button.lz-image-picture {
   white-space: normal;
   text-align: start;
 }
+.lz-all-views [aria-pressed="true"] svg {
+  fill: currentcolor;
+}
 .lz-query {
   display: grid;
   gap: var(--lozema-space-2);
@@ -429,7 +429,6 @@ button.lz-image-picture {
   display: grid;
   gap: var(--lozema-space-1);
   margin-block: var(--lozema-space-2);
-  padding: 0;
 }
 .lz-column-filtered {
   color: var(--lozema-text-link);
@@ -451,11 +450,13 @@ button.lz-image-picture {
   display: flex;
   gap: var(--lozema-space-2);
 }
-.lz-grouping {
+:is(.lz-grouping, .lz-all-views li) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--lozema-space-2);
+}
+.lz-grouping {
   padding: var(--lozema-space-2);
   border: var(--lozema-border-width) dashed var(--lozema-border-default);
   border-radius: var(--lozema-radius-md);
@@ -564,9 +565,6 @@ button.lz-image-picture {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
   gap: var(--lozema-space-3);
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 .lz-picker-codes > div {
   display: flex;

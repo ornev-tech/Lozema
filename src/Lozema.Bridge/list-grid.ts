@@ -29,7 +29,7 @@ export interface ListLayout {
 }
 /* The framework offers this to a view that uses an answer in another way, but its type is another one. */
 interface Answered { applyResponse(answer: { Entities?: unknown[]; TotalCount?: number; Skip?: number; Take?: number }): boolean | void }
-interface KeptLayout { columns?: unknown; cards?: boolean; summaries?: Readonly<Record<string, string>> }
+interface KeptLayout { columns?: unknown; cards?: boolean; summaries?: Readonly<Record<string, string>>; filters?: readonly string[] | null }
 
 /**
  * For the script of a page with a list: `import { ListGrid } from '@lozema/bridge/list-grid'`.
@@ -41,6 +41,9 @@ export abstract class ListGrid<Item, Filters, Options extends { filters: Filters
   private groups: string[] = [];
   private tellOrder?: (sort: readonly string[]) => void;
   private toldOrder = '';
+  /** The columns of the open view. Undefined while the list has those that the person arranged for it. */
+  private viewColumns?: unknown;
+  private tellColumns = new Set<() => void>();
   /** The order of the rows inside a group, until the reader chooses one. */
   protected usualSort(): string[] { return []; }
   protected abstract toRequest(filters: Filters): Pick<ListRequest, 'ContainsText' | 'EqualityFilter' | 'Criteria'>;
@@ -100,20 +103,55 @@ export abstract class ListGrid<Item, Filters, Options extends { filters: Filters
     const { layout } = this.options;
     if (!layout) return;
     const next = { ...this.kept, ...change };
-    layout.content = next.columns || next.cards || next.summaries ? JSON.stringify(next) : null;
+    layout.content = next.columns || next.cards || next.summaries || next.filters ? JSON.stringify(next) : null;
     layout.keep(layout.content);
   }
   /** With a `layout` the framework keeps which columns there are, in what order, how wide, and which ones are pinned. */
   protected override gridPersistenceFlags(): GridPersistenceFlags { return { ...omitAllGridPersistenceFlags, columnVisibility: true, columnWidths: true, columnPinning: true, restoreOptions: { newVisibleColumns: true } }; }
   protected override getPersistenceStorage(): SettingStorage {
     if (isPhone || !this.options.layout) return null!;
-    return { getItem: () => JSON.stringify(this.kept.columns ?? null), setItem: (_, columns) => this.keep({ columns: JSON.parse(columns ?? 'null') as unknown }) };
+    return {
+      getItem: () => JSON.stringify((this.viewColumns === undefined ? this.kept.columns : this.viewColumns) ?? null),
+      setItem: (_, text) => {
+        const columns = JSON.parse(text ?? 'null') as unknown;
+        if (this.viewColumns === undefined) this.keep({ columns });
+        else this.viewColumns = columns;
+        for (const tell of this.tellColumns) tell();
+      },
+    };
+  }
+  /** Whether the person arranged the columns, or a view did. */
+  get hasOwnColumns(): boolean { return Boolean(this.viewColumns === undefined ? this.kept.columns : this.viewColumns); }
+  /** Called each time that the columns are shown, hidden, moved, pinned or made wider. Returns how to stop that. */
+  hearColumns(tell: () => void): () => void {
+    this.tellColumns.add(tell);
+    return () => this.tellColumns.delete(tell);
+  }
+  /**
+   * While a saved view with columns of its own is open, they are changed for the view only: what the person arranged for the list stays as it is.
+   * `false` brings that back. The columns of the view are set with `arrangeColumns` of `@lozema/bridge/list-parts`.
+   */
+  holdColumns(isHeld: boolean) {
+    if (isHeld === (this.viewColumns !== undefined)) return;
+    if (isHeld) {
+      this.viewColumns = this.kept.columns ?? null;
+      return;
+    }
+    this.viewColumns = undefined;
+    this.restoreSettingsFrom(this.initialSettings, { ...this.gridPersistenceFlags(), restoreOptions: { newVisibleColumns: false } });
+    if (this.kept.columns) this.restoreSettings();
+    for (const tell of this.tellColumns) tell();
   }
   /** Takes back what the person arranged. */
   usualColumns() {
     this.restoreSettingsFrom(this.initialSettings, { ...this.gridPersistenceFlags(), restoreOptions: { newVisibleColumns: false } });
-    this.keep({ columns: null });
+    if (this.viewColumns === undefined) this.keep({ columns: null });
+    else this.viewColumns = null;
+    for (const tell of this.tellColumns) tell();
   }
+  /** The filters that the person wants above the list, for `FilterSet` of `@lozema/react/filter-set`. Null for the usual ones. */
+  get wantedFilters(): readonly string[] | null { return this.kept.filters ?? null; }
+  keepFilters(filters: readonly string[] | null) { this.keep({ filters }); }
   /** Whether the person wants cards in place of the table, see `cardsOf` in `@lozema/bridge/list-parts`. */
   get wantsCards(): boolean { return !isPhone && Boolean(this.kept.cards); }
   keepCards(cards: boolean) { this.keep({ cards }); }

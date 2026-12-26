@@ -1,0 +1,298 @@
+# The further icons of Lozema: name | name in Tabler Icons | Arabic words | English words | turn, for one that points along the line of reading.
+# Behind a comma stands another word people look for. A line with = begins a group. After a change: node build/icons.mjs <folder of the package @tabler/icons>
+= money|المال والحسابات|Money and accounts
+wallet|wallet|محفظة, رصيد|Wallet, balance
+cash|cash-banknote|نقد, أوراق نقدية|Cash, banknotes
+coins|coins|عملات معدنية|Coins
+creditCard|credit-card|بطاقة ائتمان, بطاقة بنكية|Credit card
+bank|building-bank|بنك, مصرف|Bank
+receipt|receipt|إيصال, سند قبض|Receipt
+invoice|file-invoice|فاتورة|Invoice
+refund|receipt-refund|استرداد, إرجاع مبلغ|Refund, money back
+tax|receipt-tax|ضريبة, زكاة|Tax
+percent|percentage|نسبة مئوية|Percent
+discount|discount|خصم, تخفيض|Discount
+calculator|calculator|آلة حاسبة|Calculator
+transfer|transfer|تحويل, حوالة|Transfer
+moneyBag|moneybag|كيس نقود, ميزانية|Money bag, budget
+scales|scale|ميزان, توازن|Scales, balance
+growth|trending-up|ارتفاع, نمو|Growth, rise|turn
+decline|trending-down|انخفاض, تراجع|Decline, fall|turn
+exchange|exchange|صرف عملات, مبادلة|Exchange
+gift|gift|هدية, قسيمة|Gift, voucher
+contract|contract|عقد, اتفاقية|Contract, agreement
+= people|الأشخاص والموارد البشرية|People and staff
+userAdd|user-plus|إضافة شخص, موظف جديد|Add a person, new employee
+userRemove|user-minus|إزالة شخص|Remove a person
+userCheck|user-check|شخص معتمد, حضور|Approved person, attendance
+userEdit|user-edit|تعديل شخص|Edit a person
+userSearch|user-search|بحث عن شخص, توظيف|Find a person, hiring
+userShield|user-shield|مسؤول, مدير النظام|Administrator
+team|users-group|فريق, مجموعة|Team, group
+idCard|id|بطاقة هوية, هوية|Identity card
+badge|id-badge-2|شارة موظف|Employee badge
+briefcase|briefcase|حقيبة, عمل|Briefcase, job
+handshake|heart-handshake|مصافحة, شراكة|Handshake, partnership
+tie|tie|ربطة عنق, إدارة|Tie, management
+graduation|school|تخرج, تدريب|Graduation, training
+certificate|certificate|شهادة, اعتماد|Certificate
+baby|baby-carriage|طفل, إجازة أمومة|Baby, parental leave
+family|friends|أسرة, مرافقون|Family, companions
+crown|crown|تاج, عميل مميز|Crown, VIP
+smile|mood-smile|وجه مبتسم, رضا|Smile, satisfaction
+sad|mood-sad|وجه حزين, عدم رضا|Sad face, dissatisfaction
+hierarchy|hierarchy-2|هيكل تنظيمي, تسلسل|Organization chart, hierarchy
+fingerprint|fingerprint|بصمة, حضور وانصراف|Fingerprint, time clock
+vacation|beach|إجازة, شاطئ|Vacation, beach
+= trade|البيع والمخزون|Trade and stock
+shop|building-store|متجر, محل|Shop, store
+basket|basket|سلة, مشتريات|Basket, purchases
+bag|shopping-bag|كيس تسوق|Shopping bag
+tag|tag|بطاقة سعر, وسم|Tag, price
+tags|tags|وسوم, فئات|Tags, categories
+barcode|barcode|باركود, رمز شريطي|Barcode
+qrCode|qrcode|رمز سريع|QR code
+scan|scan|مسح, قراءة رمز|Scan
+parcel|package|طرد, عبوة|Package, parcel
+parcels|packages|طرود, بضاعة|Packages, goods
+boxOff|box-off|نفد المخزون|Out of stock
+warehouse|building-warehouse|مستودع, مخزن|Warehouse
+table|table|جدول|Table
+stack|stack-2|طبقات, كمية|Layers, quantity
+weight|weight|وزن|Weight
+ruler|ruler-2|مسطرة, مقاس|Ruler, size
+forkLift|forklift|رافعة شوكية|Forklift
+returnGoods|truck-return|إرجاع بضاعة, مرتجع|Returned goods|turn
+cashRegister|cash-register|صندوق الدفع, نقطة بيع|Cash register, point of sale
+heart|heart|قلب, مفضلة|Heart, favorite
+ticket|ticket|تذكرة, قسيمة|Ticket, coupon
+award|award|جائزة, جودة|Award, quality
+sale|rosette-discount|عرض خاص, تنزيلات|Special offer, sale
+= transport|النقل والسفر|Transport and travel
+truck|truck|شاحنة, توصيل|Truck, delivery|turn
+delivery|truck-delivery|شحن سريع, في الطريق|Fast delivery, on the way|turn
+car|car|سيارة|Car|turn
+bus|bus|حافلة, باص|Bus|turn
+bike|motorbike|دراجة نارية, مندوب|Motorbike, courier|turn
+plane|plane|طائرة, سفر|Plane, travel
+ship|ship|سفينة, شحن بحري|Ship, sea freight|turn
+train|train|قطار|Train|turn
+crane|crane|رافعة, ميناء|Crane, port
+fuel|gas-station|وقود, محطة|Fuel, station
+parking|parking|موقف سيارات|Parking
+route|route|مسار, خط سير|Route
+road|road|طريق|Road
+steering|steering-wheel|مقود, سائق|Steering wheel, driver
+anchor|anchor|مرساة, ميناء|Anchor, port
+luggage|luggage|حقيبة سفر, أمتعة|Suitcase, luggage
+passport|e-passport|جواز سفر|Passport
+traffic|traffic-lights|إشارة مرور|Traffic lights
+speed|gauge|عداد, سرعة|Gauge, speed
+= places|الأماكن والمباني|Places and buildings
+building|building|مبنى, شركة|Building, company
+buildings|buildings|مبان, فروع|Buildings, branches
+factory|building-factory-2|مصنع|Factory
+hospital|building-hospital|مستشفى|Hospital
+mosque|building-mosque|مسجد, جامع|Mosque
+castle|building-castle|قلعة, معلم|Castle, landmark
+city|building-skyscraper|مدينة, برج|City, tower
+door|door|باب, غرفة|Door, room
+bed|bed|سرير, فندق|Bed, hotel|turn
+map|map|خريطة|Map
+place|map-pin|موقع, عنوان|Place, address
+placeAdd|map-pin-plus|إضافة موقع|Add a place
+compass|compass|بوصلة, اتجاه|Compass, direction
+flag|flag|علم, هدف|Flag, goal
+world|world|العالم, دولي|World, international
+barrier|barrier-block|حاجز, منطقة مغلقة|Barrier, closed area
+sofa|sofa|أريكة, أثاث|Sofa, furniture
+stairs|stairs|درج, طابق|Stairs, floor
+= documents|المستندات والمكتب|Documents and office
+fileText|file-text|مستند, نص|Document, text
+fileAdd|file-plus|مستند جديد|New document
+fileCheck|file-check|مستند معتمد|Approved document
+fileOff|file-x|مستند مرفوض|Rejected document
+fileTable|file-spreadsheet|جدول بيانات|Spreadsheet
+filePdf|file-type-pdf|ملف PDF|PDF file
+files|files|مستندات|Documents
+folder|folder|مجلد|Folder
+folderOpen|folder-open|مجلد مفتوح|Open folder
+folderAdd|folder-plus|مجلد جديد|New folder
+archive|archive|أرشيف|Archive
+clipboard|clipboard-text|حافظة, نموذج|Clipboard, form
+checklist|clipboard-check|قائمة تحقق, فحص|Checklist, inspection
+signature|signature|توقيع|Signature
+stamp|rubber-stamp|ختم, اعتماد|Stamp, approval
+note|note|ملاحظة|Note
+notebook|notebook|دفتر, مذكرات|Notebook, journal
+bookmark|bookmark|إشارة مرجعية|Bookmark
+paperclip|paperclip|مشبك, مرفق|Paperclip, attachment
+printer|printer|طابعة, طباعة|Printer, print
+scissors|scissors|مقص, قص|Scissors, cut
+law|gavel|مطرقة القاضي, قانون|Gavel, law
+news|news|أخبار, نشرة|News
+folders|folders|مجلدات|Folders
+= production|الإنتاج والصيانة|Production and maintenance
+wrench|tool|مفتاح ربط, صيانة|Wrench, maintenance
+tools|tools|أدوات, عدة|Tools
+hammer|hammer|مطرقة, بناء|Hammer, construction
+excavator|backhoe|حفارة, معدات ثقيلة|Excavator, heavy equipment|turn
+robot|robot|روبوت, أتمتة|Robot, automation
+machine|assembly|تجميع, آلة|Assembly, machine
+settings|settings|ترس, ضبط|Cog, setup
+adjust|adjustments-horizontal|ضبط, خيارات|Adjust, options
+plug|plug|قابس, كهرباء|Plug, power
+battery|battery-3|بطارية|Battery
+bolt|bolt|برق, طاقة|Bolt, energy
+bulb|bulb|مصباح, فكرة|Bulb, idea
+flask|flask|دورق, مختبر|Flask, laboratory
+microscope|microscope|مجهر, فحص|Microscope, testing
+temperature|temperature|حرارة|Temperature
+droplet|droplet|قطرة, سائل|Drop, liquid
+flame|flame|لهب, غاز|Flame, gas
+helmet|helmet|خوذة, سلامة|Helmet, safety
+fireExtinguisher|fire-extinguisher|طفاية حريق|Fire extinguisher
+recycle|recycle|إعادة تدوير|Recycle
+cube|cube|مكعب, وحدة|Cube, unit
+puzzle|puzzle|قطعة تركيب, وحدة إضافية|Puzzle piece, module
+paint|paint|دهان, طلاء|Paint
+needle|needle-thread|إبرة وخيط, خياطة|Needle and thread, sewing
+= communication|التواصل|Communication
+message|message|رسالة, محادثة|Message, chat
+messages|messages|محادثات, نقاش|Messages, discussion
+comment|message-dots|تعليق|Comment
+callPhone|phone|مكالمة, اتصال|Call
+headset|headset|سماعة, دعم فني|Headset, support
+speakerphone|speakerphone|إعلان, تسويق|Announcement, marketing|turn
+inbox|inbox|صندوق الوارد|Inbox
+mailOpen|mail-opened|رسالة مقروءة|Opened mail
+at|at|عنوان بريد|At sign, email address
+share|share|مشاركة|Share
+link|link|رابط|Link
+video|video|فيديو, اجتماع|Video, meeting
+microphone|microphone|ميكروفون, صوت|Microphone, voice
+volume|volume|صوت, سماعة|Sound, volume|turn
+question|help-circle|سؤال, مساعدة|Question, help
+quote|quote|اقتباس|Quote
+broadcast|broadcast|بث|Broadcast
+wifi|wifi|شبكة لاسلكية|Wi-Fi
+antenna|antenna|هوائي, إشارة|Antenna, signal
+language|language|لغة, ترجمة|Language, translation
+bellOff|bell-off|كتم الإشعارات|Notifications off
+bellAdd|bell-plus|تذكير جديد|New reminder
+thumbUp|thumb-up|إعجاب, موافق|Like, agree
+thumbDown|thumb-down|عدم إعجاب|Dislike
+= time|الوقت والتخطيط|Time and planning
+calendarAdd|calendar-plus|موعد جديد|New appointment
+calendarCheck|calendar-check|موعد مؤكد|Confirmed appointment
+calendarOff|calendar-off|يوم عطلة|Day off
+calendarEvent|calendar-event|مناسبة, حدث|Event
+alarm|alarm|منبه|Alarm
+stopwatch|stopwatch|ساعة إيقاف, مدة|Stopwatch, duration
+hourglass|hourglass|ساعة رملية, انتظار|Hourglass, waiting
+clockPlay|clock-play|بدء الوقت, جدولة|Start time, schedule
+clockPause|clock-pause|إيقاف مؤقت للوقت|Paused time
+target|target|هدف|Target
+milestone|flag-3|مرحلة, إنجاز|Milestone
+timeline|timeline|خط زمني|Timeline|turn
+tasks|list-check|مهام, قائمة مهام|Tasks, to-do list
+kanban|layout-kanban|لوحة مهام|Task board|turn
+rocket|rocket|صاروخ, إطلاق|Rocket, launch
+repeat|repeat|تكرار|Repeat
+sunrise|sunrise|شروق, صباح|Sunrise, morning
+sunset|sunset|غروب, مساء|Sunset, evening
+cloud|cloud|سحابة, سحابي|Cloud
+rain|cloud-rain|مطر, طقس|Rain, weather
+= media|التحرير والوسائط|Editing and media
+play|player-play|تشغيل|Play
+pause|player-pause|إيقاف مؤقت|Pause
+stopPlay|player-stop|إيقاف|Stop
+record|player-record|تسجيل|Record
+camera|camera|كاميرا, تصوير|Camera, photo
+crop|crop|قص صورة|Crop
+rotate|rotate-clockwise|تدوير|Rotate
+zoomIn|zoom-in|تكبير|Zoom in
+zoomOut|zoom-out|تصغير|Zoom out
+fullScreen|maximize|ملء الشاشة|Full screen
+exitFullScreen|minimize|إنهاء ملء الشاشة|Leave full screen
+move|arrows-move|تحريك|Move
+undo|arrow-back-up|تراجع|Undo|turn
+redo|arrow-forward-up|إعادة|Redo|turn
+save|device-floppy|حفظ|Save
+clear|eraser|ممحاة, مسح|Eraser, clear
+brush|brush|فرشاة|Brush
+bold|bold|عريض|Bold
+italic|italic|مائل|Italic
+heading|heading|عنوان|Heading
+numbered|list-numbers|قائمة مرقمة|Numbered list
+hide|eye-off|إخفاء|Hide
+minus|minus|ناقص, إنقاص|Minus, less
+grip|grip-vertical|مقبض, سحب|Handle, drag
+sort|arrows-sort|ترتيب|Sort
+= data|البيانات والتقنية|Data and technology
+barChart|chart-bar|أعمدة بيانية|Bar chart
+lineChart|chart-line|خط بياني|Line chart|turn
+pieChart|chart-pie|دائرة بيانية|Pie chart
+donut|chart-donut|حلقة بيانية|Donut chart
+report|report-analytics|تقرير, تحليل|Report, analysis
+dashboard|layout-dashboard|لوحة معلومات|Dashboard
+database|database|قاعدة بيانات|Database
+server|server|خادم|Server
+computer|device-desktop|حاسوب, شاشة|Computer, screen
+laptop|device-laptop|حاسوب محمول|Laptop
+tablet|device-tablet|جهاز لوحي|Tablet
+code|code|برمجة, رمز|Code
+api|api|واجهة برمجية|API
+terminal|terminal-2|سطر الأوامر|Terminal
+bug|bug|خطأ برمجي|Bug
+branch|git-branch|فرع|Branch
+network|network|شبكة|Network
+chip|cpu|معالج, شريحة|Processor, chip
+apps|apps|تطبيقات|Applications
+sparkle|sparkles|لمعة, ذكاء اصطناعي|Sparkle, artificial intelligence
+importData|database-import|استيراد بيانات|Import data
+exportData|database-export|تصدير بيانات|Export data
+= security|الأمان والحالة|Security and status
+unlock|lock-open|قفل مفتوح|Unlocked
+shieldCheck|shield-check|محمي, موثوق|Protected, trusted
+shieldAlert|shield-exclamation|خطر أمني|Security risk
+password|password|كلمة مرور|Password
+login|login|دخول|Sign in|turn
+faceId|face-id|التعرف على الوجه|Face recognition
+ban|ban|ممنوع, حظر|Forbidden, ban
+circleX|circle-x|مرفوض, ملغى|Rejected, cancelled
+circlePlus|circle-plus|إضافة, إنشاء|Add, create
+circleMinus|circle-minus|إزالة|Remove
+loader|loader|تحميل, قيد الانتظار|Loading, pending
+progress|progress|قيد التنفيذ|In progress
+checks|checks|تم للكل, مقروء|All done, read
+flagOff|flag-off|إزالة العلم|Remove the flag
+lifebuoy|lifebuoy|طوق نجاة, دعم|Lifebuoy, support
+siren|urgent|طارئ, عاجل|Urgent, emergency
+securityCamera|device-cctv|كاميرا مراقبة|Security camera
+radar|radar|رادار, مراقبة|Radar, monitoring
+= health|الصحة والطعام والطبيعة|Health, food and nature
+stethoscope|stethoscope|سماعة طبيب, كشف|Stethoscope, examination
+pill|pill|دواء, صيدلية|Pill, pharmacy
+vaccine|vaccine|حقنة, تطعيم|Vaccine, injection
+heartbeat|heartbeat|نبض, صحة|Heartbeat, health
+firstAid|first-aid-kit|إسعافات أولية|First aid
+ambulance|ambulance|سيارة إسعاف|Ambulance|turn
+dental|dental|أسنان|Dental
+wheelchair|disabled|كرسي متحرك, ذوو الإعاقة|Wheelchair, accessibility
+food|tools-kitchen-2|طعام, مطعم|Food, restaurant
+coffee|coffee|قهوة, استراحة|Coffee, break
+bottle|bottle|زجاجة|Bottle
+apple|apple|تفاحة, غذاء|Apple, nutrition
+meat|meat|لحم|Meat
+fish|fish|سمك|Fish
+bread|bread|خبز, مخبز|Bread, bakery
+wheat|wheat|قمح, حبوب|Wheat, grain
+plant|plant-2|نبات, زراعة|Plant, farming
+tree|tree|شجرة|Tree
+leaf|leaf|ورقة شجر, بيئة|Leaf, environment
+tractor|tractor|جرار زراعي|Tractor|turn
+paw|paw|حيوان أليف, بيطري|Pet, veterinary
+gym|barbell|رياضة, نادي|Sports, gym
+ball|ball-football|كرة قدم|Football
+horse|horse|حصان, خيل|Horse|turn

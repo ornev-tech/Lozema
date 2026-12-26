@@ -60,3 +60,13 @@ export const iconPaths = {
 } as const;
 
 export type IconName = keyof typeof iconPaths;
+
+/** An icon beside the 57: one of `@lozema/core/icons`, or one that a module draws itself on the same grid of 24, as one path. */
+export interface IconDrawing<Name extends string = string> {
+  readonly name: Name;
+  readonly path: string;
+  /** It points along the line of reading, so it turns around in Arabic. */
+  readonly turns?: boolean;
+}
+/** What every part with an icon takes: a name of the 57, or a drawing. */
+export type AnyIcon = IconName | IconDrawing;

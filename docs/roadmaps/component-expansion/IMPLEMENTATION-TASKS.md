@@ -15,7 +15,7 @@
 - **Solution:** Keep the 57 as they are. Take about 250 more from one open collection with the same grid and round lines, drawn with our own line width; compare Lucide (ISC) and Tabler (MIT) first and take one, never both. They go into files by group, so a page loads only what it names. `registerIcons` lets a module add its own. Each icon has Arabic and English search words, a group, and a mark when it has a direction.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** nothing
-- **Where:** `src/Lozema.Core/icons/paths.ts`, `src/Lozema.React/shared/Icon.tsx`, `src/Lozema.React/advanced-forms/IconPicker.tsx`, `src/Lozema.AspNetCore/icons/LozemaIcons.cs`
+- **Where:** `src/Lozema.Core/icons/paths.ts`, `src/Lozema.Core/icons/library/icons.txt`, `build/icons.mjs`, `src/Lozema.React/shared/Icon.tsx`, `src/Lozema.React/advanced-forms/IconPicker.tsx`, `src/Lozema.AspNetCore/icons/LozemaIcons.cs`
 - **Elements:** Icon
 - **Accepted when:**
   - Every icon has a group, words in both languages and a name that says what it shows
@@ -24,8 +24,8 @@
   - A module adds an icon and uses it in Button, menu and C#
   - The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes
   - The new icons stand beside the 57 in one picture for the owner
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
 
 <a id="cx-02"></a>
 
@@ -85,8 +85,8 @@
   - The line is read out when it changes
   - It works at 320 pixels and in both directions
   - The orders page uses it without a change of its addresses
-- **State:** In progress
-- **Evidence:** `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; Open: the orders page takes it over together with the saved views of CX-05, which keep what a person chose
+- **State:** Built, not merged
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose
 
 <a id="cx-05"></a>
 
@@ -97,7 +97,7 @@
 - **Solution:** Add `favorite`, `owner` and `onFavorite`, all optional. A type `ViewContent` with a version holds filters, date rules, order, groups and columns; old content is read as version 0. One migration adds a table of favorites, because a favorite belongs to a person and a shared view to all.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** [CX-03](IMPLEMENTATION-TASKS.md#cx-03), [CX-04](IMPLEMENTATION-TASKS.md#cx-04)
-- **Where:** `src/Lozema.React/grid-tools/SavedViews.tsx`, `examples/Lozema.Admin/Modules/Settings/SavedViews.cs`
+- **Where:** `src/Lozema.React/grid-tools/SavedViews.tsx`, `src/Lozema.React/view-content/content.ts`, `examples/Lozema.Admin/Modules/Settings/SavedViews.cs`
 - **Elements:** Views (Variant Management)
 - **Accepted when:**
   - Favorites come first and are kept for each person
@@ -106,8 +106,8 @@
   - A person without the right cannot share, not by calling the service either
   - A field that a person may not read is left out when a shared view opens
   - Filters, order, groups, columns and widths come back
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before
 
 <a id="cx-06"></a>
 
@@ -128,8 +128,8 @@
   - All chosen records can be looked through and removed
   - The whole way works with the keyboard
   - A list of 200,000 records opens as fast as before
-- **State:** Built, not merged
-- **Evidence:** `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only
+- **State:** Merged into develop
+- **Evidence:** [pull request 388](https://github.com/Lozema/Lozema/pull/388); `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only
 
 <a id="cx-07"></a>
 

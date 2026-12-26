@@ -6,10 +6,10 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 46 |
-| In progress | 1 |
-| Built, not merged | 1 |
-| Merged into develop | 2 |
+| Planned | 44 |
+| In progress | 0 |
+| Built, not merged | 3 |
+| Merged into develop | 3 |
 | Verified | 0 |
 | Blocked | 0 |
 
@@ -17,12 +17,12 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | Task | Component | State | Pull request | Evidence |
 | --- | --- | --- | --- | --- |
-| [CX-01](IMPLEMENTATION-TASKS.md#cx-01) | Icon | Planned | - | - |
+| [CX-01](IMPLEMENTATION-TASKS.md#cx-01) | Icon | Built, not merged | - | Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them |
 | [CX-02](IMPLEMENTATION-TASKS.md#cx-02) | FilterBuilder | Merged into develop | [386](https://github.com/Lozema/Lozema/pull/386) | `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven |
 | [CX-03](IMPLEMENTATION-TASKS.md#cx-03) | DateRangePicker | Merged into develop | [386](https://github.com/Lozema/Lozema/pull/386) | `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels |
-| [CX-04](IMPLEMENTATION-TASKS.md#cx-04) | FilterBar | In progress | - | `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; Open: the orders page takes it over together with the saved views of CX-05, which keep what a person chose |
-| [CX-05](IMPLEMENTATION-TASKS.md#cx-05) | SavedViews | Planned | - | - |
-| [CX-06](IMPLEMENTATION-TASKS.md#cx-06) | RecordPicker | Built, not merged | - | `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only |
+| [CX-04](IMPLEMENTATION-TASKS.md#cx-04) | FilterBar | Built, not merged | [386](https://github.com/Lozema/Lozema/pull/386) | `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose |
+| [CX-05](IMPLEMENTATION-TASKS.md#cx-05) | SavedViews | Built, not merged | - | `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before |
+| [CX-06](IMPLEMENTATION-TASKS.md#cx-06) | RecordPicker | Merged into develop | [388](https://github.com/Lozema/Lozema/pull/388) | `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only |
 | [CX-07](IMPLEMENTATION-TASKS.md#cx-07) | TreeView | Planned | - | - |
 | [CX-08](IMPLEMENTATION-TASKS.md#cx-08) | TreeGrid | Planned | - | - |
 | [CX-09](IMPLEMENTATION-TASKS.md#cx-09) | MessageCenter | Planned | - | - |

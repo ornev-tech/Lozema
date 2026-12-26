@@ -1,5 +1,7 @@
 /* Filters that people choose, in lozema-filter-set.css. The bar itself is in filters.css. */
-.lz-filter-set {
+.lz-filter-set,
+.lz-filter-panel,
+.lz-choose-filters {
   display: grid;
   gap: var(--lozema-space-3);
 }
@@ -17,23 +19,15 @@
   white-space: nowrap;
 }
 .lz-filter-panel {
-  display: grid;
-  gap: var(--lozema-space-3);
   min-inline-size: min(16rem, 100vw - 4 * var(--lozema-space-4));
-  text-align: start;
 }
 .lz-filter-panel > div:last-child {
   display: flex;
   flex-wrap: wrap;
   gap: var(--lozema-space-2);
 }
-.lz-choose-filters {
-  display: grid;
-  gap: var(--lozema-space-3);
-  justify-items: start;
-}
-.lz-choose-filters > :is(ul, .lz-field) {
-  justify-self: stretch;
+.lz-choose-filters > .lz-btn {
+  justify-self: start;
 }
 .lz-choose-filters > ul {
   margin: 0;
@@ -48,9 +42,4 @@
 .lz-choose-filters li > :first-child {
   flex: 1;
   min-inline-size: 0;
-}
-/* They keep the focus at the first and last place, so they are not switched off for the keyboard. */
-.lz-choose-filters [aria-disabled="true"] {
-  color: var(--lozema-text-disabled);
-  cursor: default;
 }

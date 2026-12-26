@@ -91,6 +91,7 @@ Common components are in `@lozema/react`. Larger ones have a file of their own, 
 | `@lozema/react/conditions` | The conditions without a component: criteria for the server, and each condition in words. `advanced-choices` has them too | - |
 | `@lozema/react/dynamic-dates` | Periods that move with the calendar. The server reads them with `DateRule` of the C# package | - |
 | `@lozema/react/filter-set` | Filters that people choose, include and exclude by | `@lozema/core/filter-set.css` |
+| `@lozema/react/view-content` | What a saved view holds, written as text for the server and read back safely | - |
 | `@lozema/react/formula` | Formulas from fields and functions. The server works them out with `Formula` of the C# package | `@lozema/core/formula.css` |
 | `@lozema/react/file-manager` | Folders and files of a server, see `MapLozemaFiles` in the [C# guide](csharp.md) | `@lozema/core/file-manager.css` |
 | `@lozema/react/document-viewer` | PDF, pictures, text, and what is in Word, Excel and PowerPoint files | `@lozema/core/document-viewer.css` |
@@ -156,6 +157,32 @@ export const Tools = () => (
 ```
 
 An icon is decoration. The text beside it or the `label` of the button carries the name. TypeScript lists the names of all icons.
+
+The 57 basic icons are known by name: `<Button icon="plus">`. For the subjects of a module there are 283 more, with money, people, stock, transport, places, production and health. Import only what you show, and the bundler leaves out the others:
+
+```tsx
+import { Button } from '@lozema/react';
+import { truck, wallet } from '@lozema/core/icons';
+
+export const Actions = () => (
+  <>
+    <Button icon={truck}>Ship</Button>
+    <Button icon={wallet}>Pay</Button>
+  </>
+);
+```
+
+An icon of your own is one path on a grid of 24. Give `turns: true` to one that points along the line of reading, so that it turns around in Arabic:
+
+```tsx
+import type { IconDrawing } from '@lozema/core';
+
+export const gate: IconDrawing = { name: 'farm.gate', path: 'M4 6v12M20 6v12M4 9h16M4 15h16' };
+```
+
+- When the name comes from data, `registerIcons([truck, gate])` makes these icons known and `findIcon(name)` gives them back. Both come from `@lozema/core/icon-names`.
+- `IconPicker` offers the library with `groups={iconGroups}` from `@lozema/core/icon-library`. That file holds all icons with their Arabic and English words.
+- On the server `LozemaIcons.Of("truck")` draws every icon of the library, and `LozemaIcons.Add("farm.gate", path)` adds your own.
 
 ## Records in the data grid
 

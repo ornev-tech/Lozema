@@ -85,6 +85,7 @@
   list-style: none;
 }
 .site-colors > li,
+.lz-filters + .site-icons { margin-block-start: var(--lozema-space-4); }
 .site-icons > li {
   display: flex;
   align-items: center;

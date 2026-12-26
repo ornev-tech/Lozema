@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import type { IconName } from '@lozema/core';
+import type { AnyIcon } from '@lozema/core';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useTexts } from '../shared/reader';
 import { classes } from '../shared/styles';
@@ -10,7 +10,7 @@ import { MenuButton, type MenuEntry } from './Menu';
 
 export interface ToolbarAction {
   label: string;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   iconOnly?: boolean | undefined;
   variant?: ButtonVariant | undefined;
   /** Set for an option that is on or off. */

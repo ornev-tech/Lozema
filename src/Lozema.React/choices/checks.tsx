@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { arrowStep, isRtl, type IconName } from '@lozema/core';
+import { arrowStep, isRtl, type AnyIcon } from '@lozema/core';
 import { useEffect, useId, useRef, useState, type ComponentProps, type KeyboardEvent, type ReactNode } from 'react';
 import { useFieldLink } from '../fields/Field';
 import { Icon } from '../shared/Icon';
@@ -9,7 +9,7 @@ import { classes } from '../shared/styles';
 interface CheckLook {
   label?: ReactNode;
   hint?: ReactNode;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   isCard?: boolean;
 }
 type NativeInput = Omit<ComponentProps<'input'>, 'onChange' | 'size'>;
@@ -62,7 +62,7 @@ export interface ChoiceItem<Value extends string = string> {
   value: Value;
   text: ReactNode;
   hint?: ReactNode;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   disabled?: boolean | undefined;
 }
 interface GroupProps<Value extends string> {

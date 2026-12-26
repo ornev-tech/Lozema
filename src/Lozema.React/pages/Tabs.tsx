@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { arrowStep, formatNumber, isRtl, type IconName } from '@lozema/core';
+import { arrowStep, formatNumber, isRtl, type AnyIcon } from '@lozema/core';
 import { useEffect, useEffectEvent, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { Select } from '../choices/Select';
 import { Badge } from '../feedback/marks';
@@ -11,7 +11,7 @@ import { useIsWide } from '../shared/useIsWide';
 export interface TabItem {
   id: string;
   label: string;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   count?: number | undefined;
   /** Errors in the fields of this tab. They show on the tab, because its fields may be out of sight. */
   errors?: number | undefined;

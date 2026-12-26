@@ -1249,6 +1249,7 @@
       "TooMany": "Each list has at most {0} views. Delete one that you do not need.",
       "TooLong": "The conditions of this view are too long to be saved.",
       "Gone": "This view no longer exists.",
+      "Partial": "The view did not open completely, because some of its conditions are no longer available to you.",
       "NotKept": "The look of the list was not kept for the next time.",
       "MayNotShare": "You do not have the right to share views."
     },

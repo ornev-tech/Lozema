@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import type { IconName } from '@lozema/core';
+import type { AnyIcon } from '@lozema/core';
 import type { AnchorHTMLAttributes, ReactNode } from 'react';
 import { Icon } from '../index';
 import { useWords } from './words';
@@ -8,7 +8,7 @@ export interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>,
   /** Without an address the link cannot be used now. It stays as text, and `reason` says why. */
   href?: string | undefined;
   /** Before the words. */
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** Opens a window of its own. The words say so, and the page there cannot reach this one. */
   external?: boolean | undefined;
   /** Why the link cannot be used now, such as "after shipping". */

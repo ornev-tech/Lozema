@@ -39,7 +39,7 @@ export function measure({ entries, pages, checks, apart = {} }) {
   const properties = pages.flatMap(page => page.properties), events = pages.flatMap(page => page.events);
   const both = one => one.documented.ar && one.documented.en;
   /* Any of the icons can stand in a button. They are shown once, on their own page. */
-  const values = pages.flatMap(page => page.properties.filter(one => one.values?.length && one.type !== 'IconName').flatMap(one => one.values.map(value => ({
+  const values = pages.flatMap(page => page.properties.filter(one => one.values?.length && !['IconName', 'AnyIcon'].includes(one.type)).flatMap(one => one.values.map(value => ({
     page: page.name, property: one.name, value, isShown: page.variants.some(shown => shown === `${one.name}="${value}"` || shown === `${one.name}={${value}}`),
   }))));
 

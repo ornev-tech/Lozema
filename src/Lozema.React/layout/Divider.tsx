@@ -1,12 +1,12 @@
 /** @jsxImportSource react */
-import type { IconName } from '@lozema/core';
+import type { AnyIcon } from '@lozema/core';
 import { Icon } from '../index';
 import { classes } from '../shared/styles';
 
 export interface DividerProps {
   /** A word or two on the line, such as "or" between two ways to sign in. */
   label?: string | undefined;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** Where the words stand on the line. */
   align?: 'start' | 'center' | 'end' | undefined;
   /** Between things that stand side by side. Its height is that of the row. */

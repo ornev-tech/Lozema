@@ -27,6 +27,7 @@ Their code is inside the built files of the packages named below. The build fail
 | `@tiptap/core`, `@tiptap/pm`, `@tiptap/extensions`, `@tiptap/extension-bold`, `@tiptap/extension-document`, `@tiptap/extension-hard-break`, `@tiptap/extension-heading`, `@tiptap/extension-italic`, `@tiptap/extension-link`, `@tiptap/extension-list`, `@tiptap/extension-paragraph`, `@tiptap/extension-table`, `@tiptap/extension-text` 3.35.2 | MIT, Copyright Tiptap GmbH | Part of `lozema-react-rich-text.js` of `@lozema/react` |
 | `prosemirror-changeset`, `prosemirror-commands`, `prosemirror-dropcursor`, `prosemirror-gapcursor`, `prosemirror-history`, `prosemirror-inputrules`, `prosemirror-keymap`, `prosemirror-model`, `prosemirror-schema-list`, `prosemirror-state`, `prosemirror-tables`, `prosemirror-transform`, `prosemirror-view`, `orderedmap`, `rope-sequence`, `w3c-keyname` | MIT, Copyright Marijn Haverbeke and others | The same file |
 | `linkifyjs` | MIT, Copyright Nick Frasser | The same file |
+| Tabler Icons 3.62.0 (`@tabler/icons`) | MIT, Copyright (c) 2020-2026 Paweł Kuna | 283 of its drawings, as paths in `src/Lozema.Core/icons/library`: `lozema-icons.js` and `lozema-icon-library.js` of `@lozema/core`, and the icons of `Lozema.AspNetCore`. The 57 basic icons are original drawings of Lozema |
 
 ## NuGet packages of the admin application
 

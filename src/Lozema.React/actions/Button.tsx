@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import type { IconName } from '@lozema/core';
+import type { AnyIcon } from '@lozema/core';
 import { useRef, useState, type ComponentProps, type MouseEvent } from 'react';
 import { useCount } from '../feedback/marks';
 import { Icon } from '../shared/Icon';
@@ -46,9 +46,9 @@ const useBusy = (busy: boolean, onClick: ClickHandler | undefined) => {
 };
 
 export interface ButtonProps extends CommonProps {
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** An icon behind the words, for where the button leads, such as an arrow after "Next". */
-  iconEnd?: IconName | undefined;
+  iconEnd?: AnyIcon | undefined;
   /** Takes the whole width, such as on a phone or in the form for signing in. */
   wide?: boolean | undefined;
   /** Makes it a link that looks like a button: for going to a page, not for doing something. */
@@ -74,7 +74,7 @@ export function Button({ variant = 'default', size = 'md', icon, iconEnd, wide =
 }
 
 export interface IconButtonProps extends Omit<CommonProps, 'children' | 'aria-label'>, Pick<TooltipOptions, 'side'> {
-  icon: IconName;
+  icon: AnyIcon;
   /** The name of the button. It is also shown as a tooltip. */
   label: string;
   /** Shown beside the button without being asked for, such as the result of the last click. */
@@ -111,7 +111,7 @@ export function IconButton({ icon, label, side, message, count, variant = 'quiet
 export interface ToggleButtonProps extends Omit<CommonProps, 'onClick' | 'onChange' | 'busy' | 'children' | 'aria-label' | 'aria-pressed'> {
   /** Says what is turned on. It stays the same in both states. */
   label: string;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** Shows only the icon; the label becomes the name and the tooltip. */
   iconOnly?: boolean | undefined;
   pressed: boolean;

@@ -16,6 +16,10 @@ public sealed class SavedView
     public bool Shared { get; set; }
     /// <summary>This person may open it and not change it.</summary>
     public bool ReadOnly { get; set; }
+    /// <summary>Stands first for this person.</summary>
+    public bool Favorite { get; set; }
+    /// <summary>Who made a shared one.</summary>
+    public string? Owner { get; set; }
     /// <summary>What the page of the list wrote. The server only keeps it: the list service checks every filter again when it is used.</summary>
     public string Content { get; set; } = "";
 }
@@ -48,6 +52,11 @@ public sealed class SavedViewSaveRequest : SavedViewRequest
     public string? Content { get; set; }
 }
 
+public sealed class SavedViewFavoriteRequest : SavedViewRequest
+{
+    public bool Favorite { get; set; }
+}
+
 public sealed class ListLayoutRequest : ServiceRequest
 {
     public string? List { get; set; }
@@ -64,7 +73,7 @@ public sealed class SavedViews(ISqlConnections connections, IPermissionService p
     /// <summary>For each person and list, so that nobody can fill the database.</summary>
     public const int Most = 50;
     private const int LongestName = 80;
-    private const int LongestContent = 2000;
+    private const int LongestContent = 4000;
     private const int LongestLayout = 4000;
     private const string Seen = """v."List" = @list AND (v."Shared" OR v."UserId" = @userId)""";
 
@@ -163,6 +172,19 @@ public sealed class SavedViews(ISqlConnections connections, IPermissionService p
         return Read(connection, userId, list);
     }
 
+    /// <summary>A mark of this person alone, so it needs no right to change the view.</summary>
+    public SavedViewsResponse SetFavorite(IDbConnection connection, int userId, SavedViewFavoriteRequest? request)
+    {
+        var list = Checked(request?.List);
+        var id = request!.Id ?? 0;
+        if (!connection.Query<int>($"""SELECT 1 FROM "SavedViews" v WHERE v."SavedViewId" = @id AND {Seen}""", new { id, list, userId }).Any())
+            throw Gone();
+        connection.Execute(request.Favorite
+            ? """INSERT INTO "FavoriteViews" ("UserId", "SavedViewId") VALUES (@userId, @id) ON CONFLICT DO NOTHING"""
+            : """DELETE FROM "FavoriteViews" WHERE "UserId" = @userId AND "SavedViewId" = @id""", new { userId, id });
+        return Read(connection, userId, list);
+    }
+
     /// <summary>Only for this person. It decides nothing but the look: the list service sends the same rows and fields.</summary>
     public void SetLayout(IDbConnection connection, int userId, ListLayoutRequest? request)
     {
@@ -183,15 +205,17 @@ public sealed class SavedViews(ISqlConnections connections, IPermissionService p
         // One row for each view, and one without a view when there is none: the layout stands in all of them.
         var rows = connection.Query<ViewRow>($"""
             SELECT coalesce(v."SavedViewId", 0) AS "Id", coalesce(v."Name", '') AS "Name", coalesce(v."Shared", false) AS "Shared", coalesce(v."Shared" AND NOT @canShare, false) AS "ReadOnly",
-                coalesce(v."Content", '') AS "Content", f."SavedViewId" IS NOT NULL AS "IsFirst", l."Content" AS "Layout"
+                coalesce(v."Content", '') AS "Content", f."SavedViewId" IS NOT NULL AS "IsFirst", l."Content" AS "Layout",
+                s."SavedViewId" IS NOT NULL AS "Favorite", CASE WHEN v."Shared" THEN u."DisplayName" END AS "Owner"
             FROM (SELECT 1) one LEFT JOIN "ListLayouts" l ON l."UserId" = @userId AND l."List" = @list LEFT JOIN "SavedViews" v ON {Seen}
                 LEFT JOIN "FirstViews" f ON f."SavedViewId" = v."SavedViewId" AND f."UserId" = @userId AND f."List" = @list
+                LEFT JOIN "FavoriteViews" s ON s."SavedViewId" = v."SavedViewId" AND s."UserId" = @userId LEFT JOIN "Users" u ON u."UserId" = v."UserId"
             ORDER BY v."Name", v."SavedViewId"
             """, new { list, userId, canShare }).ToList();
         var views = rows.Where(row => row.Id > 0).ToList();
         return new()
         {
-            Views = [.. views.Select(row => new SavedView { Id = row.Id, Name = row.Name, Shared = row.Shared, ReadOnly = row.ReadOnly, Content = row.Content })],
+            Views = [.. views.Select(row => new SavedView { Id = row.Id, Name = row.Name, Shared = row.Shared, ReadOnly = row.ReadOnly, Favorite = row.Favorite, Owner = row.Owner, Content = row.Content })],
             // A view that is no longer shared is not the first one of somebody else any more.
             First = views.Find(row => row.IsFirst)?.Id,
             CanShare = canShare,
@@ -206,6 +230,8 @@ public sealed class SavedViews(ISqlConnections connections, IPermissionService p
         public string Name { get; set; } = "";
         public bool Shared { get; set; }
         public bool ReadOnly { get; set; }
+        public bool Favorite { get; set; }
+        public string? Owner { get; set; }
         public string Content { get; set; } = "";
         public bool IsFirst { get; set; }
         public string? Layout { get; set; }
@@ -252,6 +278,9 @@ public sealed class SavedViewEndpoint(SavedViews views) : ServiceEndpoint
     public SavedViewsResponse SetFirst(IUnitOfWork uow, SavedViewRequest request) => views.SetFirst(Of(uow), UserId, request);
 
     [HttpPost]
+    public SavedViewsResponse SetFavorite(IUnitOfWork uow, SavedViewFavoriteRequest request) => views.SetFavorite(Of(uow), UserId, request);
+
+    [HttpPost]
     public ServiceResponse SetLayout(IUnitOfWork uow, ListLayoutRequest request)
     {
         views.SetLayout(Of(uow), UserId, request);
@@ -270,6 +299,7 @@ public static class SavedViewTexts
     public static readonly LocalText TooMany = "لكل قائمة {0} عرضًا على الأكثر. احذف عرضًا لا تحتاجه.";
     public static readonly LocalText TooLong = "شروط هذا العرض أطول من أن تُحفظ.";
     public static readonly LocalText Gone = "لم يعد هذا العرض موجودًا.";
+    public static readonly LocalText Partial = "لم يُفتح العرض كاملًا، لأن جزءًا من شروطه لم يعد متاحًا لك.";
     public static readonly LocalText NotKept = "لم يُحفظ شكل القائمة للمرة القادمة.";
     public static readonly LocalText MayNotShare = "ليست لديك صلاحية مشاركة طرق العرض.";
 }

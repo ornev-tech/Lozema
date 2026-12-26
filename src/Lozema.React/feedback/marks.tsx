@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { formatNumber, type IconName } from '@lozema/core';
+import { formatNumber, type AnyIcon } from '@lozema/core';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '../shared/Icon';
 import { useReader, useTexts } from '../shared/reader';
@@ -8,7 +8,7 @@ import { classes } from '../shared/styles';
 export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 
 /** A status in a word or two. The words must make sense without the color. */
-export function Badge({ tone = 'neutral', icon, children }: { tone?: Tone | undefined; icon?: IconName | undefined; children: ReactNode }) {
+export function Badge({ tone = 'neutral', icon, children }: { tone?: Tone | undefined; icon?: AnyIcon | undefined; children: ReactNode }) {
   return (
     <span className={classes('lz-badge', tone !== 'neutral' && `lz-badge-${tone}`)}>
       {icon ? <Icon name={icon} /> : null}

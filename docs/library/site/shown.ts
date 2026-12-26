@@ -24,7 +24,7 @@ const colorName = /^(color|background)$/i;
 const isDay = (value: unknown) => typeof value === 'string' && /^\d{4}-\d\d-\d\d$/.test(value);
 /** The control that suits a property best. */
 export const controlFor = (data: PartData, one: Property): 'date' | 'color' | 'icon' | Property['kind'] => {
-  if (one.kind === 'choice' && one.type.includes('IconName')) return 'icon';
+  if (one.kind === 'choice' && /IconName|AnyIcon/.test(one.type)) return 'icon';
   if (one.kind !== 'string') return one.kind;
   if (isDay(valueInCode(data, one.name)) || (/^(min|max)$/.test(one.name) && /^(Date|MultiDate|Calendar)/.test(data.name))) return 'date';
   return colorName.test(one.name) ? 'color' : 'string';

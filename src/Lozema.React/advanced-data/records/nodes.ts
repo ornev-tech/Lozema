@@ -1,9 +1,9 @@
-import { normalize, type IconName } from '@lozema/core';
+import { normalize, type AnyIcon } from '@lozema/core';
 
 export interface TreeNode {
   id: string;
   text: string;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** At the end, such as how many records it holds. */
   note?: string | undefined;
   nodes?: readonly TreeNode[] | undefined;

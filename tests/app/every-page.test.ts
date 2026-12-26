@@ -43,7 +43,9 @@ async function arrive(address: string, lang: 'ar' | 'en'): Promise<Page> {
   if (await page.evaluate(() => document.documentElement.lang) !== lang)
     await Promise.all([page.waitForEvent('load'), page.click(`button[name=language][value=${lang}]`)]);
   await page.waitForLoadState('networkidle');
-  await page.waitForFunction(() => !document.querySelector('.host-waiting, .host-late'));
+  await page.waitForFunction(() => !document.querySelector('.host-waiting, .host-late, #filters:empty'));
+  /* Only then what was out of sight comes into view, and in a new browser that takes a moment. */
+  await rest(page);
   return page;
 }
 

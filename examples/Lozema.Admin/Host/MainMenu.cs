@@ -73,7 +73,7 @@ public static class MainMenu
     {
         ArgumentNullException.ThrowIfNull(modules);
         return modules.Current.Running.Values.OrderBy(module => module.Manifest.Id, StringComparer.Ordinal).SelectMany(module => module.Manifest.Menu.Select(line => new MenuPage(
-            ShellTexts.Modules, new LocalText(ModuleNames.MenuKey(module.Manifest, line)), LozemaIcons.Has(line.Icon) ? line.Icon : "box",
+            ShellTexts.Modules, new LocalText(ModuleNames.MenuKey(module.Manifest, line)), LozemaIcons.Has(line.Icon) || LozemaIcons.IsDrawing(line.Icon) ? line.Icon : "box",
             $"~/m/{module.Manifest.Id}{(line.Page.Length == 0 ? "" : "/")}{line.Page}", line.Right is null ? null : ModulePermissionKeys.ThatGive(module.Manifest, line.Right))));
     }
 

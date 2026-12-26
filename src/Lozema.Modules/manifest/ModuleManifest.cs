@@ -17,7 +17,7 @@ public sealed record ModuleRight(string Key, ModuleText Name, IReadOnlyList<stri
 
 /// <summary>A line in the side menu.</summary>
 /// <param name="Page">The page of the module that it opens. Empty for its first page.</param>
-/// <param name="Icon">A name from the icons of Lozema.</param>
+/// <param name="Icon">A name from the icons of Lozema, or the path of an own drawing on a grid of 24, such as <c>M4 12h16</c>.</param>
 /// <param name="Right">The key of the right that a person needs to see it. Everyone sees it without one.</param>
 public sealed record ModuleMenuLine(string Page, ModuleText Name, string Icon, string? Right = null);
 

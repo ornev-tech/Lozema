@@ -16,7 +16,7 @@ const page = pageData<PageData>();
 const text = (key: string) => say(`Site.Reports.${key}`);
 const today = fromMoment(new Date().toISOString(), zone).date;
 const asPage = (address: string) => readAsked(address, page.MaySeeProducts);
-const opening = openingOf(location.search, page.Views);
+const opening = await openingOf(location.search, page.Views);
 const reports = REPORTS.filter(report => report !== 'Products' || page.MaySeeProducts);
 
 type Answer = { report: 'Orders'; rows: OrderRow[] } | { report: 'Products'; rows: ProductRow[] };

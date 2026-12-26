@@ -85,6 +85,37 @@ public sealed class SavedViewTests(AdminServer server)
     }
 
     [Fact]
+    public async Task A_favorite_belongs_to_one_person_also_on_a_shared_view()
+    {
+        using var maker = await server.WithRightsAsync("test-favorite-maker", ProductPermissions.View, SettingsPermissions.ShareViews);
+        using var reader = await server.WithRightsAsync("test-favorite-reader", ProductPermissions.View);
+        var id = (await AskAsync(maker, "Save", new { List = "products", Name = "المفضل", Shared = true, Content = "" })).GetProperty("Saved").GetInt32();
+        var own = (await AskAsync(maker, "Save", new { List = "products", Name = "خاص", Shared = false, Content = "" })).GetProperty("Saved").GetInt32();
+
+        // The reader may not change the view, and may still mark it. Twice is as good as once.
+        await AskAsync(reader, "SetFavorite", new { List = "products", Id = id, Favorite = true });
+        var marked = Of(await AskAsync(reader, "SetFavorite", new { List = "products", Id = id, Favorite = true }), id);
+        Assert.True(IsFavorite(marked));
+        Assert.False(string.IsNullOrEmpty(marked.GetProperty("Owner").GetString()));
+        var forMaker = await AskAsync(maker, "List", new { List = "products" });
+        Assert.False(IsFavorite(Of(forMaker, id)));
+        // Who made an own view needs no word.
+        Assert.False(Of(forMaker, own).TryGetProperty("Owner", out _));
+
+        // What a person does not see cannot be marked, and a view of another list neither.
+        Assert.Equal("EntityNotFound", await ErrorAsync(reader, "SetFavorite", new { List = "products", Id = own, Favorite = true }));
+        Assert.Equal("AccessDenied", await ErrorAsync(reader, "SetFavorite", new { List = "orders", Id = id, Favorite = true }));
+        Assert.False(IsFavorite(Of(await AskAsync(reader, "SetFavorite", new { List = "products", Id = id, Favorite = false }), id)));
+
+        // A star does not hold back the view.
+        await AskAsync(reader, "SetFavorite", new { List = "products", Id = id, Favorite = true });
+        Assert.DoesNotContain(Views(await AskAsync(maker, "Delete", new { List = "products", Id = id })), view => view.GetProperty("Id").GetInt32() == id);
+
+        static JsonElement Of(JsonElement answer, int id) => Assert.Single(Views(answer), view => view.GetProperty("Id").GetInt32() == id);
+        static bool IsFavorite(JsonElement view) => view.TryGetProperty("Favorite", out var favorite) && favorite.GetBoolean();
+    }
+
+    [Fact]
     public async Task The_views_of_a_list_need_the_right_to_the_list_and_have_limits()
     {
         using var viewer = await server.WithRightsAsync("test-views-limits", OrderPermissions.View);
@@ -93,7 +124,7 @@ public sealed class SavedViewTests(AdminServer server)
         Assert.Equal("AccessDenied", await ErrorAsync(viewer, "Save", new { List = "products", Name = "x", Shared = false, Content = "" }));
         Assert.Equal("AccessDenied", await ErrorAsync(viewer, "List", new { List = "other" }));
         Assert.Equal("InvalidName", await ErrorAsync(viewer, "Save", new { List = "orders", Name = " ", Shared = false, Content = "" }));
-        Assert.Equal("InvalidContent", await ErrorAsync(viewer, "Save", new { List = "orders", Name = "x", Shared = false, Content = new string('q', 2001) }));
+        Assert.Equal("InvalidContent", await ErrorAsync(viewer, "Save", new { List = "orders", Name = "x", Shared = false, Content = new string('q', 4001) }));
         using var visitor = server.Browser();
         using var refused = await AdminServer.CallAsync(visitor, "/Services/Settings/SavedView/List", """{"List":"orders"}""");
         Assert.NotEqual(HttpStatusCode.OK, refused.StatusCode);

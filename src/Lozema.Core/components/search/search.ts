@@ -1,5 +1,9 @@
 /* Quick search over the whole application. It is a file of its own, which the frame loads when somebody opens it first. */
-import { formatNumber, iconMarkup, iconNames, isLanguage, openModal, pieces, search, type Findable, type IconName } from '../../index';
+import { findIcon } from '../../icons/names';
+import { formatNumber, iconMarkup, isLanguage, openModal, pieces, search, type Findable } from '../../index';
+
+/* `@lozema/core/icon-names` in the package is this file. */
+export { findIcon, registerIcons } from '../../icons/names';
 
 /** What the server answers: groups in the order to show, each with its best hits first. It leaves out what the person may not open. */
 export interface FoundGroup {
@@ -58,7 +62,6 @@ const make = <Name extends keyof HTMLElementTagNameMap>(name: Name, className = 
   element.textContent = text;
   return element;
 };
-const isIcon = (name: string): name is IconName => (iconNames as readonly string[]).includes(name);
 
 /** A real link is pressed, so that a page with unsaved changes can still ask. */
 const goTo = (url: string) => {
@@ -174,16 +177,16 @@ export const openSearch = ({ url, find, suggest, recent }: SearchOptions = {}): 
     });
     const current = options[index]?.element;
     current?.scrollIntoView({ block: 'nearest' });
-    if (current) input.setAttribute('aria-activedescendant', current.id);
-    else input.removeAttribute('aria-activedescendant');
+    input.setAttribute('aria-activedescendant', current?.id ?? '');
     input.setAttribute('aria-expanded', String(options.length > 0));
   };
   const optionOf = (entry: Entry, query: string) => {
     const element = make('div', 'lz-item lz-option');
     element.id = `lz-found-${options.length}`;
     element.setAttribute('role', 'option');
-    if (entry.icon instanceof Element) element.append(entry.icon.cloneNode(true));
-    else if (entry.icon && isIcon(entry.icon)) element.insertAdjacentHTML('beforeend', iconMarkup(entry.icon));
+    const icon = typeof entry.icon === 'string' ? findIcon(entry.icon) : entry.icon?.cloneNode(true);
+    if (icon instanceof Node) element.append(icon);
+    else if (icon) element.innerHTML = iconMarkup(icon);
     else element.append(make('span', 'lz-item-space'));
     const words = make('span', 'lz-found-text');
     words.append(marked(entry.title, query));
@@ -221,7 +224,7 @@ export const openSearch = ({ url, find, suggest, recent }: SearchOptions = {}): 
     else if (!options.length) note.append(...(state === 'loading' ? [t.loading] : [make('strong', '', t.none), make('span', 'lz-muted', t.hint)]));
     /* What the person moved to stays chosen when the records arrive under it. */
     show(Math.max(0, options.findIndex(option => option.entry === chosen)));
-    spoken.textContent = !query ? '' : state === 'failed' ? t.failed : state === 'loading' ? '' : options.length ? t.count.replace('#', formatNumber(options.length, { language })) : t.none;
+    spoken.textContent = !query || state === 'loading' ? '' : state === 'failed' ? t.failed : options.length ? t.count.replace('#', formatNumber(options.length, { language })) : t.none;
   };
 
   const type = (text: string) => (): void => {
@@ -272,8 +275,9 @@ export const openSearch = ({ url, find, suggest, recent }: SearchOptions = {}): 
     active = 0;
     options = [];
     const near = [tries(t.recent, query ? [] : readRecent(recent), 'history'), { name: t.pages, entries: query ? (find ? [] : search(pages, query).slice(0, MOST)) : pages }, { name: t.commands, entries: query ? search(commands, query).slice(0, MOST) : commands }];
-    draw(query, near, (url || find) && query ? 'loading' : 'ready');
-    if ((url || find) && query) timer = window.setTimeout(() => void ask(query, near), find ? 0 : TYPING_MS);
+    const asks = (url || find) && query;
+    draw(query, near, asks ? 'loading' : 'ready');
+    if (asks) timer = window.setTimeout(() => void ask(query, near), find ? 0 : TYPING_MS);
   };
 
   const giveBack = openModal(dialog, document.activeElement);

@@ -18,8 +18,8 @@ afterAll(async () => {
 });
 
 const words = {
-  ar: { query: 'بحث أو شروط', typed: 'a- الإجمالي>٤٠٠', wrong: 'لون:أحمر', wrongText: 'لا يوجد عمود باسم «لون». للبحث عن النص نفسه ضعه بين علامتي تنصيص.', badTyped: 'الإجمالي>كثير', badText: '«كثير» لا يصلح قيمة لعمود الإجمالي.', start: 'الحا', status: 'الحالة', done: 'مكتمل', over: 'الإجمالي: أكثر من 400', remove: 'إزالة الإجمالي: أكثر من 400', filter: 'تصفية الحالة', filterOn: 'تصفية الحالة، مفعّلة', filterTotal: 'تصفية الإجمالي', apply: 'تطبيق', clear: 'مسح', condition: 'الشرط', between: 'بين', from: 'من', to: 'إلى', endFirst: 'النهاية قبل البداية.', views: 'طرق العرض: العرض الأساسي', viewsChanged: 'طرق العرض: العرض الأساسي (معدّل)', saveNew: 'حفظ كعرض جديد', name: /^اسم العرض/, save: 'حفظ', needName: 'اكتب اسمًا للعرض.', cash: 'طلبات نقدية', same: 'يوجد عرض بهذا الاسم.', failed: 'تعذّر الاتصال.', mine: 'عرضي', team: 'حسب الحالة', undo: 'التراجع عن التغييرات', rename: 'إعادة التسمية', removeView: 'حذف العرض', prefix: 'طرق العرض: ', changed: ' (معدّل)', add: 'إضافة عمود', payment: 'الدفع', total: 'الإجمالي', earlier: 'نقل إلى الأمام', ungroup: 'إزالة من التجميع', full: 'الحد الأقصى 3 أعمدة', first: 'فتح القائمة بهذا العرض', isFirst: 'تفتح القائمة بهذا العرض' },
-  en: { query: 'Search or conditions', typed: 'a- total>400', wrong: 'colour:red', wrongText: 'There is no column named "colour". To search for the text itself, put it in quotes.', badTyped: 'total>many', badText: '"many" is not a value for Total.', start: 'stat', status: 'Status', done: 'Done', over: 'Total: more than 400', remove: 'Remove Total: more than 400', filter: 'Filter Status', filterOn: 'Filter Status, on', filterTotal: 'Filter Total', apply: 'Apply', clear: 'Clear', condition: 'Condition', between: 'between', from: 'From', to: 'To', endFirst: 'The end is before the start.', views: 'Views: Standard view', viewsChanged: 'Views: Standard view (Changed)', saveNew: 'Save as a new view', name: /^Name of the view/, save: 'Save', needName: 'Enter a name for the view.', cash: 'Cash orders', same: 'There is a view with this name.', failed: 'No connection.', mine: 'Mine', team: 'By status', undo: 'Undo the changes', rename: 'Rename', removeView: 'Delete the view', prefix: 'Views: ', changed: ' (Changed)', add: 'Add a column', payment: 'Payment', total: 'Total', earlier: 'Move earlier', ungroup: 'Remove from the groups', full: 'At most 3 columns', first: 'Open the list with this view', isFirst: 'The list opens with this view' },
+  ar: { query: 'بحث أو شروط', typed: 'a- الإجمالي>٤٠٠', wrong: 'لون:أحمر', wrongText: 'لا يوجد عمود باسم «لون». للبحث عن النص نفسه ضعه بين علامتي تنصيص.', badTyped: 'الإجمالي>كثير', badText: '«كثير» لا يصلح قيمة لعمود الإجمالي.', start: 'الحا', status: 'الحالة', done: 'مكتمل', over: 'الإجمالي: أكثر من 400', remove: 'إزالة الإجمالي: أكثر من 400', filter: 'تصفية الحالة', filterOn: 'تصفية الحالة، مفعّلة', filterTotal: 'تصفية الإجمالي', apply: 'تطبيق', clear: 'مسح', condition: 'الشرط', between: 'بين', from: 'من', to: 'إلى', endFirst: 'النهاية قبل البداية.', views: 'طرق العرض: العرض الأساسي', viewsChanged: 'طرق العرض: العرض الأساسي (معدّل)', saveNew: 'حفظ كعرض جديد', name: /^اسم العرض/, save: 'حفظ', needName: 'اكتب اسمًا للعرض.', cash: 'طلبات نقدية', same: 'يوجد عرض بهذا الاسم.', failed: 'تعذّر الاتصال.', mine: 'عرضي', team: 'حسب الحالة', undo: 'التراجع عن التغييرات', rename: 'إعادة التسمية', removeView: 'حذف العرض', prefix: 'طرق العرض: ', changed: ' (معدّل)', add: 'إضافة عمود', payment: 'الدفع', total: 'الإجمالي', earlier: 'نقل إلى الأمام', ungroup: 'إزالة من التجميع', full: 'الحد الأقصى 3 أعمدة', first: 'فتح القائمة بهذا العرض', isFirst: 'تفتح القائمة بهذا العرض', star: 'إضافة إلى المفضلة', unstar: 'إزالة من المفضلة', favorites: 'المفضلة', own: 'الخاصة بي', ofAll: 'المشتركة', allViews: 'كل طرق العرض…', branch: (at: number) => `طلبات الفرع ${at}`, starOf: (name: string) => `تفضيل «${name}»`, owner: 'خالد', noView: 'لا توجد طريقة عرض بهذا الاسم.' },
+  en: { query: 'Search or conditions', typed: 'a- total>400', wrong: 'colour:red', wrongText: 'There is no column named "colour". To search for the text itself, put it in quotes.', badTyped: 'total>many', badText: '"many" is not a value for Total.', start: 'stat', status: 'Status', done: 'Done', over: 'Total: more than 400', remove: 'Remove Total: more than 400', filter: 'Filter Status', filterOn: 'Filter Status, on', filterTotal: 'Filter Total', apply: 'Apply', clear: 'Clear', condition: 'Condition', between: 'between', from: 'From', to: 'To', endFirst: 'The end is before the start.', views: 'Views: Standard view', viewsChanged: 'Views: Standard view (Changed)', saveNew: 'Save as a new view', name: /^Name of the view/, save: 'Save', needName: 'Enter a name for the view.', cash: 'Cash orders', same: 'There is a view with this name.', failed: 'No connection.', mine: 'Mine', team: 'By status', undo: 'Undo the changes', rename: 'Rename', removeView: 'Delete the view', prefix: 'Views: ', changed: ' (Changed)', add: 'Add a column', payment: 'Payment', total: 'Total', earlier: 'Move earlier', ungroup: 'Remove from the groups', full: 'At most 3 columns', first: 'Open the list with this view', isFirst: 'The list opens with this view', star: 'Add to the favorites', unstar: 'Remove from the favorites', favorites: 'Favorites', own: 'My views', ofAll: 'Shared views', allViews: 'All views…', branch: (at: number) => `Orders of branch ${at}`, starOf: (name: string) => `Favorite: ${name}`, owner: 'Khaled', noView: 'There is no view with this name.' },
 } as const;
 
 describe.concurrent.each(['ar', 'en'] as const)('%s', lang => {
@@ -163,6 +163,57 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', lang => {
     await button(page, w.prefix + w.team).click();
     expect(await page.getByRole('menuitem', { name: w.removeView }).count()).toBe(0);
     expect(await page.getByRole('menuitem', { name: w.rename }).count()).toBe(0);
+    await page.close();
+  });
+
+  test('a favorite stands first in the menu, and the mark is taken back', async () => {
+    const page = await open();
+    await choose(page, w.views, w.team);
+    await choose(page, w.prefix + w.team, w.star);
+    await button(page, w.prefix + w.team).click();
+    await page.locator('.lz-menu-title').first().waitFor();
+    expect(await page.locator('.lz-menu-title').allInnerTexts()).toEqual([w.favorites, w.own]);
+    await page.getByRole('menuitem', { name: w.unstar }).click();
+    await button(page, w.prefix + w.team).click();
+    await page.locator('.lz-menu-title').first().waitFor();
+    expect(await page.locator('.lz-menu-title').allInnerTexts()).toEqual([w.own, w.ofAll]);
+    await page.close();
+  });
+
+  test('of many views the menu shows ten, and a window finds the others by name or owner', async () => {
+    const page = await open('many-views');
+    await button(page, w.prefix + w.branch(20)).click();
+    /* The standard one, and ten with the open one among them. */
+    expect(await page.getByRole('menuitemradio').count()).toBe(11);
+    expect(await page.getByRole('menuitemradio', { name: w.branch(20), exact: true }).getAttribute('aria-checked')).toBe('true');
+    await page.getByRole('menuitem', { name: w.allViews }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByRole('listitem').nth(23).waitFor();
+    expect(await dialog.getByRole('listitem').count()).toBe(24);
+    const star = (name: string) => dialog.getByRole('button', { name: w.starOf(name), exact: true });
+    await star(w.branch(24)).click();
+    await star(w.branch(24)).and(page.locator('[aria-pressed=true]')).waitFor();
+    /* It keeps its place while the window is open. */
+    expect(await dialog.getByRole('listitem').last().innerText()).toContain(w.branch(24));
+    await star('fail').click();
+    await dialog.getByText(w.failed).waitFor();
+    expect(await star('fail').getAttribute('aria-pressed')).toBe('false');
+    await dialog.getByRole('searchbox').fill(w.owner);
+    await dialog.getByRole('listitem').nth(1).waitFor({ state: 'detached' });
+    expect(await dialog.getByRole('listitem').count()).toBe(1);
+    await dialog.getByRole('searchbox').fill('zzz');
+    await dialog.getByText(w.noView).waitFor();
+    await dialog.getByRole('searchbox').fill(w.owner);
+    await dialog.getByRole('button', { name: w.branch(24) }).last().click();
+    await button(page, w.prefix + w.branch(24)).click();
+    expect(await page.getByRole('menuitemradio').nth(1).innerText()).toBe(w.branch(24));
+    await page.keyboard.press('Escape');
+    expect(await page.evaluate(() => document.activeElement?.textContent)).toContain(w.branch(24));
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.getByRole('button', { name: w.prefix + w.branch(24) }).click();
+    await page.getByRole('menuitem', { name: w.allViews }).click();
+    await dialog.getByRole('listitem').first().waitFor();
+    expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
     await page.close();
   });
 

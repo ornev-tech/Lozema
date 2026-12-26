@@ -2,7 +2,8 @@ import { expect, test } from 'vitest';
 import { readQuery } from '@lozema/react/grid-tools';
 import { draftOf, draftSums, withChosen, type DraftLine } from './drafts.ts';
 import { sums } from './money.ts';
-import { cancellable, isShort, orderFields, NO_FILTERS, readFilters, reservedIn, returnable, shipsFrom, stepBefore, toRequest, writeFilters, type Choice, type Filters, type OrderState } from './orders.ts';
+import { cancellable, conditionFields, isShort, orderFields, NO_FILTERS, readFilters, reservedIn, returnable, shipsFrom, stepBefore, tidied, toRequest, writeFilters, type Choice, type Filters, type OrderState } from './orders.ts';
+import { readMore, withMeaning } from './orderConditions.ts';
 import { askedFor, inWordsOf, withoutLanguage } from '../../Shared/words.ts';
 
 /** Ten chairs, three of them shipped and one cancelled, and two tables. Four chairs wait in the first warehouse, and two chairs and the tables in the second. */
@@ -69,16 +70,35 @@ const fields = orderFields(field => ({ Total: 'الإجمالي', Status: 'ال�
 const request = ({ q = '', ...part }: Partial<Filters>) => toRequest({ ...NO_FILTERS, ...part, q, asked: askedFor(q, fields) }, 'Asia/Riyadh');
 
 test('filters come back from the address, and what is not known is left out', () => {
-  const all = { ...NO_FILTERS, q: 'سامي الإجمالي>100', status: 'new', from: '2026-12-01', to: '2026-12-22', groups: ['Status', 'Payment'] };
+  const all = { ...NO_FILTERS, q: 'سامي الإجمالي>100', status: 'new', groups: ['Status', 'Payment'] };
   expect(readFilters(writeFilters(all), ['new'])).toEqual(all);
   expect(readFilters('?status=gone&from=x&groups=Status,Version,Status', ['new'])).toEqual({ ...NO_FILTERS, groups: ['Status'] });
   expect(writeFilters(NO_FILTERS)).toBe('');
 });
 
+test('a period and conditions come back from the address, and fixed days stand in it as before', () => {
+  const zone = 'Asia/Riyadh';
+  const conditions = conditionFields(field => field, page);
+  const more = (address: string) => { const { period, where } = readMore(address, conditions, zone); return { period, where }; };
+  const between = { kind: 'between' as const, from: '2026-12-01', to: '2026-12-22' };
+  expect(writeFilters({ ...NO_FILTERS, period: between })).toBe('?from=2026-12-01&to=2026-12-22');
+  expect(more('?from=2026-12-01&to=2026-12-22')).toEqual({ period: between, where: [] });
+  expect(more('?to=2026-12-22')).toEqual({ period: { kind: 'until', date: '2026-12-22' }, where: [] });
+  expect(more('?from=x&where=[7]')).toEqual({ period: null, where: [] });
+  const asked = { period: { kind: 'last' as const, count: 7, unit: 'day' as const }, where: [{ field: 'Payment', operator: 'noneOf' as const, value: ['cash'] }] };
+  const address = writeFilters({ ...NO_FILTERS, ...asked });
+  expect(more(address)).toEqual(asked);
+  expect(new URLSearchParams(tidied(`${address}&status=gone`, ['new']))).toEqual(new URLSearchParams(address));
+  /* A moving period gives the days of today. */
+  const { Criteria } = toRequest({ ...NO_FILTERS, ...withMeaning(asked.period, [], conditions, zone, () => '2026-12-26') }, zone);
+  expect(Criteria).toEqual([[['OrderDate'], '>=', '2026-12-19T21:00:00.000Z'], 'and', [['OrderDate'], '<', '2026-12-26T21:00:00.000Z']]);
+});
+
 test('words, conditions, the tab and the days are one request', () => {
+  const december = withMeaning({ kind: 'between', from: '2026-12-01', to: '2026-12-22' }, [], [], 'Asia/Riyadh');
   const days = [[['OrderDate'], '>=', '2026-11-30T21:00:00.000Z'], 'and', [['OrderDate'], '<', '2026-12-22T21:00:00.000Z']];
-  expect(request({ q: 'سامي', status: 'new', from: '2026-12-01', to: '2026-12-22' })).toEqual({ ContainsText: 'سامي', EqualityFilter: { Status: 'new' }, Criteria: days });
-  expect(request({ q: 'سامي الإجمالي>100 الحالة:مكتمل', from: '2026-12-01', to: '2026-12-22' })).toEqual({ ContainsText: 'سامي', EqualityFilter: {}, Criteria: [days, 'and', [[['Total'], '>', 100], 'and', [['Status'], 'in', [['done']]]]] });
+  expect(request({ q: 'سامي', status: 'new', ...december })).toEqual({ ContainsText: 'سامي', EqualityFilter: { Status: 'new' }, Criteria: days });
+  expect(request({ q: 'سامي الإجمالي>100 الحالة:مكتمل', ...december })).toEqual({ ContainsText: 'سامي', EqualityFilter: {}, Criteria: [days, 'and', [[['Total'], '>', 100], 'and', [['Status'], 'in', [['done']]]]] });
   expect(request({})).toEqual({ ContainsText: '', EqualityFilter: {} });
 });
 
