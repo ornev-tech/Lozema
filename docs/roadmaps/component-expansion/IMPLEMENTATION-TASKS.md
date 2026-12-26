@@ -25,7 +25,7 @@
   - The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes
   - The new icons stand beside the 57 in one picture for the owner
 - **State:** Built, not merged
-- **Evidence:** Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
+- **Evidence:** [pull request 389](https://github.com/Lozema/Lozema/pull/389); Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
 
 <a id="cx-02"></a>
 
@@ -86,7 +86,7 @@
   - It works at 320 pixels and in both directions
   - The orders page uses it without a change of its addresses
 - **State:** Built, not merged
-- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); [pull request 389](https://github.com/Lozema/Lozema/pull/389); `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose
 
 <a id="cx-05"></a>
 
@@ -107,7 +107,7 @@
   - A field that a person may not read is left out when a shared view opens
   - Filters, order, groups, columns and widths come back
 - **State:** Built, not merged
-- **Evidence:** `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before
+- **Evidence:** [pull request 389](https://github.com/Lozema/Lozema/pull/389); `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before
 
 <a id="cx-06"></a>
 

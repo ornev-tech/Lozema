@@ -14,7 +14,7 @@ const task = (id, name, release, priority, order, more) => ({ id, name, release,
 
 export const tasks = [
   task('CX-01', 'Icon', '1.1', 'P1', '4.8', {
-    state: 'built', evidence: ['Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business', '`src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons', '`LozemaIconsTests.cs`: the same icons and own ones on the server', 'The page Icons of the library shows all 283 with a search; the 57 stand above them'],
+    state: 'built', pulls: [389], evidence: ['Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business', '`src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons', '`LozemaIconsTests.cs`: the same icons and own ones on the server', 'The page Icons of the library shows all 283 with a search; the 57 stand above them'],
     files: ['src/Lozema.Core/icons/paths.ts', 'src/Lozema.Core/icons/library/icons.txt', 'build/icons.mjs', 'src/Lozema.React/shared/Icon.tsx', 'src/Lozema.React/advanced-forms/IconPicker.tsx', 'src/Lozema.AspNetCore/icons/LozemaIcons.cs'],
     have: '57 own line icons on a grid of 24, three sizes, arrows that turn in Arabic, a picker, and the same icons in C#.',
     missing: 'Icons for most modules (money, people, transport, documents, places, production). Icons of a module itself. A page to search them by word and group.',
@@ -38,7 +38,7 @@ export const tasks = [
     accept: ['A saved rule gives new dates on the next day, tested with a held clock', 'The first day of the week and the time zone come from the settings', 'The end of a month, leap years and the change of the year are among the shared cases', 'TypeScript and C# give the same dates for every case', 'The sentence of a rule has every Arabic plural', 'DateRangePicker is unchanged for those who use it'],
   }),
   task('CX-04', 'FilterBar', '1.1', 'P1', '4.3', {
-    depends: ['CX-02', 'CX-03'], state: 'built', pulls: [386], evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', '`tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose'],
+    depends: ['CX-02', 'CX-03'], state: 'built', pulls: [386, 389], evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', '`tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose'],
     files: ['src/Lozema.React/filter-set/FilterSet.tsx', 'src/Lozema.React/filter-set/ConditionFilter.tsx'],
     have: 'Search, the filters as children, clear all, a panel on phones with the number of active filters, values kept in the address.',
     missing: 'Choosing which filters show. Active filters in words, each with its own button to remove it. Exclude.',
@@ -46,7 +46,7 @@ export const tasks = [
     accept: ['A person shows, hides and orders filters; a required one cannot be hidden', 'A hidden filter with a value is still named in the line', 'Each filter can be removed alone, and all at once; the focus stays in the bar', 'The line is read out when it changes', 'It works at 320 pixels and in both directions', 'The orders page uses it without a change of its addresses'],
   }),
   task('CX-05', 'SavedViews', '1.1', 'P1', '4.13', {
-    depends: ['CX-03', 'CX-04'], state: 'built', evidence: ['`tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels', '`content.test.ts`: what a person may not see is left out and said, broken and older content', '`SavedViewTests.cs`: a favorite belongs to one person, rights', '`tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before'], files: ['src/Lozema.React/grid-tools/SavedViews.tsx', 'src/Lozema.React/view-content/content.ts', 'examples/Lozema.Admin/Modules/Settings/SavedViews.cs'],
+    depends: ['CX-03', 'CX-04'], state: 'built', pulls: [389], evidence: ['`tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels', '`content.test.ts`: what a person may not see is left out and said, broken and older content', '`SavedViewTests.cs`: a favorite belongs to one person, rights', '`tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before'], files: ['src/Lozema.React/grid-tools/SavedViews.tsx', 'src/Lozema.React/view-content/content.ts', 'examples/Lozema.Admin/Modules/Settings/SavedViews.cs'],
     have: 'Own and shared views, the first view, rename and delete, a right to share, a mark for changes. The page writes filters, order and columns into the view.',
     missing: 'Favorites, search in many views, who made a view. A version in the stored content, and rules of dates in it.',
     solution: 'Add `favorite`, `owner` and `onFavorite`, all optional. A type `ViewContent` with a version holds filters, date rules, order, groups and columns; old content is read as version 0. One migration adds a table of favorites, because a favorite belongs to a person and a shared view to all.',
