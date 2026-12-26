@@ -1,9 +1,11 @@
 /** @jsxImportSource react */
-import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react';
 import { announce, Field, FilterBar, IconButton, Tags, type FilterBarProps } from '../index';
-import { ChooseFilters } from './ChooseFilters';
 import { inOrder, isShown } from './look';
 import { useWords } from './words';
+
+/* A bar without its window stays light, and few people open it often. */
+const ChooseFilters = lazy(async () => ({ default: (await import('./ChooseFilters')).ChooseFilters }));
 
 export interface SetFilter {
   id: string;
@@ -60,7 +62,7 @@ export function FilterSet({ filters, shown, onShown, usual, tools, ...bar }: Fil
           filters.find(one => one.id === id)?.onRemove();
         }} />
       ) : null}
-      {isOpen ? <ChooseFilters filters={filters} shown={shown} usual={usual} onClose={() => setOpen(false)} onSave={next => { setOpen(false); onShown(next); }} /> : null}
+      <Suspense>{isOpen ? <ChooseFilters filters={filters} shown={shown} usual={usual} onClose={() => setOpen(false)} onSave={next => { setOpen(false); onShown(next); }} /> : null}</Suspense>
     </div>
   );
 }

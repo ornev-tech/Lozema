@@ -4,6 +4,7 @@ import { SimpleTable, type TableColumn } from '@lozema/react/simple-table';
 import { stringFormat, type RetrieveResponse } from '@serenity-is/corelib';
 import { createRoot } from 'react-dom/client';
 import { ask, inPage, reader, say } from '../../Shared/page.tsx';
+import { styleOf } from '../../Shared/styleOf.ts';
 import { CURRENCY, lineTotal, productName, type Order, type OrderLine } from './orders.ts';
 
 const money = (amount: number) => formatMoney(amount, CURRENCY, reader);
@@ -17,7 +18,7 @@ const columns: readonly TableColumn<OrderLine>[] = [
 
 /** The products of an order, read when somebody asks for them. */
 export async function showLines(id: number, place: HTMLElement, signal: AbortSignal): Promise<void> {
-  const { Entity } = await ask<RetrieveResponse<Order>>('Sales/Order/Retrieve', { EntityId: id });
+  const [{ Entity }] = await Promise.all([ask<RetrieveResponse<Order>>('Sales/Order/Retrieve', { EntityId: id }), styleOf('lines-style')]);
   if (signal.aborted) return;
   const root = createRoot(place);
   signal.addEventListener('abort', () => root.unmount());

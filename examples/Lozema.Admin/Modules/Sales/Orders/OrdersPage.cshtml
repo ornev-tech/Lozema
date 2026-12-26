@@ -9,7 +9,8 @@
   <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
   <link rel="stylesheet" href="~/_content/Lozema/lozema-grid-panels.css" asp-append-version="true">
   <link rel="stylesheet" href="~/_content/Lozema/lozema-filter-set.css" asp-append-version="true">
-  <link rel="stylesheet" href="~/_content/Lozema/lozema-simple-table.css" asp-append-version="true">
+  @* The products of an order. The page takes it when somebody opens the first ones, see styleOf. *@
+  <template id="lines-style"><link rel="stylesheet" href="~/_content/Lozema/lozema-simple-table.css" asp-append-version="true"></template>
   <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
   <script type="module" src="~/pages/Sales/Orders/OrdersPage.js" asp-append-version="true"></script>
 }
