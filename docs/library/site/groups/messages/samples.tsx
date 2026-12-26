@@ -22,7 +22,7 @@ export const MessageCenter: Sample = ({ t }) => {
   ];
   return (
     <>
-      <div className="lz-actions"><Messages.MessageCenter messages={messages} onDismiss={gone => setAnswer(answer.filter(one => one !== gone))} /></div>
+      <div className="lib-row"><Messages.MessageCenter messages={messages} onDismiss={gone => setAnswer(answer.filter(one => one !== gone))} /></div>
       <L.Tabs
         label={t('المنتج', 'Product')} selected={tab} onSelect={setTab}
         items={[

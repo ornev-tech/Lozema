@@ -7,7 +7,7 @@ import type { Sample } from '../../samples';
 import '../../../../../src/Lozema.Core/components/record-marks/record-marks.css';
 
 export const RecordMark: Sample = ({ t }) => (
-  <div className="lz-actions">
+  <div className="lib-row">
     <Marks.RecordMark kind="draft" />
     <Marks.RecordMark kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} />
     <Marks.RecordMark kind="unsaved" />
@@ -24,7 +24,7 @@ export const MarkToggle: Sample = ({ t }) => {
     setMarks(now => ({ ...now, [kind]: on }));
   };
   return (
-    <div className="lz-actions">
+    <div className="lib-row">
       <strong>{t('كرسي مكتب', 'Office chair')}</strong>
       <Marks.MarkToggle kind="favorite" on={marks.favorite} onChange={on => keep('favorite', on)} />
       <Marks.MarkToggle kind="flag" on={marks.flag} onChange={on => keep('flag', on)} />

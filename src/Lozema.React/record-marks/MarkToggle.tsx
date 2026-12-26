@@ -37,7 +37,8 @@ export function MarkToggle({ kind, on, of, onChange, size, disabled }: MarkToggl
     try {
       await onChange(!isOn);
     } catch (reason) {
-      const text = reason instanceof Error && reason.message ? reason.message : texts.notSaved;
+      /* Without a connection the browser throws a TypeError with words of its own, in English. */
+      const text = reason instanceof Error && !(reason instanceof TypeError) && reason.message ? reason.message : texts.notSaved;
       setFailed(text);
       announce(text);
     }

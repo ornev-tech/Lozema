@@ -88,7 +88,7 @@ describe.each(LANGUAGES)('%s', lang => {
     await page.route('**/Marks/RecordMark/Set', route => route.abort());
     await panel.getByRole('button', { name: flag, exact: true }).click();
     await panel.locator('.lz-mark-toggle-flag[aria-pressed="false"]').waitFor();
-    await page.locator('.lz-tip').waitFor();
+    await page.getByRole('tooltip', { name: lang === 'ar' ? 'لم يُحفظ التغيير. حاول مرة أخرى.' : 'The change was not saved. Try again.' }).waitFor();
     await page.unroute('**/Marks/RecordMark/Set');
     expect(await row.locator('.lz-mark-flagged').count()).toBe(0);
     await check(page, errors.filter(text => !text.includes('fetch')));

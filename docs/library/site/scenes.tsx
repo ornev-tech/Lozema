@@ -1280,14 +1280,14 @@ export const ComboEmpty: Sample = ({ t }) => <Reports.ComboChart title={t('ال�
 
 /* ---------- marks on records ---------- */
 export const MarksQuiet: Sample = ({ t }) => (
-  <div className="lz-actions"><strong>{t('عقد الصيانة', 'Maintenance contract')}</strong><Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /><Marks.RecordMark quiet kind="flagged" /></div>
+  <div className="lib-row"><strong>{t('عقد الصيانة', 'Maintenance contract')}</strong><Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /><Marks.RecordMark quiet kind="flagged" /></div>
 );
 
 export const MarksNameless: Sample = () => <Marks.RecordMark kind="locked" />;
 
 export const MarksPlaces: Sample = ({ t }) => {
   const contracts = [{ id: '1', name: t('عقد الصيانة', 'Maintenance contract'), locked: true }, { id: '2', name: t('عقد التوريد', 'Supply contract'), locked: false }];
-  const nameCell = (one: (typeof contracts)[number]) => <span className="lz-actions">{one.name}{one.locked ? <Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /> : null}</span>;
+  const nameCell = (one: (typeof contracts)[number]) => <>{one.name}{' '}{one.locked ? <Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /> : null}</>;
   return (
     <>
       <L.PageHeader title={t('عقد الصيانة', 'Maintenance contract')} status={<Marks.RecordMark kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} />} summary={t('شركة النور للتجارة', 'Al Noor Trading')} />
@@ -1303,7 +1303,7 @@ export const MarksPlaces: Sample = ({ t }) => {
 export const MarksPicker: Sample = ({ t }) => {
   const [open, setOpen] = useState(false);
   const contracts = [{ id: '1', name: t('عقد الصيانة', 'Maintenance contract'), locked: true }, { id: '2', name: t('عقد التوريد', 'Supply contract'), locked: false }];
-  const nameCell = (one: (typeof contracts)[number]) => <span className="lz-actions">{one.name}{one.locked ? <Marks.RecordMark kind="locked" /> : null}</span>;
+  const nameCell = (one: (typeof contracts)[number]) => <>{one.name}{' '}{one.locked ? <Marks.RecordMark kind="locked" /> : null}</>;
   return (
     <>
       <L.Button onClick={() => setOpen(true)}>{t('اختيار عقد', 'Choose a contract')}</L.Button>
@@ -1317,11 +1317,11 @@ export const MarksPicker: Sample = ({ t }) => {
 };
 
 export const TogglesOff: Sample = () => (
-  <div className="lz-actions"><Marks.MarkToggle kind="favorite" on={false} onChange={nothing} /><Marks.MarkToggle kind="flag" on={false} onChange={nothing} /></div>
+  <div className="lib-row"><Marks.MarkToggle kind="favorite" on={false} onChange={nothing} /><Marks.MarkToggle kind="flag" on={false} onChange={nothing} /></div>
 );
 
 export const ToggleOff: Sample = () => (
-  <div className="lz-actions"><Marks.MarkToggle disabled kind="favorite" on onChange={nothing} /><Marks.MarkToggle disabled kind="flag" on={false} onChange={nothing} /></div>
+  <div className="lib-row"><Marks.MarkToggle disabled kind="favorite" on onChange={nothing} /><Marks.MarkToggle disabled kind="flag" on={false} onChange={nothing} /></div>
 );
 
 export const ToggleFailed: Sample = ({ t }) => (
@@ -1348,7 +1348,7 @@ export const StatusesAll: Sample = () => {
     { id: 'refused', name: { ar: 'مرفوض', en: 'Refused' }, tone: 'danger', icon: 'x' },
     { id: 'closed', name: { ar: 'مغلق', en: 'Closed' }, icon: 'stop' },
   ]);
-  return <div className="lz-actions">{statuses.all.map(({ id }) => <Marks.StatusMark key={id} statuses={statuses} value={id} />)}</div>;
+  return <div className="lib-row">{statuses.all.map(({ id }) => <Marks.StatusMark key={id} statuses={statuses} value={id} />)}</div>;
 };
 
 export const StatusUnknown: Sample = () => {

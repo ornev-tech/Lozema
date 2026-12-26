@@ -92,7 +92,8 @@ afterAll(async () => {
     const why = t('انقطع الاتصال. لم تُحفظ العلامة.', 'The connection was lost. The mark was not kept.');
     await page.locator('.lz-tip', { hasText: why }).waitFor();
     within(await star(page).getAttribute('aria-pressed')).toBe('false');
-    within(await page.locator('[aria-live], output').allTextContents()).toContain(why);
+    /* Read out a moment later, so that the same words are read again too. */
+    await page.locator('[aria-live], output').filter({ hasText: why }).first().waitFor({ state: 'attached' });
     await page.close();
   });
 

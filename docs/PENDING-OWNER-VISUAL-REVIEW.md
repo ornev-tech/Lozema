@@ -432,6 +432,16 @@ The owner reviews the whole application once, after the implementation (decided 
 - **Other way:** leave out single icons, or draw them ourselves.
 - **Task:** CX-01
 
+### 55. Four components of the roadmap
+
+![Arabic](review/55-roadmap-components-ar.png) ![English](review/55-roadmap-components-en.png)
+
+- **Where:** after the next publishing, the pages `MessageCenter`, `WorkDialog`, `ComboChart` and `RecordMark` of the library, and https://staging.lozema.com/products for the flag and the star
+- **Question:** do they look as if they had always belonged to the library?
+- **Built meanwhile:** only existing tokens. The corner of the work dialog is a small angle, and its title is the handle for moving it. A line of the chart is dashed, so that it differs from the columns by more than its color. A lock and a star are amber, a flag is red, and what is on is filled.
+- **Other way:** six dots as the handle of the dialog, a solid line, or the marks in gray only.
+- **Task:** CX-09, CX-10, CX-12, CX-15
+
 ## Decided
 
 No entry yet.

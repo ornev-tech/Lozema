@@ -48,7 +48,7 @@ export default function ProductPanel({ page, id, onMarked, onClose }: { page: Pa
     <SidePanel open title={product ? nameIn(reader.language, product) : say('Site.Products.Product')} onClose={onClose}
       footer={page.MayEdit ? <a className="lz-btn lz-btn-main" href={`products/${id}`}>{say('Site.Products.Edit')}</a> : undefined}>
       {problem ? <Callout tone="danger" title={problem} announce /> : null}
-      {product ? <div className="lz-actions">{KINDS.map(kind => <MarkToggle key={kind} kind={kind} on={hasMark(product, kind)} onChange={on => mark(kind, on)} />)}</div> : null}
+      {product ? <div className="host-line">{KINDS.map(kind => <MarkToggle key={kind} kind={kind} on={hasMark(product, kind)} onChange={on => mark(kind, on)} />)}</div> : null}
       <dl className="host-facts">{facts.filter(([, value]) => value !== null).map(([field, value]) => <div key={field}><dt>{say(`Db.Sales.Product.${field}`)}</dt><dd>{value}</dd></div>)}</dl>
     </SidePanel>
   );
