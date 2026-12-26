@@ -4,15 +4,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { listFiles, readFile } from '../lib/source-files.mjs';
+import { licenseOf } from './nuspec.mjs';
 
 const ALLOWED = new Set(['MIT', 'Apache-2.0', 'BSD-2-Clause', 'BSD-3-Clause', 'PostgreSQL', 'MS-PL']);
-/* Packages that name their license by a file or an old address. Each was read by a person; a new version is checked by name. */
-const READ = new Map([
-  ['FastMember', 'Apache-2.0'],
-  ['NUglify', 'BSD-2-Clause'],
-]);
-
-export const licenseOf = (name, nuspec) => nuspec.match(/<license type="expression">([^<]+)</)?.[1] ?? READ.get(name) ?? 'unknown';
 const isAllowed = license => license.replace(/[()]/g, '').split(/\s+OR\s+/).some(o => o.split(/\s+AND\s+/).every(l => ALLOWED.has(l)));
 
 if (process.argv.includes('--self-test')) {

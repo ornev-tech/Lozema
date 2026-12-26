@@ -39,6 +39,7 @@ jobs:
       - run: pnpm check:boundary
       - run: pnpm check:guides
       - run: pnpm check:tasks
+      - run: pnpm check:roadmap
       - run: pnpm check:design-system
       - run: pnpm check:licenses
       - run: pnpm check:staging
@@ -108,6 +109,8 @@ jobs:
       - run: pnpm check:size
       - run: pnpm check:coverage
       - run: pnpm check:nuget-licenses
+      - name: Write the list of parts (SBOM) that comes with a release
+        run: pnpm sbom
       - name: Publish the admin application
         run: dotnet publish examples/Lozema.Admin -c Release --no-restore -o artifacts/staging
       - name: Add the component library and the theme editor, which only a staging server shows
@@ -128,6 +131,8 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
         with: { name: "staging-${{ github.sha }}", path: artifacts/staging.tar.gz, retention-days: 14, if-no-files-found: error }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with: { name: list-of-parts, path: artifacts/lozema.cdx.json, retention-days: 90, if-no-files-found: error }
 
   browser:
     name: Tokens, RTL, LTR, accessibility, pictures

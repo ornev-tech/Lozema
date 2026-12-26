@@ -30,6 +30,10 @@ Before milestone 8 a module author works from the branch `develop`, because `mai
 | [9. Task management](https://github.com/Lozema/Lozema/milestone/9) | A free part of Lozema, paused by the owner until the core is finished. No module needs it |
 | [10. Production and more](https://github.com/Lozema/Lozema/milestone/10) | Mail server, virus scanner, copies, an independent test and further abilities of modules. A live installation needs them, writing a module does not |
 
+## The expansion of the components
+
+Apart from the core and after it: [component expansion](roadmaps/component-expansion/README.md), releases 1.1 to 1.5. Ordered by the owner on 2026-12-26.
+
 ## What "closed" means
 
 An issue is closed when its work is built, tested and merged into `develop`. It does not mean released, and it does not mean that somebody looked at it on staging. Work on staging has issues of its own.

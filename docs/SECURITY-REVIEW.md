@@ -55,7 +55,7 @@ Made on 2026-12-24 for the admin application (`examples/Lozema.Admin`, `src/Loze
 | 12.3.1 | The database is reached without TLS, because it only listens on the same machine. With a database on another one, `SSL Mode=VerifyFull` belongs into the connection. Mail without TLS can be chosen, and then no password is sent | The administrator of the server |
 | 13.3.1 | Passwords come from a file that only the service can read. There is no vault | The owner, for production |
 | 15.1.1 | A time in which a known vulnerability must be repaired. Proposal: critical 2 days, high 7, others 30 | The owner decides |
-| 15.1.2 | Names and versions are in the lock files, and licenses in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). A list in a standard form (SBOM) comes with the first release | Development |
+| 15.1.2 | Names and versions are in the lock files, and licenses in [THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md). `pnpm sbom` writes the list in a standard form (CycloneDX 1.6), and every build keeps it. It is added to the first release | Release |
 | 16.4.3 | The log stays on the server that writes it | The owner, for production |
 
 ## Rules that ASVS wants written down
