@@ -33,6 +33,7 @@
     "./planning.css": "./dist/lozema-planning.css",
     "./special-charts.css": "./dist/lozema-special-charts.css",
     "./diagram.css": "./dist/lozema-diagram.css",
+    "./filter-set.css": "./dist/lozema-filter-set.css",
     "./tour.css": "./dist/lozema-tour.css",
     "./formula.css": "./dist/lozema-formula.css",
     "./file-manager.css": "./dist/lozema-file-manager.css",

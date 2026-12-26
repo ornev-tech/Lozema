@@ -88,6 +88,9 @@ export function Pages({ page, open, children }: { page: string; open: (href: str
 | `@lozema/react/special-charts` | التدفق بين المجموعات، وخريطة الأجزاء، والرسم القطبي، واختيار فترة على رسم | `@lozema/core/special-charts.css` |
 | `@lozema/react/diagram` | الخطوات والخطوط بينها، للقراءة أو للتعديل | `@lozema/core/diagram.css` |
 | `@lozema/react/tour` | جولة في صفحة جديدة | `@lozema/core/tour.css` |
+| `@lozema/react/conditions` | الشروط بلا مكوّن: معايير للخادم، وكل شرط في جملة. وهي في `advanced-choices` أيضًا | - |
+| `@lozema/react/dynamic-dates` | فترات تتحرك مع التقويم. يقرؤها الخادم بالصنف `DateRule` من حزمة C# | - |
+| `@lozema/react/filter-set` | فلاتر يختارها المستخدم، للتضمين والاستبعاد | `@lozema/core/filter-set.css` |
 | `@lozema/react/formula` | معادلات من الحقول والدوال. يحسبها الخادم بالصنف `Formula` من حزمة C# | `@lozema/core/formula.css` |
 | `@lozema/react/file-manager` | مجلدات وملفات على الخادم، انظر `MapLozemaFiles` في [دليل C#](csharp.md) | `@lozema/core/file-manager.css` |
 | `@lozema/react/document-viewer` | ملفات PDF والصور والنصوص، ومحتوى ملفات Word وExcel وPowerPoint | `@lozema/core/document-viewer.css` |

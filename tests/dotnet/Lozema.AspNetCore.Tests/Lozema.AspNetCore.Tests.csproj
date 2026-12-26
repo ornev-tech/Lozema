@@ -8,6 +8,7 @@
     <PackageReference Include="xunit.v3" />
     <ProjectReference Include="../../../src/Lozema.AspNetCore/Lozema.AspNetCore.csproj" />
     <EmbeddedResource Include="../../../src/Lozema.Core/themes/themes.ts" LogicalName="themes.ts" />
+    <EmbeddedResource Include="../../dates/cases.json" LogicalName="date-cases.json" />
     <EmbeddedResource Include="../../formula/cases.json" LogicalName="formula-cases.json" />
   </ItemGroup>
 </Project>

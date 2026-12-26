@@ -20,6 +20,9 @@ No version has been released. The packages carry the number 0.1.0 while they are
 - New components: a flow chart between groups (Sankey), a tree map, a polar chart, a period chosen on a chart, a diagram of steps, a product tour, a formula editor, a file manager and a document viewer. Each is a file of its own, see the [React guide](docs/guides/en/react.md#take-only-what-you-need).
 - `Formula` in `Lozema.AspNetCore`: the server checks and works out what people write in the formula editor.
 - `MapLozemaFiles` in `Lozema.AspNetCore`: folders and files with the rights of your application, for the file manager.
+- `DynamicDateRange` from `@lozema/react/dynamic-dates`: a period that moves with the calendar, such as the last 30 days or this quarter, saved as a rule. `DateRule` in `Lozema.AspNetCore` gives the same dates on the server.
+- `FilterSet` from `@lozema/react/filter-set`: people choose and order the filters above a list, include or leave out by condition, and see every active filter in words with a button that removes it.
+- The conditions of the filter builder can be used without it, from `@lozema/react/conditions`: a new operator "ends with", and `describeCondition`, which says a condition in words.
 
 - A role can open the own orders of a person, those of their teams, those of their warehouses, or all. Every role that could see orders before sees all of them until you change it. The warehouses of a person are chosen on the page of people.
 - The cost of a product has its own right, "See what products cost". **After an update only roles that may change prices see it;** give it to others on the page of roles.

@@ -20,10 +20,3 @@ export const chosenCount: CountForms = {
   ar: { zero: 'لا شيء', one: 'عنصر واحد', two: 'عنصران', few: '# عناصر', many: '# عنصرًا', other: '# عنصر' },
   en: { one: '# item', other: '# items' },
 };
-
-/** What a condition can compare. The same operator reads differently for a text, a number and a day. */
-export const operatorNames = {
-  ar: { contains: 'يحتوي على', without: 'لا يحتوي على', is: 'يساوي', isNot: 'لا يساوي', starts: 'يبدأ بـ', more: 'أكبر من', atLeast: 'أكبر من أو يساوي', less: 'أصغر من', atMost: 'أصغر من أو يساوي', between: 'بين', on: 'في يوم', before: 'قبل', after: 'بعد', oneOf: 'واحد من', noneOf: 'ليس واحدًا من', empty: 'فارغ', filled: 'غير فارغ' },
-  en: { contains: 'contains', without: 'does not contain', is: 'is', isNot: 'is not', starts: 'starts with', more: 'is more than', atLeast: 'is at least', less: 'is less than', atMost: 'is at most', between: 'is between', on: 'is on', before: 'is before', after: 'is after', oneOf: 'is one of', noneOf: 'is none of', empty: 'is empty', filled: 'is not empty' },
-} satisfies Record<Language, Record<string, string>>;
-export type Operator = keyof typeof operatorNames.en;

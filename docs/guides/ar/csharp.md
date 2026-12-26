@@ -65,6 +65,7 @@ app.Run();
 | `UseLozemaStaticFiles` | ملفات مضغوطة بمدة حفظ صحيحة. بدلًا من `UseStaticFiles` |
 | `LozemaIcons.Of("home")` | شيفرة الأيقونة |
 | `ArabicSearch` | دوال وترتيب للبحث العربي في PostgreSQL |
+| `DateRule.TryRead`، `Resolve` | يقرأ فترة حُفظت كقاعدة، مثل آخر 30 يومًا، ويعطي تواريخها ليوم محدد. وهي نفسها تواريخ المتصفح |
 | `Formula.TryRead`، `Evaluate` | يفحص معادلة كتبها شخص ويحسبها. يقرأ الحقول التي تسميها فقط، ولا يستدعي شيئًا، وله حدود، فلا يحتاج إلى ثقة بمن كتبها |
 | `AddLozemaFiles`، `MapLozemaFiles` | مجلدات وملفات لمدير الملفات. تسجّل `IFileStore` مثل `DiskFileStore`، و`IFileRights` الذي يقول من يستطيع ماذا. من دون الصلاحيات لا يعمل التطبيق |
 

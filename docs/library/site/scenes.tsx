@@ -29,6 +29,8 @@ import * as Shell from '@lozema/react/shell';
 import * as Flow from '@lozema/react/diagram';
 import * as Documents from '@lozema/react/document-viewer';
 import * as Folders from '@lozema/react/file-manager';
+import * as Dates from '@lozema/react/dynamic-dates';
+import * as Filters from '@lozema/react/filter-set';
 import * as Formulas from '@lozema/react/formula';
 import * as Special from '@lozema/react/special-charts';
 import { useState } from 'react';
@@ -1080,3 +1082,30 @@ export const DocumentLarge = (({ t }) => <Viewed name={t('التقرير الس�
 export const DocumentUnknown: Sample = ({ t }) => <Documents.DocumentViewer name={t('المخطط.dwg', 'Floor plan.dwg')} src="#plan" height={460} />;
 
 export const DocumentEmpty = (({ t }) => <Viewed name={t('جديد.txt', 'New.txt')} make={() => new Blob([])} />) satisfies Sample;
+
+const PeriodScene = ({ t, value, ...rest }: Pick<Parameters<Sample>[0], 't'> & Partial<Dates.DynamicDateRangeProps>) => {
+  const [period, setPeriod] = useState(value ?? null);
+  return <L.Field group label={t('تاريخ الطلب', 'Order date')}><Dates.DynamicDateRange value={period} onChange={setPeriod} {...rest} /></L.Field>;
+};
+export const DynamicQuarter = (({ t }) => <PeriodScene t={t} value={{ kind: 'this', unit: 'quarter' }} />) satisfies Sample;
+export const DynamicAround = (({ t }) => <PeriodScene t={t} value={{ kind: 'around', before: 3, after: 10 }} />) satisfies Sample;
+export const DynamicBetween = (({ t }) => <PeriodScene t={t} value={{ kind: 'between', from: '2026-12-01', to: '2026-12-22' }} />) satisfies Sample;
+export const DynamicOwn = (({ t }) => <PeriodScene t={t} value={{ kind: 'between', from: '2026-07-01', to: '2027-06-30' }} own={[{ text: t('السنة المالية 2026/2027', 'Fiscal year 2026/2027'), rule: { kind: 'between', from: '2026-07-01', to: '2027-06-30' } }]} offers={['this-month', 'toDate-year', 'last']} />) satisfies Sample;
+export const DynamicOff = (({ t }) => <PeriodScene t={t} disabled value={{ kind: 'last', count: 3, unit: 'month' }} />) satisfies Sample;
+export const DynamicRead = (({ t }) => <PeriodScene t={t} readOnly value={{ kind: 'last', count: 3, unit: 'month' }} />) satisfies Sample;
+
+const FilterScene = ({ t, start, shown }: Pick<Parameters<Sample>[0], 't'> & { start: readonly Filters.FilterCondition[]; shown: readonly string[] }) => {
+  const [conditions, setConditions] = useState(start);
+  const [ids, setIds] = useState(shown);
+  const filters = Filters.useConditionFilters([{ name: 'City', text: t('المدينة', 'City'), type: 'text' }, { name: 'Total', text: t('الإجمالي', 'Total'), type: 'number' }], conditions, setConditions);
+  return <Filters.FilterSet filters={filters} shown={ids} usual={['City', 'Total']} onShown={setIds} search="" onSearch={nothing} onClear={() => setConditions([])} />;
+};
+export const FiltersHidden = (({ t }) => <FilterScene t={t} shown={['City']} start={[{ field: 'City', operator: 'without', value: t('الرياض', 'Riyadh') }, { field: 'Total', operator: 'more', value: 1500 }]} />) satisfies Sample;
+export const FiltersNone = (({ t }) => <FilterScene t={t} shown={['City', 'Total']} start={[]} />) satisfies Sample;
+const ConditionScene = ({ t, value, disabled }: Pick<Parameters<Sample>[0], 't'> & { value: Filters.FilterCondition | null; disabled?: boolean }) => (
+  <L.Field group label={t('الإجمالي', 'Total')}><Filters.ConditionFilter disabled={disabled} field={{ name: 'Total', text: t('الإجمالي', 'Total'), type: 'number' }} value={value} onChange={nothing} /></L.Field>
+);
+export const ConditionEmpty = (({ t }) => <ConditionScene t={t} value={null} />) satisfies Sample;
+export const ConditionBetween = (({ t }) => <ConditionScene t={t} value={{ field: 'Total', operator: 'between', value: [500, 1500] }} />) satisfies Sample;
+export const ConditionOff = (({ t }) => <ConditionScene t={t} disabled value={{ field: 'Total', operator: 'more', value: 1500 }} />) satisfies Sample;
+export const FilterButtonOff = (({ t }) => <L.Field group label={t('المخزون', 'Stock')}><Filters.FilterButton disabled label={t('المخزون', 'Stock')} active={null}>{null}</Filters.FilterButton></L.Field>) satisfies Sample;
