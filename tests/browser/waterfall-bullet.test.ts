@@ -36,7 +36,7 @@ afterAll(async () => {
 
   test('each step starts where the one before ended, and a total is the exact sum', async ({ expect: within }) => {
     const page = await open('WaterfallChart');
-    const rows = page.locator('.lz-flow > li');
+    const rows = page.locator('.lz-waterfall > li');
     within(await bar(rows.nth(0))).toEqual([0, 1]);
     const [returns, net, goods] = [await bar(rows.nth(1)), await bar(rows.nth(2)), await bar(rows.nth(3))];
     within(returns[1]).toBe(1);
@@ -50,7 +50,7 @@ afterAll(async () => {
 
   test('a rise, a fall and a total differ by word, arrow, stripes and bold', async ({ expect: within }) => {
     const page = await open('WaterfallChart');
-    const rows = page.locator('.lz-flow > li');
+    const rows = page.locator('.lz-waterfall > li');
     within(await spoken(rows.nth(1))).toBe(t('نقص 32.3 ألف ر.س', 'Fall SAR 32.3K'));
     within(await spoken(rows.nth(5))).toBe(t('زيادة 36.4 ألف ر.س', 'Rise SAR 36.4K'));
     within(await rows.nth(1).locator('rect').count()).toBe(2);
@@ -65,7 +65,7 @@ afterAll(async () => {
 
   test('a balance below zero lies on the other side of the zero line', async ({ expect: within }) => {
     const page = await open('WaterfallChart', 'below-zero');
-    const rows = page.locator('.lz-flow > li');
+    const rows = page.locator('.lz-waterfall > li');
     const [start, low, end] = [await bar(rows.nth(0)), await bar(rows.nth(3)), await bar(rows.nth(5))];
     within(low[0]).toBe(0);
     within(low[1]).toBeCloseTo(start[0], 2);
@@ -76,9 +76,9 @@ afterAll(async () => {
 
   test('in a chart of costs a fall has the color of what is good', async ({ expect: within }) => {
     const page = await open('WaterfallChart', 'better=down');
-    const rows = page.locator('.lz-flow > li');
-    within(await rows.nth(1).locator('.lz-flow-bad').count()).toBeGreaterThan(0);
-    within(await rows.nth(2).locator('.lz-flow-good').count()).toBeGreaterThan(0);
+    const rows = page.locator('.lz-waterfall > li');
+    within(await rows.nth(1).locator('.lz-waterfall-bad').count()).toBeGreaterThan(0);
+    within(await rows.nth(2).locator('.lz-waterfall-good').count()).toBeGreaterThan(0);
     await page.close();
   });
 

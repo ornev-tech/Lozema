@@ -11,9 +11,9 @@ export const states = {
   ],
   WaterfallChart: [
     ['below-zero', '.lz-chart', { name: ['رصيد تحت الصفر', 'A balance below zero'], draw: 'WaterfallBelowZero' }],
-    ['better=up', '.lz-flow-good', { name: ['الزيادة هي الأفضل', 'A rise is better'] }],
-    ['better=down', '.lz-flow-good', { name: ['التكلفة: النقص هو الأفضل', 'Costs: a fall is better'], draw: 'WaterfallCosts' }],
-    ['opens', '.lz-flow button', { name: ['بنود تُفتح', 'Steps that open'], draw: 'WaterfallOpens' }],
+    ['better=up', '.lz-waterfall-good', { name: ['الزيادة هي الأفضل', 'A rise is better'] }],
+    ['better=down', '.lz-waterfall-good', { name: ['التكلفة: النقص هو الأفضل', 'Costs: a fall is better'], draw: 'WaterfallCosts' }],
+    ['opens', '.lz-waterfall button', { name: ['بنود تُفتح', 'Steps that open'], draw: 'WaterfallOpens' }],
     ['empty', '.lz-chart-none', { draw: 'WaterfallEmpty' }],
   ],
   BulletChart: [

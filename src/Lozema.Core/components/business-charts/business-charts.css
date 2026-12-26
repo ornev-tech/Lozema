@@ -35,46 +35,46 @@
 }
 
 /* The steps of a waterfall. No room between the rows, so that the thin lines from bar to bar meet. */
-.lz-bars.lz-flow {
+.lz-bars.lz-waterfall {
   grid-template-columns: fit-content(40%) minmax(0, 1fr) auto;
   row-gap: 0;
 }
-.lz-flow > li {
+.lz-waterfall > li {
   align-items: stretch;
 }
-.lz-flow > li > :not(.lz-flow-lane) {
+.lz-waterfall > li > :not(.lz-waterfall-lane) {
   align-self: center;
 }
 /* As high as its row, also when the name takes two lines. */
-.lz-flow-lane {
+.lz-waterfall-lane {
   position: relative;
   min-block-size: var(--lozema-space-7);
 }
-.lz-flow-lane > svg {
+.lz-waterfall-lane > svg {
   position: absolute;
   inline-size: 100%;
   block-size: 100%;
 }
 /* From the middle of the row, half the height of the bar up. */
-.lz-flow rect,
-.lz-flow-key rect {
+.lz-waterfall rect,
+.lz-waterfall-key rect {
   y: calc(50% - var(--lozema-space-2));
   height: var(--lozema-space-4);
 }
-.lz-flow-link {
+.lz-waterfall-link {
   stroke: var(--lozema-text-muted);
 }
-.lz-flow-whole {
+.lz-waterfall-whole {
   font-weight: var(--lozema-body-strong-weight);
 }
-.lz-flow-sum {
+.lz-waterfall-sum {
   fill: var(--lozema-chart-1);
 }
-.lz-flow-good {
+.lz-waterfall-good {
   color: var(--lozema-success-text);
   fill: currentcolor;
 }
-.lz-flow-bad {
+.lz-waterfall-bad {
   color: var(--lozema-danger-text);
   fill: currentcolor;
 }
@@ -107,7 +107,7 @@
 }
 /* In a narrow place the names of a waterfall take more lines, and the bar of a target the whole width below its name. */
 @container (max-width: 30rem) {
-  .lz-bars.lz-flow {
+  .lz-bars.lz-waterfall {
     grid-template-columns: fit-content(30%) minmax(0, 1fr) auto;
   }
   .lz-bars.lz-bullets {

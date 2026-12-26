@@ -38,7 +38,7 @@ export function WaterfallChart({ title, summary, steps, format, better = 'up', o
   /* The first value is where the count starts and no change, so it looks like a total. */
   const kindOf = (step: WaterfallStep, place: number): Kind => (step.total || !place ? 'sum' : step.value < 0 ? 'fall' : 'rise');
   const kinds = steps.map(kindOf);
-  const toneOf = (kind: Kind) => `lz-flow-${kind === 'sum' ? 'sum' : (kind === 'rise') === (better === 'up') ? 'good' : 'bad'}`;
+  const toneOf = (kind: Kind) => `lz-waterfall-${kind === 'sum' ? 'sum' : (kind === 'rise') === (better === 'up') ? 'good' : 'bad'}`;
   /* Lines across a fall in the color of the page: it is told apart from a rise without its color, on paper too. */
   const bar = (kind: Kind, place: { x: string; width: string }) => (
     <>
@@ -58,21 +58,21 @@ export function WaterfallChart({ title, summary, steps, format, better = 'up', o
         <defs><pattern id={cut} width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2L2 -2M0 8L8 0M6 10L10 6" className="lz-chart-cut" /></pattern></defs>
       </svg>
       <ul className="lz-legend lz-chart-keys" aria-label={own.kinds}>
-        {(['rise', 'fall', 'sum'] as const).filter(kind => kinds.includes(kind)).map(kind => <li key={kind}><svg width="16" height="16" className="lz-flow-key" aria-hidden="true">{bar(kind, { x: '0', width: '100%' })}</svg>{own[kind]}</li>)}
+        {(['rise', 'fall', 'sum'] as const).filter(kind => kinds.includes(kind)).map(kind => <li key={kind}><svg width="16" height="16" className="lz-waterfall-key" aria-hidden="true">{bar(kind, { x: '0', width: '100%' })}</svg>{own[kind]}</li>)}
       </ul>
-      <ol className="lz-bars lz-flow">
+      <ol className="lz-bars lz-waterfall">
         {steps.map((step, place) => {
           const kind = kinds[place]!;
           const { from, to } = levels[place]!;
           return (
-            <li key={step.id} className={kind === 'sum' ? 'lz-flow-whole' : undefined}>
+            <li key={step.id} className={kind === 'sum' ? 'lz-waterfall-whole' : undefined}>
               {onSelect ? <button type="button" onClick={() => onSelect(step.id)}><bdi>{step.name}</bdi></button> : <bdi>{step.name}</bdi>}
-              <div className="lz-flow-lane">
+              <div className="lz-waterfall-lane">
                 <svg aria-hidden="true">
                   <line x1={at(0)} x2={at(0)} y2="100%" className="lz-chart-zero" />
                   {/* From the end of the step before to this one, and on to the next. */}
-                  {place ? <line x1={at(levels[place - 1]!.to)} x2={at(levels[place - 1]!.to)} y2="50%" className="lz-flow-link" /> : null}
-                  {place < steps.length - 1 ? <line x1={at(to)} x2={at(to)} y1="50%" y2="100%" className="lz-flow-link" /> : null}
+                  {place ? <line x1={at(levels[place - 1]!.to)} x2={at(levels[place - 1]!.to)} y2="50%" className="lz-waterfall-link" /> : null}
+                  {place < steps.length - 1 ? <line x1={at(to)} x2={at(to)} y1="50%" y2="100%" className="lz-waterfall-link" /> : null}
                   {bar(kind, between(from, to))}
                 </svg>
               </div>
