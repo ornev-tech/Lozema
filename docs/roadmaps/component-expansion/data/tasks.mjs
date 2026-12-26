@@ -52,10 +52,11 @@ export const tasks = [
     accept: ['Favorites come first and are kept for each person', 'A view with "last 30 days" opens with new dates', 'Views saved before still open', 'A person without the right cannot share, not by calling the service either', 'A field that a person may not read is left out when a shared view opens', 'Filters, order, groups, columns and widths come back'],
   }),
   task('CX-06', 'RecordPicker', '1.1', 'P1', '4.1', {
-    depends: ['CX-02'], files: ['src/Lozema.React/record-picker/RecordPicker.tsx'],
+    depends: ['CX-02'], state: 'built', evidence: ['`tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels', '`codes.test.ts`: Arabic digits, zeros, spaces', 'Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only'],
+    files: ['src/Lozema.React/record-picker/RecordPicker.tsx'],
     have: 'Pages from the server, search, one or several, records that cannot be chosen with the reason, the chosen ones as tags, choosing a page, keyboard.',
     missing: 'Pasting many codes. Include and exclude by condition. Filters by field. A view of all that is chosen.',
-    solution: 'Three optional parts: `onFindCodes(codes)` opens a paste tab, `filterFields` shows filters, `conditions` opens the tab of conditions. The text is split at lines, tabs, commas and semicolons in the browser, sent in parts of 500, and shown in three lists: found, twice, unknown. Each part loads when it is opened. With conditions the answer is `{ records, conditions }` through a new callback; `onChoose` stays.',
+    solution: 'Three optional parts: `onFindCodes(codes)` opens a paste tab, `filterFields` shows filters, `ruleFields` opens the tab of conditions. The text is split at lines, tabs, commas and semicolons in the browser, sent in parts of 500, and shown in three lists: found, twice, unknown. Each part loads when it is opened. With conditions the answer is `{ records, rule }` through `onAnswer`; `onChoose` stays.',
     accept: ['A column copied from Excel with 5,000 codes is answered without a frozen page', 'Codes with Arabic digits, spaces and leading zeros are found', 'Double and unknown codes are named and can be copied', 'A code that the person may not see is reported as unknown', 'All chosen records can be looked through and removed', 'The whole way works with the keyboard', 'A list of 200,000 records opens as fast as before'],
   }),
   task('CX-07', 'TreeView', '1.1', 'P2', '4.4', {

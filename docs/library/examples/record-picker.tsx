@@ -1,8 +1,8 @@
 /** @jsxImportSource react */
 import { search } from '@lozema/core';
 import { Button, Toasts } from '@lozema/react';
-import { RecordPicker } from '@lozema/react/record-picker';
-import { useState } from 'react';
+import { RecordPicker, type FilterField } from '@lozema/react/record-picker';
+import { useRef, useState } from 'react';
 import type { Example } from './main';
 
 type Words = Parameters<Example>[0];
@@ -61,3 +61,56 @@ function People({ t, isOpenFirst, multiple = true }: { t: Words; isOpenFirst?: b
 export const recordPicker: Example = t => <People t={t} />;
 export const recordPickerOne: Example = t => <People t={t} multiple={false} />;
 export const recordPickerOpen: Example = t => <People t={t} isOpenFirst />;
+
+/* Stands for a server with 6,000 products, each with a code. Product 7 may not be seen, and product 3 is chosen already. */
+interface Product { id: number; code: string; name: string; price: number }
+const code = (product: Product) => <bdi className="lz-num">{product.code}</bdi>;
+const price = (product: Product) => <bdi className="lz-num">{product.price}</bdi>;
+const productAt = (id: number, t: Words): Product => ({ id, code: String(id).padStart(6, '0'), name: `${t('منتج', 'Product')} ${id}`, price: (id * 37) % 900 });
+function Products({ t }: { t: Words }) {
+  const [isOpen, setOpen] = useState(false);
+  const [asked, setAsked] = useState<string[]>([]);
+  const requests = useRef(0);
+  const [answer, setAnswer] = useState('');
+  const fields: FilterField[] = [{ name: 'Name', text: t('الاسم', 'Name'), type: 'text' }, { name: 'Price', text: t('السعر', 'Price'), type: 'number' }];
+  const all = Array.from({ length: 6000 }, (_, at) => productAt(at + 1, t));
+  return (
+    <>
+      <h1>{t('خصم', 'Discount')}</h1>
+      <Button icon="plus" onClick={() => setOpen(true)}>{t('اختيار منتجات', 'Choose products')}</Button>
+      <RecordPicker<Product>
+        open={isOpen} title={t('اختيار منتجات', 'Choose products')}
+        columns={[{ id: 'code', title: t('الرمز', 'Code'), show: code }, { id: 'name', title: t('الاسم', 'Name'), show: product => product.name }, { id: 'price', title: t('السعر', 'Price'), atEnd: true, show: price }]}
+        keyOf={product => String(product.id)} nameOf={product => product.name}
+        blocked={product => (product.id === 5 ? t('في الخصم من قبل', 'Already in the discount') : undefined)}
+        chosen={[productAt(3, t)]}
+        onLoad={async ({ search: text, skip, take, filters = [], rule }) => {
+          await wait(20);
+          setAsked(now => [...now, JSON.stringify(rule ?? filters)]);
+          const least = [...filters, ...(rule?.rules ?? [])].flatMap(one => ('value' in one && one.operator === 'atLeast' ? [Number(one.value)] : []));
+          const found = all.filter(product => product.name.includes(text) && least.every(from => product.price >= from));
+          return { records: found.slice(skip, skip + take), total: found.length };
+        }}
+        onFindCodes={async codes => {
+          await wait(20);
+          /* The fourth request fails once. */
+          requests.current += 1;
+          if (requests.current === 4) throw new Error('offline');
+          return codes.flatMap(one => {
+            const id = /^\d{6}$/.test(one) ? Number(one) : 0;
+            return id > 0 && id <= 6000 && id !== 7 ? [{ code: one, record: productAt(id, t) }] : [];
+          });
+        }}
+        filterFields={fields} ruleFields={fields}
+        onAnswer={({ records, rule }) => {
+          setAnswer(JSON.stringify({ count: records.length, rule }));
+          setOpen(false);
+        }}
+        onClose={() => setOpen(false)}
+      />
+      <output data-answer={answer} data-asked={asked.at(-1)} />
+      <Toasts />
+    </>
+  );
+}
+export const recordPickerCodes: Example = t => <Products t={t} />;

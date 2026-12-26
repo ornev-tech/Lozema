@@ -115,4 +115,92 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', lang => {
     expect(await page.locator('[data-chosen]').getAttribute('data-chosen')).toBe('3');
     await page.close();
   });
+
+  /* CX-06. */
+  const more = lang === 'ar'
+    ? { open: 'اختيار منتجات', codes: 'لصق رموز', paste: 'الرموز', find: 'البحث عن الرموز', stopped: 'توقف البحث قبل أن يكتمل', on: 'متابعة', added: 'أُضيف إلى المختار: 4,992', unknown: 'غير معروف: 2', refused: 'لا يمكن اختياره: 1', twice: 'مكرر: 1', chosen: 'المختار', remove: 'إزالة منتج 3', removeAll: 'إزالة الكل', none: 'لم يُختر شيء بعد', rule: 'بشرط', add: 'إضافة شرط', fits: 'ينطبق الآن على: ', fill: 'أكمل هذا الشرط أو احذفه.', price: 'السعر: الكل', apply: 'تطبيق', value: 'القيمة', comparison: 'المقارنة', condition: 'الشرط 1' }
+    : { open: 'Choose products', codes: 'Paste codes', paste: 'Codes', find: 'Find the codes', stopped: 'The search stopped before the end', on: 'Go on', added: 'Added to the chosen: 4,992', unknown: 'Unknown: 2', refused: 'Cannot be chosen: 1', twice: 'Twice: 1', chosen: 'Chosen', remove: 'Remove Product 3', removeAll: 'Remove all', none: 'Nothing chosen yet', rule: 'By condition', add: 'Add a condition', fits: 'Fits now: ', fill: 'Complete this condition or delete it.', price: 'Price: All', apply: 'Apply', value: 'Value', comparison: 'Comparison', condition: 'Condition 1' };
+  const answerOf = (page: Page) => page.locator('[data-answer]').getAttribute('data-answer').then(text => JSON.parse(text!) as { count: number; rule: { rules: unknown[] } | null });
+  const confirm = (page: Page) => page.locator('.lz-dialog-foot').getByRole('button').first().click();
+
+  test('5,000 pasted codes are found in parts, and each one that is not chosen says why', async () => {
+    const page = await open('record-picker-codes', more.open);
+    await page.getByRole('tab', { name: more.codes }).click();
+    /* With a zero at the start, some in Arabic digits, one twice, one of a hidden product and one of nothing. */
+    const codes = [...Array.from({ length: 4995 }, (_, at) => String(at + 1).padStart(6, '0')), 'nothing'].map((one, at) => (at % 2 ? one : one.replaceAll(/\d/g, digit => String.fromCharCode(0x660 + Number(digit)))));
+    /* It is not frozen until the last code: each part of the search is drawn. A time would only measure how busy this machine is. */
+    await page.evaluate(() => {
+      const seen = new Set<string>();
+      (globalThis as unknown as { seen: Set<string> }).seen = seen;
+      const look = () => {
+        const now = document.querySelector('dialog [role=progressbar], dialog progress');
+        if (now) seen.add(now.getAttribute('aria-valuenow') ?? String((now as HTMLProgressElement).value));
+        requestAnimationFrame(look);
+      };
+      look();
+    });
+    /* As a paste does it, at once. `fill` types line after line and takes half a minute. */
+    await page.getByRole('textbox', { name: more.paste }).evaluate((area: HTMLTextAreaElement, text) => {
+      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')!.set!.call(area, text);
+      area.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
+    }, [...codes, ' 000009 '].join('\n'));
+    await page.getByRole('button', { name: more.find }).click();
+    await page.getByText(more.stopped).waitFor();
+    await page.getByRole('button', { name: more.on }).click();
+    await page.locator('.lz-picker p strong').getByText(more.added).waitFor();
+    for (const [title, code] of [[more.unknown, '000007\nnothing'], [more.refused, '000005'], [more.twice, '000009']] as const) expect(await page.getByRole('region', { name: title }).locator('pre').textContent()).toBe(code);
+    expect(await page.evaluate(() => (globalThis as unknown as { seen: Set<string> }).seen.size)).toBeGreaterThan(3);
+    await page.getByRole('tab').first().click();
+    expect(await page.getByRole('tab', { name: more.chosen }).textContent()).toContain('4,993');
+    await confirm(page);
+    expect((await answerOf(page)).count).toBe(4993);
+    await page.close();
+  });
+
+  test('all that is chosen can be looked through and taken away with the keyboard', async () => {
+    const page = await open('record-picker-codes', more.open);
+    await page.getByRole('row').nth(1).getByRole('checkbox').check();
+    await page.getByRole('tab', { name: more.chosen }).focus();
+    await page.keyboard.press('Enter');
+    const remove = page.getByRole('tabpanel').getByRole('button', { name: more.remove });
+    await remove.press('Enter');
+    await remove.waitFor({ state: 'detached' });
+    await page.waitForFunction(() => document.activeElement?.closest('td') !== null);
+    await page.getByRole('tabpanel').getByRole('button', { name: more.removeAll }).click();
+    await page.getByRole('heading', { name: more.none }).waitFor();
+    expect(await page.evaluate(() => document.activeElement?.closest('[role=dialog], dialog') !== null)).toBe(true);
+    await page.close();
+  });
+
+  test('conditions are an answer of their own, and an unfinished one is not sent', async () => {
+    const page = await open('record-picker-codes', more.open);
+    await page.getByRole('tab', { name: more.rule }).click();
+    await page.getByRole('button', { name: more.add }).click();
+    await page.getByRole('tab').first().click();
+    await confirm(page);
+    await page.getByText(more.fill).waitFor();
+    expect(await page.getByRole('dialog').count()).toBe(1);
+    const row = page.getByRole('group', { name: more.condition });
+    await row.getByRole('combobox').first().selectOption('Price');
+    await row.getByRole('combobox').nth(1).selectOption('atLeast');
+    await row.getByRole('textbox').fill('800');
+    await page.locator('output').getByText(more.fits).waitFor();
+    await confirm(page);
+    expect(await answerOf(page)).toEqual({ count: 1, rule: { match: 'all', rules: [{ field: 'Price', operator: 'atLeast', value: 800 }] } });
+    await page.close();
+  });
+
+  test('a filter above the list asks the server, and Enter in it does not close the dialog', async () => {
+    const page = await open('record-picker-codes', more.open, 320);
+    await page.getByRole('button', { name: more.price }).click();
+    const panel = page.getByRole('dialog').last();
+    await panel.getByRole('combobox', { name: more.comparison }).selectOption('atLeast');
+    await panel.getByRole('textbox', { name: more.value }).fill('800');
+    await panel.getByRole('textbox', { name: more.value }).press('Enter');
+    await page.waitForFunction(() => document.querySelector('[data-asked]')?.getAttribute('data-asked')?.includes('atLeast'));
+    await page.waitForFunction(() => [...document.querySelectorAll('[role=tabpanel]:not([hidden]) .lz-picker-rows tbody td:last-child')].every(cell => Number(cell.textContent) >= 800));
+    expect(await page.getByRole('dialog').count()).toBe(1);
+    expect(await page.evaluate(() => document.querySelector('.lz-dialog-body')!.scrollWidth <= document.querySelector('.lz-dialog-body')!.clientWidth)).toBe(true);
+    await page.close();
+  });
 });

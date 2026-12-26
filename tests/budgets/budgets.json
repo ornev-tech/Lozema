@@ -58,6 +58,7 @@
   "src/Lozema.React/dist/lozema-react-grid-import.js": { "gzip": 4500 },
   "src/Lozema.React/dist/lozema-react-pivot-table.js": { "gzip": 3500 },
   "src/Lozema.React/dist/lozema-react-record-picker.js": { "gzip": 3000 },
+  "src/Lozema.React/dist/lozema-react-record-picker-parts.js": { "gzip": 4200 },
   "src/Lozema.React/dist/lozema-react-grid-tools.js": { "gzip": 9000 },
   "src/Lozema.React/dist/lozema-react-grid-panels.js": { "gzip": 5500 },
   "src/Lozema.React/dist/lozema-react-extras.js": { "gzip": 7000 },

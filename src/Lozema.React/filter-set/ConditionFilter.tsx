@@ -37,13 +37,17 @@ function Editor({ field, value, onDone }: { field: FilterField; value: FilterCon
   const isComplete = isConditionComplete(condition);
   const set = (change: Partial<FilterCondition>) => setCondition({ ...condition, ...change });
   const isTurned = condition.operator === 'between' && Array.isArray(condition.value) && condition.value.every(part => part !== null);
+  const apply = () => {
+    if (isComplete) onDone(condition);
+    else setProblem(true);
+  };
   return (
-    <form className="lz-filter-panel" noValidate onSubmit={event => {
+    /* Not a form of its own, because it may stand inside one, such as a dialog. That one must not be sent with Enter. */
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- Enter comes from the field inside
+    <div className="lz-filter-panel" onKeyDown={event => {
+      if (event.key !== 'Enter' || event.defaultPrevented || event.nativeEvent.isComposing || !(event.target instanceof HTMLInputElement)) return;
       event.preventDefault();
-      /* A form around the list must not be sent with it. */
-      event.stopPropagation();
-      if (isComplete) onDone(condition);
-      else setProblem(true);
+      apply();
     }}>
       {type === 'yesNo' ? (
         <Field label={words.value}><Select value={condition.value === false ? 'no' : 'yes'} items={[{ value: 'yes', text: words.yes }, { value: 'no', text: words.no }]} onChange={next => set({ value: next === 'yes' })} /></Field>
@@ -61,10 +65,10 @@ function Editor({ field, value, onDone }: { field: FilterField; value: FilterCon
         </>
       )}
       <div>
-        <Button type="submit" variant="main">{words.apply}</Button>
+        <Button variant="main" onClick={apply}>{words.apply}</Button>
         <Button onClick={() => onDone(null)}>{words.clear}</Button>
       </div>
-    </form>
+    </div>
   );
 }
 
