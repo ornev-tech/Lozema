@@ -442,6 +442,26 @@ group('theme editor, all values', () => {
 
 /* One after the other: the accessibility check keeps the machine busy, and beside each other they took a minute in Safari. */
 describe('theme editor, alone', () => {
+  /* Safari moved the keyboard into the frame when an example there asked for the focus, though `inert` refused it. What was typed at that moment was lost. */
+  test('the preview does not take the keyboard while it draws', async () => {
+    const page = await browser.newPage({ viewport: { width: 1300, height: 900 }, reducedMotion: 'reduce' });
+    await page.addInitScript(() => {
+      if (window === top) return;
+      const taken: string[] = [];
+      Object.assign(window, { taken });
+      window.addEventListener('focus', event => taken.push(event.target === window ? 'the frame' : (event.target as Element).nodeName), true);
+    });
+    await page.goto(`${server.url}/en/theme-editor.html`);
+    await openGroups(page);
+    await size(page, 'body-size').focus();
+    const frame = page.frameLocator('.te-screen iframe').first();
+    /* The large examples come last. */
+    await frame.locator('.te-samples:not([inert]) [data-sample="FileManager"]').waitFor();
+    expect(await frame.locator('html').evaluate(() => (window as unknown as { taken: string[] }).taken)).toEqual([]);
+    await size(page, 'body-size').evaluate(one => { if (document.activeElement !== one) throw new Error('The field lost the focus.'); });
+    await page.close();
+  });
+
   test('the pages in the frame wear the draft, and really work', async () => {
     const page = await open();
     await openGroups(page);
