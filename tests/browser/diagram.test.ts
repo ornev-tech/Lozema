@@ -119,6 +119,24 @@ afterAll(async () => {
     await page.close();
   });
 
+  test('a step let go at once stands where the hand was last, also when that place was not drawn yet', async ({ expect: within }) => {
+    const page = await open('FlowDiagram');
+    const from = await middle(page, refuse);
+    await page.evaluate(({ x, y, by }) => {
+      const target = document.elementFromPoint(x, y)!;
+      const send = (type: string, dx: number, dy: number) => target.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, isPrimary: true, pointerId: 1, pointerType: 'mouse', button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, clientX: x + dx, clientY: y + dy }));
+      send('pointerdown', 0, 0);
+      send('pointermove', by / 2, 40);
+      send('pointermove', by, 80);
+      send('pointerup', by, 80);
+    }, { ...from, by: forward * -40 });
+    await page.waitForFunction(() => new Promise(done => { requestAnimationFrame(() => requestAnimationFrame(() => done(true))); }));
+    const to = await middle(page, refuse);
+    within(Math.abs(to.x - from.x + forward * 40)).toBeLessThan(6);
+    within(Math.abs(to.y - from.y - 80)).toBeLessThan(6);
+    await page.close();
+  });
+
   test('made smaller to fit, a step still follows the mouse', async ({ expect: within }) => {
     const page = await open('FlowDiagram', { viewport: { width: 700, height: 800 } });
     await page.locator('.lz-toolbar').getByRole('button', { name: /100/ }).click();

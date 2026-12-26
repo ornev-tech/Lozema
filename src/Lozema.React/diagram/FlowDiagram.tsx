@@ -124,20 +124,23 @@ export function FlowDiagram({ label, nodes, links, direction = 'across', onOpen,
     const id = target.closest<HTMLElement>('[data-place]')?.dataset.place;
     return id ? { id, isLink: target.closest('.lz-diagram-grip') !== null } : null;
   });
+  /* What was let go counts from the last place of the hand, which may not be drawn yet. */
+  const last = useRef<{ by: Point; over: string | undefined } | null>(null);
   const pulled = useEffectEvent((taken: Taken, by: Pulled) => {
     const over = taken.isLink ? document.elementFromPoint(by.x, by.y)?.closest<HTMLElement>('[data-place]')?.dataset.place : undefined;
+    last.current = { by: inPage(by), over };
     setNear(over ?? taken.id);
-    setPull({ taken, by: inPage(by) });
+    setPull({ taken, by: last.current.by });
   });
   const dropped = useEffectEvent((taken: Taken, isDropped: boolean) => {
-    const by = pull?.by;
-    const over = near;
+    const { current } = last;
+    last.current = null;
     setPull(null);
     setNear(null);
-    if (!isDropped || !by) return;
+    if (!isDropped || !current) return;
     setChosen(taken.id);
-    if (!taken.isLink) move(taken.id, by);
-    else if (over) connect(taken.id, over);
+    if (!taken.isLink) move(taken.id, current.by);
+    else connect(taken.id, current.over ?? taken.id);
   });
   useEffect(() => (canChange && box.current ? pullIn<Taken>(box.current, { take: target => take(target), onPull: (taken, by) => pulled(taken, by), onEnd: (taken, isDropped) => dropped(taken, isDropped) }) : undefined), [canChange]);
 
