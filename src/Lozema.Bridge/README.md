@@ -84,6 +84,8 @@ A condition that a text contains something is sent as `like`. PostgreSQL then co
 | `hearHeaders` | Calls with each header, for controls such as `ColumnFilter` |
 | `exportRequest` | What the list shows now on all its pages |
 | option `layout` | `{ content, keep }`: how a person arranged the list. The page keeps the text, such as with the account. With it columns can be pinned at both ends |
+| `holdColumns`, `hasOwnColumns`, `hearColumns` | For saved views with columns of their own: while one is open, changes to the columns belong to it, and what the person arranged stays |
+| `wantedFilters`, `keepFilters` | The filters that the person wants above the list, for `FilterSet` |
 | `usualColumns`, `wantsCards`, `keepCards` | Takes back what the person arranged; whether the person wants cards |
 
 The number of rows on a page is kept on the device, for every list. The lists of `examples/Lozema.Admin` are built on it.

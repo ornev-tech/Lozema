@@ -287,6 +287,7 @@ const own = {
   onNext: ['السجل التالي في القائمة. لا تكتبها عند آخر سجل.', 'The next record of the list. Leave it out at the end.'],
   'Wizard.onNext': 'يفحص الخطوة قبل التالية. `false` تبقي في مكانها. مع وعد ينتظره الزر.',
   'ImageViewer.onOpen': 'ينتقل المستخدم إلى صورة أخرى، أو يغلق العارض بقيمة null.',
+  'SavedViews.onFavorite': 'يضع طريقة عرض في أول القائمة لهذا المستخدم أو يلغي ذلك. من غيره لا يظهر الاختيار.',
   'SavedViews.onOpen': 'يفتح طريقة عرض، و`null` للأصلية. فتح المفتوحة مرة أخرى يلغي التغييرات.',
   'PivotTable.onOpen': 'يجعل كل رقم زرًا. يعطي السجلات التي وراءه، ومكانه لصفحة تسأل الخادم.',
   onOpenChange: ['فُتحت القائمة أو أُغلقت.', 'The menu was opened or closed.'],

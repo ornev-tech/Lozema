@@ -58,7 +58,7 @@ class MovementsGrid extends ListGrid<Movement, Filters, { filters: Filters; layo
   }
 }
 
-const opening = openingOf(location.search, page.Views);
+const opening = await openingOf(location.search, page.Views);
 const initial = await filtersIn(opening.address);
 const grid = new MovementsGrid({ element: '#list', filters: initial, layout: layoutOf('movements', page.Views.Layout) });
 grid.prepare(initial, opening.sort);
@@ -86,7 +86,7 @@ function MovementFilters() {
   return (
     <>
       <div className="host-tabs-and-tools">
-        <ListViews list="movements" data={page.Views} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, page))} onView={(id, shown) => void openView(id, shown)} />
+        <ListViews list="movements" grid={grid} data={page.Views} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, page))} onView={(id, shown) => void openView(id, shown)} />
         <ListLook grid={grid} title="ProductName" />
         <ExportMenu service="Inventory/StockMovement/Export" request={() => grid.exportRequest()} grid={grid} />
       </div>

@@ -61,7 +61,7 @@ class RefundsGrid extends ListGrid<RefundLine, Filters, { filters: Filters; layo
   }
 }
 
-const opening = openingOf(location.search, page.Views, RECORD);
+const opening = await openingOf(location.search, page.Views, RECORD);
 const initial = await filtersIn(opening.address);
 const grid = new RefundsGrid({ element: '#list', filters: initial, layout: layoutOf('refunds', page.Views.Layout) });
 grid.prepare(initial, opening.sort);
@@ -95,7 +95,7 @@ function RefundFilters() {
           <SegmentedControl label={title('Status')} value={filters.status ?? 'all'} onChange={status => change({ status: status === 'all' ? null : status })}
             items={[{ value: 'all', text: text('All') }, ...Object.entries(page.RefundStatuses).map(([value, name]) => ({ value, text: name }))]} />
         </div>
-        <ListViews list="refunds" data={page.Views} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, statuses))} onView={(id, shown) => void openView(id, shown)} />
+        <ListViews list="refunds" grid={grid} data={page.Views} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, statuses))} onView={(id, shown) => void openView(id, shown)} />
         <ListLook grid={grid} title="RefundId" />
         <ExportMenu service="Sales/Refund/Export" request={() => grid.exportRequest()} grid={grid} />
       </div>

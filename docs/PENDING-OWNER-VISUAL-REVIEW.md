@@ -412,6 +412,16 @@ The owner reviews the whole application once, after the implementation (decided 
 - **Other way:** a diamond with its words beside it, and a color of its own for each group of the tree map.
 - **Task:** DS-35.1 to DS-35.4
 
+### 53. The filters above the orders
+
+![Arabic](review/53-orders-filters-ar.png) ![English](review/53-orders-filters-en.png)
+
+- **Where:** after the next publishing, https://staging.lozema.com/orders
+- **Question:** are the right filters there from the start?
+- **Built meanwhile:** the period and the payment. One field for the period, such as "the last 30 days", takes the place of the two days "from" and "to". Each person adds others with the button beside them, and that choice stays with the account.
+- **Other way:** the customer or the total from the start too, or the two days as before.
+- **Task:** CX-04
+
 ## Decided
 
 No entry yet.

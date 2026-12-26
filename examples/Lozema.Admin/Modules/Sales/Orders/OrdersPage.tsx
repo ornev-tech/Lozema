@@ -1,20 +1,21 @@
 /** @jsxImportSource react */
 import { formatNumber } from '@lozema/core';
-import { DatePicker, Field, FilterBar, SegmentedControl, Skeleton, Toasts, useAddress } from '@lozema/react';
+import { SegmentedControl, Skeleton, Toasts, useAddress } from '@lozema/react';
 import { gridPageInit, serviceCall, type ServiceResponse } from '@serenity-is/corelib';
 import { lazy, Suspense, useEffect, useEffectEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import { ExportMenu } from '../../Shared/ExportMenu.tsx';
 import { layoutOf } from '../../Shared/keepLayout.ts';
-import { inPage, pageData, reader, say } from '../../Shared/page.tsx';
-import { ListColumnFilters, ListGroups, ListLook, ListQuery, ListViews, withAsked } from '../../Shared/tools.tsx';
+import { inPage, pageData, reader, say, zone } from '../../Shared/page.tsx';
+import { ListColumnFilters, ListGroups, ListLook, ListQuery, ListViews, Waiting, withAsked } from '../../Shared/tools.tsx';
 import { useViews } from '../../Shared/useViews.ts';
 import { openingOf, type Shown } from '../../Shared/views.ts';
-import { GROUPS, NO_FILTERS, orderFields, readFilters, writeFilters, type Filters, type PageData } from './orders.ts';
+import { conditionFields, GROUPS, hasMore, orderFields, readFilters, tidied, USUAL_FILTERS, writeFilters, type Filters, type PageData } from './orders.ts';
 import { OrdersGrid } from './OrdersGrid.tsx';
 
 interface Counts extends ServiceResponse { Counts: { Status: string; Orders: number }[]; All: number }
+const OrderFilterSet = lazy(() => import('./OrderFilterSet.tsx'));
 const OrderBeside = lazy(() => import('./OrderBeside.tsx'));
 /** In the address: the order that stands beside the list. */
 const RECORD = 'order';
@@ -22,9 +23,16 @@ const page = pageData<PageData>();
 const { Statuses: statuses } = page;
 const title = (field: string) => say(`Db.Sales.Order.${field}`);
 const fields = orderFields(title, page);
+const conditions = conditionFields(title, page);
+/** What this person may see of an order. A shared view can hold more. */
+const known = { columns: fields.map(field => field.id), fields: conditions };
 const groupColumns = GROUPS.map(id => ({ id, title: title(id) }));
-const filtersIn = (address: string) => withAsked(readFilters(address, Object.keys(statuses)), fields);
-const opening = openingOf(location.search, page.Views!, RECORD);
+const filtersIn = async (address: string): Promise<Filters> => {
+  const filters = await withAsked(readFilters(address, Object.keys(statuses)), fields);
+  return hasMore(address) ? { ...filters, ...(await import('./orderConditions.ts')).readMore(address, conditions, zone) } : filters;
+};
+const isUsual = (shown: readonly string[]) => shown.join() === USUAL_FILTERS.join();
+const opening = await openingOf(location.search, page.Views!, RECORD, known);
 const initial = await filtersIn(opening.address);
 /* The list tells what it shows, and which order was pressed. React listens as soon as it is there. */
 let rows: readonly number[] = [];
@@ -51,6 +59,12 @@ function OrderFilters() {
   const ids = useSyncExternalStore(hearRows, () => rows);
   const hasRoom = useSyncExternalStore(hearWidth, () => bothFit.matches);
   const wasOpen = useRef(open);
+  /* The filters above the list belong to the open view when it has any, and otherwise to the person. */
+  const [above, setAbove] = useState({ shown: opening.filters ?? grid.wantedFilters ?? USUAL_FILTERS, isOfView: opening.filters !== undefined });
+  const showFilters = (shown: readonly string[]) => {
+    setAbove({ ...above, shown });
+    if (!above.isOfView) grid.keepFilters(isUsual(shown) ? null : shown);
+  };
   useEffect(() => { openOrder = id => setOpen(String(id)); });
   useLayoutEffect(() => {
     place.hidden = open === null;
@@ -88,14 +102,19 @@ function OrderFilters() {
   const openView = async (id: number | null, shown?: Shown) => {
     const next = shown ? await filtersIn(shown.address) : filters;
     keep(writeFilters(next), id);
-    if (!shown) return;
+    /* The view was just saved from what the list shows. */
+    if (!shown) {
+      setAbove({ ...above, isOfView: !isUsual(above.shown) });
+      return;
+    }
+    setAbove({ shown: shown.filters ?? grid.wantedFilters ?? USUAL_FILTERS, isOfView: shown.filters !== undefined });
     setFilters(next);
     setSort(shown.sort);
     grid.prepare(next, shown.sort);
     if (isWide && next.groups.join() !== filters.groups.join()) grid.showGroups(next.groups);
     else grid.filterBy(next);
   };
-  const views = <ListViews list="orders" data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, Object.keys(statuses)))} onView={(id, shown) => void openView(id, shown)} />;
+  const views = <ListViews list="orders" grid={grid} data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort, filters: isUsual(above.shown) ? undefined : above.shown }} known={known} tidy={address => tidied(address, Object.keys(statuses))} onView={(id, shown) => void openView(id, shown)} />;
   const at = open === null ? -1 : ids.indexOf(open);
   const goTo = (id: number | undefined) => (id === undefined || at < 0 ? undefined : () => setOpen(String(id)));
   const count = (number: number | undefined) => (number === undefined ? undefined : formatNumber(number, reader));
@@ -110,11 +129,10 @@ function OrderFilters() {
         {isWide ? views : null}
         {isWide ? <ListGroups columns={groupColumns} value={filters.groups} onChange={groups => change({ groups })} /> : null}
       </div>
-      <FilterBar search={filters.q} query={<ListQuery fields={fields} value={filters.q} hint={say('Site.Orders.SearchHint')} onChange={change} />} count={[filters.from, filters.to].filter(Boolean).length}
-        onClear={() => change({ q: '', asked: NO_FILTERS.asked, from: null, to: null })} tools={<>{isWide ? null : views}<ListLook grid={grid} title="OrderId" isHidden={open !== null && hasRoom} /><ExportMenu service="Sales/Order/Export" request={() => grid.exportRequest()} grid={grid} /></>}>
-        <Field label={say('Site.Orders.From')}><DatePicker value={filters.from} max={filters.to ?? undefined} onChange={(from, problem) => { if (!problem) change({ from }); }} /></Field>
-        <Field label={say('Site.Orders.To')}><DatePicker value={filters.to} min={filters.from ?? undefined} onChange={(to, problem) => { if (!problem) change({ to }); }} /></Field>
-      </FilterBar>
+      <Suspense fallback={<Waiting />}>
+        <OrderFilterSet page={page} value={filters} onChange={change} shown={above.shown} onShown={showFilters} search={filters.q} query={<ListQuery fields={fields} value={filters.q} hint={say('Site.Orders.SearchHint')} onChange={change} />}
+          tools={<>{isWide ? null : views}<ListLook grid={grid} title="OrderId" isHidden={open !== null && hasRoom} /><ExportMenu service="Sales/Order/Export" request={() => grid.exportRequest()} grid={grid} /></>} />
+      </Suspense>
       {open === null ? null : createPortal(
         <Suspense fallback={<Skeleton shape="record" />}>
           <OrderBeside key={open} id={open} onClose={() => setOpen(null)} onPrevious={goTo(ids[at - 1])} onNext={goTo(ids[at + 1])}

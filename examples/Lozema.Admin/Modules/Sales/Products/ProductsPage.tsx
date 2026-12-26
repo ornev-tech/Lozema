@@ -15,7 +15,7 @@ import { GROUPS, productFields, readFilters, writeFilters, type Filters } from '
 import { nameIn, type Category, type PageData, type Product } from './products.ts';
 
 const page = pageData<PageData>();
-const opening = openingOf(location.search, page.Views!);
+const opening = await openingOf(location.search, page.Views!);
 /* A condition on the category names it, so the list waits for them. */
 const { Entities: categories = [] } = await ask<ListResponse<Category>>('Sales/Category/List', { Sort: [reader.language === 'en' ? 'EnglishName' : 'ArabicName'] });
 const fields = productFields(productTitle, page, categories, reader.language);
@@ -70,7 +70,7 @@ function ProductsTop() {
         onClear={() => change({ q: '', asked: NOTHING, category: null, status: null, stock: null })} tools={(
           <>
             {isWide ? <ListGroups columns={groupColumns} value={filters.groups} onChange={groups => change({ groups })} /> : null}
-            <ListViews list="products" data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, page))} onView={(id, shown) => void openView(id, shown)} />
+            <ListViews list="products" grid={grid} data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, page))} onView={(id, shown) => void openView(id, shown)} />
             <ListLook grid={grid} title={reader.language === 'en' ? 'EnglishName' : 'ArabicName'} />
             <ExportMenu service="Sales/Product/Export" request={() => grid.exportRequest()} grid={grid} {...(page.MayEdit || page.MayDelete ? { chosen: () => grid.chosen } : {})} />
             {page.ImportFields ? <Button onClick={() => setImporting(true)}><Icon name="upload" />{say('Site.Products.Import')}</Button> : null}

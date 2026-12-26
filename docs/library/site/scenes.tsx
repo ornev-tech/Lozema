@@ -421,6 +421,12 @@ export const SavedViewsShared: Sample = ({ t }) => {
   return <Grids.SavedViews views={[{ id: 'today', name: t('طلبات اليوم', 'Orders of today') }, { id: 'late', name: t('المتأخرة', 'Late ones'), shared: true }]} current={current} first="late" changed={false} canShare onOpen={setCurrent} onFirst={async () => {}} onCreate={async () => {}} onSave={async () => {}} onRename={async () => {}} onRemove={async () => {}} />;
 };
 
+export const SavedViewsMany: Sample = ({ t }) => {
+  const [current, setCurrent] = useState<string | null>('1');
+  const [views, setViews] = useState<Grids.SavedView[]>(() => Array.from({ length: 12 }, (_, at) => ({ id: String(at + 1), name: `${t('طلبات الفرع', 'Orders of branch')} ${at + 1}`, favorite: at < 2, ...(at % 3 ? {} : { shared: true, owner: t('منى', 'Mona') }) })));
+  return <Grids.SavedViews views={views} current={current} first="1" changed={false} onOpen={setCurrent} onFavorite={async (id, favorite) => setViews(views.map(view => (view.id === id ? { ...view, favorite } : view)))} onCreate={async () => {}} onSave={async () => {}} onRename={async () => {}} onRemove={async () => {}} />;
+};
+
 export const ImportProblems: Sample = ({ t }) => {
   const [isOpen, setOpen] = useState(true);
   return (

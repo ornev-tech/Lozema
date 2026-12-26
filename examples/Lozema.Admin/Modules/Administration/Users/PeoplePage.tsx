@@ -17,7 +17,7 @@ import { PeopleGrid, personTitle } from './PeopleGrid.tsx';
 const page = pageData<PageData>();
 const text = (key: string) => say(`Site.People.${key}`);
 const fields = personFields(personTitle, text);
-const opening = openingOf(location.search, page.Views!);
+const opening = await openingOf(location.search, page.Views!);
 const filtersIn = (address: string) => withAsked(readFilters(address), fields);
 const initial = await filtersIn(opening.address);
 const PersonPanel = lazy(() => import('./PersonPanel.tsx'));
@@ -62,7 +62,7 @@ function PeopleTop({ roles }: { roles: readonly Role[] }) {
       <FilterBar search={filters.q} query={<ListQuery fields={fields} value={filters.q} hint={text('PeopleHint')} onChange={change} />} count={[filters.role, filters.status].filter(Boolean).length}
         onClear={() => change(NO_FILTERS)} tools={(
           <>
-            <ListViews list="people" data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address))} onView={(id, shown) => void openView(id, shown)} />
+            <ListViews list="people" grid={grid} data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address))} onView={(id, shown) => void openView(id, shown)} />
             <ListLook grid={grid} title="DisplayName" />
             <PageActions><Button variant="main" icon="plus" onClick={() => setOpened('new')}>{text('AddPerson')}</Button></PageActions>
           </>

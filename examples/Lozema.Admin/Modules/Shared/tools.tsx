@@ -16,7 +16,7 @@ export const withAsked = async <Filters extends { q: string }>(filters: Filters,
   filters.q ? { ...filters, ...(await tools).readTyped(filters.q, fields) } : filters;
 
 /** While this is there, host.css keeps the tools and the table out of sight, so that nothing moves when they are complete. */
-const Waiting = ({ className = '' }: { className?: string }) => <div className={`${className} host-waiting`} />;
+export const Waiting = ({ className = '' }: { className?: string }) => <div className={`${className} host-waiting`} />;
 
 /** The search field of a list. It takes words and conditions such as `total>100`, and starts on Enter. */
 export function ListQuery({ fields, value, hint, onChange }: { fields: readonly GridField[]; value: string; hint: string; onChange: (part: { q: string; asked: Asked }) => void }) {

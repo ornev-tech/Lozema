@@ -37,7 +37,7 @@ export const tasks = [
     accept: ['A saved rule gives new dates on the next day, tested with a held clock', 'The first day of the week and the time zone come from the settings', 'The end of a month, leap years and the change of the year are among the shared cases', 'TypeScript and C# give the same dates for every case', 'The sentence of a rule has every Arabic plural', 'DateRangePicker is unchanged for those who use it'],
   }),
   task('CX-04', 'FilterBar', '1.1', 'P1', '4.3', {
-    depends: ['CX-02', 'CX-03'], state: 'active', evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', 'Open: the orders page takes it over together with the saved views of CX-05, which keep what a person chose'],
+    depends: ['CX-02', 'CX-03'], state: 'built', pulls: [386], evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', '`tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose'],
     files: ['src/Lozema.React/filter-set/FilterSet.tsx', 'src/Lozema.React/filter-set/ConditionFilter.tsx'],
     have: 'Search, the filters as children, clear all, a panel on phones with the number of active filters, values kept in the address.',
     missing: 'Choosing which filters show. Active filters in words, each with its own button to remove it. Exclude.',
@@ -45,14 +45,14 @@ export const tasks = [
     accept: ['A person shows, hides and orders filters; a required one cannot be hidden', 'A hidden filter with a value is still named in the line', 'Each filter can be removed alone, and all at once; the focus stays in the bar', 'The line is read out when it changes', 'It works at 320 pixels and in both directions', 'The orders page uses it without a change of its addresses'],
   }),
   task('CX-05', 'SavedViews', '1.1', 'P1', '4.13', {
-    depends: ['CX-03', 'CX-04'], files: ['src/Lozema.React/grid-tools/SavedViews.tsx', 'examples/Lozema.Admin/Modules/Settings/SavedViews.cs'],
+    depends: ['CX-03', 'CX-04'], state: 'built', evidence: ['`tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels', '`content.test.ts`: what a person may not see is left out and said, broken and older content', '`SavedViewTests.cs`: a favorite belongs to one person, rights', '`tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before'], files: ['src/Lozema.React/grid-tools/SavedViews.tsx', 'src/Lozema.React/view-content/content.ts', 'examples/Lozema.Admin/Modules/Settings/SavedViews.cs'],
     have: 'Own and shared views, the first view, rename and delete, a right to share, a mark for changes. The page writes filters, order and columns into the view.',
     missing: 'Favorites, search in many views, who made a view. A version in the stored content, and rules of dates in it.',
     solution: 'Add `favorite`, `owner` and `onFavorite`, all optional. A type `ViewContent` with a version holds filters, date rules, order, groups and columns; old content is read as version 0. One migration adds a table of favorites, because a favorite belongs to a person and a shared view to all.',
     accept: ['Favorites come first and are kept for each person', 'A view with "last 30 days" opens with new dates', 'Views saved before still open', 'A person without the right cannot share, not by calling the service either', 'A field that a person may not read is left out when a shared view opens', 'Filters, order, groups, columns and widths come back'],
   }),
   task('CX-06', 'RecordPicker', '1.1', 'P1', '4.1', {
-    depends: ['CX-02'], state: 'built', evidence: ['`tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels', '`codes.test.ts`: Arabic digits, zeros, spaces', 'Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only'],
+    depends: ['CX-02'], state: 'built', pulls: [388], evidence: ['`tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels', '`codes.test.ts`: Arabic digits, zeros, spaces', 'Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only'],
     files: ['src/Lozema.React/record-picker/RecordPicker.tsx'],
     have: 'Pages from the server, search, one or several, records that cannot be chosen with the reason, the chosen ones as tags, choosing a page, keyboard.',
     missing: 'Pasting many codes. Include and exclude by condition. Filters by field. A view of all that is chosen.',

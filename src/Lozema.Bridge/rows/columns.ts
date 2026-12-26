@@ -11,6 +11,8 @@ interface ColumnsGrid {
   invalidate(): void;
 }
 interface KeptList extends List { persistSettings(): void }
+const STEP = 20;
+const NARROWEST = 48;
 const gridOf = (list: List) => list.slickGrid as ColumnsGrid;
 /** The boxes and buttons at the start and the end of a row belong to no field. They are neither chosen nor moved. */
 const isOwn = (column: Column) => !column.field;
@@ -23,14 +25,16 @@ export interface ArrangedColumn {
   isPinned: boolean | 'end';
   /** `togglable: false` in the column: the name of the record always stays. */
   isFixed: boolean;
+  /** In pixels. */
+  width?: number | undefined;
 }
 
 /** The columns as they stand now, with the hidden ones, for `ColumnChooser` of `@lozema/react/grid-panels`. */
 export const arrangedColumns = (list: List): ArrangedColumn[] => gridOf(list).getAllColumns().filter(column => !isOwn(column))
-  .map(({ id, name, visible, frozen, togglable }) => ({ id: id!, title: name ?? id!, isShown: visible !== false, isPinned: frozen === 'end' ? 'end' : Boolean(frozen), isFixed: togglable === false }));
+  .map(({ id, name, visible, frozen, togglable, width }) => ({ id: id!, title: name ?? id!, isShown: visible !== false, isPinned: frozen === 'end' ? 'end' : Boolean(frozen), isFixed: togglable === false, width }));
 
-/** Shows these columns in this order and keeps that for the person. `isPinned` is `true` for the start of the row and `'end'` for its end. Pinning needs a layout of the grid that can do it; `ListGrid` with a `layout` has it. */
-export function arrangeColumns(list: List, columns: readonly (Pick<ArrangedColumn, 'id' | 'isShown'> & { isPinned?: boolean | 'start' | 'end' | undefined })[]): void {
+/** Shows these columns in this order and keeps that for the person. A `width` is taken where there is one. `isPinned` is `true` for the start of the row and `'end'` for its end. Pinning needs a layout of the grid that can do it; `ListGrid` with a `layout` has it. */
+export function arrangeColumns(list: List, columns: readonly (Pick<ArrangedColumn, 'id' | 'isShown' | 'width'> & { isPinned?: boolean | 'start' | 'end' | undefined })[]): void {
   const grid = gridOf(list);
   const all = grid.getAllColumns();
   const wanted = new Map(columns.map(one => [one.id, one]));
@@ -44,6 +48,8 @@ export function arrangeColumns(list: List, columns: readonly (Pick<ArrangedColum
     const place = isOwn(column) ? (isUsed(edge) ? edge : undefined) : placeOf(wanted.get(column.id!)?.isPinned);
     if (place) column.frozen = place;
     else delete column.frozen;
+    const width = wanted.get(column.id!)?.width;
+    if (width) column.width = Math.min(column.maxWidth ?? Infinity, Math.max(column.minWidth ?? NARROWEST, width));
   }
   const shown = columns.filter(one => one.isShown || all.find(({ id }) => id === one.id)?.togglable === false);
   grid.reorderColumns([...before, ...columns.map(one => one.id), ...after], { notify: false, setVisible: [...before, ...shown.map(one => one.id), ...after] });
@@ -60,8 +66,6 @@ function letKeysScroll(grid: ColumnsGrid): void {
     else if (part.tabIndex === 0) part.tabIndex = -1;
 }
 
-const STEP = 20;
-const NARROWEST = 48;
 /** Makes a column wider or narrower, as dragging the edge of its header does, and returns the new width in pixels. */
 export function widenColumn(list: List, id: string, step: -1 | 1): number {
   const grid = gridOf(list);

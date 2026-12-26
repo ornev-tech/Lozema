@@ -129,7 +129,7 @@ export const states = {
   FilterBar: [['active', '.lz-filters > .lz-btn-quiet'], ['no-results', '.lz-empty', { draw: 'FilterBarNothing' }]],
   ColumnFilter: [['active', '.lz-column-filtered, [aria-pressed=true]', { draw: 'ColumnFilterOn' }]],
   QueryBar: [['invalid-query', '[aria-invalid=true]', { name: ['استعلام غير مفهوم', 'A query that is not understood'], act: [['type', 'input', 'total>>'], ['key', 'input', 'Enter']] }]],
-  SavedViews: [['shared', '[role=menu] .lz-menu-title', { name: ['عروض مشتركة', 'Shared views'], draw: 'SavedViewsShared', act: menu }], ['default', '[role=menu] [aria-disabled=true]', { name: ['العرض الافتراضي', 'The view it opens with'], draw: 'SavedViewsShared', act: menu }]],
+  SavedViews: [['shared', '[role=menu] .lz-menu-title', { name: ['عروض مشتركة', 'Shared views'], draw: 'SavedViewsShared', act: menu }], ['default', '[role=menu] [aria-disabled=true]', { name: ['العرض الافتراضي', 'The view it opens with'], draw: 'SavedViewsShared', act: menu }], ['favorite', 'dialog [aria-pressed=true]', { name: ['كل طرق العرض والمفضلة', 'All views with favorites'], draw: 'SavedViewsMany', act: [...menu, press('[role=menuitem]')] }]],
   GroupingBar: [['expanded', '.lz-grouping button']],
   ImportDialog: [['errors-by-row', 'dialog table', { name: ['أخطاء لكل صف', 'Errors by row'], draw: 'ImportProblems', act: [['file', 'dialog input[type=file]', 'products.xlsx'], ['see', '.lz-files .lz-field-hint'], press('.lz-wizard-foot .lz-btn-main'), ['see', '.lz-wizard select'], press('.lz-wizard-foot .lz-btn-main')] }]],
   PivotTable: [['collapsed', '.lz-pivot-group [aria-expanded=false]', { draw: 'PivotTableGroups', act: [press('.lz-pivot-group button')] }]],

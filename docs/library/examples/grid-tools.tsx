@@ -37,7 +37,7 @@ function Orders({ t, start }: { t: Words; start: { query: string; groups: string
   const [groups, setGroups] = useState<string[]>(start.groups);
   const [views, setViews] = useState<(SavedView & { query: string; groups: string[] })[]>([
     { id: 'unpaid', name: t('طلبات نقدية', 'Cash orders'), query: writeQuery({ text: '', filters: [{ field: 'payment', is: 'oneOf', values: ['cash'] }] }, fields), groups: [] },
-    { id: 'team', name: t('حسب الحالة', 'By status'), shared: true, readOnly: true, query: '', groups: ['status'] },
+    { id: 'team', name: t('حسب الحالة', 'By status'), shared: true, readOnly: true, owner: t('منى', 'Mona'), query: '', groups: ['status'] },
   ]);
   const [current, setCurrent] = useState<string | null>(null);
   const [first, setFirst] = useState<string | null>(null);
@@ -78,6 +78,7 @@ function Orders({ t, start }: { t: Words; start: { query: string; groups: string
             setCurrent(null);
           }}
           onFirst={async id => setFirst(id)}
+          onFavorite={async (id, favorite) => setViews(views.map(view => (view.id === id ? { ...view, favorite } : view)))}
         />
       </div>
       <div className="lib-part">
@@ -110,6 +111,25 @@ function Orders({ t, start }: { t: Words; start: { query: string; groups: string
 }
 export const gridTools: Example = t => <Orders t={t} start={{ query: '', groups: [] }} />;
 export const gridToolsUsed: Example = t => <Orders t={t} start={{ query: writeQuery({ text: '', filters: [{ field: 'status', is: 'oneOf', values: ['work', 'done'] }, { field: 'total', is: 'above', values: ['100'] }, { field: 'date', is: 'between', values: ['2026-12-01', '2026-12-22'] }] }, fieldsOf(t)), groups: ['status', 'payment'] }} />;
+
+/** More views than a menu can hold. The one named `fail` cannot be marked. */
+function Many({ t }: { t: Words }) {
+  const [views, setViews] = useState<SavedView[]>(() => Array.from({ length: 24 }, (_, at) => ({
+    id: String(at + 1), name: at === 22 ? 'fail' : t(`طلبات الفرع ${at + 1}`, `Orders of branch ${at + 1}`), ...(at % 2 ? { shared: true, owner: at === 23 ? t('خالد', 'Khaled') : t('منى', 'Mona') } : {}),
+  })));
+  const [current, setCurrent] = useState<string | null>('20');
+  const nothing = async () => {};
+  return (
+    <>
+      <h1>{t('طرق العرض', 'Views')}</h1>
+      <SavedViews views={views} current={current} first="3" changed={false} onOpen={setCurrent} onCreate={nothing} onSave={nothing} onRename={nothing} onRemove={nothing} onFavorite={async (id, favorite) => {
+        if (views.some(view => view.id === id && view.name === 'fail')) throw new Error(t('تعذّر الاتصال.', 'No connection.'));
+        setViews(views.map(view => (view.id === id ? { ...view, favorite } : view)));
+      }} />
+    </>
+  );
+}
+export const manyViews: Example = t => <Many t={t} />;
 
 function Filtered({ t }: { t: Words }) {
   const fields = fieldsOf(t);
