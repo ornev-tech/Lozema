@@ -343,15 +343,15 @@
 - **Solution:** One component with an optional size, drawn as SVG up to 1,000 points. Above that it asks for fewer. The area of a bubble carries the value, not its radius.
 - **Release:** 1.1. **Priority:** P3
 - **Depends on:** [CX-15](IMPLEMENTATION-TASKS.md#cx-15)
-- **Where:** `src/Lozema.React/special-charts/special-charts.ts`
+- **Where:** `src/Lozema.React/business-charts/business-charts.ts`
 - **Elements:** Chart (VizFrame)
 - **Accepted when:**
   - Groups have a shape as well as a color
   - Each point can be reached with the keyboard, in the order of the horizontal axis
   - Points that lie on each other can all be read
   - 1,000 points are drawn in less than 200 ms on the test machine
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/scatter.test.ts`: order of reading, shapes, areas, points in one place, a press and Enter, a phone, 1,000 points in less than 200 ms; `src/Lozema.React/business-charts/shapes.test.ts`: the area carries the value
 
 <a id="cx-18"></a>
 

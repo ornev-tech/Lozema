@@ -23,4 +23,12 @@ export const states = {
     ['opens', '.lz-bullets button', { name: ['صفوف تُفتح', 'Rows that open'], draw: 'BulletOpens' }],
     ['empty', '.lz-chart-none', { draw: 'BulletEmpty' }],
   ],
+  ScatterChart: [
+    ['reading', '.lz-chart-tip', { name: ['قراءة نقطة', 'Reading one point'], act: [reading] }],
+    ['bubbles', '.lz-chart', { name: ['فقاعات بقيمة ثالثة', 'Bubbles with a third value'], draw: 'ScatterBubbles' }],
+    ['together', '.lz-chart-tip', { name: ['نقاط في مكان واحد', 'Points in one place'], draw: 'ScatterTogether', act: [reading, ['key', '.lz-chart-plot > input', 'ArrowUp'], ['key', '.lz-chart-plot > input', 'ArrowUp']] }],
+    ['many', '.lz-chart', { name: ['ألف نقطة', 'A thousand points'], draw: 'ScatterMany' }],
+    ['opens', '.lz-chart-opens', { name: ['نقاط تُفتح', 'Points that open'], draw: 'ScatterOpens' }],
+    ['empty', '.lz-chart-none', { draw: 'ScatterEmpty' }],
+  ],
 };

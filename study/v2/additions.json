@@ -1072,5 +1072,32 @@
   "references": [],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-36",
+  "en": "Scatter and bubble chart",
+  "ar": "رسم النقاط والفقاعات",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Which products are expensive and still sell well, or which customers buy much and pay late, needs two values of one record in one picture",
+  "required": {
+   "purpose": "Records by two values with a third as their area, a shape for each group, every point read with the keyboard, and points in one place named together",
+   "shows": [
+    "reading",
+    "bubbles",
+    "together",
+    "many",
+    "opens",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-03 shows values over categories, not two values against each other",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
  }
 ]

@@ -1330,6 +1330,48 @@ export const BulletOpens: Sample = ({ t }) => {
 
 export const BulletEmpty: Sample = ({ t }) => <Reports.BulletChart title={t('الأهداف', 'Targets')} summary="" rows={[]} />;
 
+export const ScatterBubbles: Sample = ({ t }) => (
+  <Reports.ScatterChart
+    title={t('العملاء', 'Customers')} summary={t('أكبر العملاء يطلب كثيرًا ويتأخر في السداد.', 'The largest customer orders often and pays late.')} pointName={t('العميل', 'Customer')}
+    x={{ title: t('الطلبات في السنة', 'Orders in a year') }} y={{ title: t('أيام السداد', 'Days until paid'), format: value => t(`${value} يومًا`, `${value} days`) }} size={{ title: t('المبيعات بالألف ر.س', 'Sales in thousand SAR') }}
+    points={[{ id: 'a', name: t('الأفق', 'Horizon'), x: 48, y: 52, size: 900 }, { id: 'b', name: t('النخبة', 'Elite'), x: 30, y: 28, size: 400 }, { id: 'c', name: t('الواحة', 'Oasis'), x: 22, y: 31, size: 225 }, { id: 'd', name: t('المدار', 'Orbit'), x: 12, y: 18, size: 100 }, { id: 'e', name: t('السنابل', 'Harvest'), x: 28, y: 26, size: 36 }]}
+  />
+);
+
+export const ScatterTogether: Sample = ({ t }) => (
+  <Reports.ScatterChart
+    title={t('تقييم الموردين', 'Rating of the suppliers')} summary={t('ثلاثة موردين لهم التقييم والالتزام نفسه.', 'Three suppliers have the same rating and the same reliability.')} pointName={t('المورد', 'Supplier')}
+    x={{ title: t('في الموعد', 'In time'), format: value => `${value}%`, tick: value => `${value}%` }} y={{ title: t('التقييم من 5', 'Rating out of 5') }}
+    points={[{ id: 'a', name: t('الشرق', 'East'), x: 92, y: 4.5 }, { id: 'b', name: t('الغرب', 'West'), x: 92, y: 4.5 }, { id: 'c', name: t('الشمال', 'North'), x: 92, y: 4.5 }, { id: 'd', name: t('الجنوب', 'South'), x: 81, y: 3.9 }, { id: 'e', name: t('الوسط', 'Center'), x: 97, y: 4.8 }]}
+  />
+);
+
+export const ScatterOpens: Sample = ({ t }) => {
+  const [point, setPoint] = useState('');
+  return (
+    <>
+      <Reports.ScatterChart
+        height={220} onSelect={setPoint} title={t('الفروع', 'Branches')} summary={t('الفرع الأكبر أكثر ربحًا.', 'The larger branch earns more.')} pointName={t('الفرع', 'Branch')} x={{ title: t('المساحة بالمتر المربع', 'Area in square meters') }} y={{ title: t('الربح بالألف ر.س', 'Profit in thousand SAR') }}
+        points={[{ id: 'riyadh', name: t('الرياض', 'Riyadh'), x: 420, y: 96 }, { id: 'jeddah', name: t('جدة', 'Jeddah'), x: 310, y: 61 }, { id: 'abha', name: t('أبها', 'Abha'), x: 150, y: -12 }]}
+      />
+      <output>{point ? t(`فُتح الفرع ${point}`, `Opened ${point}`) : t('لم يُفتح فرع بعد', 'Nothing is open yet')}</output>
+    </>
+  );
+};
+
+/* As many as it takes. The numbers are always the same ones. */
+export const ScatterMany: Sample = ({ t }) => {
+  const many = Array.from({ length: 1000 }, (_, at) => ({ id: String(at), name: `#${at + 1}`, x: 20 + ((at * 7919) % 997) / 2, y: 10 + ((at * at * 31 + at * 17) % 401) / 4 + ((at * 7919) % 997) / 12, group: at % 3 ? 'open' : 'paid' }));
+  return (
+    <Reports.ScatterChart
+      title={t('ألف فاتورة', 'A thousand invoices')} summary={t('الفواتير الأكبر تُسدد متأخرة.', 'Larger invoices are paid later.')} pointName={t('الفاتورة', 'Invoice')} x={{ title: t('المبلغ بالألف ر.س', 'Amount in thousand SAR') }} y={{ title: t('أيام السداد', 'Days until paid') }}
+      groups={[{ id: 'open', name: t('مفتوحة', 'Open') }, { id: 'paid', name: t('مسددة', 'Paid') }]} points={many}
+    />
+  );
+};
+
+export const ScatterEmpty: Sample = ({ t }) => <Reports.ScatterChart title={t('المنتجات', 'Products')} summary="" pointName={t('المنتج', 'Product')} x={{ title: t('السعر', 'Price') }} y={{ title: t('المبيعات', 'Sales') }} points={[]} />;
+
 /* ---------- marks on records ---------- */
 export const MarksQuiet: Sample = ({ t }) => (
   <div className="lib-row"><strong>{t('عقد الصيانة', 'Maintenance contract')}</strong><Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /><Marks.RecordMark quiet kind="flagged" /></div>

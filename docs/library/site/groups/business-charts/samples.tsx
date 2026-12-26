@@ -66,3 +66,31 @@ export const BulletChart: Sample = ({ t }) => {
     />
   );
 };
+
+export const ScatterChart: Sample = ({ t }) => {
+  const reader = L.useReader();
+  const pieces = (value: number) => t(`${formatNumber(value, reader)} قطعة`, `${formatNumber(value, reader)} pieces`);
+  return (
+    <Reports.ScatterChart
+      title={t('سعر المنتجات ومبيعاتها', 'Price and sales of the products')}
+      summary={t('الأرخص يُباع أكثر، إلا الساعة الذكية فهي غالية وكثيرة البيع.', 'What is cheaper sells more, except the smart watch: it is expensive and sells well.')}
+      pointName={t('المنتج', 'Product')}
+      x={{ title: t('السعر بالريال', 'Price in SAR'), format: value => t(`${formatNumber(value, reader)} ر.س`, `SAR ${formatNumber(value, reader)}`), zero: true }}
+      y={{ title: t('المبيعات بالقطعة', 'Pieces sold'), format: pieces, zero: true }}
+      groups={[{ id: 'tech', name: t('إلكترونيات', 'Electronics') }, { id: 'home', name: t('منزل', 'Home') }, { id: 'kids', name: t('أطفال', 'Children') }]}
+      points={[
+        { id: 'watch', name: t('ساعة ذكية', 'Smart watch'), x: 640, y: 410, group: 'tech' },
+        { id: 'phones', name: t('سماعات', 'Headphones'), x: 280, y: 330, group: 'tech' },
+        { id: 'cable', name: t('كابل شحن', 'Charging cable'), x: 35, y: 540, group: 'tech' },
+        { id: 'speaker', name: t('مكبر صوت', 'Speaker'), x: 420, y: 150, group: 'tech' },
+        { id: 'lamp', name: t('مصباح مكتب', 'Desk lamp'), x: 160, y: 280, group: 'home' },
+        { id: 'kettle', name: t('غلاية', 'Kettle'), x: 190, y: 300, group: 'home' },
+        { id: 'vacuum', name: t('مكنسة', 'Vacuum cleaner'), x: 710, y: 60, group: 'home' },
+        { id: 'towels', name: t('مناشف', 'Towels'), x: 90, y: 460, group: 'home' },
+        { id: 'blocks', name: t('مكعبات', 'Building blocks'), x: 120, y: 390, group: 'kids' },
+        { id: 'puzzle', name: t('أحجية', 'Puzzle'), x: 60, y: 430, group: 'kids' },
+        { id: 'bike', name: t('دراجة', 'Bicycle'), x: 560, y: 90, group: 'kids' },
+      ]}
+    />
+  );
+};

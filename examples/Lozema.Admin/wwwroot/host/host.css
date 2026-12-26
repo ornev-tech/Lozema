@@ -146,6 +146,8 @@ body { margin: 0; background: var(--lozema-bg-page); color: var(--lozema-text-pr
 .host-above { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-3); }
 /* Five filters and the search in one row at 1280px. */
 .host-many > .lz-filters > .lz-field { flex-basis: 8rem; }
+/* Four fields and the search in one row on a tablet, so that the last field does not take a row of its own. */
+@media (min-width: 768px) and (max-width: 991.98px) { .host-five > .lz-filters > .lz-field { flex-basis: 7rem; } .host-five > .lz-filters > .lz-query { flex: 1 1 13rem; } }
 .host-screen:has(> .host-many) { gap: var(--lozema-space-2); }
 @media (min-width: 768px) { .host-many > .lz-filters { row-gap: var(--lozema-space-2); } .host-many > .lz-filters > .lz-query { flex: 1 1 13rem; } }
 /* On a phone the buttons of a list do not fit in one row. */

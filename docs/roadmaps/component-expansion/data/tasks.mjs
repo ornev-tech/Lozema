@@ -133,7 +133,8 @@ export const tasks = [
     accept: ['The end of a waterfall equals the sum of its steps, tested with decimals', 'Gain, loss and total differ by more than color', 'Values below zero work in both', 'A bullet row says the value, the target and the difference in words'],
   }),
   task('CX-17', 'ScatterChart and BubbleChart', '1.1', 'P3', '4.11', {
-    depends: ['CX-15'], files: ['src/Lozema.React/special-charts/special-charts.ts'],
+    state: 'built', evidence: ['`tests/browser/scatter.test.ts`: order of reading, shapes, areas, points in one place, a press and Enter, a phone, 1,000 points in less than 200 ms', '`src/Lozema.React/business-charts/shapes.test.ts`: the area carries the value'],
+    depends: ['CX-15'], files: ['src/Lozema.React/business-charts/business-charts.ts'],
     have: 'Nothing.', missing: 'Points by two values, with a third as their size, and groups.',
     solution: 'One component with an optional size, drawn as SVG up to 1,000 points. Above that it asks for fewer. The area of a bubble carries the value, not its radius.',
     accept: ['Groups have a shape as well as a color', 'Each point can be reached with the keyboard, in the order of the horizontal axis', 'Points that lie on each other can all be read', '1,000 points are drawn in less than 200 ms on the test machine'],

@@ -46,6 +46,7 @@ export const additions = [
   add(33, 'Marks on records', 'Lozema.React/record-marks', 'whole', 'quiet failed small disabled unknown', 'The same mark for a draft, a lock with its person, unsaved changes, a flag and a favorite in every place, buttons that put a flag or a star on a record, and the states of a module defined once', 'LZ-FBK-01 is a badge whose words, tone and icon each page chooses for itself'),
   add(34, 'Waterfall chart', 'Lozema.React/business-charts', 'whole', 'below-zero opens empty', 'Steps from one value to another with totals that the chart adds up exactly, a rise and a fall told apart without color, and values below zero', 'LZ-CHT-03 compares values that do not build on each other'),
   add(35, 'Bullet chart', 'Lozema.React/business-charts', 'whole', 'below-zero opens empty', 'Many values against their targets with the period before, up to three ranges, and the difference in words', 'The meter shows one value with its limits'),
+  add(36, 'Scatter and bubble chart', 'Lozema.React/business-charts', 'whole', 'reading bubbles together many opens empty', 'Records by two values with a third as their area, a shape for each group, every point read with the keyboard, and points in one place named together', 'LZ-CHT-03 shows values over categories, not two values against each other'),
 ];
 
 /** Which of them have no counterpart in the administration framework, by id, each with a reason of its own in Arabic and English. All others need an example for the framework or for C#. */
@@ -60,6 +61,7 @@ export const withoutCounterpart = {
   'LZ-ADD-32': ['ليس في الإطار المجاني رسوم. يُستخدم المكوّن كما هو في مثال React.', 'The free framework has no charts. The component is used as in the React example.'],
   'LZ-ADD-34': ['ليس في الإطار المجاني رسوم. يُستخدم المكوّن كما هو في مثال React.', 'The free framework has no charts. The component is used as in the React example.'],
   'LZ-ADD-35': ['ليس في الإطار المجاني رسوم. يُستخدم المكوّن كما هو في مثال React.', 'The free framework has no charts. The component is used as in the React example.'],
+  'LZ-ADD-36': ['ليس في الإطار المجاني رسوم. يُستخدم المكوّن كما هو في مثال React.', 'The free framework has no charts. The component is used as in the React example.'],
   'LZ-ADD-13': ['ليس في الإطار جدول يلوّن الأرقام بدرجات.', 'The framework has no table that shows numbers as tones.'],
   'LZ-ADD-14': ['الإطار يعرض سجلًا واحدًا في كل نافذة، ولا يقارن بين سجلات.', 'The framework shows one record in each dialog, and does not compare records.'],
   'LZ-ADD-15': ['الشيفرة وسم `pre` في قالب الصفحة، ولا أداة لها في الإطار.', 'Code is a `pre` element in the template of the page, and the framework has no widget for it.'],

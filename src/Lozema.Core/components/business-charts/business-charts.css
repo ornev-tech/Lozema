@@ -1,4 +1,8 @@
 /* Charts for reports, in lozema-business-charts.css. The page also loads lozema-charts.css. */
+/* The link to the table of one chart keeps clear of the names of the next. */
+.lz-chart + .lz-chart {
+  margin-block-start: var(--lozema-space-4);
+}
 /* The names of the axes above their ends. */
 .lz-combo-axes {
   display: flex;
@@ -116,4 +120,21 @@
   .lz-bullets > li > div {
     text-align: end;
   }
+}
+
+/* Points by two values. One that lies on another shines through, and its edge stays. */
+.lz-scatter-point {
+  fill-opacity: 0.55;
+}
+.lz-scatter-active {
+  stroke: var(--lozema-text-primary);
+  stroke-width: 2;
+}
+.lz-chart .lz-scatter-guide {
+  stroke: var(--lozema-text-muted);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+.lz-scatter-along {
+  justify-content: end;
 }

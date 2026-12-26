@@ -113,7 +113,8 @@ afterAll(async () => {
     await panel(page).getByText(t('لا رسائل', 'No messages')).waitFor();
     await page.keyboard.press('Escape');
     await page.locator('.lz-messages-button:focus').waitFor();
-    await page.keyboard.press('Tab');
+    /* The page has no other control, and Firefox then keeps the focus with Tab. So it leaves by a press beside the button. */
+    await page.mouse.click(5, page.viewportSize()!.height - 5);
     await page.locator('.lz-messages-button').waitFor({ state: 'detached' });
     within(await page.locator('output', { hasText: t('لا رسائل', 'No messages') }).count()).toBe(1);
     await page.close();

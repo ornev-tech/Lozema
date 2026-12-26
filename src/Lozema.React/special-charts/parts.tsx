@@ -28,9 +28,10 @@ export interface ReadingProps {
   /** What is said at a place. */
   textOf: (at: number) => string;
   onRead: (at: number | null) => void;
+  onEnter?: (() => void) | undefined;
 }
 /** The real control of a picture: the arrow keys, Home and End go from part to part, and each one is read out. */
-export function Reading({ slider, title, count, active, textOf, onRead }: ReadingProps) {
+export function Reading({ slider, title, count, active, textOf, onRead, onEnter }: ReadingProps) {
   const words = useWords();
   return (
     <input
@@ -47,6 +48,7 @@ export function Reading({ slider, title, count, active, textOf, onRead }: Readin
       onKeyDown={event => {
         moveByArrow(event);
         if (event.key === 'Escape') onRead(null);
+        if (event.key === 'Enter') onEnter?.();
       }}
     />
   );

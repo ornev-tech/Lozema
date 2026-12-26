@@ -520,7 +520,7 @@ describe.concurrent.each(pageChecks.languages as ('ar' | 'en')[])('%s', lang => 
     await page.getByRole('radio', { name: lang === 'ar' ? 'الكل' : 'All' }).click();
     await within.poll(() => rows.count()).toBe(172);
     /* The second inventory stands apart: the same eighteen measures and its own entries. */
-    expect(await page.locator('[aria-labelledby="additions"] tbody').evaluateAll(all => all.map(one => (one as HTMLTableSectionElement).rows.length))).toEqual([18, 35]);
+    expect(await page.locator('[aria-labelledby="additions"] tbody').evaluateAll(all => all.map(one => (one as HTMLTableSectionElement).rows.length))).toEqual([18, 36]);
     await page.getByLabel(lang === 'ar' ? 'الحالة' : 'State', { exact: true }).selectOption('missing');
     const missing = await rows.count();
     expect(missing).toBeLessThan(172);

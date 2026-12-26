@@ -41,4 +41,18 @@ export const usage = {
     limits: [['ثلاثة نطاقات على الأكثر.', 'At most three ranges.']],
     near: 'Meter ComboChart BarChart',
   },
+  ScatterChart: {
+    when: ['لترى هل تسير قيمتان معًا، ولتجد السجلات البعيدة عن البقية: السعر والمبيعات، أو المبلغ وأيام السداد.', 'To see whether two values go together, and to find the records that stand apart: price and sales, or amount and days until paid.'],
+    not: ['لقيمة تتغير مع الزمن استخدم `LineChart`. ولترتيب السجلات بقيمة واحدة استخدم `RankedList`.', 'For a value over time use `LineChart`. To rank records by one value use `RankedList`.'],
+    keys: [['Tab', 'إلى المجموعات ثم الرسم.', 'To the groups, then the chart.'], ['ArrowLeft ArrowRight', 'إلى النقطة التالية بترتيب المحور الأفقي.', 'To the next point in the order of the axis along the bottom.'], ['Home End', 'إلى أول نقطة وآخرها.', 'To the first and the last point.'], ['Enter', 'يفتح النقطة المقروءة.', 'Opens the point that is read.'], ['Escape', 'يغلق القراءة.', 'Ends the reading.']],
+    reader: ['يُقرأ العنوان والخلاصة واسما المحورين، ثم كل نقطة باسمها ومجموعتها وقيمها، وما يقع معها في المكان نفسه. والأرقام كلها في جدول تحت الرسم.', 'The title, the summary and the names of both axes are read, then each point with its name, group and values, and what lies in the same place. All numbers stand in a table below the chart.'],
+    arabic: ['يبدأ المحور الأفقي من اليمين، والمحور الرأسي على اليمين.', 'In Arabic the axis along the bottom starts at the right, and the other axis stands at the right.'],
+    anatomy: [['axes', 'اسم كل محور ووحدته عند طرفه.', 'The name of each axis with its unit at its end.'], ['point', 'لون وشكل لكل مجموعة، ومساحة الأشكال متساوية.', 'A color and a shape for each group. All shapes have the same area.'], ['bubble', 'مساحتها هي القيمة الثالثة، لا عرضها.', 'Its area is the third value, not its width.'], ['reading', 'خطان إلى المحورين، والقيم بجانب النقطة.', 'Two lines to the axes, and the values beside the point.']],
+    responsive: ['يأخذ عرض مكانه، وتقل الأرقام تحت المحور على الهاتف.', 'It takes the width of its place. On a phone fewer numbers stand below the axis.'],
+    performance: ['حتى 1,000 نقطة. أكثر منها يُجمع في الخادم أو يُصفّى.', 'Up to 1,000 points. More of them are summed up on the server or filtered.'],
+    right: [['اكتب في `summary` ما تراه في الرسم: العلاقة، والنقاط البعيدة.', 'Say in `summary` what the picture shows: how the values go together, and what stands apart.']],
+    wrong: [['لا تستنتج سببًا من نقاط تسير معًا. الرسم يُظهر العلاقة ولا يفسرها.', 'Do not read a cause into points that go together. The chart shows it and does not explain it.']],
+    limits: [['خمس مجموعات على الأكثر.', 'At most five groups.'], ['لا يبدأ المحور من الصفر إن كانت القيم بعيدة عنه، إلا مع `zero`.', 'An axis does not start at zero when its values are far from it, unless `zero` says so.']],
+    near: 'LineChart ComboChart RankedList',
+  },
 };

@@ -48,8 +48,11 @@ const WINDOW = { width: 1200, height: 800 };
     const [startX, startY] = [at.x + at.width / 2, at.y + at.height / 2];
     await page.mouse.move(startX, startY);
     await page.mouse.down();
-    await page.mouse.move(startX + x / 2, startY + y / 2);
-    await page.mouse.move(startX + x, startY + y);
+    /* Up to the edge of the window and not past it: out there Playwright's Firefox tells the page another place. */
+    const { width, height } = page.viewportSize()!;
+    const [endX, endY] = [Math.min(Math.max(startX + x, 1), width - 2), Math.min(Math.max(startY + y, 1), height - 2)];
+    await page.mouse.move((startX + endX) / 2, (startY + endY) / 2);
+    await page.mouse.move(endX, endY);
   };
 
   test('the arrow keys on the title move it the way they point, and the new place is read out', async ({ expect: within }) => {
