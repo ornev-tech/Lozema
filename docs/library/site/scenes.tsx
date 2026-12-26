@@ -1278,6 +1278,58 @@ export const ComboLtr: Sample = ({ t }) => (
 
 export const ComboEmpty: Sample = ({ t }) => <Reports.ComboChart title={t('المبيعات', 'Sales')} summary="" categoryName={t('الشهر', 'Month')} categories={[]} first={{ title: t('ر.س', 'SAR'), format: String }} series={[]} />;
 
+export const WaterfallBelowZero: Sample = ({ t }) => (
+  <Reports.WaterfallChart
+    title={t('النقد في الربع الأول', 'Cash in the first quarter')} summary={t('نزل الرصيد تحت الصفر بعد الإيجار ثم عاد.', 'The balance fell below zero after the rent and came back.')} format={value => t(`${value} ألف ر.س`, `SAR ${value}K`)}
+    steps={[{ id: 'start', name: t('أول الربع', 'Start of the quarter'), value: 40 }, { id: 'pay', name: t('الرواتب', 'Salaries'), value: -65 }, { id: 'rent', name: t('الإيجار', 'Rent'), value: -30 }, { id: 'low', name: t('الرصيد في فبراير', 'Balance in February'), total: true }, { id: 'in', name: t('تحصيل العملاء', 'Paid by customers'), value: 90 }, { id: 'end', name: t('آخر الربع', 'End of the quarter'), total: true }]}
+  />
+);
+
+export const WaterfallCosts: Sample = ({ t }) => (
+  <Reports.WaterfallChart
+    better="down" title={t('تكلفة الشحن هذا العام', 'Cost of shipping this year')} summary={t('خفّض العقد الجديد التكلفة أكثر مما زادها الوقود.', 'The new contract saved more than the fuel added.')} format={value => t(`${value} ألف ر.س`, `SAR ${value}K`)}
+    steps={[{ id: 'before', name: t('العام الماضي', 'Last year'), value: 120 }, { id: 'fuel', name: t('الوقود', 'Fuel'), value: 14 }, { id: 'contract', name: t('العقد الجديد', 'New contract'), value: -31 }, { id: 'now', name: t('هذا العام', 'This year'), total: true }]}
+  />
+);
+
+export const WaterfallOpens: Sample = ({ t }) => {
+  const [step, setStep] = useState('');
+  return (
+    <>
+      <Reports.WaterfallChart onSelect={setStep} title={t('حركة المخزون', 'Movements of the stock')} summary={t('زاد المخزون بعد الاستلام.', 'The stock grew after the delivery.')} steps={[{ id: 'open', name: t('الرصيد الأول', 'Opening stock'), value: 300 }, { id: 'in', name: t('استلام', 'Received'), value: 180 }, { id: 'out', name: t('صرف', 'Sold'), value: -140 }, { id: 'close', name: t('الرصيد الأخير', 'Closing stock'), total: true }]} />
+      <output>{step ? t(`فُتح البند ${step}`, `Opened ${step}`) : t('لم يُفتح بند بعد', 'Nothing is open yet')}</output>
+    </>
+  );
+};
+
+export const WaterfallEmpty: Sample = ({ t }) => <Reports.WaterfallChart title={t('الربح', 'Profit')} summary="" steps={[]} />;
+
+export const BulletUnits: Sample = ({ t }) => (
+  <Reports.BulletChart
+    scale="row" title={t('مؤشرات المتجر', 'Figures of the shop')} summary={t('التسليم أبطأ من الهدف، وبقية المؤشرات عنده أو أفضل.', 'Delivery is slower than its target, the other figures are on it or better.')}
+    rows={[{ id: 'orders', name: t('الطلبات', 'Orders'), value: 1240, target: 1200 }, { id: 'days', name: t('أيام التسليم', 'Days to deliver'), value: 3.4, target: 2.5, better: 'down', format: value => t(`${value} يوم`, `${value} days`) }, { id: 'returns', name: t('المرتجعات', 'Returns'), value: 38, target: 50, better: 'down' }, { id: 'rating', name: t('تقييم العملاء', 'Rating of customers'), value: 4.5, target: 4.5 }]}
+  />
+);
+
+export const BulletBelowZero: Sample = ({ t }) => (
+  <Reports.BulletChart
+    title={t('ربح الأقسام', 'Profit of the departments')} summary={t('قسم الإلكترونيات خاسر هذا الشهر.', 'Electronics made a loss this month.')} comparison={t('الشهر الماضي', 'Last month')} format={value => t(`${value} ألف ر.س`, `SAR ${value}K`)}
+    rows={[{ id: 'home', name: t('المنزل', 'Home'), value: 42, target: 40, compare: 35 }, { id: 'tech', name: t('الإلكترونيات', 'Electronics'), value: -18, target: 15, compare: -5 }, { id: 'toys', name: t('الألعاب', 'Toys'), value: 9, compare: 12 }]}
+  />
+);
+
+export const BulletOpens: Sample = ({ t }) => {
+  const [row, setRow] = useState('');
+  return (
+    <>
+      <Reports.BulletChart onSelect={setRow} title={t('زيارات المندوبين', 'Visits of the sales team')} summary={t('سارة أقرب إلى هدفها.', 'Sara is closer to her target.')} rows={[{ id: 'sara', name: t('سارة', 'Sara'), value: 46, target: 50 }, { id: 'omar', name: t('عمر', 'Omar'), value: 31, target: 50 }]} />
+      <output>{row ? t(`فُتح الصف ${row}`, `Opened ${row}`) : t('لم يُفتح صف بعد', 'Nothing is open yet')}</output>
+    </>
+  );
+};
+
+export const BulletEmpty: Sample = ({ t }) => <Reports.BulletChart title={t('الأهداف', 'Targets')} summary="" rows={[]} />;
+
 /* ---------- marks on records ---------- */
 export const MarksQuiet: Sample = ({ t }) => (
   <div className="lib-row"><strong>{t('عقد الصيانة', 'Maintenance contract')}</strong><Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /><Marks.RecordMark quiet kind="flagged" /></div>

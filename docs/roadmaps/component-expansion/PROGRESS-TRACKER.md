@@ -6,9 +6,9 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 40 |
+| Planned | 39 |
 | In progress | 0 |
-| Built, not merged | 4 |
+| Built, not merged | 5 |
 | Merged into develop | 6 |
 | Verified | 0 |
 | Blocked | 0 |
@@ -32,7 +32,7 @@ A task is merged only with a pull request, and nothing is finished without evide
 | [CX-13](IMPLEMENTATION-TASKS.md#cx-13) | RichTextEditor | Planned | - | - |
 | [CX-14](IMPLEMENTATION-TASKS.md#cx-14) | RichText on the server | Planned | - | - |
 | [CX-15](IMPLEMENTATION-TASKS.md#cx-15) | ComboChart | Built, not merged | - | `tests/browser/business-charts.test.ts`: sides of the axes, units, goals, zeros at one height, time from left to right, a phone; `src/Lozema.React/business-charts/axes.test.ts` and `refuse.test.ts`: scales, and pictures that would mislead |
-| [CX-16](IMPLEMENTATION-TASKS.md#cx-16) | WaterfallChart and BulletChart | Planned | - | - |
+| [CX-16](IMPLEMENTATION-TASKS.md#cx-16) | WaterfallChart and BulletChart | Built, not merged | - | `src/Lozema.React/business-charts/sums.test.ts`: exact sums with decimals and below zero; `tests/browser/waterfall-bullet.test.ts`: where the bars start and end in both directions, words and patterns, the table, steps and rows that open, a phone |
 | [CX-17](IMPLEMENTATION-TASKS.md#cx-17) | ScatterChart and BubbleChart | Planned | - | - |
 | [CX-18](IMPLEMENTATION-TASKS.md#cx-18) | ChartFrame | Planned | - | - |
 | [CX-19](IMPLEMENTATION-TASKS.md#cx-19) | Microcharts | Planned | - | - |

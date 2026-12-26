@@ -7,8 +7,8 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | Inventory | Entries | Built or different on purpose |
 | --- | --- | --- |
 | First | 172 | 172 |
-| Second | 33 | 33 |
-| Together, none counted twice | 205 | 205 |
+| Second | 35 | 35 |
+| Together, none counted twice | 207 | 207 |
 
 | Entry | Class | State | What it does | Closest entry of the 172 | Code | In other systems |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -45,6 +45,8 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | **LZ-ADD-31** Work dialog<br>نافذة العمل | Recommended | Built | A dialog that people move by its title, resize at its corner and fill the screen with, with the pointer and with the keyboard | LZ-OVL-01 has three fixed sizes and stands in the middle | [work-dialog](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/work-dialog) | – |
 | **LZ-ADD-32** Combination chart<br>رسم مركب | Recommended | Built | Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category | LZ-CHT-03 shows one kind on one axis | [business-charts](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/business-charts) | – |
 | **LZ-ADD-33** Marks on records<br>علامات السجلات | Recommended | Built | The same mark for a draft, a lock with its person, unsaved changes, a flag and a favorite in every place, buttons that put a flag or a star on a record, and the states of a module defined once | LZ-FBK-01 is a badge whose words, tone and icon each page chooses for itself | [record-marks](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/record-marks) | – |
+| **LZ-ADD-34** Waterfall chart<br>رسم الشلال | Recommended | Built | Steps from one value to another with totals that the chart adds up exactly, a rise and a fall told apart without color, and values below zero | LZ-CHT-03 compares values that do not build on each other | [business-charts](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/business-charts) | – |
+| **LZ-ADD-35** Bullet chart<br>رسم الأداء مقابل الهدف | Recommended | Built | Many values against their targets with the period before, up to three ranges, and the difference in words | The meter shows one value with its limits | [business-charts](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/business-charts) | – |
 
 ## What is missing
 

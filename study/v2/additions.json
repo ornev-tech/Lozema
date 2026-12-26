@@ -1024,5 +1024,53 @@
   "references": [],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-34",
+  "en": "Waterfall chart",
+  "ar": "رسم الشلال",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Reports of sales and profit explain how one number becomes another. A table alone does not show which step matters",
+  "required": {
+   "purpose": "Steps from one value to another with totals that the chart adds up exactly, a rise and a fall told apart without color, and values below zero",
+   "shows": [
+    "below-zero",
+    "opens",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-03 compares values that do not build on each other",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-35",
+  "en": "Bullet chart",
+  "ar": "رسم الأداء مقابل الهدف",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Branches and people are measured against targets. The meter shows one value and says no difference",
+  "required": {
+   "purpose": "Many values against their targets with the period before, up to three ranges, and the difference in words",
+   "shows": [
+    "below-zero",
+    "opens",
+    "empty"
+   ]
+  },
+  "near": "The meter shows one value with its limits",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
  }
 ]

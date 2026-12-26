@@ -125,7 +125,8 @@ export const tasks = [
     accept: ['Each axis has its title and unit, and each series says which one it uses, also without color', 'The table has every value with its unit', 'It works in both directions, and with `chartsLtr`', 'A target for each month stands beside the actual value', 'Six themes, high contrast and print'],
   }),
   task('CX-16', 'WaterfallChart and BulletChart', '1.1', 'P2', '4.11', {
-    depends: ['CX-15'], files: ['src/Lozema.React/special-charts/special-charts.ts', 'src/Lozema.React/charts/figures.tsx'],
+    state: 'built', evidence: ['`src/Lozema.React/business-charts/sums.test.ts`: exact sums with decimals and below zero', '`tests/browser/waterfall-bullet.test.ts`: where the bars start and end in both directions, words and patterns, the table, steps and rows that open, a phone'],
+    depends: ['CX-15'], files: ['src/Lozema.React/business-charts/business-charts.ts', 'src/Lozema.React/charts/figures.tsx'],
     have: 'Meter shows one value with limits. Column charts have one target line.',
     missing: 'A waterfall with subtotals. A bullet chart with target, comparison and ranges for many rows.',
     solution: 'Two charts beside ComboChart in `@lozema/react/business-charts`. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.',

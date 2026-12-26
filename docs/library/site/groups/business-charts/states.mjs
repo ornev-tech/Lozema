@@ -9,4 +9,18 @@ export const states = {
     ['time-ltr', '.lz-chart', { name: ['زمن من اليسار إلى اليمين', 'Time from left to right'], draw: 'ComboLtr' }],
     ['empty', '.lz-chart-none', { draw: 'ComboEmpty' }],
   ],
+  WaterfallChart: [
+    ['below-zero', '.lz-chart', { name: ['رصيد تحت الصفر', 'A balance below zero'], draw: 'WaterfallBelowZero' }],
+    ['better=up', '.lz-flow-good', { name: ['الزيادة هي الأفضل', 'A rise is better'] }],
+    ['better=down', '.lz-flow-good', { name: ['التكلفة: النقص هو الأفضل', 'Costs: a fall is better'], draw: 'WaterfallCosts' }],
+    ['opens', '.lz-flow button', { name: ['بنود تُفتح', 'Steps that open'], draw: 'WaterfallOpens' }],
+    ['empty', '.lz-chart-none', { draw: 'WaterfallEmpty' }],
+  ],
+  BulletChart: [
+    ['scale=shared', '.lz-chart', { name: ['مقياس واحد لكل الصفوف', 'One scale for all rows'] }],
+    ['scale=row', '.lz-chart', { name: ['وحدة لكل صف', 'A unit for each row'], draw: 'BulletUnits' }],
+    ['below-zero', '.lz-chart', { name: ['خسارة، وصف بلا هدف', 'A loss, and a row without a target'], draw: 'BulletBelowZero' }],
+    ['opens', '.lz-bullets button', { name: ['صفوف تُفتح', 'Rows that open'], draw: 'BulletOpens' }],
+    ['empty', '.lz-chart-none', { draw: 'BulletEmpty' }],
+  ],
 };

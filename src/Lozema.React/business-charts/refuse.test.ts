@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { BulletChart } from './BulletChart';
 import { ComboChart, type ComboChartProps } from './ComboChart';
 
 const base: ComboChartProps = { title: 'Sales', summary: '', categoryName: 'Month', categories: ['Jan'], first: { title: 'SAR', format: String }, series: [] };
@@ -12,4 +13,10 @@ test.each([
   ['six series', { series: ['a', 'b', 'c', 'd', 'e', 'f'].map(id => ({ ...one, id })) }, 'at most 5 series'],
 ] satisfies readonly (readonly [string, Partial<ComboChartProps>, string])[])('%s', (_, props, words) => {
   expect(() => ComboChart({ ...base, ...props })).toThrow(words);
+});
+
+test('a bullet chart asks for a name of what it compares with, and for few ranges', () => {
+  const rows = [{ id: 'a', name: 'Sales', value: 1, compare: 2 }];
+  expect(() => BulletChart({ title: 'Sales', summary: '', rows })).toThrow('with `comparison`');
+  expect(() => BulletChart({ title: 'Sales', summary: '', rows, comparison: 'Last year', ranges: [1, 2, 3, 4].map(to => ({ name: String(to), to })) })).toThrow('at most 3 ranges');
 });

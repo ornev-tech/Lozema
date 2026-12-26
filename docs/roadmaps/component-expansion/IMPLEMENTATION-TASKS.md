@@ -324,15 +324,15 @@
 - **Solution:** Two charts beside ComboChart in `@lozema/react/business-charts`. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.
 - **Release:** 1.1. **Priority:** P2
 - **Depends on:** [CX-15](IMPLEMENTATION-TASKS.md#cx-15)
-- **Where:** `src/Lozema.React/special-charts/special-charts.ts`, `src/Lozema.React/charts/figures.tsx`
+- **Where:** `src/Lozema.React/business-charts/business-charts.ts`, `src/Lozema.React/charts/figures.tsx`
 - **Elements:** Bullet Chart, Cumulation (Waterfall Chart)
 - **Accepted when:**
   - The end of a waterfall equals the sum of its steps, tested with decimals
   - Gain, loss and total differ by more than color
   - Values below zero work in both
   - A bullet row says the value, the target and the difference in words
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `src/Lozema.React/business-charts/sums.test.ts`: exact sums with decimals and below zero; `tests/browser/waterfall-bullet.test.ts`: where the bars start and end in both directions, words and patterns, the table, steps and rows that open, a phone
 
 <a id="cx-17"></a>
 

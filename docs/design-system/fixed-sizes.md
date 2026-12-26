@@ -2,13 +2,13 @@
 
 Made by `node tests/design/fixed-sizes.mjs`. Do not edit it by hand.
 
-The shared style sheets take their sizes from [tokens](tokens.md). 390 sizes in 63 of 81 style sheets are numbers on purpose, for the reasons below. `pnpm check:design` fails for a number without a reason.
+The shared style sheets take their sizes from [tokens](tokens.md). 391 sizes in 64 of 81 style sheets are numbers on purpose, for the reasons below. `pnpm check:design` fails for a number without a reason.
 
 ## Width of the window or of a part
 
 A media or container query cannot read a token. 768 and 767 pixels part phone and tablet, 992 and 1200 are the steps of the layout grid.
 
-41 places. Sizes: 2.5rem, 6rem, 6.1rem, 15rem, 20rem, 26rem, 32rem, 40rem, 600px, 640px, 760px, 767px, 767.98px, 768px, 991px, 992px, 1200px.
+42 places. Sizes: 2.5rem, 6rem, 6.1rem, 15rem, 20rem, 26rem, 30rem, 32rem, 40rem, 600px, 640px, 760px, 767px, 767.98px, 768px, 991px, 992px, 1200px.
 
 | Style sheet | What |
 | --- | --- |
@@ -19,6 +19,7 @@ A media or container query cannot read a token. 768 and 767 pixels part phone an
 | `Core/components/actions/button.css` | `@media (max-width: 767px)` |
 | `Core/components/advanced-data/advanced-data.css` | `@media (max-width: 640px)` |
 | `Core/components/advanced-forms/advanced-forms.css` | `@media (max-width: 767px)`<br>`@media (min-width: 768px)` |
+| `Core/components/business-charts/business-charts.css` | `@container (max-width: 30rem)` |
 | `Core/components/comparison/comparison.css` | `@media (max-width: 767px)` |
 | `Core/components/content/content.css` | `@container (min-width: 20rem)`<br>`@container (min-width: 32rem)` |
 | `Core/components/event-calendar/event-calendar.css` | `@media screen and (max-width: 767px)`<br>`@container (max-height: 2.5rem)`<br>`@media (min-width: 768px)` |
