@@ -422,6 +422,16 @@ The owner reviews the whole application once, after the implementation (decided 
 - **Other way:** the customer or the total from the start too, or the two days as before.
 - **Task:** CX-04
 
+### 54. The icons for modules
+
+![Arabic](review/54-icons-ar.png) ![English](review/54-icons-en.png)
+
+- **Where:** after the next publishing, the page Icons of the library, state "Library"
+- **Question:** do the 283 new icons fit beside the 57 that you know?
+- **Built meanwhile:** the free Tabler set in 13 groups. It has the same grid of 24 and is drawn with the same line as our icons. None of the 57 changed. Growth and decline turn in Arabic, as time does in a chart from right to left.
+- **Other way:** leave out single icons, or draw them ourselves.
+- **Task:** CX-01
+
 ## Decided
 
 No entry yet.

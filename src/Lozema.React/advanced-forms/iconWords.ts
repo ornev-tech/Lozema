@@ -13,4 +13,4 @@ export const iconWords: Record<IconName, readonly [ar: string, en: string]> = {
   key: ['مفتاح', 'Key'], send: ['إرسال', 'Send'],
 };
 
-export const iconName = (icon: IconName, at: 0 | 1): string => iconWords[icon][at].split(',')[0]!;
+export const iconName = (words: readonly [ar: string, en: string], at: 0 | 1): string => words[at].split(',')[0]!;

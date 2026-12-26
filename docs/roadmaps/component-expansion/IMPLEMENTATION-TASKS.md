@@ -15,7 +15,7 @@
 - **Solution:** Keep the 57 as they are. Take about 250 more from one open collection with the same grid and round lines, drawn with our own line width; compare Lucide (ISC) and Tabler (MIT) first and take one, never both. They go into files by group, so a page loads only what it names. `registerIcons` lets a module add its own. Each icon has Arabic and English search words, a group, and a mark when it has a direction.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** nothing
-- **Where:** `src/Lozema.Core/icons/paths.ts`, `src/Lozema.React/shared/Icon.tsx`, `src/Lozema.React/advanced-forms/IconPicker.tsx`, `src/Lozema.AspNetCore/icons/LozemaIcons.cs`
+- **Where:** `src/Lozema.Core/icons/paths.ts`, `src/Lozema.Core/icons/library/icons.txt`, `build/icons.mjs`, `src/Lozema.React/shared/Icon.tsx`, `src/Lozema.React/advanced-forms/IconPicker.tsx`, `src/Lozema.AspNetCore/icons/LozemaIcons.cs`
 - **Elements:** Icon
 - **Accepted when:**
   - Every icon has a group, words in both languages and a name that says what it shows
@@ -24,8 +24,8 @@
   - A module adds an icon and uses it in Button, menu and C#
   - The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes
   - The new icons stand beside the 57 in one picture for the owner
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
 
 <a id="cx-02"></a>
 
@@ -128,7 +128,7 @@
   - All chosen records can be looked through and removed
   - The whole way works with the keyboard
   - A list of 200,000 records opens as fast as before
-- **State:** Built, not merged
+- **State:** Merged into develop
 - **Evidence:** [pull request 388](https://github.com/Lozema/Lozema/pull/388); `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only
 
 <a id="cx-07"></a>

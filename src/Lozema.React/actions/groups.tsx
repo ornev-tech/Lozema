@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { arrowStep, isRtl, type IconName } from '@lozema/core';
+import { arrowStep, isRtl, type AnyIcon } from '@lozema/core';
 import { useEffect, useId, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { Icon } from '../shared/Icon';
 import { useTexts } from '../shared/reader';
@@ -89,7 +89,7 @@ export interface Segment<Value extends string> {
   value: Value;
   /** Always the name of the segment. With `iconOnly` it is read out and not shown. */
   text: string;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   iconOnly?: boolean | undefined;
   /** Shown as given, already formatted. */
   count?: string | undefined;

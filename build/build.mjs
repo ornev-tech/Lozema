@@ -88,14 +88,17 @@ async function buildCore() {
   await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-layout': path.join(dir, 'components/layout/layout.css') }, minify: true });
   /* For paper. Loaded with media="print", so it does not hold up the page. */
   await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-print': path.join(dir, 'print/print.css') }, minify: true });
+  /* The further icons, one by one for a bundler, and all of them with their words. */
+  await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-icons': path.join(dir, 'icons/library/icons.ts') }, format: 'esm', minify: true });
+  await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-icon-library': path.join(dir, 'icons/library/all.ts') }, format: 'esm', minify: true, charset: 'utf8', plugins: [apart(/\/icons$/, './lozema-icons.js')] });
   /* Quick search is a file of its own, loaded when somebody opens it. The two files name each other, so what they share exists once. */
-  await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-search': path.join(dir, 'components/search/search.ts') }, format: 'esm', minify: true, plugins: [apart(/index$/, './lozema-core.js')] });
+  await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-search': path.join(dir, 'components/search/search.ts') }, format: 'esm', minify: true, plugins: [apart(/(index|\/icon)$/, './lozema-core.js')] });
   await esbuild.build({ ...shared, outdir: out, entryPoints: { 'lozema-core': path.join(dir, 'index.ts') }, format: 'esm', minify: true, plugins: [apart(/search\/search$/, './lozema-search.js')] });
   for (const license of fs.readdirSync(path.join(dir, 'fonts')).filter(name => name.endsWith('-OFL.txt'))) fs.copyFileSync(path.join(dir, 'fonts', license), path.join(out, 'fonts', license));
   /* The same icons for Razor pages, see LozemaIcons.cs. */
-  const { outputFiles } = await esbuild.build({ ...shared, entryPoints: [path.join(dir, 'icons/icon.ts')], format: 'esm', write: false });
-  const { iconNames, iconMarkup } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`);
-  fs.writeFileSync(path.join(ROOT, 'src/Lozema.AspNetCore/icons/icons.json'), JSON.stringify(Object.fromEntries(iconNames.map(name => [name, iconMarkup(name)]))));
+  const { outputFiles } = await esbuild.build({ ...shared, stdin: { contents: "export { iconNames, iconMarkup } from './icon'; export * as library from './library/icons';", resolveDir: path.join(dir, 'icons') }, format: 'esm', write: false });
+  const { iconNames, iconMarkup, library } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`);
+  fs.writeFileSync(path.join(ROOT, 'src/Lozema.AspNetCore/icons/icons.json'), JSON.stringify(Object.fromEntries([...iconNames.map(name => [name, iconMarkup(name)]), ...Object.values(library).map(icon => [icon.name, iconMarkup(icon)])])));
   const web = path.join(ROOT, 'src/Lozema.AspNetCore/wwwroot');
   fs.rmSync(web, { recursive: true, force: true });
   fs.cpSync(out, web, { recursive: true });
@@ -275,7 +278,7 @@ async function buildKit() {
     return wanted(entry) ? [{ name: `${about(folder).name}${entry.slice(1)}${file.endsWith('.css') ? '' : '.js'}`, file: path.join(ROOT, 'src', folder, file) }] : [];
   });
   /* The folder has a limit (tests/budgets/budgets.json), and few modules need these. One that does brings them from the package. */
-  const isLarge = /^\.\/(diagram|document-viewer|file-manager|formula|special-charts)(\.css)?$/;
+  const isLarge = /^\.\/(diagram|icons|icon-library|document-viewer|file-manager|formula|special-charts)(\.css)?$/;
   const files = [
     /* The look of every page is there already, and that of paper too. */
     ...entriesOf('Lozema.Core', entry => !/(styles|print)\.css$/.test(entry) && !isLarge.test(entry)),

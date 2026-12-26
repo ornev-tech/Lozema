@@ -22,7 +22,7 @@ The types stand in the package `Lozema.Modules`, and each has a description that
 
 An unknown field is a mistake and not ignored. `^1.2.3` fits up to `2.0.0`, `^0.2.3` up to `0.3.0`, `~1.2.3` up to `1.3.0`. A version before a release, such as `1.5.0-beta.1`, fits only when the range names one of the same version.
 
-Icons: `menu search bell globe sun moon user users home box cart gear book palette history shield text plus x check next back last first down up arrow more edit trash copy download upload refresh filter columns list cards eye calendar clock info alert stop done image file lock out pin panel chart phone mail star key send`.
+The icon of a line in the menu is a name, or a drawing of the module itself: what stands in `d` of one path on a grid of 24, such as `M4 12h16M12 4v16`. The names are those of the page [Icons](https://github.com/Lozema/Lozema/blob/develop/src/Lozema.Core/icons/library/icons.txt), where each stands with its words, and these: `menu search bell globe sun moon user users home box cart gear book palette history shield text plus x check next back last first down up arrow more edit trash copy download upload refresh filter columns list cards eye calendar clock info alert stop done image file lock out pin panel chart phone mail star key send`.
 
 ## The module class
 

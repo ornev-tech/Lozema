@@ -186,7 +186,7 @@ function selfTest() {
   const partial = elements.findIndex(one => one.kind === 'P'), twice = elements.findIndex(one => one.kind === 'D');
   const planted = [
     { ...data, elements: elements.slice(1) }, { ...data, elements: change(elements, partial, { tasks: [] }) }, { ...data, elements: change(elements, twice, { of: elements[twice].slug }) },
-    { ...data, tasks: change(tasks, 0, { state: 'built' }) }, { ...data, tasks: change(tasks, 0, { state: 'merged', evidence: ['x'] }) }, { ...data, tasks: change(tasks, 0, { depends: ['CX-60'] }) },
+    { ...data, tasks: change(tasks, 0, { state: 'built', evidence: [] }) }, { ...data, tasks: change(tasks, 0, { state: 'merged', evidence: ['x'] }) }, { ...data, tasks: change(tasks, 0, { depends: ['CX-60'] }) },
     { ...data, tasks: change(change(tasks, 0, { depends: [tasks[1].id] }), 1, { depends: [tasks[0].id] }) }, { ...data, tasks: change(tasks, 0, { files: ['no/such/file'] }) }, { ...data, tasks: change(tasks, 0, { accept: [] }) },
     { ...data, tasks: [...tasks, tasks[0]] },
   ];

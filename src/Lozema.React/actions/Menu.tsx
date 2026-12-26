@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { arrowStep, isRtl, normalize, type IconName, type Side } from '@lozema/core';
+import { arrowStep, isRtl, normalize, type AnyIcon, type Side } from '@lozema/core';
 import { useId, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 import { Icon } from '../shared/Icon';
 import { classes } from '../shared/styles';
@@ -8,7 +8,7 @@ import { Button, IconButton, type ButtonProps } from './Button';
 
 export interface MenuAction {
   text: string;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** As shown to the person, such as `Ctrl K`. The page listens for the keys itself. */
   shortcut?: string | undefined;
   danger?: boolean | undefined;

@@ -9,7 +9,9 @@ const fromHtml = new Set(['disabled', 'readOnly', 'maxLength', 'placeholder']);
 /** What the playground can offer for a property: a switch, a list of values, a field, or nothing. */
 const kindOf = (project, checker, type, text, node) => {
   const found = checker.getNonNullableType(type);
-  const all = found.isUnionType() ? found.getTypes() : [found];
+  const every = found.isUnionType() ? found.getTypes() : [found];
+  /* An icon can also be a drawing. The playground offers those with a name. */
+  const all = /\b(AnyIcon|IconName)\b/.test(text) ? every.filter(one => one.isStringLiteralType()) : every;
   if (all.every(one => one.isBooleanLiteralType()) || text === 'boolean') return { kind: 'boolean' };
   if (all.every(one => one.isStringLiteralType() || one.isNumberLiteralType())) {
     /* In the order of the source, which goes from the usual one to the others. */
@@ -22,7 +24,7 @@ const kindOf = (project, checker, type, text, node) => {
   return { kind: found.getCallSignatures().length > 0 ? 'event' : 'other' };
 };
 
-const plain = text => text.replace(/\bReact\.(?=\w)/g, '').replace(/\s*\|\s*undefined\b/g, '').replace(/^\((.*)\)$/, (all, inner) => (/^[^()]*(\([^()]*\)[^()]*)*$/.test(inner) && !inner.startsWith(')') ? inner : all));
+const plain = text => text.replace(/\bReact\.(?=\w)/g, '').replace(/\bNoInfer<(\w+)>/g, '$1').replace(/\s*\|\s*undefined\b/g, '').replace(/^\((.*)\)$/, (all, inner) => (/^[^()]*(\([^()]*\)[^()]*)*$/.test(inner) && !inner.startsWith(')') ? inner : all));
 
 /** The words that TypeScript wrote for a type, or those of the source when they are shorter to read. */
 const wordsOf = (checker, type, node) => {

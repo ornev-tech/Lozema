@@ -14,6 +14,9 @@
   "exports": {
     ".": { "types": "./index.ts", "default": "./dist/lozema-core.js" },
     "./search": { "types": "./components/search/search.ts", "default": "./dist/lozema-search.js" },
+    "./icons": { "types": "./icons/library/icons.ts", "default": "./dist/lozema-icons.js" },
+    "./icon-names": { "types": "./icons/names.ts", "default": "./dist/lozema-search.js" },
+    "./icon-library": { "types": "./icons/library/all.ts", "default": "./dist/lozema-icon-library.js" },
     "./styles.css": "./dist/lozema-core.css",
     "./layout.css": "./dist/lozema-layout.css",
     "./print.css": "./dist/lozema-print.css",

@@ -158,6 +158,32 @@ export const Tools = () => (
 
 الأيقونة زينة. النص بجانبها أو `label` الزر هو الذي يحمل الاسم. يعرض TypeScript أسماء كل الأيقونات.
 
+للأيقونات الأساسية، وهي 57، أسماء: `<Button icon="plus">`. ولموضوعات الوحدات 283 أيقونة أخرى للمال والأشخاص والمخزون والنقل والأماكن والإنتاج والصحة. استورد ما تعرضه فقط، وتترك أداة البناء الباقي:
+
+```tsx
+import { Button } from '@lozema/react';
+import { truck, wallet } from '@lozema/core/icons';
+
+export const Actions = () => (
+  <>
+    <Button icon={truck}>Ship</Button>
+    <Button icon={wallet}>Pay</Button>
+  </>
+);
+```
+
+أيقونتك الخاصة مسار واحد على شبكة من 24. أضف `turns: true` لما يشير إلى اتجاه القراءة، فينعكس في العربية:
+
+```tsx
+import type { IconDrawing } from '@lozema/core';
+
+export const gate: IconDrawing = { name: 'farm.gate', path: 'M4 6v12M20 6v12M4 9h16M4 15h16' };
+```
+
+- إذا جاء الاسم من البيانات فإن `registerIcons([truck, gate])` تعرّف هذه الأيقونات، وتعيدها `findIcon(name)`. وكلتاهما من `@lozema/core/icon-names`.
+- يعرض `IconPicker` المكتبة بالخاصية `groups={iconGroups}` من `@lozema/core/icon-library`. في هذا الملف كل الأيقونات بكلماتها العربية والإنجليزية.
+- على الخادم ترسم `LozemaIcons.Of("truck")` أي أيقونة من المكتبة، وتضيف `LozemaIcons.Add("farm.gate", path)` أيقونتك.
+
 ## سجلات في جدول البيانات
 
 يعرض `RecordGrid` سجلات في أعمدة يرتّبها الناس. الصفحة أو خادمها يحتفظ بالصفوف ويرتّبها ويقسمها إلى صفحات، وضع أسفلها `Pager` من `@lozema/react/simple-table`. الحزم المطلوب تثبيتها هي حزم القسم التالي.

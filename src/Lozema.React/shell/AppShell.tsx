@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { formatAgo, formatNumber, startShell, themes, type IconName, type Language, type SideChoice, type ThemeChoice } from '@lozema/core';
+import { formatAgo, formatNumber, startShell, themes, type AnyIcon, type Language, type SideChoice, type ThemeChoice } from '@lozema/core';
 import type { SearchOptions } from '@lozema/core/search';
 import { Badge, Icon, useDateSettings, useReader } from '../index';
 import { use, useEffect, useRef, type ReactNode } from 'react';
@@ -10,7 +10,7 @@ import { useWords } from './words';
 export interface ShellPage {
   id: string;
   name: string;
-  icon: IconName;
+  icon: AnyIcon;
   href: string;
   /** Its name in the other language, which the search finds too. */
   other?: string | undefined;
@@ -23,7 +23,7 @@ export interface ShellPage {
 export interface ShellSection {
   id: string;
   title?: string | undefined;
-  icon: IconName;
+  icon: AnyIcon;
   pages: readonly ShellPage[];
   /** At the foot of the icons, for the settings. */
   foot?: boolean | undefined;
@@ -33,7 +33,7 @@ export interface ShellNotice {
   text: string;
   /** When it came, as an ISO moment. */
   time: string;
-  icon: IconName;
+  icon: AnyIcon;
   href: string;
   unread?: boolean | undefined;
 }

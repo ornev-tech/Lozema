@@ -1,5 +1,5 @@
 /** @jsxImportSource react */
-import { formatLongDate, fromMoment, type IconName } from '@lozema/core';
+import { formatLongDate, fromMoment, type AnyIcon } from '@lozema/core';
 import type { ReactNode } from 'react';
 import { Button, Icon, RelativeTime, useDateSettings, useReader, useTexts } from '../index';
 import { Avatar } from './people';
@@ -16,7 +16,7 @@ export interface ActivityEntry {
   /** Who did it, for the avatar. Without one the icon shows. */
   actor?: string | undefined;
   image?: string | undefined;
-  icon?: IconName | undefined;
+  icon?: AnyIcon | undefined;
   /** Under the sentence, such as the old and the new value. */
   detail?: ReactNode;
 }
