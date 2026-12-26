@@ -6,9 +6,9 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 44 |
+| Planned | 43 |
 | In progress | 0 |
-| Built, not merged | 3 |
+| Built, not merged | 4 |
 | Merged into develop | 3 |
 | Verified | 0 |
 | Blocked | 0 |
@@ -25,7 +25,7 @@ A task is merged only with a pull request, and nothing is finished without evide
 | [CX-06](IMPLEMENTATION-TASKS.md#cx-06) | RecordPicker | Merged into develop | [388](https://github.com/Lozema/Lozema/pull/388) | `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only |
 | [CX-07](IMPLEMENTATION-TASKS.md#cx-07) | TreeView | Planned | - | - |
 | [CX-08](IMPLEMENTATION-TASKS.md#cx-08) | TreeGrid | Planned | - | - |
-| [CX-09](IMPLEMENTATION-TASKS.md#cx-09) | MessageCenter | Planned | - | - |
+| [CX-09](IMPLEMENTATION-TASKS.md#cx-09) | MessageCenter | Built, not merged | - | `tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels; `src/Lozema.React/messages/list.test.ts`: order, the same message once; `PageMessagesTests.cs`: the form that the page reads |
 | [CX-10](IMPLEMENTATION-TASKS.md#cx-10) | RecordMarks | Planned | - | - |
 | [CX-11](IMPLEMENTATION-TASKS.md#cx-11) | NotificationCenter | Planned | - | - |
 | [CX-12](IMPLEMENTATION-TASKS.md#cx-12) | Dialog | Planned | - | - |

@@ -40,6 +40,7 @@ export const additions = [
   /* Ordered on 2026-12-26 with the expansion of the components. */
   add(28, 'Dynamic date range', 'Lozema.React/dynamic-dates', 'whole', 'fixed two-dates own error disabled read-only', 'A period kept as a rule, such as the last 30 days or this quarter, with the dates that it gives today, and the same rule on the server', 'LZ-DAT-02 keeps two fixed dates'),
   add(29, 'Chosen filters', 'Lozema.React/filter-set', 'whole', 'choosing hidden empty error disabled', 'Filters that each person shows, hides and puts in order, conditions that include or leave out, and every active one in words with its own way out', 'LZ-GRD-04 shows the same filters to everybody'),
+  add(30, 'Message center', 'Lozema.React/messages', 'whole', 'open filtered details empty', 'The errors, warnings and other messages of a page behind one button with their number, a list that leads to each field or record, and the same form for the messages of the server', 'LZ-FRM-04 lists only the errors of a form'),
 ];
 
 /** Which of them have no counterpart in the administration framework, by id, each with a reason of its own in Arabic and English. All others need an example for the framework or for C#. */

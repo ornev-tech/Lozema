@@ -33,6 +33,7 @@ import * as Documents from '@lozema/react/document-viewer';
 import * as Folders from '@lozema/react/file-manager';
 import * as Dates from '@lozema/react/dynamic-dates';
 import * as Filters from '@lozema/react/filter-set';
+import * as Messages from '@lozema/react/messages';
 import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
 import * as Special from '@lozema/react/special-charts';
@@ -1174,3 +1175,32 @@ export const PickerMore: Sample = ({ t }) => {
     </>
   );
 };
+
+export const MessagesErrors = (({ t }) => (
+  <>
+    <Messages.MessageCenter messages={[{ message: t('اكتب اسم المنتج.', 'Enter the name of the product.'), fieldId: 'only-name' }, { message: t('اختر التصنيف.', 'Choose a category.') }]} />
+    <L.Field id="only-name" label={t('الاسم', 'Name')} error={t('اكتب اسم المنتج.', 'Enter the name of the product.')}><L.TextInput defaultValue="" /></L.Field>
+  </>
+)) satisfies Sample;
+export const MessagesGood = (({ t }) => {
+  const [messages, setMessages] = useState<readonly Messages.PageMessage[]>([{ tone: 'success', message: t('تم استيراد 38 منتجًا.', '38 products were imported.') }, { tone: 'info', message: t('تُحدَّث الأسعار الليلة.', 'The prices are updated tonight.') }]);
+  return <Messages.MessageCenter messages={messages} onDismiss={gone => setMessages(messages.filter(one => one.message !== gone.message))} />;
+}) satisfies Sample;
+export const MessagesDialog = (({ t }) => {
+  const [isOpen, setOpen] = useState(false);
+  const [code, setCode] = useState('A-7');
+  const { messages, put, remove } = Messages.useMessages();
+  /* Each source replaces only what it said itself. */
+  const save = () => {
+    put('form', code ? [] : [{ message: t('اكتب الكود.', 'Enter the code.'), fieldId: 'warehouse-code' }]);
+    put('server', [{ tone: 'warning', message: t('المخزن المجاور فيه أصناف بلا كود.', 'The next warehouse has items without a code.') }]);
+  };
+  return (
+    <>
+      <L.Button onClick={() => setOpen(true)}>{t('مخزن جديد', 'New warehouse')}</L.Button>
+      <L.Dialog open={isOpen} title={t('مخزن جديد', 'New warehouse')} onClose={() => setOpen(false)} footer={<><Messages.MessageCenter messages={messages} onDismiss={remove} /><L.Button variant="main" onClick={save}>{t('حفظ', 'Save')}</L.Button></>}>
+        <L.Field id="warehouse-code" label={t('الكود', 'Code')} {...Messages.fieldMessage(messages, 'warehouse-code')}><L.TextInput value={code} onChange={setCode} /></L.Field>
+      </L.Dialog>
+    </>
+  );
+}) satisfies Sample;

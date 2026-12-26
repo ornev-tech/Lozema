@@ -37,6 +37,7 @@
     "./special-charts.css": "./dist/lozema-special-charts.css",
     "./diagram.css": "./dist/lozema-diagram.css",
     "./filter-set.css": "./dist/lozema-filter-set.css",
+    "./messages.css": "./dist/lozema-messages.css",
     "./tour.css": "./dist/lozema-tour.css",
     "./formula.css": "./dist/lozema-formula.css",
     "./file-manager.css": "./dist/lozema-file-manager.css",

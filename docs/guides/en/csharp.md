@@ -66,6 +66,7 @@ In an application where people sign in, `UseLozemaLanguage` stands after `UseAut
 | `LozemaIcons.Of("home")` | The markup of an icon |
 | `ArabicSearch` | Functions and a sort order for Arabic search in PostgreSQL |
 | `DateRule.TryRead`, `Resolve` | Reads a period that was saved as a rule, such as the last 30 days, and gives its dates for one day. The same dates as in the browser |
+| `PageMessages` | Collects the errors and warnings of a service in one answer, which `MessageCenter` on the page reads. `HasErrors` says whether saving is out of the question |
 | `Formula.TryRead`, `Evaluate` | Checks and works out a formula that a person wrote. It reads only the fields you name, calls nothing and has limits, so it needs no trust |
 | `AddLozemaFiles`, `MapLozemaFiles` | Folders and files for the file manager. You register an `IFileStore`, such as `DiskFileStore`, and an `IFileRights` that says who may do what. Without the rights the application does not start |
 

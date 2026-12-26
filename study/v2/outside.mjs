@@ -65,6 +65,7 @@ export const outside = [
   one('Polar chart', 'الرسم القطبي', 'large', 'Hours, months and shapes on a circle', 'D:PolarChart'),
   one('Range selector', 'محدد الفترة', 'large', 'A part of a long time, chosen below its chart', 'D:RangeSelector'),
   one('Chosen filters', 'فلاتر يختارها المستخدم', 'recommended', 'The filter bar shows all its filters to everybody and does not name the active ones', 'F:FilterItem,ViewSettingsDialog'),
+  one('Message center', 'مركز الرسائل', 'recommended', 'Errors, warnings and notes of one page stand in different places, and only the errors lead to their fields', ''),
   one('Dynamic date range', 'فترة متحركة', 'recommended', 'The ready periods of the date range turn into two fixed dates at once, so a saved filter grows old', 'F:DynamicDateRange'),
   one('Free arrangement by dragging', 'ترتيب بالسحب', 'recommended', 'Dashboard editor, image manager and Kanban each have their own; one shared part would keep the keyboard way the same', 'D:Draggable,Sortable F:DropIndicator'),
 ];

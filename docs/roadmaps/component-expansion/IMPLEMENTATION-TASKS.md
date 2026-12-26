@@ -180,7 +180,7 @@
 - **Solution:** A new entry `@lozema/react/messages`: `useMessages` keeps the messages of a page, fields join by their id, `MessageCenter` shows a button with the number and the worst kind, and the list behind it. The way to a field can open a tab or a section first through `onReveal`. ErrorSummary stays. A C# type gives the messages of a service in the same form.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** nothing
-- **Where:** `src/Lozema.React/forms/ErrorSummary.tsx`, `src/Lozema.React/fields/Field.tsx`
+- **Where:** `src/Lozema.React/messages/MessageCenter.tsx`, `src/Lozema.AspNetCore/messages/PageMessages.cs`, `src/Lozema.React/shared/reveal.ts`
 - **Elements:** Message Popover
 - **Accepted when:**
   - The button shows the number and the worst kind, in words too
@@ -189,8 +189,8 @@
   - Solved messages leave the list, and the new number is read out
   - Messages of the server and of the fields stand together
   - It works inside a dialog
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels; `src/Lozema.React/messages/list.test.ts`: order, the same message once; `PageMessagesTests.cs`: the form that the page reads
 
 <a id="cx-10"></a>
 

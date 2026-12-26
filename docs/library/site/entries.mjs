@@ -91,7 +91,8 @@ const straight = root => {
       const list = listOf(from, folder);
       if (!list) continue;
       const used = new Set();
-      all = all.replace(line, '').replace(new RegExp(`(?<![\\w$.])${short}\\.(\\w+)`, 'g'), (whole, name) => {
+      /* Not after a dot, where it is a property. Three dots spread it. */
+      all = all.replace(line, '').replace(new RegExp(`(?<![\\w$]|(?<!\\.\\.)\\.)${short}\\.(\\w+)`, 'g'), (whole, name) => {
         if (!list.parts.has(name)) return whole;
         used.add(name);
         return `${short}_${name}`;

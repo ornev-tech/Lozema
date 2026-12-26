@@ -91,6 +91,7 @@ export function Pages({ page, open, children }: { page: string; open: (href: str
 | `@lozema/react/conditions` | الشروط بلا مكوّن: معايير للخادم، وكل شرط في جملة. وهي في `advanced-choices` أيضًا | - |
 | `@lozema/react/dynamic-dates` | فترات تتحرك مع التقويم. يقرؤها الخادم بالصنف `DateRule` من حزمة C# | - |
 | `@lozema/react/filter-set` | فلاتر يختارها المستخدم، للتضمين والاستبعاد | `@lozema/core/filter-set.css` |
+| `@lozema/react/messages` | رسائل الصفحة كلها في مكان واحد، تقود إلى حقولها. يرسلها الخادم بالصنف `PageMessages` من حزمة C# | `@lozema/core/messages.css` |
 | `@lozema/react/view-content` | محتوى العرض المحفوظ: يُكتب نصًا للخادم ويُقرأ بأمان | - |
 | `@lozema/react/formula` | معادلات من الحقول والدوال. يحسبها الخادم بالصنف `Formula` من حزمة C# | `@lozema/core/formula.css` |
 | `@lozema/react/file-manager` | مجلدات وملفات على الخادم، انظر `MapLozemaFiles` في [دليل C#](csharp.md) | `@lozema/core/file-manager.css` |

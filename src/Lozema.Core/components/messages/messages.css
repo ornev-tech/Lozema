@@ -1,0 +1,59 @@
+/* All messages of a page behind one button, in lozema-messages.css. */
+.lz-message-danger {
+  --lz-message: var(--lozema-danger-text);
+}
+.lz-message-warning {
+  --lz-message: var(--lozema-warning-text);
+}
+.lz-message-info {
+  --lz-message: var(--lozema-info-text);
+}
+.lz-message-success {
+  --lz-message: var(--lozema-success-text);
+}
+.lz-messages-button > .lz-icon,
+.lz-message > .lz-icon {
+  color: var(--lz-message);
+}
+.lz-messages {
+  display: grid;
+  gap: var(--lozema-space-3);
+  justify-items: start;
+  inline-size: min(26rem, 100vw - 5 * var(--lozema-space-4));
+}
+.lz-messages > ul {
+  justify-self: stretch;
+  max-block-size: min(22rem, 60dvh);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: auto;
+}
+.lz-message {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--lozema-space-3);
+  padding-block: var(--lozema-space-2);
+}
+.lz-message + .lz-message {
+  border-block-start: var(--lozema-line) var(--lozema-border-default);
+}
+.lz-message > .lz-icon {
+  margin-block-start: 0.2em;
+}
+.lz-message > .lz-btn {
+  align-self: start;
+}
+.lz-message > div {
+  display: grid;
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+.lz-message > div > a,
+.lz-message summary {
+  min-block-size: var(--lozema-target-min);
+}
+.lz-message summary {
+  color: var(--lozema-text-secondary);
+  cursor: pointer;
+}

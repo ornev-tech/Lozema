@@ -75,7 +75,7 @@ export const tasks = [
     accept: ['A tree of 100,000 records opens with one request', 'Two people who move the same row: the second is told', 'The server refuses a circle and a move without the right', 'The page of categories works as before'],
   }),
   task('CX-09', 'MessageCenter', '1.1', 'P1', '4.5', {
-    files: ['src/Lozema.React/forms/ErrorSummary.tsx', 'src/Lozema.React/fields/Field.tsx'],
+    state: 'built', evidence: ['`tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels', '`src/Lozema.React/messages/list.test.ts`: order, the same message once', '`PageMessagesTests.cs`: the form that the page reads'], files: ['src/Lozema.React/messages/MessageCenter.tsx', 'src/Lozema.AspNetCore/messages/PageMessages.cs', 'src/Lozema.React/shared/reveal.ts'],
     have: 'ErrorSummary lists errors with links to their fields. Field shows an error or a warning. Callout and Toasts show single messages.',
     missing: 'One place for errors, warnings, information and success of a page, with their number, a filter, details, and the way to a field or a record.',
     solution: 'A new entry `@lozema/react/messages`: `useMessages` keeps the messages of a page, fields join by their id, `MessageCenter` shows a button with the number and the worst kind, and the list behind it. The way to a field can open a tab or a section first through `onReveal`. ErrorSummary stays. A C# type gives the messages of a service in the same form.',
