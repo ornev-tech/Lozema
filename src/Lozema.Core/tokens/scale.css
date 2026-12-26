@@ -1,0 +1,120 @@
+/* Sizes, type, layers and motion. The same in every theme unless a theme says otherwise. */
+:root {
+  --lozema-space-0: 0rem;
+  --lozema-space-1: 0.25rem;
+  --lozema-space-2: 0.5rem;
+  --lozema-space-3: 0.75rem;
+  --lozema-space-4: 1rem;
+  --lozema-space-5: 1.25rem;
+  --lozema-space-6: 1.5rem;
+  --lozema-space-8: 2rem;
+  --lozema-space-10: 2.5rem;
+  --lozema-space-12: 3rem;
+  --lozema-radius-full: 9999px;
+  --lozema-layer-sticky: 100;
+  --lozema-layer-header: 200;
+  --lozema-layer-drawer: 300;
+  --lozema-layer-dialog: 400;
+  --lozema-layer-popover: 500;
+  --lozema-layer-toast: 600;
+  --lozema-motion-fast: 120ms;
+  --lozema-motion-base: 200ms;
+  --lozema-motion-slow: 320ms;
+  --lozema-motion-ease-out: cubic-bezier(.2,0,0,1);
+  --lozema-caption-size: 0.75rem;
+  --lozema-caption-weight: 400;
+  --lozema-body-size: 0.875rem;
+  --lozema-body-weight: 400;
+  --lozema-body-strong-size: 0.875rem;
+  --lozema-body-strong-weight: 600;
+  --lozema-section-size: 1rem;
+  --lozema-section-weight: 600;
+  --lozema-dialog-title-size: 1.125rem;
+  --lozema-dialog-title-weight: 600;
+  --lozema-page-title-size: 1.5rem;
+  --lozema-page-title-weight: 600;
+  --lozema-figure-size: 1.75rem;
+  --lozema-figure-weight: 700;
+  --lozema-code-size: 0.8125rem;
+  --lozema-code-weight: 400;
+  --lozema-font: Poppins,"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI","Geeza Pro",Tahoma,sans-serif;
+  --lozema-font-number: "IBM Plex Sans Arabic",Poppins,system-ui,sans-serif;
+  --lozema-font-code: ui-monospace,Consolas,Menlo,monospace;
+  --lozema-scrim: rgb(0 0 0/.28);
+  --lozema-text-on-status: #ffffff;
+  --lozema-hover-on-status: rgb(255 255 255/.12);
+  --lozema-shadow-head: 0 2px 6px -1px rgb(16 24 40/.12);
+  --lozema-radius-xs: 2px;
+  --lozema-title-sm-size: 15px;
+  --lozema-label-size: 13px;
+  --lozema-micro-size: 11px;
+  --lozema-tiny-size: 10px;
+}
+
+:root,[dir=ltr] {
+  --lozema-start-x: 0%;
+}
+[dir=rtl] {
+  --lozema-start-x: 100%;
+}
+/* A page that names no language gets those of English. */
+:root,:lang(en) {
+  --lozema-caption-line: 1.500;
+  --lozema-body-line: 1.500;
+  --lozema-body-strong-line: 1.500;
+  --lozema-section-line: 1.500;
+  --lozema-dialog-title-line: 1.444;
+  --lozema-page-title-line: 1.333;
+  --lozema-figure-line: 1.286;
+  --lozema-code-line: 1.538;
+}
+:lang(ar) {
+  --lozema-caption-line: 1.667;
+  --lozema-body-line: 1.714;
+  --lozema-body-strong-line: 1.714;
+  --lozema-section-line: 1.750;
+  --lozema-dialog-title-line: 1.667;
+  --lozema-page-title-line: 1.583;
+  --lozema-figure-line: 1.500;
+}
+:root,[data-density=regular] {
+  --lozema-control-height: 2rem;
+  --lozema-grid-row: 2.25rem;
+  --lozema-grid-header: 2rem;
+  --lozema-menu-item: 2rem;
+  --lozema-field-gap: 0.75rem;
+  --lozema-control-font: 0.875rem;
+}
+[data-density=compact] {
+  --lozema-control-height: 1.75rem;
+  --lozema-grid-row: 1.875rem;
+  --lozema-grid-header: 1.875rem;
+  --lozema-menu-item: 1.75rem;
+  --lozema-field-gap: 0.5rem;
+  --lozema-control-font: 0.8125rem;
+}
+[data-density=touch] {
+  --lozema-control-height: 2.75rem;
+  --lozema-grid-row: 3rem;
+  --lozema-grid-header: 2.75rem;
+  --lozema-menu-item: 2.75rem;
+  --lozema-field-gap: 1rem;
+  --lozema-control-font: 1rem;
+}
+@media (pointer:coarse) {
+  :root:not([data-density=compact]) {
+    --lozema-control-height: 2.75rem;
+    --lozema-grid-row: 3rem;
+    --lozema-grid-header: 2.75rem;
+    --lozema-menu-item: 2.75rem;
+    --lozema-field-gap: 1rem;
+    --lozema-control-font: 1rem;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root {
+    --lozema-motion-fast: 0ms;
+    --lozema-motion-base: 0ms;
+    --lozema-motion-slow: 0ms;
+  }
+}

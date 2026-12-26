@@ -1,0 +1,145 @@
+{
+  "id": "DS-35",
+  "title": "The components that were put off as large",
+  "stream": "React library",
+  "depends": [
+    "DS-28"
+  ],
+  "tasks": [
+    {
+      "id": "DS-35.1",
+      "title": "Sankey chart, tree map, polar chart and range selector",
+      "done": [
+        "Page, tests and six themes, LZ-ADD-19 to 22"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers",
+        "tests/browser/special-charts.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-35.2",
+      "title": "Diagram of steps",
+      "done": [
+        "Page, tests and six themes, LZ-ADD-23"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers",
+        "tests/browser/diagram.test.ts",
+        "src/Lozema.React/diagram/diagram.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-35.3",
+      "title": "Product tour",
+      "done": [
+        "Page, tests and six themes, LZ-ADD-24"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers",
+        "tests/browser/tour.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-35.4",
+      "title": "Formula editor with the same language on the server",
+      "done": [
+        "Page, tests and six themes, LZ-ADD-25"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers",
+        "tests/browser/formula.test.ts",
+        "tests/formula/cases.json: one list of cases for the page and the server",
+        "tests/dotnet/Lozema.AspNetCore.Tests/FormulaTests.cs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-35.5",
+      "title": "File manager with its server side and rights",
+      "done": [
+        "Page, tests and six themes, LZ-ADD-26"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers",
+        "tests/browser/file-manager.test.ts",
+        "tests/browser/file-storage.test.ts",
+        "tests/dotnet/Lozema.AspNetCore.Tests/FileTests.cs"
+      ],
+      "left": [
+        "No page of the example application uses it yet"
+      ]
+    },
+    {
+      "id": "DS-35.6",
+      "title": "Document viewer",
+      "done": [
+        "Page, tests and six themes, LZ-ADD-27"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers",
+        "tests/browser/document-viewer.test.ts: files of Office libraries and of LibreOffice"
+      ],
+      "left": [
+        "The exact pages of Office files need a server that makes PDF. The owner was asked on 2026-12-26"
+      ]
+    }
+  ]
+}

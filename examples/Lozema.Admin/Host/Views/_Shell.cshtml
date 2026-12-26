@@ -1,0 +1,138 @@
+@* App menu, side menu, header and content of every page for a signed-in person. src/Lozema.Core/components/shell/shell.md explains the markup. *@
+@using Lozema.Admin.Settings
+@inject ILocalTextRegistry Registry
+@{
+    var here = Context.Request.PathBase + Context.Request.Path;
+    var name = User.Identity!.Name!;
+    var home = Url.Content("~/");
+    var signIn = $"{Url.Content("~/account/sign-in")} {Url.Content("~/account/second-step")} {Url.Content("~/account/confirm-password")}";
+    var sections = (IReadOnlyList<MenuSection>)ViewData["Sections"]!;
+    var marked = (MenuPage?)ViewData["Marked"];
+    string? Current(MenuPage page) => page != marked ? null : MainMenu.IsAt(Url.Content(page.Address)!, here!) ? "page" : "true";
+    bool IsMarked(MenuSection area) => marked is not null && area.Pages.Contains(marked);
+    // Without a marked page the first area is ready for the button that opens the menu.
+    var shown = sections.FirstOrDefault(area => !area.IsPage && IsMarked(area)) ?? sections.First(area => !area.IsPage);
+    void Icon(MenuSection area)
+    {
+      @if (area.IsPage)
+      {
+        <a class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" href="@Url.Content(area.Pages[0].Address)" aria-current="@Current(area.Pages[0])" data-lz-other="@ShellLook.InOtherLanguage(Registry, area.Name)" data-lz-words="@area.Pages[0].Words" data-lz-name><span class="lz-sr">@area.Name.ToString(Texts)</span>@LozemaIcons.Of(area.Icon)</a>
+      }
+      else
+      {
+        <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" data-lz-area aria-controls="shell-@area.Id" aria-expanded="false" aria-current="@(IsMarked(area) ? "true" : null)" data-lz-name><span class="lz-sr">@area.Name.ToString(Texts)</span>@LozemaIcons.Of(area.Icon)</button>
+      }
+    }
+    var languages = new[] { (LozemaCultures.Arabic, "rtl", "العربية"), (LozemaCultures.English, "ltr", "English") };
+    async Task Languages()
+    {
+      <form method="post" action="~/account/language" asp-antiforgery="true">
+        <input type="hidden" name="returnUrl" value="@(here + Context.Request.QueryString)">
+        @foreach (var (id, direction, text) in languages)
+        {
+          <button class="lz-item" name="language" value="@id" lang="@id" dir="@direction" data-lz-command="@($"{ShellTexts.Language.ToString(Texts)}: {text}")" aria-pressed="@(id == System.Globalization.CultureInfo.CurrentUICulture.Name ? "true" : "false")">@text</button>
+        }
+      </form>
+    }
+    void Themes()
+    {
+      @foreach (var (id, text) in (IEnumerable<(string, LocalText)>)[.. SettingsTexts.Themes, ("device", SettingsTexts.DarkWithDevice), ("contrast", SettingsTexts.HighContrast)])
+      {
+        <button type="button" class="lz-item" data-lz-choose-theme="@id" data-lz-command="@($"{SettingsTexts.Theme.ToString(Texts)}: {text.ToString(Texts)}")">@text.ToString(Texts)</button>
+      }
+    }
+}
+<a class="lz-skip" href="#main">@ShellTexts.Skip.ToString(Texts)</a>
+<header class="lz-top" data-lz-own="2">
+  <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" data-lz-toggle-side aria-expanded="false" aria-label="@ShellTexts.SideMenu.ToString(Texts)" data-lz-name>@LozemaIcons.Of("menu")</button>
+  <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" data-lz-back="@home" data-lz-back-skip="@signIn" aria-label="@ShellTexts.Back.ToString(Texts)" data-lz-name>@LozemaIcons.Of("arrow")</button>
+  <div class="lz-top-page">
+    @if (marked is not null)
+    {
+      @LozemaIcons.Of(marked.Icon)
+      @if (ViewData["IsTop"] is true)
+      {
+        <h1>@marked.Name.ToString(Texts)</h1>
+      }
+      else
+      {
+        <a href="@Url.Content(marked.Address)">@marked.Name.ToString(Texts)</a>
+      }
+    }
+  </div>
+  <div class="lz-top-mid"><button type="button" class="lz-btn lz-search-btn" data-lz-search="@Url.Content(Lozema.Admin.Host.Services.RecordSearchController.Address)" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">@LozemaIcons.Of("search")<span>@ShellTexts.Search.ToString(Texts)</span><kbd aria-hidden="true">Ctrl K</kbd></button></div>
+  <div class="lz-top-end">
+    <partial name="~/Modules/Tasks/Quick/_New.cshtml" />
+    <div class="lz-from-tablet">
+      <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" popovertarget="shell-languages" data-lz-name><span class="lz-sr">@ShellTexts.Language.ToString(Texts)</span>@LozemaIcons.Of("globe")</button>
+      <div class="lz-pop lz-list-pop" id="shell-languages" popover>@{ await Languages(); }</div>
+    </div>
+    <div class="lz-from-tablet">
+      <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" popovertarget="shell-themes" data-lz-name><span class="lz-sr">@SettingsTexts.Theme.ToString(Texts)</span>@LozemaIcons.Of("sun")</button>
+      <div class="lz-pop lz-list-pop" id="shell-themes" popover>@{ Themes(); }</div>
+    </div>
+    <div class="lz-top-actions" data-lz-page-actions>
+      @if (ViewData["MainAction"] is PageAction action)
+      {
+        <a class="lz-btn lz-btn-main" href="@Url.Content(action.Address)">@LozemaIcons.Of(action.Icon)@action.Name.ToString(Texts)</a>
+      }
+    </div>
+  </div>
+</header>
+<div class="lz-shell">
+  <aside class="lz-side lz-side-areas" aria-label="@ShellTexts.SideMenu.ToString(Texts)">
+    <a class="lz-logo lz-logo-header" href="@home" aria-label="Lozema"></a>
+    <nav class="lz-areas" aria-label="@ShellTexts.Sections.ToString(Texts)">
+      @foreach (var area in sections.Where(area => area.Id != MenuSection.Settings))
+      {
+        Icon(area);
+      }
+    </nav>
+    <nav class="lz-nav" aria-label="@ShellTexts.MainMenu.ToString(Texts)">
+      @foreach (var area in sections.Where(area => !area.IsPage))
+      {
+        <div class="lz-area" id="shell-@area.Id" hidden="@(area != shown)">
+          <header>
+            <div><h2>@area.Name.ToString(Texts)</h2><p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, ShellTexts.PageCount.ToString(Texts), ShellLook.Number(area.Pages.Count, (string?)ViewData["Digits"]))</p></div>
+          </header>
+          <div class="lz-box">@LozemaIcons.Of("search")<input class="lz-input" dir="auto" autocomplete="off" placeholder="@ShellTexts.FindPage.ToString(Texts)" aria-label="@ShellTexts.FindPage.ToString(Texts)" data-lz-find-page></div>
+          @foreach (var group in area.Pages.GroupBy(page => page.Section))
+          {
+            @if (group.Key != area.Name)
+            {
+              <h3>@group.Key!.ToString(Texts)</h3>
+            }
+            @foreach (var item in group)
+            {
+              <a href="@Url.Content(item.Address)" aria-current="@Current(item)" data-lz-other="@ShellLook.InOtherLanguage(Registry, item.Name)" data-lz-words="@item.Words">@LozemaIcons.Of(item.Icon)<span>@item.Name.ToString(Texts)</span></a>
+            }
+          }
+          <p aria-live="polite" data-lz-no-page="@ShellTexts.NoSuchPage.ToString(Texts)"></p>
+        </div>
+      }
+    </nav>
+    <div class="lz-side-end">
+      <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" data-lz-toggle-side aria-expanded="@(ViewData["IsSideOpen"] is true ? "true" : "false")" aria-label="@ShellTexts.SideMenu.ToString(Texts)" data-lz-name>@LozemaIcons.Of("back")@LozemaIcons.Of("back")</button>
+      @foreach (var area in sections.Where(area => area.Id == MenuSection.Settings))
+      {
+        Icon(area);
+      }
+    </div>
+    <div class="lz-side-own">
+      <partial name="~/Modules/Notices/_Bell.cshtml" />
+      <div>
+        <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" popovertarget="shell-account" data-lz-name><span class="lz-sr">@string.Format(System.Globalization.CultureInfo.CurrentCulture, ShellTexts.AccountOf.ToString(Texts), name)</span><span class="lz-avatar" aria-hidden="true">@ShellLook.Initials(name)</span></button>
+        <div class="lz-pop lz-list-pop" id="shell-account" popover>
+          <a class="lz-item" href="~/account/appearance">@LozemaIcons.Of("palette")@SettingsTexts.Appearance.ToString(Texts)</a>
+          <hr class="lz-menu-line">
+          <div class="host-phone-only">@{ await Languages(); }<hr class="lz-menu-line">@{ Themes(); }<hr class="lz-menu-line"></div>
+          <form method="post" action="~/account/sign-out" asp-antiforgery="true"><button class="lz-item" data-lz-command>@LozemaIcons.Of("out")@AccountTexts.SignOut.ToString(Texts)</button></form>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <main class="lz-main" id="main" tabindex="-1">
+    @ViewData["Body"]
+    <footer class="lz-footer lz-small lz-muted host-version"><span>Lozema</span><span>@ShellTexts.Version.ToString(Texts) <bdi class="lz-num lz-ltr">@LozemaBuild.Of(typeof(AdminHost).Assembly)</bdi></span></footer>
+  </main>
+</div>

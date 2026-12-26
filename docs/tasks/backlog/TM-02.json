@@ -1,0 +1,160 @@
+{
+  "id": "TM-02",
+  "title": "Services of the tasks",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-02.1",
+      "title": "Create, change, move, archive, restore, delete",
+      "size": "L",
+      "description": "One place for every change of a task, whoever makes it: page, rule or job.",
+      "depends": [
+        "TM-01.2"
+      ],
+      "acceptance": [
+        "A repeated request makes one task",
+        "A change of an old version is refused and names the conflict",
+        "Up to 200 tasks at once; one that is refused is named and does not stop the others",
+        "Circles and more than ten levels are refused"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/TaskDesk.cs",
+        "examples/Lozema.Admin/Modules/Tasks/TaskOrder.cs",
+        "examples/Lozema.Admin/Modules/Tasks/TaskEndpoint.cs",
+        "docs/tasks/api.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-02.2",
+      "title": "List, counts, history and export",
+      "size": "M",
+      "description": "One list behind every view, filtered and sorted by the server.",
+      "depends": [
+        "TM-01.2"
+      ],
+      "acceptance": [
+        "Names of a project, a section and a task above are hidden from those who may not see them, also as filter and order",
+        "Counts hold only what the person sees",
+        "Today is the day of the reader"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/TaskListHandler.cs",
+        "examples/Lozema.Admin/Modules/Tasks/TaskLists.cs"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-02.3",
+      "title": "Services of projects, teams and workflows",
+      "size": "M",
+      "description": "Create, change, archive and read projects with members, teams, sections and milestones; keep teams; read workflows.",
+      "depends": [
+        "TM-01.2"
+      ],
+      "acceptance": [
+        "Only a manager changes a project",
+        "A project with shared tasks cannot become personal",
+        "A team is switched off, never removed"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Projects/ProjectDesk.cs",
+        "examples/Lozema.Admin/Modules/Tasks/Teams/TeamDesk.cs"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-02.4",
+      "title": "Events and listeners",
+      "size": "S",
+      "description": "Every change is stored as an event and told to registered listeners in the same transaction.",
+      "depends": [
+        "TM-02.1"
+      ],
+      "acceptance": [
+        "A listener can refuse a change",
+        "An event never holds a name or a title"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/TaskEvents.cs"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    }
+  ]
+}

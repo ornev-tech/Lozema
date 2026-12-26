@@ -1,0 +1,318 @@
+{
+  "id": "DS-28",
+  "title": "Fourteen recommended components",
+  "stream": "React library",
+  "depends": [
+    "DS-27"
+  ],
+  "tasks": [
+    {
+      "id": "DS-28.1",
+      "title": "Rule builder",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-05"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.2",
+      "title": "Time range picker",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-06"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.3",
+      "title": "Recurrence editor",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-07"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.4",
+      "title": "Barcode input",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-08"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.5",
+      "title": "Address editor",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-09"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.6",
+      "title": "Unit selector",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-10"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.7",
+      "title": "Scheduler",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-11"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        228
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.8",
+      "title": "Gantt",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-12"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        228
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.9",
+      "title": "Heatmap",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-13"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.10",
+      "title": "Comparison viewer",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-14"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.11",
+      "title": "Code block",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-15"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.12",
+      "title": "Shortened text with more",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-16"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.13",
+      "title": "Avatar group",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-17"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-28.14",
+      "title": "Free arrangement by dragging",
+      "done": [
+        "Page, playground, tests, six themes and use outside, LZ-ADD-18"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    }
+  ]
+}

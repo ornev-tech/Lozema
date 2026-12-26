@@ -1,0 +1,20 @@
+@using Lozema.Admin.Audit
+@model RetentionPageModel
+@{
+    ViewData["Title"] = RetentionTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Audit/Retention/RetentionPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <p><a href="~/audit">@RetentionTexts.Back.ToString(Texts)</a></p>
+  <header class="host-record-head">
+    <div>
+      <h1>@RetentionTexts.Title.ToString(Texts)</h1>
+      <p>@RetentionTexts.Help.ToString(Texts)</p>
+    </div>
+  </header>
+  <div id="retention"></div>
+</div>

@@ -1,0 +1,7 @@
+# Only for a server that should update Lozema by itself: ~/.config/systemd/user/, then "systemctl --user enable --now lozema-update.timer".
+[Unit]
+Description=Newer version of Lozema
+
+[Service]
+Type=oneshot
+ExecStart=%h/lozema/bin/lozema-update apply

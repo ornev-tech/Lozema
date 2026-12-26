@@ -1,0 +1,80 @@
+{
+  "id": "TM-17",
+  "title": "Dashboard and reports",
+  "stream": 3,
+  "tasks": [
+    {
+      "id": "TM-17.1",
+      "title": "Parts of the dashboard",
+      "size": "M",
+      "description": "Thirteen parts that a person can add to the dashboard.",
+      "depends": [
+        "TM-02.2"
+      ],
+      "acceptance": [
+        "Each part counts only what the reader sees and opens the same list",
+        "Styles of the dashboard stay inside 30 KB"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Reports/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskReportTests.cs",
+        "tests/app/dashboard.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": [
+        "Time and approvals fill with TM-13 and TM-14"
+      ]
+    },
+    {
+      "id": "TM-17.2",
+      "title": "Reports",
+      "size": "L",
+      "description": "Sixteen reports of the order, each with its formula, filters, way to the tasks and export.",
+      "depends": [
+        "TM-02.4",
+        "TM-13.1",
+        "TM-14.1",
+        "TM-08.4"
+      ],
+      "acceptance": [
+        "Every number equals one that is counted by hand from known data",
+        "No ranking of people",
+        "Every formula is in the document and on the page"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Reports/",
+        "docs/tasks/metrics.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskReportTests.cs",
+        "tests/app/tasks-reports.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

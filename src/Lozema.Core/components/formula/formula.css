@@ -1,0 +1,31 @@
+/* The field for formulas, in lozema-formula.css. The formula runs from left to right in every language. */
+.lz-formula {
+  display: grid;
+  gap: var(--lozema-space-1-5);
+  min-inline-size: 0;
+}
+.lz-formula-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+}
+.lz-formula-text {
+  font-family: var(--lozema-font-code);
+  text-align: start;
+  resize: vertical;
+}
+.lz-formula-foot {
+  min-block-size: 1lh;
+  font-size: var(--lozema-caption-size);
+}
+.lz-formula-foot p {
+  margin: 0;
+}
+.lz-formula-name {
+  font-family: var(--lozema-font-code);
+}
+/* The value that is being written. */
+.lz-formula-now {
+  color: var(--lozema-text-primary);
+  font-weight: var(--lozema-weight-medium);
+}

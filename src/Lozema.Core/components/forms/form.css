@@ -1,0 +1,211 @@
+/* A part of a form, on its own surface. */
+.lz-section {
+  min-inline-size: 0;
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  box-shadow: var(--lozema-shadow-card);
+}
+.lz-section + .lz-section {
+  margin-block-start: var(--lozema-space-4);
+}
+.lz-section h2 {
+  color: var(--lozema-text-section);
+}
+.lz-section > :is(header, summary) {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+}
+.lz-section > header > :first-child {
+  flex: 1;
+}
+.lz-section > summary {
+  border-radius: inherit;
+}
+.lz-section-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--lozema-space-4) var(--lozema-space-6);
+  padding: var(--lozema-space-1) var(--lozema-space-4) var(--lozema-space-4);
+}
+.lz-section-body > :is(.lz-wide, .lz-setting, .lz-translations) {
+  grid-column: 1 / -1;
+}
+
+.lz-errors {
+  margin-block-end: var(--lozema-space-4);
+}
+.lz-errors ul {
+  margin-block-start: var(--lozema-space-1);
+  padding-inline-start: var(--lozema-space-4);
+  list-style: disc;
+}
+.lz-errors a {
+  display: inline-block;
+  min-block-size: var(--lozema-target-min);
+  color: inherit;
+}
+
+/* Save stays in view. What gets the focus is scrolled clear of the bar. */
+.lz-savebar {
+  position: sticky;
+  z-index: var(--lozema-layer-sticky);
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  margin-block-start: var(--lozema-space-4);
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md) var(--lozema-radius-md) 0 0;
+  background: var(--lozema-bg-raised);
+  box-shadow: var(--lozema-shadow-panel);
+}
+.lz-savebar > span {
+  margin-inline-start: auto;
+  color: var(--lozema-text-secondary);
+}
+html:has(.lz-savebar) {
+  scroll-padding-block-end: 8rem;
+}
+
+.lz-setting {
+  align-items: center;
+  padding-block: var(--lozema-space-3);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-setting:last-child {
+  border: 0;
+}
+.lz-setting-note {
+  /* After the hint, which explains the setting. */
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-1) var(--lozema-space-2);
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+}
+.lz-setting-control > .lz-check {
+  inline-size: fit-content;
+}
+@media (min-width: 768px) {
+  .lz-setting {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+    column-gap: var(--lozema-space-6);
+  }
+  .lz-setting > .lz-setting-control {
+    grid-area: 1 / 2 / span 4;
+  }
+  .lz-setting > :not(.lz-setting-control) {
+    grid-column: 1;
+  }
+}
+
+/* Steps. On a phone only their marks show, and the line above the title says which one this is. */
+.lz-steps {
+  display: flex;
+  gap: var(--lozema-space-2);
+  margin-block-end: var(--lozema-space-4);
+  padding: 0;
+}
+.lz-steps > li {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  border: 0 solid var(--lozema-border-default);
+  border-block-start-width: 3px;
+  color: var(--lozema-text-secondary);
+}
+.lz-steps > li:is([aria-current], .lz-step-done) {
+  border-color: var(--lozema-accent);
+}
+.lz-steps > li[aria-current] {
+  color: var(--lozema-text-primary);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-steps > li.lz-step-wrong {
+  border-color: var(--lozema-danger-text);
+  color: var(--lozema-danger-text);
+}
+.lz-steps > li > * {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+  min-block-size: var(--lozema-control-height);
+  padding: var(--lozema-space-1) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+}
+.lz-steps button {
+  cursor: pointer;
+}
+.lz-steps button:hover > span:not(.lz-step-mark) {
+  color: var(--lozema-text-link-hover);
+}
+.lz-step-mark {
+  flex: none;
+}
+.lz-step-done .lz-step-mark {
+  color: var(--lozema-success-text);
+}
+.lz-step-of {
+  display: none;
+}
+.lz-wizard > h2 {
+  margin-block-end: var(--lozema-space-3);
+}
+.lz-wizard > h2:focus {
+  outline: none;
+}
+@media (min-width: 768px) {
+  .lz-wizard-side {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 3fr;
+    column-gap: var(--lozema-space-8);
+  }
+  .lz-wizard-side > * {
+    grid-column: 2;
+  }
+  .lz-wizard-side > .lz-steps {
+    grid-row: 1 / span 99;
+    grid-column: 1;
+    flex-direction: column;
+    align-self: start;
+  }
+  .lz-wizard-side > .lz-steps > li {
+    flex: none;
+    padding-inline-start: var(--lozema-space-3);
+    border-width: 0;
+    border-inline-start-width: 3px;
+  }
+}
+.lz-wizard-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+  margin-block-start: var(--lozema-space-6);
+}
+@media (max-width: 767px) {
+  .lz-steps > li > * > span:not(.lz-step-mark) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .lz-steps > li > * {
+    justify-content: center;
+  }
+  .lz-step-of {
+    display: block;
+  }
+}

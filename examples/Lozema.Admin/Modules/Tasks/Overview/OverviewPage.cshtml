@@ -1,0 +1,19 @@
+@using Lozema.Admin.Tasks
+@model TaskPageModel
+@{
+    ViewData["Title"] = OverviewTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-charts.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-rich-text.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/host/tasks.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Tasks/Overview/OverviewPage.js" asp-append-version="true"></script>
+}
+<div class="task-page">
+  <header class="task-page-head lz-in-content">
+    <h1>@OverviewTexts.Title.ToString(Texts)</h1>
+  </header>
+  <div id="tasks" class="host-arriving"></div>
+</div>

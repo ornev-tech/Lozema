@@ -1,0 +1,48 @@
+/* The layout of this application. It uses the values of Lozema, so it follows every theme. */
+.app {
+  display: grid;
+  gap: var(--lozema-space-4);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: var(--lozema-space-4);
+}
+.app > *,
+.app-form,
+.app-fields > * {
+  min-inline-size: 0;
+}
+.app-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-4);
+  align-items: end;
+}
+.app-head h1 {
+  flex: 1 1 auto;
+}
+.app > section {
+  display: grid;
+  gap: var(--lozema-space-4);
+  padding: var(--lozema-space-4);
+}
+.app-form {
+  display: grid;
+  gap: var(--lozema-space-4);
+  justify-items: start;
+}
+.app-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--lozema-space-4);
+  inline-size: 100%;
+}
+.app-grid {
+  block-size: 24rem;
+}
+.delivery {
+  display: grid;
+  gap: var(--lozema-space-4);
+}
+.delivery > * {
+  min-inline-size: 0;
+}

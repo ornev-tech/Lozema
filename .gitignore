@@ -158,3 +158,19 @@ vite.config.ts.timestamp-*
 
 # Private reference pictures. This repository is public: never commit them.
 /study/v1/Haly/
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+artifacts/
+
+# Copied from src/Lozema.Core by the build
+src/Lozema.AspNetCore/wwwroot/
+/src/Lozema.Bridge/wwwroot/
+.base/
+
+# The Lozema packages of the example outside the workspace, made by build/packages.mjs
+/examples/react-app/packages/
+/examples/react-app/package-lock.json

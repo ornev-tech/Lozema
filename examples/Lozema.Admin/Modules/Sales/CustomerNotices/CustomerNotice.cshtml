@@ -1,0 +1,57 @@
+@using Lozema.Admin.Sales
+@using Lozema.Admin.Settings
+@model CustomerNoticeModel
+@{
+    ViewData["Title"] = Model.Kind.Name.ToString(Texts);
+    static string FieldOf(CustomerText text, string what) => (text.Language == CustomerLanguage.English ? "English" : "Arabic") + what;
+}
+<div class="host-account">
+  <p><a href="~/settings/customer-notices">@CustomerNoticeTexts.Every.ToString(Texts)</a></p>
+  <h1>@Model.Kind.Name.ToString(Texts)</h1>
+  <p>@CustomerNoticeTexts.EditHelp.ToString(Texts)</p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  <h2 id="marks">@CustomerNoticeTexts.Marks.ToString(Texts)</h2>
+  <dl class="host-facts" aria-labelledby="marks">
+    @foreach (var mark in Model.Kind.AllMarks)
+    {
+      <div><dt><code dir="ltr">@CustomerNotices.Mark(mark)</code></dt><dd>@CustomerNoticeTexts.NameOfMark(mark).ToString(Texts)</dd></div>
+    }
+  </dl>
+  <form method="post" action="~/settings/customer-notices/@Model.Kind.Key/@Model.Channel.Key" asp-antiforgery="true" class="lz-section host-panel">
+    @foreach (var text in Model.Texts)
+    {
+      var direction = text.Language == CustomerLanguage.English ? "ltr" : "rtl";
+      <fieldset class="host-choice">
+        <legend>@text.Name.ToString(Texts)</legend>
+        <div class="lz-field">
+          <label for="@FieldOf(text, "Subject")">@CustomerNoticeTexts.Subject.ToString(Texts)</label>
+          <input class="lz-input" id="@FieldOf(text, "Subject")" name="@FieldOf(text, "Subject")" value="@text.Subject" lang="@text.Language" dir="@direction" maxlength="@CustomerNoticeRow.LongestSubject" autocomplete="off">
+        </div>
+        <div class="lz-field">
+          <label for="@FieldOf(text, "Text")">@CustomerNoticeTexts.Body.ToString(Texts)</label>
+          <textarea class="lz-input" id="@FieldOf(text, "Text")" name="@FieldOf(text, "Text")" rows="7" lang="@text.Language" dir="@direction" maxlength="@CustomerNoticeRow.LongestText">
+@text.Text</textarea>
+        </div>
+      </fieldset>
+    }
+    <div class="host-actions">
+      <button type="submit" class="lz-btn lz-btn-main">@CustomerNoticeTexts.Save.ToString(Texts)</button>
+      <button type="submit" class="lz-btn" name="preview" value="true">@CustomerNoticeTexts.ShowPreview.ToString(Texts)</button>
+    </div>
+  </form>
+  <h2>@CustomerNoticeTexts.Preview.ToString(Texts)</h2>
+  <p>@CustomerNoticeTexts.PreviewHelp.ToString(Texts)</p>
+  @foreach (var text in Model.Texts)
+  {
+    <article class="lz-section host-letter" lang="@text.Language" dir="@(text.Language == CustomerLanguage.English ? "ltr" : "rtl")">
+      <h3>@text.ShownSubject</h3>
+      @foreach (var line in text.ShownLines)
+      {
+        <p>@line</p>
+      }
+    </article>
+  }
+</div>

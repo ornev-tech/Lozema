@@ -1,0 +1,81 @@
+/* The tour, in lozema-tour.css. One dialog over the whole window: the light is what its shadow leaves free. */
+.lz-dialog.lz-tour {
+  position: fixed;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+.lz-tour:not(.lz-tour-dark)::backdrop {
+  background: none;
+}
+.lz-tour-light {
+  position: absolute;
+  inset-block-start: var(--lz-row);
+  inset-inline-start: var(--lz-min);
+  inline-size: var(--lz-width);
+  block-size: var(--lz-height);
+  border-radius: var(--lozema-radius-md);
+  outline: 2px solid var(--lozema-border-focus);
+  box-shadow: 0 0 0 200vmax var(--lozema-scrim);
+  transition: inset var(--lozema-motion-base) var(--lozema-motion-ease-out), inline-size var(--lozema-motion-base) var(--lozema-motion-ease-out), block-size var(--lozema-motion-base) var(--lozema-motion-ease-out);
+}
+.lz-tour-words {
+  position: fixed;
+  display: grid;
+  gap: var(--lozema-space-2);
+  box-sizing: border-box;
+  inline-size: min(22rem, 100vw - 2 * var(--lozema-space-4));
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-dialog);
+  background: var(--lozema-bg-raised);
+  box-shadow: var(--lozema-shadow-dialog);
+  overflow-wrap: anywhere;
+}
+.lz-tour-words > h2 {
+  margin: 0;
+  font-size: var(--lozema-body-strong-size);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-tour-words p {
+  margin: 0;
+}
+.lz-tour-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  margin-block-start: var(--lozema-space-2);
+}
+.lz-tour-foot > :first-child {
+  flex: 1;
+}
+.lz-tour-middle {
+  inset: 0;
+  block-size: fit-content;
+  margin: auto;
+}
+@media (width < 600px) {
+  .lz-tour-words {
+    inset-block-end: var(--lozema-space-4);
+    inset-inline: var(--lozema-space-4);
+    inline-size: auto;
+  }
+  .lz-tour-above {
+    inset-block: var(--lozema-space-4) auto;
+  }
+}
+/* Shadows are gone there, so the border around the light says where to look. */
+@media (forced-colors: active) {
+  .lz-tour-light {
+    outline: 3px solid Highlight;
+  }
+}

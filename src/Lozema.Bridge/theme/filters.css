@@ -1,0 +1,118 @@
+/* Search and filters above a table. */
+.s-QuickSearchInput {
+  inline-size: 16em;
+  padding-inline: var(--lozema-space-8) var(--lozema-space-2-5);
+}
+.s-QuickSearchInput.has-quick-search-fields {
+  inline-size: 20em;
+  padding-inline-end: 6em;
+}
+.quick-search-icon {
+  inset-inline: var(--lozema-space-2-5) auto;
+  color: var(--lozema-icon-button);
+  font-size: 1em;
+  transform: none;
+  pointer-events: none;
+}
+.quick-search-field {
+  inset-inline: auto var(--lozema-space-2);
+  inline-size: auto;
+  max-inline-size: 5em;
+  justify-content: end;
+  color: var(--lozema-text-link);
+  font-size: var(--lozema-caption-size);
+}
+.quick-search-field > a {
+  color: inherit;
+}
+.quick-search-field::after {
+  margin-inline: var(--lozema-space-1) 0;
+}
+.quick-filters-bar {
+  align-items: end;
+  gap: var(--lozema-space-3);
+}
+.quick-filters-bar:empty {
+  display: none;
+}
+.quick-filter-item,
+.quick-filters-clear,
+.quick-filters-toggle {
+  margin: 0;
+  line-height: var(--lozema-body-line);
+}
+.quick-filter-label {
+  padding-block-end: var(--lozema-space-1);
+  font-size: var(--lozema-control-font);
+  font-weight: var(--lozema-weight-medium);
+}
+.quick-filters-clear,
+.quick-filters-toggle {
+  min-block-size: var(--lozema-control-height);
+  color: var(--lozema-button-text);
+}
+.quick-filters-toggle {
+  border-color: var(--lozema-button-border);
+}
+:is(.quick-filters-clear, .quick-filters-toggle):hover {
+  background: var(--lozema-button-hover-bg);
+  color: var(--lozema-button-hover-text);
+}
+.quick-filter-item > .quick-filter-label ~ input[type="checkbox"]:last-child {
+  inline-size: var(--lozema-check-size);
+  block-size: var(--lozema-check-size);
+  margin: 0;
+}
+/* The sentence that says what is filtered. */
+.s-FilterDisplayBar .cap,
+.s-FilterDisplayBar .reset {
+  margin-inline: 0 var(--lozema-space-1);
+}
+.s-FilterDisplayBar .edit {
+  margin-inline: auto 0;
+}
+.s-FilterDisplayBar a:is(.edit, .edit:hover, .txt) {
+  color: var(--lozema-text-link);
+}
+/* The editor of conditions: its parts float to a fixed side and it is wider than a phone. */
+.s-FilterDialog > .size {
+  inline-size: auto;
+  min-inline-size: 0;
+}
+.s-FilterPanel .filter-line {
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+}
+.s-FilterPanel :is(div.f, div.o, button, a.delete) {
+  float: none;
+  margin-inline: 0;
+}
+.s-FilterPanel div.v :is(.ui-datepicker-trigger, span.sep) {
+  float: none;
+}
+.s-FilterPanel div.l :is(.leftparen, .rightparen) {
+  color: var(--lozema-text-primary);
+}
+.s-FilterPanel div.l .active {
+  color: var(--lozema-text-link);
+}
+.s-FilterPanel div.display {
+  border-color: var(--lozema-border-default);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-subtle);
+}
+.s-FilterPanel th {
+  text-align: start;
+}
+/* The choice of columns. */
+.s-ColumnPickerDialog .column-list ul {
+  padding-inline: 0;
+}
+.s-ColumnPickerDialog .drag-handle {
+  margin-inline: 0 var(--lozema-space-1-5);
+  color: var(--lozema-icon-button);
+}
+.s-ColumnPickerDialog .search-sep {
+  border-inline: 0 solid var(--lozema-border-default);
+  border-inline-start-width: 1px;
+}

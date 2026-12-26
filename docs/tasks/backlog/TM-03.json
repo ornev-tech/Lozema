@@ -1,0 +1,165 @@
+{
+  "id": "TM-03",
+  "title": "Projects and teams",
+  "stream": 3,
+  "tasks": [
+    {
+      "id": "TM-03.1",
+      "title": "Project list and folders",
+      "size": "M",
+      "description": "Page of all projects as list and cards, with folders, filters, views and the archive.",
+      "depends": [
+        "TM-04.1",
+        "TM-02.3"
+      ],
+      "acceptance": [
+        "Folders can be added, renamed, ordered and removed by those with the right",
+        "A project shows progress, dates, manager and open tasks, counted from what the reader sees"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Projects/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-projects.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/TaskProjectTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskProjectTests.cs`: folders, filters and numbers that count what the reader sees, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows"
+      ]
+    },
+    {
+      "id": "TM-03.2",
+      "title": "Project page",
+      "size": "L",
+      "description": "Overview, tasks, sections, milestones, members and teams, files and activity, in the layouts of the application.",
+      "depends": [
+        "TM-03.1"
+      ],
+      "acceptance": [
+        "All fields of the order can be read and changed, with a warning before typed text is lost",
+        "Estimated and actual hours are shown",
+        "Tags and linked records of a project can be changed"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Projects/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-projects.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskProjectTests.cs`: linked records and activity, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows",
+        "Files of a project come from stream 5, hours from TM-13"
+      ]
+    },
+    {
+      "id": "TM-03.3",
+      "title": "Copy, archive and restore a project",
+      "size": "M",
+      "description": "Make a new project from another, put a project away and bring it back, from the page.",
+      "depends": [
+        "TM-03.2"
+      ],
+      "acceptance": [
+        "A copy takes sections, milestones, members, and tasks when asked, moves the dates by one distance, and takes nothing the person may not see",
+        "A repeated request makes one copy"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Projects/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskProjectTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskProjectTests.cs`: copies, also a repeated request and 500 tasks, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows",
+        "A copy takes no files and does not ask for working days"
+      ]
+    },
+    {
+      "id": "TM-03.4",
+      "title": "Team pages",
+      "size": "M",
+      "description": "Teams with members and leads, their open work and projects.",
+      "depends": [
+        "TM-04.1",
+        "TM-02.3"
+      ],
+      "acceptance": [
+        "Members come from the people of the application, no second list of people",
+        "Somebody without the right sees teams and cannot change them"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Teams/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-teams.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskProjectTests.cs`: the work of a team, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows"
+      ]
+    }
+  ]
+}

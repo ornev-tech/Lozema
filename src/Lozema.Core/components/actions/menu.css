@@ -1,0 +1,87 @@
+/* What opens above the page: the shared surface, and a menu on it. The browser's top layer keeps it above dialogs. */
+.lz-pop {
+  position: fixed;
+  inset: auto;
+  max-inline-size: calc(100vw - 2 * var(--lozema-space-2));
+  max-block-size: calc(100dvh - 2 * var(--lozema-space-2));
+  margin: 0;
+  padding: var(--lozema-space-1);
+  border: var(--lozema-line) var(--lozema-border-menu);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-menu);
+  color: var(--lozema-text-primary);
+  box-shadow: var(--lozema-shadow);
+  font-weight: var(--lozema-body-weight);
+  text-align: start;
+  overflow: auto;
+}
+.lz-item {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  inline-size: 100%;
+  min-block-size: var(--lozema-menu-item);
+  padding: 2px var(--lozema-space-3);
+  border: 0;
+  border-radius: var(--lozema-radius-sm);
+  background: none;
+  color: inherit;
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lz-item:is(:hover, :focus) {
+  background: var(--lozema-bg-menu-hover);
+  color: var(--lozema-text-primary);
+}
+.lz-item[aria-checked="true"] {
+  background: var(--lozema-bg-menu-checked);
+  color: var(--lozema-text-menu-checked);
+}
+.lz-item:is([role="menuitemradio"], [role="menuitemcheckbox"]):focus-visible {
+  outline-color: currentColor;
+  outline-offset: -3px;
+}
+.lz-item:not([aria-checked="true"]).lz-item-danger {
+  color: var(--lozema-danger-text);
+}
+.lz-item[aria-disabled="true"] {
+  background: none;
+  color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+/* Room for the mark, so that checked and unchecked names start on one line. */
+.lz-item-space {
+  flex: none;
+  inline-size: 1.15em;
+}
+.lz-item-end {
+  display: inline-flex;
+  margin-inline-start: auto;
+  padding-inline-start: var(--lozema-space-4);
+}
+.lz-menu-line {
+  block-size: 1px;
+  margin: var(--lozema-space-1);
+  border: 0;
+  background: var(--lozema-border-menu);
+}
+.lz-menu-title {
+  padding: var(--lozema-space-1-5) var(--lozema-space-3) 2px;
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+}
+.lz-key {
+  direction: ltr;
+  unicode-bidi: isolate;
+  padding: 0 var(--lozema-space-1);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-sm);
+  color: var(--lozema-text-secondary);
+  font-family: var(--lozema-font-code);
+  font-size: var(--lozema-caption-size);
+}
+.lz-item[aria-checked="true"] .lz-key {
+  color: inherit;
+}

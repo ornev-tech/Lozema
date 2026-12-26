@@ -1,0 +1,130 @@
+{
+  "id": "DS-26",
+  "title": "Rest of the data grid",
+  "stream": "Data grid",
+  "depends": [
+    "DS-23"
+  ],
+  "tasks": [
+    {
+      "id": "DS-26.1",
+      "title": "Digits of the person in the framework grid",
+      "done": [
+        "Arabic or Latin digits, with the same values in sorting, filters, editing and export"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        229
+      ],
+      "evidence": [
+        "src/Lozema.Bridge/rows/pager-digits.ts",
+        "tests/app/digits.test.ts"
+      ],
+      "left": [
+        "Fixed words with a number in them, such as \"7 days\", sentences of the server, codes and exported files keep Latin digits"
+      ]
+    },
+    {
+      "id": "DS-26.2",
+      "title": "Columns kept at the end",
+      "done": [
+        "At the logical start and end, in Arabic and in English"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        229
+      ],
+      "evidence": [
+        "src/Lozema.Bridge/rows/columns.ts",
+        "tests/browser/grid-parts.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-26.3",
+      "title": "Average, count, smallest, largest and own formulas",
+      "done": [
+        "In totals of page, group and all results"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        229
+      ],
+      "evidence": [
+        "src/Lozema.Bridge/rows/summaries.ts",
+        "src/Lozema.Bridge/rows/summaries.test.ts"
+      ],
+      "left": [
+        "The numbers of a group are those of its rows on the loaded page"
+      ]
+    },
+    {
+      "id": "DS-26.4",
+      "title": "Tree grid and local data in the application",
+      "done": [
+        "Each on a real page"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        229
+      ],
+      "evidence": [
+        "examples/Lozema.Admin/Modules/Sales/Categories/CategoriesPage.tsx",
+        "examples/Lozema.Admin/Modules/Inventory/WarehousesPage.tsx",
+        "tests/app/categories.test.ts"
+      ],
+      "left": [
+        "A category cannot be deleted, and the product filter by a category does not take in those below it"
+      ]
+    },
+    {
+      "id": "DS-26.5",
+      "title": "Measured with 10,000 to 1,000,000 rows",
+      "done": [
+        "Server and browser apart, phone sizes, and the limits written down"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        229
+      ],
+      "evidence": [
+        "docs/design-system/grid-limits.md",
+        "tests/budgets/grid-limits.mjs",
+        "tests/budgets/grid-server-limits.mjs"
+      ],
+      "left": [
+        "Real phones, and the speed in Firefox and WebKit"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+@using Lozema.Admin.Administration
+@{
+    ViewData["Title"] = InvitationTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <script type="module" src="~/pages/Administration/Invitations/InvitationsPage.js" asp-append-version="true"></script>
+}
+<div class="host-screen">
+  <header class="lz-in-content">
+    <h1>@InvitationTexts.Title.ToString(Texts)</h1>
+  </header>
+  <div id="filters" class="host-above"></div>
+  <div id="list" class="host-grid"></div>
+</div>

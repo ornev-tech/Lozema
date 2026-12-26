@@ -1,0 +1,50 @@
+{
+  "id": "DS-34",
+  "title": "Final report of the second phase",
+  "stream": "Program",
+  "depends": [
+    "DS-33"
+  ],
+  "tasks": [
+    {
+      "id": "DS-34.1",
+      "title": "One report",
+      "done": [
+        "The 17 points of section 12, with separate counts"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        233
+      ],
+      "evidence": [],
+      "left": []
+    },
+    {
+      "id": "DS-34.2",
+      "title": "Whole library checked together",
+      "done": [
+        "All streams joined, every test once more"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "open",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        233
+      ],
+      "evidence": [],
+      "left": [
+        "The pages of staging, which wait for the credentials of the owner"
+      ]
+    }
+  ]
+}

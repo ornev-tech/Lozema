@@ -1,0 +1,3 @@
+/* The calendar of the date editors, for the pages that have one. Load it after lozema-bridge.css. */
+@import "flatpickr/dist/flatpickr.css" layer(framework);
+@import "./theme/calendar.css";

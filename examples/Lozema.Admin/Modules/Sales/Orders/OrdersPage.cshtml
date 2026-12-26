@@ -1,0 +1,30 @@
+@using Lozema.Admin.Sales
+@model OrderPageModel
+@{
+    ViewData["Title"] = OrderTexts.Title.ToString(Texts);
+    ViewData["MainAction"] = Model.MayEdit ? new PageAction("~/orders/new", "plus", OrderTexts.Add) : null;
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-grid-panels.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-filter-set.css" asp-append-version="true">
+  @* The products of an order. The page takes it when somebody opens the first ones, see styleOf. *@
+  <template id="lines-style"><link rel="stylesheet" href="~/_content/Lozema/lozema-simple-table.css" asp-append-version="true"></template>
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Sales/Orders/OrdersPage.js" asp-append-version="true"></script>
+}
+<div class="host-screen">
+  <header class="lz-in-content">
+    <h1>@OrderTexts.Title.ToString(Texts)</h1>
+    @if (Model.MayEdit)
+    {
+      <a class="lz-btn lz-btn-main host-add" href="~/orders/new">@LozemaIcons.Of("plus")@OrderTexts.Add.ToString(Texts)</a>
+    }
+  </header>
+  <div id="filters" class="host-above"></div>
+  <div class="host-split">
+    <div id="orders" class="host-grid"></div>
+    <div id="order" class="host-beside" hidden></div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+/* The high contrast of Windows: the person chooses a few colors, and the browser takes every background away. What only a background said
+   is said here with the colors of that person. tests/browser/library-keys.test.ts finds a part that is missing.
+   :root makes these rules stronger than those of the files that load later. */
+@media (forced-colors: active) {
+  /* What is filled, and by how much. */
+  :root .lz-bar::before,
+  :root .lz-slider-track::after,
+  :root .lz-funnel-bar,
+  :root .lz-run::before,
+  :root .lz-dot::before,
+  :root .lz-switch::after,
+  :root .lz-switch:checked,
+  :root .lz-check-box:is(:checked, :indeterminate:not([type="radio"])) {
+    background: CanvasText;
+  }
+  :root .lz-slider-track::after,
+  :root .lz-switch:checked,
+  :root .lz-check-box:is(:checked, :indeterminate:not([type="radio"])) {
+    background: Highlight;
+  }
+  :root .lz-check-box:is(:checked, :indeterminate)::after {
+    border-color: HighlightText;
+  }
+  :root .lz-check-box:is([type="radio"]:checked, :indeterminate:not([type="radio"]))::after,
+  :root .lz-switch:checked::after {
+    background: HighlightText;
+  }
+  :root .lz-slider-track::before,
+  :root .lz-bone {
+    background: GrayText;
+  }
+  :root .lz-slider-track:has(> input:disabled)::after,
+  :root .lz-switch:disabled::after {
+    background: GrayText;
+  }
+
+  /* What is chosen, or where the person is. */
+  :root :is(.lz-cal [aria-selected="true"] > .lz-day, .lz-month-day[aria-current="date"], :is(.lz-btn, .lz-tag, .lz-item)[aria-pressed="true"], .lz-frame-btn.lz-btn:is([aria-current], [data-lz-area][aria-expanded="true"]), .lz-carousel-thumbs button[aria-current], :is(.lz-item, .lz-option)[aria-selected="true"], .lz-items > li[aria-current], .lz-nav a[aria-current], .lz-tabs-list > :is([aria-selected="true"], [aria-current])) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :root :is(.lz-btn[aria-pressed="true"], .lz-item[aria-selected="true"], .lz-items > li[aria-current], .lz-nav a[aria-current], .lz-tabs-list > *) :is(a, .lz-icon, .lz-muted) {
+    color: inherit;
+  }
+  /* The strip of the side menu, and a transparent edge that would now show on every small picture. */
+  :root .lz-side::before {
+    border-inline-end: 1px solid CanvasText;
+  }
+  /* The bar over the side menu and the page: one line below both. */
+  :root .lz-top,
+  :root .lz-side::after {
+    border-block-end: 1px solid CanvasText;
+  }
+  :root .lz-carousel-thumbs button:not([aria-current]) {
+    border-color: Canvas;
+  }
+  :root .lz-cal .lz-in-range {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+  /* A line that is transparent until it is wanted would show on every tab. */
+  :root .lz-tabs > button:not([aria-selected="true"]) {
+    border-color: Canvas;
+  }
+}

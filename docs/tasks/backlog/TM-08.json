@@ -1,0 +1,136 @@
+{
+  "id": "TM-08",
+  "title": "Subtasks and dependencies",
+  "stream": 4,
+  "tasks": [
+    {
+      "id": "TM-08.1",
+      "title": "Tree of subtasks",
+      "size": "M",
+      "description": "Add, order, make a task a subtask, make it independent again.",
+      "depends": [
+        "TM-05.1"
+      ],
+      "acceptance": [
+        "Each has its own people, dates and priority",
+        "A tree of 1,000 tasks opens inside the budget"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Subtasks/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-subtasks.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-08.2",
+      "title": "Rules for the task above",
+      "size": "M",
+      "description": "Progress from the subtasks or by hand, and what happens when somebody completes a task with open subtasks: allow, warn or refuse.",
+      "depends": [
+        "TM-08.1"
+      ],
+      "acceptance": [
+        "The rule is a setting of the project",
+        "Automation and bulk changes follow the same rule"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Subtasks/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskSubtaskTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-08.3",
+      "title": "Checklists",
+      "size": "M",
+      "description": "Points with a person, required points, and ready lists.",
+      "depends": [
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "A task with an open required point cannot be completed",
+        "A list can be saved and used again"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Checklists/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskChecklistTests.cs",
+        "tests/app/tasks-subtasks.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-08.4",
+      "title": "Dependencies",
+      "size": "M",
+      "description": "Four kinds with a distance in days, before or after.",
+      "depends": [
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "Every circle is refused, also when two people build it at the same time",
+        "Somebody sees that a task waits for something hidden, never its title"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Dependencies/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskDependencyTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

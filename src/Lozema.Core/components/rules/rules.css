@@ -1,0 +1,89 @@
+/* What happens by itself. The conditions have their styles in advanced-forms.css. */
+.lz-automation {
+  display: grid;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lz-automation-part {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--lozema-space-3);
+  padding-block: var(--lozema-space-4);
+}
+.lz-automation-part + .lz-automation-part {
+  border-block-start: var(--lozema-line) var(--lozema-border-default);
+}
+.lz-automation-part > strong {
+  line-height: var(--lozema-control-height);
+}
+.lz-automation-part > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--lozema-space-3);
+  min-inline-size: 0;
+}
+.lz-automation-part > div > :is(.lz-field, .lz-rules-group, ol) {
+  inline-size: 100%;
+}
+.lz-automation-when .lz-field {
+  max-inline-size: 28rem;
+}
+.lz-automation-part p {
+  margin: 0;
+}
+.lz-automation-steps {
+  display: grid;
+  gap: var(--lozema-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-automation-steps > li {
+  display: grid;
+  gap: var(--lozema-space-3);
+  padding: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+}
+.lz-automation-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lozema-space-1);
+}
+/* Beside the field, below its name, also when a message stands under it. */
+.lz-automation-step > .lz-btn {
+  margin-block-start: calc(var(--lozema-space-6) + var(--lozema-space-1));
+}
+.lz-automation-step > .lz-field {
+  flex: 1 1 auto;
+}
+@media (max-width: 767px) {
+  .lz-automation-part {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--lozema-space-1);
+  }
+}
+
+.lz-recurrence {
+  display: grid;
+  gap: var(--lozema-space-4);
+  min-inline-size: 0;
+}
+.lz-recurrence-next {
+  display: grid;
+  gap: var(--lozema-space-1);
+  padding: var(--lozema-space-3);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-subtle);
+}
+.lz-recurrence-next > ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-recurrence-words:empty {
+  display: none;
+}

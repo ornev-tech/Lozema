@@ -1,0 +1,97 @@
+{
+  "id": "DS-16",
+  "title": "Advanced Theme Editor functionality",
+  "stream": "Tokens and theme editor",
+  "depends": [
+    "DS-15"
+  ],
+  "tasks": [
+    {
+      "id": "DS-16.1",
+      "title": "Named drafts, undo, redo and reset at three levels",
+      "done": [
+        "A draft survives closing the browser"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/theme-editor/drafts.ts",
+        "tests/browser/theme-editor.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-16.2",
+      "title": "Import and export with a versioned schema",
+      "done": [
+        "A round trip loses nothing; wrong files are refused"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/theme-editor/theme.schema.json",
+        "docs/theme-editor/theme-editor.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-16.3",
+      "title": "Palettes, contrast and suggestions",
+      "done": [
+        "Every documented pair is measured"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/theme-editor/palette.ts",
+        "docs/theme-editor/contrast.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-16.4",
+      "title": "Before and after, side by side",
+      "done": [
+        "In both languages and three widths"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "tests/browser/theme-editor.test.ts, \"before and after stand side by side\""
+      ],
+      "left": []
+    }
+  ]
+}

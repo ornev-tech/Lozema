@@ -1,0 +1,58 @@
+/* The search and the filters above a list. On a phone: the search, one button, and the tools in one row. */
+.lz-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--lozema-space-3);
+}
+.lz-filters > .lz-field {
+  flex: 1 1 9rem;
+}
+.lz-filters > .lz-find {
+  flex: 2 1 14rem;
+}
+/* The conditions below the search may be higher than the fields beside it. */
+.lz-filters:has(> .lz-query) {
+  align-items: flex-start;
+}
+.lz-filters > .lz-query {
+  flex: 3 1 16rem;
+  min-inline-size: 0;
+}
+/* In line with the fields, below their names. */
+.lz-query ~ .lz-btn {
+  margin-block-start: calc(1lh + var(--lozema-space-1));
+}
+.lz-query ~ .lz-filter-tools {
+  align-self: flex-end;
+}
+.lz-filter-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-control-height);
+  margin-inline-start: auto;
+}
+.lz-filter-list {
+  display: grid;
+  gap: var(--lozema-space-4);
+}
+@media (max-width: 767px) {
+  .lz-filters {
+    gap: var(--lozema-space-2);
+  }
+  .lz-filters > :is(.lz-find, .lz-query) {
+    flex-basis: 8rem;
+  }
+  .lz-query ~ .lz-btn {
+    margin-block-start: 0;
+  }
+  .lz-find > label,
+  .lz-filters > .lz-query > .lz-field > label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

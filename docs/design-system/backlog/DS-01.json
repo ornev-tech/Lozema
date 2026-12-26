@@ -1,0 +1,77 @@
+{
+  "id": "DS-01",
+  "title": "Original requirements reconciliation",
+  "stream": "Program",
+  "depends": [
+    "DS-00"
+  ],
+  "tasks": [
+    {
+      "id": "DS-01.1",
+      "title": "Read each of the 172 entries against its specification and the code",
+      "done": [
+        "Each entry has a state, a place in the code and its gaps",
+        "The check fails when a named file does not exist"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "study/v2/entries.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-01.2",
+      "title": "Explain the counts 85, 117, 172, 126, 40 and 6",
+      "done": [
+        "Each number has its method and commit"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "docs/design-system/README.md, \"The numbers\""
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-01.3",
+      "title": "Reopen IM-06.1 and IM-06.2",
+      "done": [
+        "The matrix and the status say what is missing"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "docs/IMPLEMENTATION-MATRIX.md"
+      ],
+      "left": []
+    }
+  ]
+}

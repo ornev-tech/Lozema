@@ -1,0 +1,58 @@
+{
+  "id": "DS-29",
+  "title": "The 22 capabilities that were put off",
+  "stream": "Program",
+  "depends": [
+    "DS-24"
+  ],
+  "tasks": [
+    {
+      "id": "DS-29.1",
+      "title": "Each weighed by eight questions",
+      "done": [
+        "Use, relevance, reuse, effort, accessibility, speed, fit with the interface, upkeep",
+        "The 15 left out are looked at again"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "study/v2/capabilities.md"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-29.2",
+      "title": "The useful and safe ones built",
+      "done": [
+        "With words, example and test"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226,
+        227,
+        228
+      ],
+      "evidence": [
+        "tests/browser/capabilities.test.ts",
+        "study/v2/capabilities.md"
+      ],
+      "left": [
+        "Three stay put off, each with its reason in study/v2/capabilities.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+/* A short explanation. It stays while the pointer is over it, so it can be read with a screen magnifier. */
+.lz-tip {
+  /* Its width must not depend on where it stood before, or it covers its button. */
+  inline-size: max-content;
+  max-inline-size: var(--lozema-flyout-width);
+  padding: var(--lozema-space-1) var(--lozema-space-2);
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+  white-space: normal;
+}

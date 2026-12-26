@@ -1,0 +1,31 @@
+/* What the style sheets of the framework say about the grid, for a page that has only the sheets of the grid itself (see ../grid.css).
+   Those paint with fixed light colors and put their lines at the right. */
+.slick-container {
+  --sg-pane-bg: var(--lozema-bg-surface);
+  --sg-row-bg: var(--lozema-bg-surface);
+  --sg-row-odd-bg: var(--lozema-grid-alt);
+  --sg-header-bg: var(--lozema-grid-head-bg);
+  --sg-header-border: var(--lozema-grid-line);
+  --sg-cell-border: var(--lozema-grid-line);
+  --sg-editable-bg: var(--lozema-bg-field);
+  background: var(--lozema-bg-surface);
+  font-size: var(--lozema-control-font);
+}
+.slick-header {
+  box-shadow: none;
+}
+:is(.slick-cell, .slick-header-column, .slick-headerrow-column, .slick-footerrow-column, .slick-group-header) {
+  border-inline: 0 solid var(--lozema-grid-line);
+  border-inline-end-width: 1px;
+}
+.slick-cell.selected {
+  background: var(--lozema-bg-selected);
+}
+.slick-group > .slick-cell {
+  background: var(--lozema-grid-group);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.slick-group-totals > .slick-cell,
+.slick-footerrow-column {
+  background: var(--lozema-grid-foot-bg);
+}

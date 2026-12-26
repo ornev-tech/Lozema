@@ -1,0 +1,100 @@
+{
+  "id": "DS-24",
+  "title": "Remaining gaps of the first inventory",
+  "stream": "Program",
+  "depends": [
+    "DS-23"
+  ],
+  "tasks": [
+    {
+      "id": "DS-24.1",
+      "title": "The 17 values without a picture",
+      "done": [
+        "Each has a test of what it does or means",
+        "The measure still counts them as not shown"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "tests/browser/values-without-picture.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-24.2",
+      "title": "The 5 states without a picture",
+      "done": [
+        "Built, or the reason stands on the page of the component"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226,
+        229
+      ],
+      "evidence": [],
+      "left": [
+        "The open list of a select is drawn by the browser and is tested, not shown",
+        "Four belong to the grid: DS-26"
+      ]
+    },
+    {
+      "id": "DS-24.3",
+      "title": "The 3 differences from the reference systems",
+      "done": [
+        "Each has its reason in the comparison"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "study/v2/comparison/README.md"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-24.4",
+      "title": "Digits, accessibility and other open findings",
+      "done": [
+        "Each open line of the backlog and of the findings is closed or classified one by one"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "docs/design-system/consistency.md",
+        "tests/browser/tokens.test.ts"
+      ],
+      "left": [
+        "Went through one by one on 2026-12-25. Closed: contrast of quiet text under the pointer. With another task: digits, totals by arrow keys and more rows in the grid (DS-26), weight of the pages (DS-25), scripts of Firefox and Safari's engine (DS-23.1). With the owner: a release (DS-18.3), people with screen readers and real devices (DS-17.5, DS-33.2). Stays on purpose: the list of a native select, the color of a visited link, addresses outside of the library are not opened"
+      ]
+    }
+  ]
+}

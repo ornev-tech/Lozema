@@ -1,0 +1,38 @@
+@using Lozema.Admin.Notices
+@model NoticeChoicesModel
+@{
+    ViewData["Title"] = NoticeTexts.Choose.ToString(Texts);
+    var ways = new[] { ("inApp", NoticeTexts.InApp), ("byEmail", NoticeTexts.ByEmail) };
+}
+<div class="host-account">
+  <h1>@NoticeTexts.Choose.ToString(Texts)</h1>
+  <p>@NoticeTexts.ChooseHelp.ToString(Texts) <a href="~/account/notices">@NoticeTexts.Every.ToString(Texts)</a></p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  @if (Model.WhyNoEmail is not null)
+  {
+    <p>@Model.WhyNoEmail</p>
+  }
+  <form method="post" asp-antiforgery="true" action="~/account/notices/choices" class="lz-section host-panel">
+    <table class="host-choices">
+      <thead>
+        <tr><th scope="col">@NoticeTexts.Event.ToString(Texts)</th>@foreach (var (_, text) in ways) {<th scope="col">@text.ToString(Texts)</th>}</tr>
+      </thead>
+      <tbody>
+        @foreach (var choice in Model.Choices)
+        {
+          <tr>
+            <th scope="row">@choice.Kind.Name.ToString(Texts)</th>
+            @foreach (var (name, text) in ways)
+            {
+              <td>@if (name == "inApp" || choice.Kind.CanEmail) {<input type="checkbox" class="lz-check-box" name="@name" value="@choice.Kind.Key" checked="@(name == "inApp" ? choice.InApp : choice.ByEmail)" aria-label="@choice.Kind.Name.ToString(Texts): @text.ToString(Texts)">}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div><button type="submit" class="lz-btn lz-btn-main">@NoticeTexts.Save.ToString(Texts)</button></div>
+  </form>
+</div>

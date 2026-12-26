@@ -1,0 +1,117 @@
+/* Dialogs, and the questions and notes of the framework. */
+.modal {
+  --bs-modal-zindex: var(--lozema-layer-dialog);
+  --bs-modal-padding: var(--lozema-space-4);
+  z-index: var(--lozema-layer-dialog);
+}
+.modal-backdrop {
+  z-index: var(--lozema-layer-drawer);
+}
+.modal-content {
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-dialog);
+  background: var(--lozema-bg-raised);
+  color: var(--lozema-text-primary);
+  box-shadow: var(--lozema-shadow-dialog);
+}
+.modal-header {
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+  border-color: var(--lozema-border-subtle);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+/* The framework paints a black cross. As a mask it takes the color of the theme. */
+.btn-close {
+  display: inline-grid;
+  place-content: center;
+  background: none;
+  color: var(--lozema-icon-button);
+  opacity: 1;
+}
+.btn-close::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 1em;
+  background: currentColor;
+  mask: var(--bs-btn-close-bg) center / contain no-repeat;
+}
+.btn-close:is(:hover, :focus) {
+  color: var(--lozema-text-primary);
+  opacity: 1;
+}
+.modal-header .btn-close {
+  inline-size: var(--lozema-control-height);
+  block-size: var(--lozema-control-height);
+  margin-block: 0;
+  margin-inline: auto 0;
+  padding: 0;
+}
+.modal-title {
+  font-size: var(--lozema-dialog-title-size);
+  font-weight: var(--lozema-dialog-title-weight);
+  line-height: var(--lozema-dialog-title-line);
+}
+.modal-footer,
+.panel-footer {
+  gap: var(--lozema-space-2);
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+  border-block-start: var(--lozema-line) var(--lozema-border-subtle);
+}
+:is(.modal-footer, .panel-footer):empty {
+  display: none;
+}
+:is(.modal-footer, .panel-footer) > * {
+  margin: 0;
+}
+.modal > .modal-dialog.modal-fullscreen .modal-content {
+  border: 0;
+  border-radius: 0;
+}
+@media (max-width: 767.98px) {
+  .modal > .modal-dialog.modal-fullscreen-md-down .modal-content {
+    border: 0;
+    border-radius: 0;
+  }
+}
+/* A question or a note: the mark stands at the start of the text. */
+.s-MessageDialog .modal-body {
+  min-block-size: var(--lozema-space-14);
+  padding-inline: var(--lozema-space-14) var(--lozema-space-4);
+}
+.s-MessageDialog .modal-body::before {
+  inset-inline: var(--lozema-space-4) auto;
+  inset-block-start: var(--lozema-space-4);
+  font-size: var(--lozema-page-title-size);
+  line-height: 1;
+}
+.s-MessageDialog .message {
+  margin: 0;
+}
+.s-MessageDialog .modal-footer {
+  border-block-start-color: transparent;
+}
+.s-AlertDialog .modal-body::before {
+  color: var(--lozema-danger-text);
+}
+.s-WarningDialog .modal-body::before {
+  color: var(--lozema-warning-text);
+}
+.s-SuccessDialog .modal-body::before {
+  color: var(--lozema-success-text);
+}
+:is(.s-InformationDialog, .s-ConfirmDialog) .modal-body::before {
+  color: var(--lozema-info-text);
+}
+.alert {
+  border: var(--lozema-line) var(--bs-alert-border-color);
+  border-radius: var(--lozema-radius-md);
+}
+.popover,
+.tooltip {
+  --bs-tooltip-bg: var(--lozema-text-primary);
+  --bs-tooltip-color: var(--lozema-bg-surface);
+  --bs-popover-bg: var(--lozema-bg-menu);
+  --bs-popover-border-color: var(--lozema-border-menu);
+  --bs-popover-header-bg: var(--lozema-bg-subtle);
+  z-index: var(--lozema-layer-popover);
+}

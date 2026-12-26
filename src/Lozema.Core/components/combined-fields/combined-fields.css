@@ -1,0 +1,45 @@
+/* Fields made of several parts. For pages that ask for times, quantities, barcodes or addresses. */
+.lz-quantity {
+  display: flex;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+}
+.lz-quantity > .lz-input:first-child {
+  flex: 1 1 60%;
+}
+.lz-quantity > select {
+  flex: 1 1 40%;
+}
+
+.lz-scanner {
+  display: grid;
+  gap: var(--lozema-space-3);
+}
+.lz-scanner > output {
+  margin: 0;
+}
+.lz-scanner > video {
+  inline-size: 100%;
+  max-block-size: 60vh;
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-subtle);
+}
+.lz-scanner[data-state="asking"] > video {
+  visibility: hidden;
+}
+
+.lz-address {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--lozema-space-4);
+  min-inline-size: 0;
+}
+.lz-address-wide {
+  grid-column: 1 / -1;
+}
+.lz-address-lines {
+  display: grid;
+  justify-items: start;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}

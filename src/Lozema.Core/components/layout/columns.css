@@ -1,0 +1,105 @@
+/* Twelve columns for the parts of a page. Only pages that use them load this file: lozema-layout.css.
+   On a phone everything stands in one column, in the order of the page. */
+.lz-container {
+  inline-size: 100%;
+  max-inline-size: var(--lozema-page-width);
+  margin-inline: auto;
+  padding-inline: var(--lozema-page-gap);
+}
+.lz-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-4);
+}
+.lz-cols-near {
+  gap: var(--lozema-space-2);
+}
+.lz-cols-far {
+  gap: var(--lozema-space-6);
+}
+.lz-cols > * {
+  min-inline-size: 0;
+}
+@media (min-width: 768px) {
+  .lz-cols {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+  .lz-cols > * {
+    grid-column: span 12;
+  }
+  .lz-cols > .lz-span-1 {
+    grid-column: span 1;
+  }
+  .lz-cols > .lz-span-2 {
+    grid-column: span 2;
+  }
+  .lz-cols > .lz-span-3 {
+    grid-column: span 3;
+  }
+  .lz-cols > .lz-span-4 {
+    grid-column: span 4;
+  }
+  .lz-cols > .lz-span-5 {
+    grid-column: span 5;
+  }
+  .lz-cols > .lz-span-6 {
+    grid-column: span 6;
+  }
+  .lz-cols > .lz-span-7 {
+    grid-column: span 7;
+  }
+  .lz-cols > .lz-span-8 {
+    grid-column: span 8;
+  }
+  .lz-cols > .lz-span-9 {
+    grid-column: span 9;
+  }
+  .lz-cols > .lz-span-10 {
+    grid-column: span 10;
+  }
+  .lz-cols > .lz-span-11 {
+    grid-column: span 11;
+  }
+  .lz-cols > .lz-span-12 {
+    grid-column: span 12;
+  }
+}
+/* The same with more room, where a part should be narrower than on a tablet. */
+@media (min-width: 1200px) {
+  .lz-cols > .lz-wide-span-1 {
+    grid-column: span 1;
+  }
+  .lz-cols > .lz-wide-span-2 {
+    grid-column: span 2;
+  }
+  .lz-cols > .lz-wide-span-3 {
+    grid-column: span 3;
+  }
+  .lz-cols > .lz-wide-span-4 {
+    grid-column: span 4;
+  }
+  .lz-cols > .lz-wide-span-5 {
+    grid-column: span 5;
+  }
+  .lz-cols > .lz-wide-span-6 {
+    grid-column: span 6;
+  }
+  .lz-cols > .lz-wide-span-7 {
+    grid-column: span 7;
+  }
+  .lz-cols > .lz-wide-span-8 {
+    grid-column: span 8;
+  }
+  .lz-cols > .lz-wide-span-9 {
+    grid-column: span 9;
+  }
+  .lz-cols > .lz-wide-span-10 {
+    grid-column: span 10;
+  }
+  .lz-cols > .lz-wide-span-11 {
+    grid-column: span 11;
+  }
+  .lz-cols > .lz-wide-span-12 {
+    grid-column: span 12;
+  }
+}

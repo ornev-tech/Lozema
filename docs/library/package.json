@@ -1,0 +1,17 @@
+{
+  "name": "@lozema/library",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The component library: live examples of every Lozema component. The checks draw the same examples.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@lozema/bridge": "workspace:*",
+    "@lozema/core": "workspace:*",
+    "@lozema/react": "workspace:*"
+  },
+  "devDependencies": {
+    "@serenity-is/corelib": "10.19.0",
+    "@serenity-is/sleekgrid": "10.19.0"
+  }
+}

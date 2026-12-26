@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>مراجعة نظام تصميم لوزيما</title>
+<meta name="claude:search" content="One review page for the Lozema design system in Arabic. It shows a picture of every component in Arabic, in English, on a phone and in several themes, pages before and after, the open visual decisions with a choice for each, stored audit records, and a checklist for real devices. The reader writes notes and copies them all at once.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Poppins:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1917);--soft:light-dark(#f3f1ee,#26231f);--ink:light-dark(#232f3e,#f1efec);--dim:light-dark(#525d6b,#b9b3aa);--line:light-dark(#d9d6d2,#45403a);--act:light-dark(#007587,#5cc3d5);--on:light-dark(#fff,#10201f);--red:#e52405;--brown:#47423e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Poppins,"IBM Plex Sans Arabic",sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin-inline:auto;padding-inline:16px}
+header{background:var(--brown);color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center;padding-block:36px}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.25;margin:0 0 10px;font-weight:700}
+header p{margin:0 0 18px;max-width:58ch;color:#ece8e4}
+header img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:8px;background:#34302d}
+a{color:var(--act);text-decoration:none;font-weight:500}
+.go{display:flex;flex-wrap:wrap;gap:8px}
+.go a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#fff;color:#232f3e}
+.go a:first-child{background:var(--red);color:#fff}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 12px;color:var(--ink)}
+section{padding-block:36px}
+section.tint{background:var(--soft)}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.35;margin:0 0 6px}
+h3{font-size:19px;margin:30px 0 12px}
+section>.in>p{margin:0 0 18px;max-width:72ch;color:var(--dim)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--on)}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-block:0 8px}
+.tools>div{display:flex;flex-wrap:wrap;gap:6px}
+input[type=search]{flex:1 1 220px;min-height:44px;padding:0 12px;border:1px solid var(--dim);border-radius:6px;background:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px 16px}
+.one{display:grid;grid-template-rows:auto 1fr;width:100%;padding:0;border:0;background:none;text-align:start;min-height:0}
+.one>span:first-child{display:grid;place-items:center;height:170px;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}
+.one:hover>span:first-child{border-color:var(--act)}
+.one img{display:block;max-width:100%;max-height:168px}
+.one b{display:block;padding-top:8px;font-weight:500}
+.one small,.dim{color:var(--dim);font-size:14px}
+.tag{padding:1px 8px;border-radius:99px;background:var(--act);color:var(--on);font-size:13px;font-weight:500}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}figure button{display:block;width:100%;padding:0;overflow:hidden;background:#fff}
+figure img{display:block;width:100%;height:auto}figcaption{padding-top:6px;color:var(--dim);font-size:15px}
+.choice{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;padding-block:22px;border-top:1px solid var(--line)}
+.choice h3{margin:0 0 6px}.choice p{margin:0 0 8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;align-items:start}
+.pair button{padding:0;overflow:hidden;height:190px;background:#fff}.pair img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.say{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+textarea{display:block;width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--dim);border-radius:6px;background:var(--bg);resize:vertical}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;min-height:52px;padding-block:12px;font-weight:500}
+label.step{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);gap:14px;padding-block:12px;border-top:1px solid var(--line);cursor:pointer}
+label.step input{width:22px;height:22px;margin:2px 0;accent-color:var(--act)}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:start;overflow-wrap:anywhere}th{font-weight:500;color:var(--dim)}
+.record{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;padding-block:18px}
+.record img{display:block;width:100%;max-width:420px;border:1px solid var(--line);border-radius:8px}
+dialog{border:0;padding:0;margin:auto;width:min(96vw,1240px);max-height:94vh;background:var(--bg);color:var(--ink);border-radius:10px;overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.7)}
+dialog>div{padding:12px 16px}.top{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border-bottom:1px solid var(--line)}
+.top b{margin-inline-end:auto;font-size:18px}
+#big{display:block;max-width:100%;margin-inline:auto;border:1px solid var(--line);background:#fff}
+#box{height:min(82vh,900px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}#demo{display:block;width:100%;height:100%;border:0;margin-inline:auto;background:#fff}#box.phone{background:var(--soft)}#box.phone #demo{width:390px;max-width:100%}
+#send{position:sticky;bottom:0;z-index:2;background:var(--brown);color:#fff}
+#send .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+#send button{background:#fff;color:#232f3e;border-color:#fff}
+#all{margin-block:0 12px;color:var(--ink)}
+img[data-p]:not([src]){visibility:hidden}
+[hidden]{display:none!important}
+@media(max-width:760px){header .in,.choice,.record{grid-template-columns:minmax(0,1fr)}.two{gap:8px}label.step{grid-template-columns:26px minmax(0,1fr)}label.step span:last-child{grid-column:2;color:var(--dim)}.grid{grid-template-columns:1fr 1fr}.one>span:first-child{height:130px}.one img{max-height:128px}}
+</style></head><body>
+<header><div class="in"><div><h1>مراجعة نظام تصميم لوزيما</h1><p id="sum"></p><div class="go" id="go"></div></div><img data-p="DataGrid-ar" alt="جدول الطلبات بالعربية"></div></header>
+<nav aria-label="أقسام المراجعة"><div class="in"><a href="#live">جرّبها بنفسك</a><a href="#components">المكونات</a><a href="#themes">المظاهر الستة</a><a href="#before">قبل وبعد</a><a href="#decisions">قراراتك</a><a href="#audit">F-002</a><a href="#devices">الأجهزة الحقيقية</a></div></nav>
+<section id="live"><div class="in"><h2>المكتبة نفسها، تعمل هنا</h2><p>اضغط واكتب وغيّر الخصائص والمظهر واللغة كما على staging، بلا كلمة مرور. البيانات مخترعة، ولا يُحفظ شيء في لوزيما. نشر المظاهر مغلق.</p>
+<div class="tools"><div id="demos"></div><div id="depth"></div><div id="tongue"></div><div id="room"></div><div><button type="button" id="whole">ملء الشاشة</button></div></div>
+<p class="dim"><span id="playing" role="status"></span> <a id="there" rel="noopener">الصفحة نفسها على staging</a></p><div id="box"><iframe id="demo" title="المكتبة الحية" allow="fullscreen; clipboard-write"></iframe></div></div></section>
+<section id="components" class="tint"><div class="in"><h2>كل المكونات</h2><p>اضغط أي صورة لتراها كبيرة بالعربية والإنجليزية وعلى الهاتف، واكتب ملاحظتك تحتها. البيانات في الصور مخترعة.</p>
+<div class="tools"><input type="search" id="find" placeholder="ابحث عن مكون أو رقم مثل LZ-ACT-01" aria-label="بحث"><div id="kinds"></div><div id="views"></div></div><p class="dim" id="count" role="status"></p><div id="list"></div></div></section>
+<section id="themes"><div class="in"><h2>المظاهر الستة</h2><p>المكونات نفسها في كل مظهر. القيم المعتمدة للمظاهر لم تتغير.</p><div class="tools"><div id="looks"></div></div><div class="grid" id="themed"></div></div></section>
+<section id="before" class="tint"><div class="in"><h2>قبل وبعد</h2><p>صفحات المكتبة قبل بدء برنامج نظام التصميم في 24 ديسمبر، والآن.</p><div id="changes"></div></div></section>
+<section id="decisions"><div class="in"><h2>قراراتك البصرية</h2><p>كل اختيار هنا مبني ويعمل. إن وافقت فلا يتغير شيء.</p><div id="choices"></div></div></section>
+<section id="audit" class="tint"><div class="in"><h2>F-002: القيمة القديمة والجديدة في سجل المراجعة</h2><p>هذه الملاحظة لا يغلقها غيرك. القيود التالية حفظها التطبيق في قاعدة بيانات الاختبار، وبجانب كل صورة ما هو مخزن فعلًا. السؤال: هل ترى القديم ثم الجديد بوضوح، وهل يطابقان المخزن؟</p><div id="records"></div><div id="closing"></div></div></section>
+<section id="devices"><div class="in"><h2>على الأجهزة الحقيقية</h2><p>اختبارات المتصفحات الآلية لا تغني عن هذه الخطوات، ولم يجربها أحد بعد على جهاز حقيقي. علّم ما نجح.</p><div id="steps"></div></div></section>
+<div id="send"><div class="in"><span id="told"></span><button type="button" id="copy">انسخ كل ملاحظاتي</button><textarea id="all" readonly hidden aria-label="كل الملاحظات"></textarea></div></div>
+<dialog id="view" aria-labelledby="name"><div class="top"><b id="name"></b><div class="say" id="sides"></div><button type="button" id="prev">السابق</button><button type="button" id="next">التالي</button><button type="button" id="shut">إغلاق</button></div><div><img id="big" alt=""></div><div id="noted"><label for="note">ملاحظتك</label><textarea id="note"></textarea><p><button type="button" id="tryit" data-demo="">جرّبه هنا</button> <a id="onstage" rel="noopener">افتحه على staging</a></p></div></dialog>
+<script>
+{
+  const D = "DATA";
+  const $ = id => document.getElementById(id), esc = text => String(text).replace(/[&<>"']/g, one => `&#${one.charCodeAt(0)};`);
+  /* What the reader said: notes by component, answers by decision, steps that passed. */
+  const KEY = 'lozema-review';
+  let said = { notes: {}, answers: {}, steps: {} };
+  const load = () => { try { said = { ...said, ...JSON.parse(localStorage.getItem(KEY)) }; } catch { /* Without a store the page still works until it is closed. */ } };
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(said)); } catch { /* as above */ } tell(); };
+
+  /* Pictures come in packs, and only the packs that are near. */
+  const home = new Map(D.packs.flatMap((ids, at) => ids.map(id => [id, at]))), have = {}, asked = new Set();
+  window.take = pack => { Object.assign(have, pack); for (const one of document.querySelectorAll('img[data-p]')) put(one); };
+  const put = one => { const src = have[one.dataset.p]; if (src && one.dataset.s !== one.dataset.p) { one.src = src; one.dataset.s = one.dataset.p; } };
+  const need = one => { put(one); const at = home.get(one.dataset.p); if (at === undefined || asked.has(at)) return; asked.add(at); const script = document.createElement('script'); script.src = `pictures-${at}.js`; script.onerror = () => asked.delete(at); document.head.append(script); };
+  const near = new IntersectionObserver(all => { for (const { isIntersecting, target } of all) if (isIntersecting) { near.unobserve(target); need(target); } }, { rootMargin: '500px' });
+  const watch = root => { for (const one of root.querySelectorAll('img[data-p]')) near.observe(one); };
+  const picture = (id, words) => `<img data-p="${esc(id)}" alt="${esc(words)}">`;
+
+  const NAMES = { 'azure-accessible': 'Haly Blue', haly: 'Haly Teal', 'haly-red': 'Haly Red', 'lozema-white': 'Haly White', 'azure-classic': 'Haly Blue Classic', 'azure-dark': 'Haly Blue Dark' };
+  const VIEWS = [['ar', 'العربية'], ['en', 'English'], ['ar-phone', 'الهاتف']], KINDS = [['', 'الكل'], ['old', 'الأصلية'], ['new', 'الجديدة'], ['page', 'صفحات كاملة']];
+  let kind = '', view = 'ar', look = 'haly-red', shown = [], at = 0, side = 'ar';
+  const codes = kind => new Set(D.components.flatMap(one => one.codes.filter(code => code.startsWith('LZ-ADD') === (kind === 'new'))));
+  const press = (box, list, now, then) => { box.innerHTML = list.map(([id, words]) => `<button type="button" data-v="${id}" aria-pressed="${id === now}">${esc(words)}</button>`).join(''); box.onclick = event => { const button = event.target.closest('button'); if (!button) return; for (const one of box.children) one.ariaPressed = String(one === button); then(button.dataset.v); }; };
+
+  const card = (one, id) => `<button type="button" class="one" data-name="${esc(one.name)}" data-side="${esc(id)}"><span>${picture(`${one.name}-${id}`, one.ar)}</span><span><b>${esc(one.ar)} ${one.kind === 'new' ? '<span class="tag">جديد</span>' : ''}</b><small><bdi>${esc(one.name)}</bdi></small></span></button>`;
+  const list = () => {
+    const find = $('find').value.trim().toLowerCase();
+    shown = D.components.filter(one => (!kind || one.kind === kind) && (!find || [one.name, one.ar, one.en, ...one.codes].some(text => text.toLowerCase().includes(find))));
+    $('list').innerHTML = D.sections.map((title, section) => { const here = shown.filter(one => one.section === section); return here.length ? `<h3>${esc(title)} <span class="dim">${here.length}</span></h3><div class="grid">${here.map(one => card(one, view)).join('')}</div>` : ''; }).join('');
+    $('count').textContent = shown.length ? `${shown.length} صفحة مكون` : 'لا يوجد مكون بهذا الاسم';
+    watch($('list'));
+  };
+  const themed = () => { $('themed').innerHTML = D.components.filter(one => one.pictures.includes(`${one.name}-ar-${look}`)).map(one => card(one, look === 'azure-accessible' ? 'ar' : `ar-${look}`)).join(''); watch($('themed')); };
+
+  /* One window for every picture. */
+  let set = [], isPart = false;
+  const paint = () => {
+    const one = set[at], now = isPart ? `${one.name}-${side}` : one.id;
+    $('name').textContent = isPart ? `${one.ar} · ${one.name}` : one.words;
+    $('big').dataset.p = now; $('big').alt = $('name').textContent; $('big').removeAttribute('src'); $('big').dataset.s = ''; need($('big'));
+    $('sides').innerHTML = isPart ? one.pictures.map(id => id.slice(one.name.length + 1)).map(id => `<button type="button" data-v="${esc(id)}" aria-pressed="${id === side}">${esc((VIEWS.find(([view]) => view === id) ?? [])[1] ?? NAMES[id.slice(3)] ?? id)}</button>`).join('') : '';
+    $('noted').hidden = !isPart;
+    $('prev').disabled = !at; $('next').disabled = at === set.length - 1;
+    if (isPart) { Object.assign($('tryit').dataset, { demo: one.name, tongue: side === 'en' ? 'en' : 'ar' }); $('note').value = said.notes[one.name] ?? ''; $('onstage').href = `${D.staging}/library/${side === 'en' ? 'en' : 'ar'}/${one.name}.html`; }
+  };
+  const show = (all, place, part) => { set = all; at = place; isPart = part; paint(); if (!$('view').open) $('view').showModal(); $('view').scrollTop = 0; };
+  const move = step => { if (!set[at + step]) return; at += step; if (isPart && !set[at].pictures.includes(`${set[at].name}-${side}`)) side = 'ar'; paint(); };
+  $('sides').onclick = event => { const button = event.target.closest('button'); if (button) { side = button.dataset.v; paint(); $('sides').querySelector('[aria-pressed=true]').focus(); } };
+  $('prev').onclick = () => move(-1); $('next').onclick = () => move(1); $('shut').onclick = () => $('view').close();
+  $('view').onclick = event => { if (event.target === $('view')) $('view').close(); };
+  $('note').oninput = () => { said.notes[set[at].name] = $('note').value; keep(); };
+  document.addEventListener('click', event => {
+    const part = event.target.closest('.one');
+    if (part) { side = part.dataset.side; const all = part.closest('#list') ? shown : D.components.filter(one => one.pictures.includes(`${one.name}-${side}`) && one.pictures.length > 3); show(all, all.findIndex(one => one.name === part.dataset.name), true); }
+    const alone = event.target.closest('[data-big]');
+    if (alone) { const all = [...alone.closest('[data-set]').querySelectorAll('[data-big]')]; show(all.map(one => ({ id: one.dataset.big, words: one.ariaLabel })), all.indexOf(alone), false); }
+  });
+  const big = (id, words) => `<button type="button" data-big="${esc(id)}" aria-label="${esc(words)}">${picture(id, words)}</button>`;
+
+  /* Decisions: an answer and a word beside each. */
+  const answer = (id, yes, no) => `<div class="say" data-id="${id}"><button type="button" data-a="${yes}">${yes}</button><button type="button" data-a="${no}">${no}</button></div><label class="dim" for="why-${id}">كلمة منك</label><textarea id="why-${id}" data-why="${id}"></textarea>`;
+  const marks = () => { for (const box of document.querySelectorAll('.say[data-id]')) for (const one of box.children) one.ariaPressed = String(said.answers[box.dataset.id]?.is === one.dataset.a); for (const one of document.querySelectorAll('[data-why]')) one.value = said.answers[one.dataset.why]?.why ?? ''; };
+  const choice = one => { const [title, question, built, other] = one.words; return `<div class="choice"><div><h3>${esc(title)} <span class="dim">${one.number}</span></h3><p>${esc(question)}</p><p><b>المبني الآن:</b> ${esc(built)}</p>${other ? `<p><b>البديل:</b> ${esc(other)}</p>` : ''}${one.where ? `<p><a href="${esc(one.where)}" rel="noopener">شاهده على staging</a></p>` : ''}</div><div><div class="pair" data-set>${one.pictures.map((id, at) => big(id, `${title}، صورة ${at + 1}`)).join('')}</div>${answer(one.number, 'موافق', 'أريد تغييره')}</div></div>`; };
+  document.addEventListener('click', event => { const button = event.target.closest('[data-a]'); if (!button) return; const id = button.parentElement.dataset.id, old = said.answers[id] ?? {}; said.answers[id] = { ...old, is: old.is === button.dataset.a ? '' : button.dataset.a }; marks(); keep(); });
+  document.addEventListener('input', event => { const id = event.target.dataset.why; if (id) { said.answers[id] = { ...said.answers[id], why: event.target.value }; keep(); } const step = event.target.dataset.step; if (step) { said.steps[step] = event.target.checked; keep(); } });
+
+  const report = () => [
+    ...Object.entries(said.answers).filter(([, one]) => one.is || one.why).map(([id, one]) => `${id === '1' ? 'F-002' : `قرار ${id} (${D.decisions.find(two => two.number === id)?.words[0] ?? ''})`}: ${[one.is, one.why].filter(Boolean).join('، ')}`),
+    ...Object.entries(said.notes).filter(([, text]) => text.trim()).map(([name, text]) => `${name}: ${text.trim()}`),
+    ...D.steps.flatMap(([title, all], group) => { const done = all.map((_, at) => at).filter(at => said.steps[`${group}-${at}`]); return done.length ? [`${title}: نجح ${done.length} من ${all.length} (${done.map(at => at + 1).join('، ')})`] : []; }),
+  ];
+  const tell = () => { const all = report().length; $('told').textContent = all ? `ملاحظات محفوظة في هذا المتصفح: ${all}` : 'اكتب ملاحظاتك، ثم انسخها وأرسلها في المحادثة.'; $('copy').disabled = !all; };
+  $('copy').onclick = async () => { const text = report().join('\n'); $('all').value = text; try { await navigator.clipboard.writeText(text); $('told').textContent = 'نُسخت. الصقها في المحادثة.'; } catch { $('all').hidden = false; $('all').select(); $('told').textContent = 'انسخ النص من المربع.'; } };
+
+  load();
+  const original = codes('old').size, added = codes('new').size;
+  $('sum').textContent = `${original} مكونًا من القائمة الأصلية${added ? ` و${added} مكونًا جديدًا` : ''}، بالعربية والإنجليزية وعلى الهاتف. راجعها مرة واحدة، ثم انسخ ملاحظاتك من الشريط الأسفل.`;
+/* The library itself, see live.mjs. A frame takes a new page only when somebody asks for one. */
+  const DEMOS = [['Button', 'تجربة الخصائص'], ['theme-editor', 'محرر المظاهر'], ['DataGrid', 'جدول البيانات'], ['area-charts', 'الرسوم'], ['Scheduler', 'جدولة المواعيد'], ['GanttChart', 'مخطط جانت'], ['Kanban', 'كانبان'], ['area-patterns', 'أنماط الإدارة'], ['index', 'كل المكونات']];
+  /* These need the whole width, so they start without the page around them. */
+  const WIDE = ['DataGrid', 'Scheduler', 'GanttChart', 'Kanban'];
+  let demo = 'Button', tongue = 'ar', room = 'desk', depth = '';
+  const play = () => {
+    const part = D.components.find(one => one.name === demo);
+    const isAlone = Boolean(part) && (depth || (WIDE.includes(demo) ? 'alone' : 'page')) === 'alone';
+    press($('demos'), DEMOS, demo, id => { demo = id; depth = ''; play(); });
+    press($('depth'), [['page', 'مع الشرح والخصائص'], ['alone', 'المكوّن وحده']], isAlone ? 'alone' : 'page', id => { depth = id; play(); });
+    $('depth').hidden = !part;
+    press($('tongue'), [['ar', 'العربية'], ['en', 'English']], tongue, id => { tongue = id; play(); });
+    press($('room'), [['desk', 'حاسوب'], ['phone', 'هاتف']], room, id => { room = id; $('box').className = id; });
+    $('playing').textContent = `المعروض: ${DEMOS.find(([id]) => id === demo)?.[1] ?? part?.ar ?? demo}.`;
+    $('there').href = `${D.staging}/library/${tongue}/${demo}.html`;
+    $('demo').src = isAlone ? `live/${tongue}/stage/page.html?${demo}#language=${tongue}&scene=all` : `live/${tongue}/page.html?${demo}${demo === 'Button' ? '#try' : ''}`;
+  };
+  const start = new IntersectionObserver(all => { if (all.some(one => one.isIntersecting)) { start.disconnect(); if (!$('demo').src) play(); } }, { rootMargin: '400px' });
+  start.observe($('box'));
+  $('whole').onclick = () => { $('demo').requestFullscreen?.().catch(() => { $('playing').textContent = 'المتصفح لا يسمح بملء الشاشة هنا.'; }); };
+  document.addEventListener('click', event => { const one = event.target.closest('[data-demo]'); if (!one) return; event.preventDefault(); [demo, tongue, depth] = [one.dataset.demo, one.dataset.tongue || tongue, '']; play(); if ($('view').open) $('view').close(); $('live').scrollIntoView(); });
+  $('go').innerHTML = DEMOS.filter(([id]) => ['Button', 'theme-editor', 'DataGrid', 'Scheduler'].includes(id)).map(([page, words]) => `<a href="#live" data-demo="${page}">${words}</a>`).join('');
+  press($('kinds'), KINDS.filter(([id]) => !id || D.components.some(one => one.kind === id)), kind, id => { kind = id; list(); });
+  press($('views'), VIEWS, view, id => { view = id; list(); });
+  press($('looks'), Object.entries(NAMES), look, id => { look = id; themed(); });
+  $('find').oninput = list;
+  $('changes').innerHTML = D.changes.map(name => { const one = D.components.find(two => two.name === name), title = one?.ar ?? { index: 'الصفحة الأولى', 'theme-editor': 'محرر المظاهر' }[name] ?? name; return `<h3>${esc(title)}</h3><div class="two" data-set>${[['before', 'قبل'], ['after', 'الآن']].map(([side, words]) => `<figure>${big(`${name}-${side}`, `${title}، ${words}`)}<figcaption>${words}</figcaption></figure>`).join('')}</div>`; }).join('');
+  const mine = D.decisions.filter(one => !one.words[4]), app = D.decisions.filter(one => one.words[4]);
+  $('choices').innerHTML = `${mine.map(choice).join('')}<details><summary>قرارات صفحات التطبيق: ${app.length}</summary>${app.map(choice).join('')}</details>`;
+  const value = (one, key) => one[`${key}Text`] ?? one[key] ?? '';
+  $('records').innerHTML = D.records.length ? D.records.map(({ name, entry }, at) => `<details${at < 3 ? ' open' : ''}><summary>${{ Insert: 'إضافة', Update: 'تعديل', Delete: 'حذف' }[entry.action] ?? esc(entry.action)}، القيد رقم ${esc(entry.id)}، ${name.startsWith('en') ? 'بالإنجليزية' : 'بالعربية'}</summary><div class="record">${picture(`record-${name}`, `صورة القيد ${entry.id}`)}<table><thead><tr><th>الحقل</th><th>القديم المخزن</th><th>الجديد المخزن</th></tr></thead><tbody>${entry.changes.map(one => `<tr><td><bdi>${esc(one.Field)}</bdi></td><td><bdi>${esc(value(one, 'Old'))}</bdi></td><td><bdi>${esc(value(one, 'New'))}</bdi></td></tr>`).join('')}</tbody></table></div></details>`).join('') : '<p>لم تصل القيود المخزنة إلى هذه النسخة من الصفحة بعد.</p>';
+  $('closing').innerHTML = `<p><a href="${D.staging}/audit" rel="noopener">افتح سجل المراجعة على staging</a></p>${answer('1', 'أغلق F-002', 'تبقى مفتوحة')}`;
+  $('steps').innerHTML = D.steps.map(([title, all], group) => `<h3>${esc(title)}</h3>${all.map(([act, right], at) => `<label class="step"><input type="checkbox" id="step-${group}-${at}" data-step="${group}-${at}"${said.steps[`${group}-${at}`] ? ' checked' : ''}><span>${esc(act)}</span><span>${esc(right)}</span></label>`).join('')}`).join('');
+  list(); themed(); marks(); tell(); watch(document);
+}
+</script></body></html>

@@ -1,0 +1,6 @@
+export const states = {
+  SankeyChart: [['reading', '.lz-chart-tip', { name: ['قراءة محطة', 'Reading one place'], act: [['focus', '.lz-chart-plot > input']] }], ['empty', '.lz-chart-none', { draw: 'SankeyEmpty' }]],
+  TreeMap: [['open', '.lz-treemap-head', { name: ['مجموعة مفتوحة', 'An open group'], act: [['press', '.lz-treemap-group > button']] }], ['one-tone', '.lz-treemap-leaf', { name: ['بلا درجات ولا مجموعات', 'Without tones and groups'], draw: 'TreeMapPlain' }], ['empty', '.lz-chart-none', { draw: 'TreeMapEmpty' }]],
+  PolarChart: [['type=lines', '.lz-chart-area', { name: ['أشكال', 'Shapes'], draw: 'PolarChart' }], ['type=bars', '.lz-polar-piece', { name: ['قطع حول الدائرة', 'Pieces around the circle'], draw: 'PolarHours' }], ['reading', '.lz-chart-tip', { name: ['قراءة فئة', 'Reading one category'], act: [['focus', '.lz-chart-plot > input']] }], ['gap', '.lz-chart-line', { name: ['قيمة ناقصة', 'A missing value'], draw: 'PolarGap' }], ['empty', '.lz-chart-none', { draw: 'PolarEmpty' }]],
+  RangeSelector: [['focus', '.lz-range-box > input:focus', { name: ['التركيز على طرف', 'The focus on one end'], act: [['focus', '.lz-range-box > input']] }], ['without-values', '.lz-range-window', { name: ['بلا رسم خلفه', 'Without a chart behind it'], draw: 'RangePlain' }], ['disabled', '.lz-range:disabled', { draw: 'RangeOff' }]],
+};

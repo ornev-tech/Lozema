@@ -1,0 +1,17 @@
+export const usage = {
+  FileManager: {
+    when: ['لملفات يشترك فيها فريق ويرتبها في مجلدات: عقود وصور وقوائم أسعار.', 'For files that a team shares and keeps in folders: contracts, photos, price lists.'],
+    not: ['لملفات سجل واحد استخدم `AttachmentManager`، ولملف في نموذج `FileUpload`، ولعرض قائمة فقط `FileList`.', 'For the files of one record use `AttachmentManager`, for a file in a form `FileUpload`, only to list files `FileList`.'],
+    keys: [['Tab', 'يصل إلى المكان والأزرار، ثم إلى كل صف: اختياره واسمه وإجراءاته.', 'Reaches the place and the buttons, then each row: its check box, its name and its actions.'], ['Enter Space', 'يفتح المجلد أو الملف. بعد فتح مجلد يقف التركيز على أول عنصر فيه.', 'Opens the folder or the file. After a folder opens, the focus is on the first thing in it.'], ['Escape', 'يغلق السؤال أو القائمة.', 'Closes the question or the menu.']],
+    reader: ['جدول باسم المجلد، يذكر ترتيب أعمدته. يُقرأ فتح المجلد ونتيجة كل تغيير وتقدم كل رفع.', 'A table named after the folder that tells how its columns are sorted. The folder that opens, the result of each change and the progress of each upload are read.'],
+    arabic: ['البحث يتجاهل التشكيل وأشكال الألف. الترتيب بحسب حروف لغة الصفحة، واسم الملف يتبع اتجاه أول حروفه.', 'The search passes over vowel marks and forms of alef. The order follows the letters of the page’s language, and a name follows its first letters.'],
+    anatomy: [['bar', 'البحث وطريقة العرض والإضافة.', 'Search, view, and adding.'], ['path', 'المكان: من الأعلى إلى هذا المجلد.', 'The place: from the top to this folder.'], ['entries', 'المجلدات أولًا ثم الملفات.', 'Folders first, then files.']],
+    responsive: ['في المكان الضيق يبقى الاسم والإجراءات، ثم يختفي التاريخ والحجم.', 'In a narrow place the name and the actions stay. The day goes first, then the size.'],
+    performance: ['يُطلب مجلد واحد في كل مرة. ثلاثة ملفات تُرفع في الوقت نفسه والباقي ينتظر.', 'One folder is asked for at a time. Three files are sent at once and the others wait.'],
+    methods: [['serverFiles', '(options: ServerFilesOptions) => FileStorage', 'تخزين جاهز على خادم فيه `MapLozemaFiles`. لغيره اكتب دوال `FileStorage` بنفسك.', 'A ready storage for a server with `MapLozemaFiles`. For another one write the functions of `FileStorage`.']],
+    right: [['سجّل `IFileRights` من صلاحيات تطبيقك. من دونه لا يعمل التطبيق.', 'Register an `IFileRights` from the rights of your application. Without one it does not start.'], ['صِل `IsSafe` بفاحص فيروسات قبل فتح الرفع لأشخاص من خارج الشركة.', 'Connect `IsSafe` to a virus scanner before people from outside the company may upload.']],
+    wrong: [['لا تضع مجلد `DiskFileStore` داخل `wwwroot`، فيقرأه الجميع.', 'Do not put the folder of `DiskFileStore` into `wwwroot`, where everybody reads it.'], ['لا تعتمد على `accept` و`can` للحماية. الخادم وحده يمنع.', 'Do not rely on `accept` and `can` for safety. Only the server can refuse.']],
+    limits: [['`DiskFileStore` لتطبيق واحد يعمل. لأكثر من خادم اكتب `IFileStore` على قاعدة بيانات.', '`DiskFileStore` is for one running application. For several servers write an `IFileStore` on a database.'], ['لا توجد سلة محذوفات ولا نسخ سابقة.', 'There is no recycle bin and there are no earlier versions.'], ['المجلد يُعرض كله، فالأنسب بضع مئات في كل مجلد.', 'A folder is shown whole, so a few hundred in each work best.']],
+    near: 'AttachmentManager FileList FileUpload',
+  },
+};

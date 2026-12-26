@@ -1,0 +1,6 @@
+/* Own colors over any theme: change tokens, never the components. The theme editor of the library writes such a file and measures the contrast.
+   The selector has to count more than [data-lz-theme=...], so it names the root element and the class. */
+:root.own-theme {
+  --lozema-action-bg: #5b3aa8;
+  --lozema-action-bg-hover: #4a2e8c;
+}

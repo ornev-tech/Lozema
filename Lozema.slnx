@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/examples/">
+    <Project Path="examples/Lozema.Admin/Lozema.Admin.csproj" />
+  </Folder>
+  <Folder Name="/examples/modules/">
+    <Project Path="examples/modules/Announcements/src/Announcements.csproj" />
+    <Project Path="examples/modules/Announcements/tests/Announcements.Tests.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Lozema.AspNetCore/Lozema.AspNetCore.csproj" />
+    <Project Path="src/Lozema.Bridge/Lozema.Bridge.csproj" />
+    <Project Path="src/Lozema.Modules.Cli/Lozema.Modules.Cli.csproj" />
+    <Project Path="src/Lozema.Modules.Hosting/Lozema.Modules.Hosting.csproj" />
+    <Project Path="src/Lozema.Modules.Testing/Lozema.Modules.Testing.csproj" />
+    <Project Path="src/Lozema.Modules.Worker/Lozema.Modules.Worker.csproj" />
+    <Project Path="src/Lozema.Modules/Lozema.Modules.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/dotnet/Lozema.Admin.Tests/Lozema.Admin.Tests.csproj" />
+    <Project Path="tests/dotnet/Lozema.AspNetCore.Tests/Lozema.AspNetCore.Tests.csproj" />
+    <Project Path="tests/dotnet/Lozema.Modules.Probe/Lozema.Modules.Probe.csproj" />
+    <Project Path="tests/dotnet/Lozema.Modules.Tests/Lozema.Modules.Tests.csproj" />
+  </Folder>
+</Solution>

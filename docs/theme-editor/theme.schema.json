@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A theme made with the Lozema theme editor",
+  "description": "Version 1. The editor also checks every name against the tokens of Lozema and every value against its kind and its limits, see theme.ts and sizes.ts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "name", "title", "basedOn", "changes"],
+  "properties": {
+    "schema": { "const": 1 },
+    "name": { "type": "string", "maxLength": 40, "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$", "description": "In the code, as data-lz-theme. Not the name of a Lozema theme." },
+    "title": { "type": "string", "minLength": 1, "maxLength": 60, "pattern": "^[^<>]*$", "description": "For people." },
+    "basedOn": { "enum": ["haly", "haly-red", "lozema-white", "azure-accessible", "azure-classic", "azure-dark", "contrast"] },
+    "changes": {
+      "type": "object",
+      "description": "Tokens without --lozema-. A token with a value for each language or density names it: body-line@ar, control-height@compact.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9-]*(@(ar|en|regular|compact|touch))?$" },
+      "additionalProperties": { "type": "string", "maxLength": 400 }
+    },
+    "colors": { "type": "object", "description": "Every color of the theme as it is shown. For reading only: an import leaves it out.", "additionalProperties": { "type": "string" } }
+  }
+}

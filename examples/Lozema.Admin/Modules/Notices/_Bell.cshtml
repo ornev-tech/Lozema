@@ -1,0 +1,16 @@
+@* The bell at the foot of the app menu. It knows the number at once, and shell.js asks for the list when it opens. *@
+@using Lozema.Admin.Notices
+@inject NoticeStore Notices
+@{
+    var unread = Notices.CountUnread(User);
+    var title = NoticeTexts.Title.ToString(Texts);
+}
+<div>
+  <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-btn-counted lz-frame-btn" popovertarget="shell-notices" data-lz-name><span class="lz-sr">@title<span data-lz-when-unread hidden="@(unread == 0)"> (@NoticeTexts.New.ToString(Texts) <bdi data-lz-unread="@unread">@unread</bdi>)</span></span>@LozemaIcons.Of("bell")<span class="lz-count" aria-hidden="true" data-lz-when-unread hidden="@(unread == 0)"><span data-lz-unread="@unread">@unread</span></span></button>
+  <section class="lz-pop lz-list-pop lz-notices" id="shell-notices" popover tabindex="-1" aria-label="@title" data-from="@Url.Content("~" + NoticePages.Address + "/latest")" data-failed="@NoticeTexts.NotLoaded.ToString(Texts)">
+    <header><h2>@title</h2><button type="button" class="lz-btn lz-btn-quiet lz-btn-sm" data-lz-read-all disabled="@(unread == 0)">@NoticeTexts.ReadAll.ToString(Texts)</button></header>
+    <ul aria-live="polite"><li class="lz-item lz-muted">@NoticeTexts.Loading.ToString(Texts)</li></ul>
+    <hr class="lz-menu-line">
+    <a class="lz-item" href="@Url.Content("~" + NoticePages.Address)">@NoticeTexts.Every.ToString(Texts)</a>
+  </section>
+</div>

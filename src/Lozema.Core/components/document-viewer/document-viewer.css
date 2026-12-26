@@ -1,0 +1,209 @@
+/* A file inside the page. What Word and Excel files hold is shown in the letters and colors of the theme. */
+.lz-doc {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  block-size: var(--lz-height, min(80vh, 44rem));
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  overflow: hidden;
+}
+.lz-doc-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-doc-bar > .lz-icon {
+  flex: none;
+  color: var(--lozema-text-muted);
+}
+.lz-doc-bar > .lz-clip {
+  flex: 1 1 8rem;
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-doc-tools,
+.lz-doc-zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-doc-zoom {
+  gap: 0;
+}
+.lz-doc-tools > select {
+  inline-size: 10rem;
+}
+.lz-doc-zoom > .lz-num {
+  min-inline-size: 3em;
+  text-align: center;
+}
+.lz-doc-place {
+  position: relative;
+  padding: var(--lozema-space-4);
+  background: var(--lozema-bg-subtle);
+  font-size: var(--lz-value) /* lint-ok: a share of the size around it, as the reader zooms */;
+  overflow: auto;
+}
+/* The frame around it would cut the ring off. */
+.lz-doc-place:focus-visible {
+  outline-offset: calc(-1 * var(--lozema-focus-width));
+}
+.lz-doc-place[data-view="pdf"] {
+  padding: 0;
+  overflow: hidden;
+}
+.lz-doc-frame {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  border: 0;
+}
+.lz-doc-image {
+  display: block;
+  inline-size: var(--lz-width);
+  max-inline-size: none;
+  margin-inline: auto;
+  object-fit: contain;
+}
+.lz-doc-image[data-fits] {
+  block-size: 100%;
+}
+.lz-doc-note {
+  margin: 0;
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border-block-start: var(--lozema-line) var(--lozema-border-subtle);
+  color: var(--lozema-text-secondary);
+}
+
+/* ---------- words, headings and lists ---------- */
+.lz-doc-page {
+  max-inline-size: 50em;
+  margin: 0 auto;
+  padding: clamp(var(--lozema-space-4), 5%, var(--lozema-space-10));
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.lz-doc-page + .lz-doc-page {
+  margin-block-start: var(--lozema-space-4);
+}
+pre.lz-doc-page {
+  font-family: inherit;
+  white-space: pre-wrap;
+}
+.lz-doc-page :is(p, h3, h4, h5, h6, ul, ol) {
+  margin: 0 0 0.6em;
+}
+.lz-doc-page p {
+  font-size: inherit;
+  white-space: pre-wrap;
+}
+.lz-doc-page [data-level] {
+  margin-block-start: 1em;
+  font-size: 1.1em;
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-doc-page [data-level="1"] {
+  font-size: 1.7em;
+}
+.lz-doc-page [data-level="2"] {
+  font-size: 1.4em;
+}
+.lz-doc-page [data-level="3"] {
+  font-size: 1.2em;
+}
+.lz-doc-page > :first-child {
+  margin-block-start: 0;
+}
+.lz-doc-page > :last-child {
+  margin-block-end: 0;
+}
+.lz-doc-page [data-align="center"] {
+  text-align: center;
+}
+.lz-doc-page [data-align="end"] {
+  text-align: end;
+}
+.lz-doc-page ul {
+  padding-inline-start: 1.6em;
+  list-style: disc;
+}
+.lz-doc-page ol {
+  padding-inline-start: 1.6em;
+  list-style: decimal;
+}
+.lz-doc-page a {
+  color: var(--lozema-text-link);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-doc-page img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.lz-doc-page hr {
+  margin-block: 1.5em;
+  border: 0;
+  border-block-start: var(--lozema-border-width) dashed var(--lozema-border-default);
+}
+
+/* ---------- tables ---------- */
+.lz-doc-table {
+  margin-block-end: 0.8em;
+  overflow-x: auto;
+}
+.lz-doc-table > table,
+.lz-doc-sheet {
+  border-collapse: collapse;
+  font-size: inherit;
+}
+.lz-doc-table > table > tbody > tr > td {
+  padding: 0.35em 0.6em;
+  border: var(--lozema-line) var(--lozema-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+.lz-doc-table td > :last-child {
+  margin-block-end: 0;
+}
+.lz-doc-sheet {
+  background: var(--lozema-bg-surface);
+}
+.lz-doc-sheet :is(th, td) {
+  max-inline-size: 24em;
+  padding: 0.3em 0.6em;
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lz-doc-sheet > * > tr > th,
+.lz-doc-sheet > thead > tr > td {
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-secondary);
+  font-weight: var(--lozema-caption-weight);
+  text-align: center;
+}
+.lz-doc-sheet [data-bold] {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-doc-sheet [data-number] {
+  text-align: end;
+}
+@media print {
+  .lz-doc {
+    display: block;
+    block-size: auto;
+    border: 0;
+  }
+  .lz-doc-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,7 @@
+# Only after "lozema-backup make" worked once by hand: ~/.config/systemd/user/, then "systemctl --user enable --now lozema-backup.timer".
+[Unit]
+Description=Encrypted copy of Lozema
+
+[Service]
+Type=oneshot
+ExecStart=%h/lozema/bin/lozema-backup make

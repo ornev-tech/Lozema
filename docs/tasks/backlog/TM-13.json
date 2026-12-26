@@ -1,0 +1,106 @@
+{
+  "id": "TM-13",
+  "title": "Time and workload",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-13.1",
+      "title": "Timer and time entries",
+      "size": "M",
+      "description": "Start, pause, go on and stop, kept by the server; entries by hand; with or without a bill.",
+      "depends": [
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "One running timer for each person, refused by the database",
+        "Closing the browser changes nothing",
+        "Every change of an entry is in the audit log"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Time/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTimeTests.cs",
+        "tests/app/tasks-time.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-13.2",
+      "title": "Time sheets",
+      "size": "M",
+      "description": "Day and week of a person, handing in, approval and correction.",
+      "depends": [
+        "TM-13.1"
+      ],
+      "acceptance": [
+        "An approved entry changes only with the right to it"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Time/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTimeTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-13.3",
+      "title": "Workload",
+      "size": "M",
+      "description": "Planned work of each person against their hours.",
+      "depends": [
+        "TM-13.1",
+        "TM-11.1"
+      ],
+      "acceptance": [
+        "Needs its own right",
+        "Hidden work is one sum without titles",
+        "No order of rank between people"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Workload/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskWorkloadTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

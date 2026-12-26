@@ -1,0 +1,179 @@
+/* The theme editor: the values beside the pages that wear them. */
+.te-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-6);
+}
+@media (min-width: 1024px) {
+  .te-page {
+    grid-template-columns: 21rem minmax(0, 1fr);
+  }
+  .te-side {
+    position: sticky;
+    inset-block-start: calc(var(--lozema-header-height) + var(--lozema-space-4));
+    align-self: start;
+    max-block-size: calc(100dvh - var(--lozema-header-height) - var(--lozema-space-8));
+    padding-inline-end: var(--lozema-space-2);
+    overflow-y: auto;
+  }
+}
+.te-side,
+.te-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-4);
+  align-content: start;
+  min-inline-size: 0;
+}
+.te-token {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  gap: var(--lozema-space-2);
+  align-items: start;
+  padding-block: var(--lozema-space-1);
+}
+.te-token input[type="color"] {
+  inline-size: 2.5rem;
+  block-size: var(--lozema-control-height);
+  margin-block-start: var(--lozema-space-6);
+  padding: 2px;
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-field);
+}
+.te-token > .lz-btn {
+  margin-block-start: var(--lozema-space-6);
+}
+.te-size {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.te-size > div:first-child {
+  display: grid;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+}
+.te-under {
+  grid-column: 1 / -1;
+  min-inline-size: 0;
+}
+.te-under:empty {
+  display: none;
+}
+.te-under > .lz-btn {
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: var(--lozema-control-height);
+  white-space: normal;
+  text-align: start;
+}
+.te-relations {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.te-heading {
+  margin: 0;
+}
+.te-drafts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-3) var(--lozema-space-4);
+  align-items: end;
+  margin-block-end: var(--lozema-space-5);
+}
+.te-drafts > :first-child {
+  flex: 0 1 16rem;
+  min-inline-size: 0;
+}
+.te-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+  align-items: center;
+}
+.site-controls + .te-actions {
+  margin-block-start: var(--lozema-space-3);
+}
+.te-problems {
+  flex-basis: 100%;
+}
+.te-problems:empty {
+  display: none;
+}
+.te-brand {
+  display: grid;
+  gap: var(--lozema-space-2);
+  justify-items: start;
+}
+.te-checks {
+  display: grid;
+  gap: var(--lozema-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.te-pairs {
+  margin-block-start: var(--lozema-space-3);
+  overflow-x: auto;
+}
+.te-pairs :is(th, td) {
+  padding: var(--lozema-space-2);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  font-weight: inherit;
+  text-align: start;
+}
+.te-screens {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-4);
+  margin-block-start: var(--lozema-space-4);
+}
+@media (min-width: 768px) {
+  .te-screens[data-two] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.te-screens:fullscreen {
+  align-content: start;
+  margin: 0;
+  padding: var(--lozema-space-4);
+  background: var(--lozema-bg-page);
+  overflow: auto;
+}
+.te-screen {
+  min-inline-size: 0;
+  margin: 0;
+}
+.te-screen figcaption {
+  margin-block-end: var(--lozema-space-2);
+  font-weight: var(--lozema-body-strong-weight);
+}
+/* The frame has the size of the device, and is drawn smaller when there is less room. */
+.te-screen > div {
+  block-size: calc(var(--te-height) * var(--te-part) + 2 * var(--lozema-border-width));
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  overflow: hidden;
+}
+.te-screen iframe {
+  display: block;
+  inline-size: var(--te-width);
+  block-size: var(--te-height);
+  margin-inline: auto;
+  border: 0;
+  transform: scale(var(--te-part));
+  transform-origin: var(--lozema-start-x) 0;
+}
+.te-everything {
+  padding: var(--lozema-space-5);
+}
+/* All components at once are much work, above all in Safari: CSS columns took three times as long there, and what is out of sight need not be drawn. */
+.te-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  gap: var(--lozema-space-5);
+  align-items: start;
+}
+.te-samples > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20rem;
+}

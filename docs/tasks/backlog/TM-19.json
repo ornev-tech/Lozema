@@ -1,0 +1,119 @@
+{
+  "id": "TM-19",
+  "title": "Speed and accessibility",
+  "stream": 2,
+  "tasks": [
+    {
+      "id": "TM-19.1",
+      "title": "Invented data in four sizes",
+      "size": "M",
+      "description": "10,000, 100,000, 500,000 and 1,000,000 tasks with people, rights, comments and dependencies, the same each time.",
+      "depends": [
+        "TM-01.1"
+      ],
+      "acceptance": [
+        "A command that refuses any database that is not for tests"
+      ],
+      "source": [
+        "tests/performance/tasks/"
+      ],
+      "required_tests": [
+        "tests/performance/tasks/"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-19.2",
+      "title": "Measure and repair",
+      "size": "L",
+      "description": "P50, P95 and P99 against the budgets that were written down before.",
+      "depends": [
+        "TM-19.1",
+        "TM-06.1",
+        "TM-07.1",
+        "TM-12.1",
+        "TM-17.2"
+      ],
+      "acceptance": [
+        "Every budget of the performance document is measured, machine and conditions are named",
+        "No list asks the database once for each row"
+      ],
+      "source": [
+        "docs/tasks/performance.md"
+      ],
+      "required_tests": [
+        "tests/performance/tasks/"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-19.3",
+      "title": "Accessibility, themes and sizes",
+      "size": "L",
+      "description": "Every page by keyboard, with the automatic rules, in six themes, two languages and eight window sizes.",
+      "depends": [
+        "TM-06.2",
+        "TM-07.2",
+        "TM-11.2",
+        "TM-12.2",
+        "TM-15.2",
+        "TM-18.4",
+        "TM-17.2",
+        "TM-03.2",
+        "TM-03.4",
+        "TM-05.2",
+        "TM-13.2",
+        "TM-13.3",
+        "TM-09.2",
+        "TM-10.3"
+      ],
+      "acceptance": [
+        "No finding stays open without a line in the list of limits",
+        "What only people with devices can test is named as not tested"
+      ],
+      "source": [
+        "docs/tasks/accessibility.md"
+      ],
+      "required_tests": [
+        "tests/app-pictures/pages.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "none",
+        "database": "none",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

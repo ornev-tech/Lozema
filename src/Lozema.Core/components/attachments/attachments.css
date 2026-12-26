@@ -1,0 +1,59 @@
+/* The files of one record. The list and the place to drop them are those of a file field. */
+@import "../advanced-data/viewer.css";
+.lz-attach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-3);
+}
+.lz-attach-drop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2) var(--lozema-space-3);
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+  text-align: start;
+}
+.lz-attach-drop > p {
+  margin: 0;
+}
+.lz-attach-drop > .lz-muted,
+.lz-attach-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--lozema-space-3);
+}
+.lz-attach-mark {
+  display: grid;
+  grid-row: 1 / span 2;
+  place-items: center;
+  block-size: var(--lozema-space-10);
+  inline-size: var(--lozema-space-10);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-muted);
+  overflow: hidden;
+}
+.lz-attach-mark > img {
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: cover;
+}
+.lz-attach-name {
+  justify-self: start;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  margin-inline-start: calc(-1 * var(--lozema-space-2));
+  padding-inline: var(--lozema-space-2);
+  color: var(--lozema-text-link);
+}
+.lz-attach-pdf {
+  display: block;
+  inline-size: 100%;
+  block-size: 70vh;
+}
+@media print {
+  :is(.lz-attach-drop, .lz-attach .lz-file-tools) {
+    display: none;
+  }
+}

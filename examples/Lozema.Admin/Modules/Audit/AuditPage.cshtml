@@ -1,0 +1,22 @@
+@using Lozema.Admin.Audit
+@model AuditPageModel
+@inject IPermissionService Permissions
+@{
+    ViewData["Title"] = AuditTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-grid-panels.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-charts.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Audit/AuditPage.js" asp-append-version="true"></script>
+}
+<div class="host-screen">
+  <header>
+    <h1 class="lz-in-content" id="title">@AuditTexts.Title.ToString(Texts)</h1>
+    <p>@AuditTexts.Help.ToString(Texts)@if (Permissions.HasPermission(AuditPermissions.Retention)) {<text> <a href="~/audit/retention">@RetentionTexts.Title.ToString(Texts)</a></text>}</p>
+  </header>
+  <div id="filters" class="host-above host-many"></div>
+  <div id="entries" class="host-grid"></div>
+</div>

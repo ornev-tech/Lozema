@@ -1,0 +1,31 @@
+@model AcceptModel
+@{
+    ViewData["Title"] = InvitationTexts.AcceptTitle.ToString(Texts);
+}
+<div class="host-sign">
+  <span class="lz-logo" role="img" aria-label="Lozema"></span>
+  <h1>@InvitationTexts.AcceptTitle.ToString(Texts)</h1>
+  @if (Model.Problem is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("danger", Model.Problem)' />
+  }
+  @if (Model.Token is not null)
+  {
+    <p>@InvitationTexts.AcceptHelp.ToString(Texts) <bdi dir="ltr">@Model.Email</bdi></p>
+    <form method="post" asp-antiforgery="true" action="~/account/invitation">
+      <input type="hidden" name="token" value="@Model.Token">
+      <div class="lz-field">
+        <label for="displayName">@AccountTexts.DisplayName.ToString(Texts)</label>
+        <input class="lz-input" id="displayName" name="displayName" value="@Model.DisplayName" dir="auto" maxlength="100" autocomplete="name" aria-invalid="@(Model.WrongField == "displayName" ? "true" : null)" required>
+      </div>
+      <div class="lz-field">
+        <label for="username">@AccountTexts.Username.ToString(Texts)</label>
+        <input class="lz-input" id="username" name="username" value="@Model.Username" dir="ltr" maxlength="100" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="username-help" aria-invalid="@(Model.WrongField == "username" ? "true" : null)" autofocus="@(Model.WrongField is null or "username")" required>
+        <p class="lz-field-hint" id="username-help">@InvitationTexts.AcceptUsernameHelp.ToString(Texts)</p>
+      </div>
+      <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("wanted", InvitationTexts.AcceptPassword, "new-password", InvitationTexts.AcceptPasswordHelp, "wanted-help", Focus: Model.WrongField is "wanted")' />
+      <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("repeated", InvitationTexts.AcceptRepeat, "new-password", Focus: Model.WrongField is "repeated")' />
+      <button type="submit" class="lz-btn lz-btn-main">@InvitationTexts.AcceptButton.ToString(Texts)</button>
+    </form>
+  }
+</div>

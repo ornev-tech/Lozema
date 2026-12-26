@@ -1,0 +1,20 @@
+# A service of the staging user, not of the system: ~/.config/systemd/user/. The user needs "loginctl enable-linger" once.
+[Unit]
+Description=Lozema staging
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+WorkingDirectory=%h/lozema/current
+EnvironmentFile=%h/lozema/config/app.env
+ExecStart=%h/lozema/current/Lozema.Admin
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+MemoryMax=768M
+# When Linux ends the process of one module for want of memory, the application goes on.
+OOMPolicy=continue
+CPUQuota=100%
+
+[Install]
+WantedBy=default.target

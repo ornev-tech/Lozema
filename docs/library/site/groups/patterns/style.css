@@ -1,0 +1,62 @@
+/* The page patterns: only how the parts of a page stand together. The components bring their own look. */
+.pattern { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-4); }
+.pattern-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--lozema-space-4); min-inline-size: 0; }
+.pattern-narrow { max-inline-size: 40rem; }
+.pattern-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lozema-space-2) var(--lozema-space-3); }
+.pattern-row > p { margin: 0; }
+.pattern-end { justify-content: space-between; }
+
+.pattern-open { display: inline-flex; align-items: center; min-block-size: var(--lozema-target-min); padding: 0; border: 0; background: none; color: var(--lozema-text-link); font: inherit; font-weight: var(--lozema-weight-medium); text-align: start; cursor: pointer; }
+
+/* Dashboard and its editor. */
+.pattern-board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--lozema-space-4); margin: 0; padding: 0; list-style: none; }
+.pattern-board > * { min-inline-size: 0; }
+.pattern-board > [data-size='2'] { grid-column: span 2; }
+.pattern-board > [data-size='4'] { grid-column: 1 / -1; }
+.pattern-part { display: grid; align-content: start; gap: var(--lozema-space-2); padding: var(--lozema-space-2); border: var(--lozema-border-width) dashed var(--lozema-border-control); border-radius: var(--lozema-radius-md); cursor: grab; }
+.pattern-part-moving { background: var(--lozema-bg-selected); }
+@media (max-width: 991px) {
+  .pattern-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .pattern-board { grid-template-columns: minmax(0, 1fr); }
+  .pattern-board > [data-size] { grid-column: 1 / -1; }
+}
+
+/* A list beside the open record. Where there is no room for both, one of them is shown. */
+.pattern-split { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: start; gap: var(--lozema-space-4); }
+.pattern-split > :first-child { max-block-size: 34rem; border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-surface); overflow-y: auto; }
+.pattern-find { padding: var(--lozema-space-3); }
+.pattern-pick { display: grid; flex: 1; gap: var(--lozema-space-1); padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.pattern-back { display: none; }
+@media (max-width: 991px) {
+  .pattern-split { grid-template-columns: minmax(0, 1fr); }
+  .pattern-split[data-open] > :first-child, .pattern-split:not([data-open]) > :last-child { display: none; }
+  .pattern-back { display: block; }
+}
+
+/* Side by side: a record in one page, with the facts beside it. */
+.pattern-aside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); align-items: start; gap: var(--lozema-space-4); }
+@media (max-width: 1199px) { .pattern-aside { grid-template-columns: minmax(0, 1fr); } }
+
+/* Sign in. */
+.pattern-sign { display: grid; place-content: center; justify-items: center; gap: var(--lozema-space-4); min-block-size: 100vh; box-sizing: border-box; padding: var(--lozema-space-4); background: var(--lozema-bg-page); }
+.pattern-sign-box { display: grid; gap: var(--lozema-space-4); box-sizing: border-box; inline-size: min(100vi - 2 * var(--lozema-space-4), 24rem); padding: var(--lozema-space-8) var(--lozema-space-6); border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-lg); background: var(--lozema-bg-surface); box-shadow: var(--lozema-shadow-card); }
+.pattern-sign-box :is(h1, p) { margin: 0; }
+.pattern-sign-box form { display: grid; gap: var(--lozema-space-4); }
+.pattern-codes { columns: 2; margin: 0; padding: 0; list-style: none; }
+
+/* The rights of a role. */
+.pattern-rights { inline-size: 100%; border-collapse: collapse; background: var(--lozema-bg-surface); }
+.pattern-rights :is(th, td) { padding: var(--lozema-space-2) var(--lozema-space-3); border-block-end: var(--lozema-line) var(--lozema-border-subtle); font-weight: var(--lozema-body-weight); text-align: start; overflow-wrap: anywhere; }
+.pattern-rights [aria-level='1'] > :first-child { font-weight: var(--lozema-body-strong-weight); }
+.pattern-rights [aria-level='2'] > :first-child { padding-inline-start: var(--lozema-space-8); }
+.pattern-rights code { white-space: normal; }
+@media (max-width: 767px) {
+  .pattern-rights { table-layout: fixed; }
+  .pattern-rights :is(.lz-badge, .lz-btn) { block-size: auto; white-space: normal; }
+}
+.pattern-rights tbody tr:focus-visible { outline-offset: -2px; }
+
+/* Background jobs. */
+.pattern-jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); align-items: start; gap: var(--lozema-space-4); }

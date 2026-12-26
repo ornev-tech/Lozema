@@ -1,0 +1,80 @@
+{
+  "id": "DS-11",
+  "title": "Component states and examples",
+  "stream": "Library site",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-11.1",
+      "title": "All states of section 13",
+      "done": [
+        "Each state that a specification names can be seen"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204,
+        208
+      ],
+      "evidence": [
+        "docs/library/site/states.mjs",
+        "tests/browser/library.test.ts",
+        "tests/browser/library-states.test.ts"
+      ],
+      "left": [
+        "LZ-SEL-05 open: the browser draws the list of a native select, a page cannot open it. LZ-NAV-16 visited: a visited link keeps its color on purpose, the page says why",
+        "The 15 entries of the grid and the board, see DS-07 and DS-13"
+      ]
+    },
+    {
+      "id": "DS-11.2",
+      "title": "Pictures for image parts",
+      "done": [
+        "Own pictures, no empty frames"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/pictures"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-11.3",
+      "title": "403, 404, 500 and offline",
+      "done": [
+        "Shown as pages"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/states.mjs, ErrorPage",
+        "tests/browser/library.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

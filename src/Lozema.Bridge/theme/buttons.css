@@ -1,0 +1,182 @@
+/* Buttons: those of a toolbar (.tool-button), of a dialog (.btn) and the joined choice (.s-segmented). */
+.btn,
+.tool-button,
+.s-IncludeDeletedToggle:not(.tool-button, .tool-item) {
+  --bs-btn-focus-box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-control-height);
+  margin-inline: 0;
+  padding: 0 var(--lozema-button-pad);
+  border: var(--lozema-line) var(--lozema-button-border);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  color: var(--lozema-button-text);
+  font-size: var(--lozema-control-font);
+  font-weight: var(--lozema-button-weight);
+  line-height: var(--lozema-body-line);
+  text-decoration: none;
+  white-space: nowrap;
+}
+:is(.btn, .tool-button):not(.disabled, :disabled):hover,
+.tool-button.btn:not(.disabled):hover {
+  border-color: var(--lozema-button-border);
+  background: var(--lozema-button-hover-bg);
+  color: var(--lozema-button-hover-text);
+}
+.btn-sm {
+  min-block-size: calc(var(--lozema-control-height) - var(--lozema-space-1));
+  padding-inline: var(--lozema-space-2);
+}
+/* the main action, and one that destroys */
+.btn.btn-primary {
+  border-color: var(--lozema-action-bg);
+  background: var(--lozema-action-bg);
+  color: var(--lozema-text-on-action);
+}
+.btn.btn-primary:not(.disabled, :disabled):hover {
+  border-color: var(--lozema-action-bg-hover);
+  background: var(--lozema-action-bg-hover);
+  color: var(--lozema-text-on-action);
+}
+.btn.btn-danger {
+  border-color: var(--lozema-danger-action-bg);
+  background: var(--lozema-danger-action-bg);
+  color: var(--lozema-danger-on-action);
+}
+.btn.btn-danger:not(.disabled, :disabled):hover {
+  border-color: var(--lozema-danger-action-hover);
+  background: var(--lozema-danger-action-hover);
+  color: var(--lozema-danger-on-action);
+}
+.btn.btn-outline-danger {
+  border-color: var(--lozema-danger-field);
+  color: var(--lozema-danger-text);
+}
+.btn.btn-link {
+  border-color: transparent;
+  background: none;
+  color: var(--lozema-text-link);
+}
+/* The same look for every button that cannot be used, and readable: the framework makes it half transparent. */
+:is(.btn, .tool-button):is(.disabled, :disabled),
+:is(.btn, .tool-button):is(.disabled, :disabled):hover {
+  border-color: var(--lozema-disabled-border);
+  background: var(--lozema-disabled-bg);
+  color: var(--lozema-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+/* Inside of a button. The part has no height of its own, the button gives it. */
+.button-inner {
+  align-items: center;
+  column-gap: var(--lozema-space-2);
+  line-height: inherit;
+}
+.button-inner > i,
+.button-inner:empty::before,
+:not(.icon-tool-button) .button-inner:not(:empty)::before {
+  color: inherit;
+  font-size: 1.15em;
+}
+.tool-button.menu-tool-button,
+.tool-button.split-tool-button {
+  padding: 0;
+}
+.menu-tool-button > .button-inner,
+.split-tool-button > .button-inner {
+  min-block-size: calc(var(--lozema-control-height) - 2px);
+  padding: 0 var(--lozema-button-pad);
+}
+.tool-button-caret {
+  align-self: stretch;
+}
+.dropdown-toggle::after {
+  margin-inline: var(--lozema-space-1) 0;
+}
+/* Buttons stand apart. Only parts of one choice touch each other. */
+.s-Toolbar > * {
+  margin-inline: 0;
+  margin-block-end: 0;
+}
+.s-Toolbar {
+  align-items: center;
+  gap: var(--lozema-space-2) var(--lozema-space-3);
+  margin-block-end: var(--lozema-space-3);
+}
+.tool-group {
+  align-items: center;
+  gap: var(--lozema-space-2);
+  margin-inline: 0;
+}
+.tool-group > .separator {
+  align-self: stretch;
+  border-inline-start: var(--lozema-line) var(--lozema-border-default);
+}
+.tool-button.toggle-tool-button.pressed,
+.tool-button.toggle-tool-button.btn.pressed,
+.tool-button.toggle-tool-button.pressed:not(.disabled):hover {
+  border-color: var(--lozema-button-border);
+  background: var(--lozema-bg-menu-hover);
+  box-shadow: none;
+  color: var(--lozema-text-primary);
+}
+/* The joined choice: a frame with the chosen part raised. */
+.s-segmented {
+  gap: 2px;
+  padding: 2px;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-hover);
+}
+.s-segmented > .btn,
+.s-segmented > .btn-check:not(:checked, :disabled) + .btn:hover {
+  min-block-size: calc(var(--lozema-control-height) - var(--lozema-space-1-5));
+  margin-inline: 0;
+  border-color: transparent;
+  border-radius: var(--lozema-radius-sm);
+  background: none;
+  color: var(--lozema-text-secondary);
+  font-weight: var(--lozema-body-weight);
+}
+.s-segmented > .btn-check:not(:checked, :disabled) + .btn:hover {
+  color: var(--lozema-tab-active);
+}
+.s-segmented > .btn-check:checked + .btn {
+  border-color: var(--lozema-border-default);
+  background: var(--lozema-bg-surface);
+  color: var(--lozema-tab-active);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.btn-check:focus-visible + .btn {
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: 0;
+}
+.s-segmented-count:not([class*="text-bg-"]),
+.s-segmented > .btn-check:checked + .btn > .s-segmented-count:not([class*="text-bg-"]) {
+  background: var(--lozema-neutral-bg);
+  color: var(--lozema-neutral-on-bg);
+}
+.tool-button.segmented-tool-button,
+.tool-button.segmented-tool-button:not(.disabled):hover {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lozema-text-primary);
+}
+.tool-button.stepper-tool-button,
+.tool-button.stepper-tool-button.btn:not(.disabled):hover {
+  padding: 0;
+  background: var(--lozema-bg-surface);
+}
+.tool-step {
+  inline-size: calc(var(--lozema-control-height) - 2px);
+  block-size: calc(var(--lozema-control-height) - 2px);
+}
+.btn-close {
+  --bs-btn-close-color: currentColor;
+  --bs-btn-close-focus-shadow: none;
+  color: var(--lozema-icon-button);
+}

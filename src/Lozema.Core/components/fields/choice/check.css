@@ -1,0 +1,159 @@
+/* Check boxes, radio buttons, switches and cards to choose from. All are native inputs. */
+.lz-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-target-min);
+  padding-block: calc((var(--lozema-target-min) - 1lh) / 2);
+  cursor: pointer;
+}
+.lz-check > :is(.lz-check-box, .lz-switch) {
+  margin-block: calc((1lh - var(--lozema-check-size)) / 2);
+}
+.lz-check-text {
+  display: grid;
+  min-inline-size: 0;
+}
+.lz-check-box {
+  appearance: none;
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  inline-size: var(--lozema-check-size);
+  block-size: var(--lozema-check-size);
+  margin: 0;
+  padding: 0;
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-on-action);
+  cursor: pointer;
+}
+.lz-check-box[type="radio"] {
+  border-radius: var(--lozema-radius-full);
+}
+.lz-check-box:is(:checked, :indeterminate:not([type="radio"])) {
+  border-color: var(--lozema-check-on);
+  background: var(--lozema-check-on);
+}
+.lz-check-box[aria-invalid="true"]:not(:checked) {
+  border-color: var(--lozema-danger-field);
+}
+.lz-check-box:not([type="radio"]):checked::after {
+  content: "";
+  inline-size: 0.35em;
+  block-size: 0.65em;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.lz-check-box:indeterminate:not([type="radio"])::after {
+  content: "";
+  inline-size: 0.65em;
+  block-size: 2px;
+  background: currentColor;
+}
+.lz-check-box[type="radio"]:checked::after {
+  content: "";
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: var(--lozema-radius-full);
+  background: currentColor;
+}
+.lz-switch {
+  appearance: none;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  inline-size: var(--lozema-space-10);
+  block-size: var(--lozema-space-5);
+  margin: 0;
+  padding: 2px;
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-on-action);
+  cursor: pointer;
+}
+.lz-switch::after {
+  content: "";
+  block-size: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-border-control);
+  transition: margin var(--lozema-motion-fast) var(--lozema-motion-ease-out);
+}
+.lz-switch:checked {
+  border-color: var(--lozema-switch-on);
+  background: var(--lozema-switch-on);
+}
+.lz-switch:checked:hover {
+  border-color: var(--lozema-switch-on-hover);
+  background: var(--lozema-switch-on-hover);
+}
+.lz-switch:checked::after {
+  margin-inline-start: auto;
+  background: currentColor;
+}
+.lz-switch[aria-busy="true"] {
+  cursor: progress;
+}
+.lz-switch[aria-busy="true"]::after {
+  animation: lz-pulse var(--lozema-motion-pulse) infinite;
+}
+.lz-check:has(> input:disabled) {
+  color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+:is(.lz-check-box, .lz-switch):disabled:is(:checked, :not(:checked)) {
+  border-color: var(--lozema-disabled-border);
+  background: var(--lozema-disabled-bg);
+  color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+.lz-switch:disabled::after {
+  background: currentColor;
+}
+
+.lz-checks {
+  gap: var(--lozema-space-1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.lz-checks-row {
+  flex-flow: row wrap;
+  column-gap: var(--lozema-space-5);
+}
+.lz-checks-inner {
+  margin-inline-start: calc(var(--lozema-check-size) + var(--lozema-space-2));
+}
+.lz-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--lozema-space-3);
+}
+.lz-card-choice {
+  align-items: flex-start;
+  padding: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-card-choice .lz-check-text {
+  flex: 1;
+}
+.lz-card-choice:has(:checked:not(:disabled)) {
+  border-color: var(--lozema-accent);
+  background: var(--lozema-bg-selected);
+  box-shadow: 0 0 0 1px var(--lozema-accent);
+}
+.lz-card-choice:has(:checked) .lz-field-hint {
+  color: var(--lozema-text-secondary);
+}
+@media (pointer: coarse) {
+  .lz-check {
+    min-block-size: var(--lozema-target-touch);
+    padding-block: calc((var(--lozema-target-touch) - 1lh) / 2);
+  }
+}

@@ -1,0 +1,46 @@
+@model SessionsModel
+@{
+    ViewData["Title"] = AccountTexts.Sessions.ToString(Texts);
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@AccountTexts.Sessions.ToString(Texts)</h1>
+  <p>@AccountTexts.SessionsHelp.ToString(Texts)</p>
+  <ul class="lz-section host-devices">
+    @foreach (var session in Model.Sessions)
+    {
+      var name = BrowserNames.Of(session.UserAgent) ?? AccountTexts.UnknownBrowser.ToString(Texts);
+      <li>
+        <div>
+          <strong><bdi>@name</bdi></strong>
+          @if (session.SessionId == Model.Current)
+          {
+            <span class="lz-badge lz-badge-success">@AccountTexts.ThisDevice.ToString(Texts)</span>
+          }
+          <p>@AccountTexts.LastSeen.ToString(Texts) <bdi class="lz-num"><time datetime="@session.LastSeenDate.ToString("O")" data-local>@session.LastSeenDate.ToString("dd/MM/yyyy HH:mm") UTC</time></bdi></p>
+          @if (session.IPAddress is { Length: > 0 } address)
+          {
+            <p>@AccountTexts.Address.ToString(Texts) <bdi class="lz-num">@address</bdi></p>
+          }
+        </div>
+        @if (session.SessionId != Model.Current)
+        {
+          <form method="post" asp-antiforgery="true" action="~/account/sessions/end">
+            <input type="hidden" name="sessionId" value="@session.SessionId">
+            <button type="submit" class="lz-btn" aria-label="@AccountTexts.EndSession.ToString(Texts): @name">@AccountTexts.EndSession.ToString(Texts)</button>
+          </form>
+        }
+      </li>
+    }
+  </ul>
+  <div class="host-actions">
+    @if (Model.Sessions.Count > 1)
+    {
+      <form method="post" asp-antiforgery="true" action="~/account/sessions/end-others">
+        <button type="submit" class="lz-btn">@AccountTexts.EndOthers.ToString(Texts)</button>
+      </form>
+    }
+    <form method="post" asp-antiforgery="true" action="~/account/sessions/end-all">
+      <button type="submit" class="lz-btn lz-btn-danger">@AccountTexts.EndAll.ToString(Texts)</button>
+    </form>
+  </div>
+</div>

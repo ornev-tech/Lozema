@@ -1,0 +1,157 @@
+{
+  "id": "TM-20",
+  "title": "Together, staging and evidence",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-20.1",
+      "title": "Twenty-five scenarios",
+      "size": "L",
+      "description": "The scenarios of the order from end to end, against the real server and PostgreSQL.",
+      "depends": [
+        "TM-19.3",
+        "TM-16.2",
+        "TM-16.3",
+        "TM-18.2",
+        "TM-11.3",
+        "TM-12.3",
+        "TM-14.2",
+        "TM-04.5",
+        "TM-05.3",
+        "TM-05.4",
+        "TM-05.5",
+        "TM-06.4",
+        "TM-06.5",
+        "TM-06.6",
+        "TM-07.3",
+        "TM-08.2",
+        "TM-09.3",
+        "TM-10.2",
+        "TM-17.1",
+        "TM-18.3",
+        "TM-03.3",
+        "TM-04.4",
+        "TM-08.1"
+      ],
+      "acceptance": [
+        "All 25 pass in Chromium, Firefox and WebKit",
+        "One of them runs without anything of the private repository"
+      ],
+      "source": [
+        "tests/app/tasks-story.test.ts"
+      ],
+      "required_tests": [
+        "tests/app/tasks-story.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "none",
+        "database": "none",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-20.2",
+      "title": "Demonstration project",
+      "size": "M",
+      "description": "Invented teams, projects, dependencies, comments, deadlines, approvals and recurring tasks, in both languages.",
+      "depends": [
+        "TM-20.1"
+      ],
+      "acceptance": [
+        "Only with the command for invented data; it can be told from real data and taken away"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Host/Database/DemoData.cs"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/DatabaseTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "none",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-20.3",
+      "title": "Documents for people and administrators",
+      "size": "M",
+      "description": "Arabic and English.",
+      "depends": [
+        "TM-20.1"
+      ],
+      "acceptance": [
+        "Each page of the tasks has a part in both languages"
+      ],
+      "source": [
+        "docs/tasks/"
+      ],
+      "required_tests": [
+        "none, a document"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "none",
+        "backend": "none",
+        "database": "none",
+        "tests": "none",
+        "merged": "open",
+        "staging": "none",
+        "verified": "none"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-20.4",
+      "title": "Staging and final package",
+      "size": "M",
+      "description": "Deployment, the check list, and one package with the twenty parts of the order.",
+      "depends": [
+        "TM-19.2",
+        "TM-20.2",
+        "TM-20.3"
+      ],
+      "acceptance": [
+        "Delivered and verified are two different marks",
+        "Everything that waits for the owner is in one list"
+      ],
+      "source": [
+        "docs/tasks/staging.md"
+      ],
+      "required_tests": [
+        "docs/tasks/staging.md"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "none",
+        "backend": "none",
+        "database": "none",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

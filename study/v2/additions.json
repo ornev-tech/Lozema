@@ -1,0 +1,925 @@
+[
+ {
+  "id": "LZ-ADD-01",
+  "en": "QR code",
+  "ar": "رمز QR",
+  "category": "Beyond the 172",
+  "priority": "Essential",
+  "why": "The setup of the second step draws one already, on the server. A part for any text makes it reusable",
+  "required": {
+   "purpose": "Any text as SVG, with size, colors from tokens, four levels of correction, PNG, printing and a description for screen readers",
+   "shows": [
+    "empty",
+    "too-long"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/qr-code"
+  ],
+  "references": [
+   {
+    "system": "Ant Design",
+    "name": "QrCode",
+    "href": "https://ant.design/components/qr-code",
+    "own": true
+   },
+   {
+    "system": "Ant Design",
+    "name": "Qrcode",
+    "href": "https://ant.design/components/qr-code",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-02",
+  "en": "Splitter and resizable panels",
+  "ar": "مقسّم ولوحات بحجم متغير",
+  "category": "Beyond the 172",
+  "priority": "Essential",
+  "why": "Split view and side panels have fixed widths. Dragging and the keyboard would serve both",
+  "required": {
+   "purpose": "Two or more panels beside or below each other, with smallest and largest sizes, closing, nesting, a layout that is kept, keyboard, touch and both directions",
+   "shows": [
+    "focus",
+    "dragging",
+    "collapsed",
+    "disabled"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/layout"
+  ],
+  "references": [
+   {
+    "system": "Ant Design",
+    "name": "Splitter",
+    "href": "https://ant.design/components/splitter",
+    "own": true
+   },
+   {
+    "system": "DevExtreme",
+    "name": "Splitter",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Splitter/Overview/",
+    "own": true
+   },
+   {
+    "system": "DevExtreme",
+    "name": "Resizable",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Resizable/Overview/",
+    "own": true
+   },
+   {
+    "system": "SAP Fiori",
+    "name": "FlexibleColumnLayout",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-03",
+  "en": "Attachment manager",
+  "ar": "مدير المرفقات",
+  "category": "Beyond the 172",
+  "priority": "Essential",
+  "why": "Images have a manager, other files only the upload. Tasks have built one of their own",
+  "required": {
+   "purpose": "Several files by dropping or choosing, progress, preview of images and PDF, checks, try again, remove, download, rights, and a storage that the application brings",
+   "shows": [
+    "empty",
+    "loading",
+    "uploading",
+    "error",
+    "denied",
+    "read-only"
+   ]
+  },
+  "near": "LZ-INP-12 only chooses and sends files, LZ-INP-13 only knows images",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/attachments"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "UploadCollection",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-04",
+  "en": "Divider",
+  "ar": "فاصل",
+  "category": "Beyond the 172",
+  "priority": "Essential",
+  "why": "A border token is used by hand everywhere",
+  "required": {
+   "purpose": "Beside or below each other, with words or an icon, placed at the start, middle or end, with thickness, color and spacing from tokens, as decoration or with a meaning",
+   "shows": [
+    "label",
+    "icon"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/layout"
+  ],
+  "references": [
+   {
+    "system": "Microsoft Fluent UI",
+    "name": "Divider",
+    "href": "https://react.fluentui.dev/",
+    "own": false
+   },
+   {
+    "system": "Ant Design",
+    "name": "Divider",
+    "href": "https://ant.design/components/divider",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-05",
+  "en": "Rule builder",
+  "ar": "منشئ قواعد",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The rules of tasks already need when, if and then. The filter builder covers only the middle part",
+  "required": {
+   "purpose": "When, if and then as one rule",
+   "shows": [
+    "empty",
+    "error",
+    "disabled"
+   ]
+  },
+  "near": "LZ-FRM-09 builds the conditions only and is used for them",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/rules"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-06",
+  "en": "Time range picker",
+  "ar": "اختيار مدى زمني",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Work hours and quiet hours are entered with two time fields today; one part would check their order",
+  "required": {
+   "purpose": "From and to on one day or over midnight, with the length and a check of the order",
+   "shows": [
+    "error",
+    "disabled",
+    "read-only"
+   ]
+  },
+  "near": "LZ-DAT-03 is one time",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/combined-fields"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-07",
+  "en": "Recurrence editor",
+  "ar": "محرر التكرار",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Built inside the tasks. Worth moving here once a second module repeats something",
+  "required": {
+   "purpose": "Repeats by day, week, month or year, with an end, the next dates and the rule in words",
+   "shows": [
+    "error",
+    "disabled"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/rules"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-08",
+  "en": "Barcode input",
+  "ar": "إدخال باركود",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Useful for stock. A scanner that types works with the text field today; the camera is the missing part",
+  "required": {
+   "purpose": "Typed, from a scanner that types, or by camera, with a check of the last digit",
+   "shows": [
+    "error",
+    "disabled",
+    "scanning",
+    "denied"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/combined-fields"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "BarcodeScannerDialog",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-09",
+  "en": "Address editor",
+  "ar": "محرر العنوان",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Saudi and Egyptian addresses have fixed parts that every shop needs",
+  "required": {
+   "purpose": "The parts of an address as its country writes it",
+   "shows": [
+    "error",
+    "disabled",
+    "read-only"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/combined-fields"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-10",
+  "en": "Unit selector",
+  "ar": "اختيار الوحدة",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The number field shows a fixed unit; choosing among units is missing",
+  "required": {
+   "purpose": "A number with a unit that can be changed, with the value turned into the new unit",
+   "shows": [
+    "error",
+    "disabled",
+    "read-only"
+   ]
+  },
+  "near": "LZ-INP-03 shows one fixed unit",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/combined-fields"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-11",
+  "en": "Scheduler",
+  "ar": "جدولة المواعيد",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The event calendar shows events. Moving and stretching them, and rows for people or rooms, are missing",
+  "required": {
+   "purpose": "Events that are moved and stretched, rows for people or rooms, working hours and repeated events",
+   "shows": [
+    "loading",
+    "empty",
+    "dragging",
+    "read-only"
+   ]
+  },
+  "near": "LZ-DAT-08 only shows events and is its base",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/planning"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "Scheduler",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Scheduler/Overview/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-12",
+  "en": "Gantt",
+  "ar": "مخطط جانت",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "A timeline with dependencies is built for the tasks. It can become a general part, as the Kanban board does",
+  "required": {
+   "purpose": "Tasks over time with levels, dependencies and progress",
+   "shows": [
+    "loading",
+    "empty",
+    "dragging",
+    "read-only"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/planning"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "Gantt",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Gantt/Overview/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-13",
+  "en": "Heatmap",
+  "ar": "خريطة حرارية",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "A table with toned cells; useful for hours by day",
+  "required": {
+   "purpose": "Numbers in rows and columns as tones, with the numbers for everybody who cannot see them",
+   "shows": [
+    "loading",
+    "empty"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/heatmap"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-14",
+  "en": "Comparison viewer",
+  "ar": "عارض المقارنة",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "One value before and after exists. Two whole records side by side do not",
+  "required": {
+   "purpose": "Two or more whole records side by side, with what differs",
+   "shows": [
+    "loading",
+    "empty",
+    "same"
+   ]
+  },
+  "near": "LZ-LST-08 shows one value before and after",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/comparison"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-15",
+  "en": "Code block",
+  "ar": "مقطع شيفرة",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The library site has one of its own",
+  "required": {
+   "purpose": "Code with copying, line numbers and always from left to right",
+   "shows": [
+    "copied"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/reading"
+  ],
+  "references": [
+   {
+    "system": "IBM Carbon",
+    "name": "CodeSnippet",
+    "href": "https://www.carbondesignsystem.com/building-blocks/core/components/code-snippet",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-16",
+  "en": "Shortened text with more",
+  "ar": "نص يُختصر ويُفتح",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Long notes in lists and records",
+  "required": {
+   "purpose": "Long text cut after some lines and opened in place",
+   "shows": [
+    "open",
+    "closed"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/reading"
+  ],
+  "references": [
+   {
+    "system": "IBM Carbon",
+    "name": "TruncatedText",
+    "href": "https://www.carbondesignsystem.com/building-blocks/core/components/overview",
+    "own": false
+   },
+   {
+    "system": "SAP Fiori",
+    "name": "ExpandableText",
+    "href": "https://ui5.github.io/webcomponents/components/ExpandableText/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-17",
+  "en": "Avatar group",
+  "ar": "مجموعة صور الأشخاص",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Several people on one task or record",
+  "required": {
+   "purpose": "Several people in little room, with the number of the rest and all names",
+   "shows": [
+    "more",
+    "empty"
+   ]
+  },
+  "near": "LZ-LST-04 is one person",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/reading"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "AvatarGroup",
+    "href": "https://ui5.github.io/webcomponents/components/AvatarGroup/",
+    "own": true
+   },
+   {
+    "system": "Microsoft Fluent UI",
+    "name": "AvatarGroup",
+    "href": "https://react.fluentui.dev/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-18",
+  "en": "Free arrangement by dragging",
+  "ar": "ترتيب بالسحب",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Dashboard editor, image manager and Kanban each have their own; one shared part would keep the keyboard way the same",
+  "required": {
+   "purpose": "One way to put things in order by mouse, touch and keyboard, for lists and grids",
+   "shows": [
+    "dragging",
+    "disabled",
+    "empty"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/arrange"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "Draggable",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Scheduler/DragAndDrop/",
+    "own": true
+   },
+   {
+    "system": "DevExtreme",
+    "name": "Sortable",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Sortable/Kanban/",
+    "own": true
+   },
+   {
+    "system": "SAP Fiori",
+    "name": "DropIndicator",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-19",
+  "en": "Sankey chart",
+  "ar": "مخطط التدفق",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "How amounts go from one place to the next",
+  "required": {
+   "purpose": "How amounts go from one place to the next, placed by itself, with every flow in a table",
+   "shows": [
+    "reading",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-12 shows one number that gets smaller",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/special-charts"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "Sankey",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Charts/SankeyChart/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-20",
+  "en": "Tree map",
+  "ar": "خريطة الأجزاء",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "Many parts of one whole, where a ring holds six",
+  "required": {
+   "purpose": "Many parts of a whole as areas, in groups that open, with a second number as the tone",
+   "shows": [
+    "open",
+    "empty"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/special-charts"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "TreeMap",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Charts/HierarchicalDataStructure/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-21",
+  "en": "Polar chart",
+  "ar": "الرسم القطبي",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "Hours, months and shapes on a circle",
+  "required": {
+   "purpose": "Values around a circle, as lines to compare shapes or as pieces for what comes around again",
+   "shows": [
+    "reading",
+    "gap",
+    "empty"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/special-charts"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "PolarChart",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Charts/ContinuousData/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-22",
+  "en": "Range selector",
+  "ar": "محدد الفترة",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "A part of a long time, chosen below its chart",
+  "required": {
+   "purpose": "A part of a long time, chosen on a small chart of it with two ends or as one",
+   "shows": [
+    "focus",
+    "disabled"
+   ]
+  },
+  "near": "LZ-DAT-02 needs the two dates",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/special-charts"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "RangeSelector",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/RangeSelector/NumericScaleLightweight/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-23",
+  "en": "Diagram",
+  "ar": "مخطط العناصر",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "Steps and what joins them, such as the way of an approval",
+  "required": {
+   "purpose": "Steps and what joins them, arranged by itself around the nodes between, and changed by mouse, touch and keyboard",
+   "shows": [
+    "selected",
+    "dragging",
+    "empty"
+   ]
+  },
+  "near": "LZ-FRM-10 goes from step to step without branches",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/diagram"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "Diagram",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Diagram/Overview/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-24",
+  "en": "Product tour",
+  "ar": "جولة تعريفية",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "After the first release, as the research decided",
+  "required": {
+   "purpose": "Shows a new page one thing after the other, in the light and with words beside it, once for each person",
+   "shows": [
+    "welcome",
+    "step",
+    "last"
+   ]
+  },
+  "near": "LZ-OVL-06 explains one control when it is asked",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/tour"
+  ],
+  "references": [
+   {
+    "system": "IBM Carbon",
+    "name": "Coachmark",
+    "href": "https://www.carbondesignsystem.com/building-blocks/core/components/overview",
+    "own": false
+   },
+   {
+    "system": "Microsoft Fluent UI",
+    "name": "TeachingPopover",
+    "href": "https://react.fluentui.dev/",
+    "own": false
+   },
+   {
+    "system": "Ant Design",
+    "name": "Tour",
+    "href": "https://ant.design/components/tour",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-25",
+  "en": "Formula editor",
+  "ar": "محرر معادلات",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "Needs a safe language of its own on the server first",
+  "required": {
+   "purpose": "Fields and functions as a formula, checked while typing, with a result for example values, and the same small safe language on the server",
+   "shows": [
+    "suggestions",
+    "error",
+    "no-result",
+    "disabled",
+    "read-only"
+   ]
+  },
+  "near": "",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/formula"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-26",
+  "en": "File manager",
+  "ar": "مدير ملفات",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "Excluded by the research (R058). Tree view and file upload cover its parts",
+  "required": {
+   "purpose": "Folders and files of a server with rights: open, upload, rename, move by pulling or by a list, and delete, with the server side that checks each request",
+   "shows": [
+    "selected",
+    "empty",
+    "loading",
+    "uploading",
+    "failed",
+    "error",
+    "denied",
+    "read-only"
+   ]
+  },
+  "near": "LZ-ADD-03 keeps the files of one record without folders",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/file-manager"
+  ],
+  "references": [
+   {
+    "system": "DevExtreme",
+    "name": "FileManager",
+    "href": "https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/FileManager/Overview/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-27",
+  "en": "Document viewer",
+  "ar": "عارض مستندات",
+  "category": "Beyond the 172",
+  "priority": "Large",
+  "why": "Office files need a converter on the server",
+  "required": {
+   "purpose": "PDF, pictures and text inside the page, and the content of Word, Excel and PowerPoint files, read in the browser without a server",
+   "shows": [
+    "sheets",
+    "slides",
+    "picture",
+    "text",
+    "loading",
+    "broken",
+    "error",
+    "too-large",
+    "unsupported",
+    "empty"
+   ]
+  },
+  "near": "LZ-ADD-03 opens pictures and PDF of one record",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/document-viewer"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-28",
+  "en": "Dynamic date range",
+  "ar": "فترة متحركة",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The ready periods of the date range turn into two fixed dates at once, so a saved filter grows old",
+  "required": {
+   "purpose": "A period kept as a rule, such as the last 30 days or this quarter, with the dates that it gives today, and the same rule on the server",
+   "shows": [
+    "fixed",
+    "two-dates",
+    "own",
+    "error",
+    "disabled",
+    "read-only"
+   ]
+  },
+  "near": "LZ-DAT-02 keeps two fixed dates",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/dynamic-dates"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "DynamicDateRange",
+    "href": "https://ui5.github.io/webcomponents/components/DynamicDateRange/",
+    "own": true
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-29",
+  "en": "Chosen filters",
+  "ar": "فلاتر يختارها المستخدم",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The filter bar shows all its filters to everybody and does not name the active ones",
+  "required": {
+   "purpose": "Filters that each person shows, hides and puts in order, conditions that include or leave out, and every active one in words with its own way out",
+   "shows": [
+    "choosing",
+    "hidden",
+    "empty",
+    "error",
+    "disabled"
+   ]
+  },
+  "near": "LZ-GRD-04 shows the same filters to everybody",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/filter-set"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "FilterItem",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   },
+   {
+    "system": "SAP Fiori",
+    "name": "ViewSettingsDialog",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
+ }
+]

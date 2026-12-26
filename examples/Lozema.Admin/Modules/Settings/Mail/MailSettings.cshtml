@@ -1,0 +1,92 @@
+@using Lozema.Admin.Settings
+@model MailSettingsModel
+@{
+    ViewData["Title"] = MailTexts.Title.ToString(Texts);
+    var form = Model.Form;
+    var kinds = new[] { (MailSecurity.StartTls, MailTexts.StartTls), (MailSecurity.Tls, MailTexts.Tls), (MailSecurity.None, MailTexts.None) };
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@MailTexts.Title.ToString(Texts)</h1>
+  <p>@MailTexts.Help.ToString(Texts)</p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  @if (!Model.IsOn)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("warning", MailTexts.IsOff.ToString(Texts))' />
+  }
+  <form method="post" action="~/settings/mail" asp-antiforgery="true" class="lz-section host-panel">
+    <div>
+      <label class="lz-check"><input type="checkbox" role="switch" class="lz-switch" name="IsOn" value="true" checked="@form.IsOn" aria-describedby="on-help"><span class="lz-check-text lz-strong">@MailTexts.IsOn.ToString(Texts)</span></label>
+      <p class="lz-field-hint" id="on-help">@SystemSettingsTexts.OffByDefault.ToString(Texts)</p>
+    </div>
+    <div class="lz-field">
+      <label for="Host">@MailTexts.Host.ToString(Texts)</label>
+      <input class="lz-input" id="Host" name="Host" value="@form.Host" dir="ltr" maxlength="200" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="host-help">
+      <p class="lz-field-hint" id="host-help">@MailTexts.HostHint.ToString(Texts)</p>
+    </div>
+    <fieldset class="host-choice">
+      <legend>@MailTexts.Security.ToString(Texts)</legend>
+      @foreach (var (value, text) in kinds)
+      {
+        <label class="lz-check"><input type="radio" class="lz-check-box" name="Security" value="@value" checked="@(value == form.Security)"><span class="lz-check-text">@text.ToString(Texts)@if (value == MailSecurity.StartTls) { <small class="lz-field-hint"> (@SettingsTexts.Default.ToString(Texts))</small> }</span></label>
+      }
+    </fieldset>
+    <div class="lz-field">
+      <label for="Port">@MailTexts.Port.ToString(Texts)</label>
+      <input class="lz-input" id="Port" name="Port" value="@form.Port" dir="ltr" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="port-help" required>
+      <p class="lz-field-hint" id="port-help">@string.Format(System.Globalization.CultureInfo.CurrentCulture, MailTexts.PortHint.ToString(Texts), MailSettingsRow.DefaultPort)</p>
+    </div>
+    <div class="lz-field">
+      <label for="Username">@MailTexts.Username.ToString(Texts)</label>
+      <input class="lz-input" id="Username" name="Username" value="@form.Username" dir="ltr" maxlength="200" autocapitalize="none" spellcheck="false" autocomplete="off">
+    </div>
+    <div class="lz-field">
+      <label for="Password">@MailTexts.Password.ToString(Texts)</label>
+      <input class="lz-input" id="Password" name="Password" type="password" dir="ltr" maxlength="256" autocomplete="off" aria-describedby="password-help">
+      <p class="lz-field-hint" id="password-help">@((Model.HasPassword ? MailTexts.PasswordSaved : MailTexts.PasswordNone).ToString(Texts))</p>
+    </div>
+    @if (Model.HasPassword)
+    {
+      <label class="lz-check"><input type="checkbox" class="lz-check-box" name="ForgetPassword" value="true" checked="@form.ForgetPassword"><span class="lz-check-text">@MailTexts.ForgetPassword.ToString(Texts)</span></label>
+    }
+    <div class="lz-field">
+      <label for="FromAddress">@MailTexts.FromAddress.ToString(Texts)</label>
+      <input class="lz-input" id="FromAddress" name="FromAddress" type="email" value="@form.FromAddress" dir="ltr" maxlength="100" autocomplete="off">
+    </div>
+    <div class="lz-field">
+      <label for="FromName">@MailTexts.FromName.ToString(Texts)</label>
+      <input class="lz-input" id="FromName" name="FromName" value="@form.FromName" dir="auto" maxlength="100" autocomplete="off">
+    </div>
+    <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("current", AccountTexts.CurrentPassword, "current-password")' />
+    <div><button type="submit" class="lz-btn lz-btn-main">@SystemSettingsTexts.Save.ToString(Texts)</button></div>
+  </form>
+  @if (Model.IsOn)
+  {
+    <form method="post" action="~/settings/mail/test" asp-antiforgery="true"><button type="submit" class="lz-btn">@LozemaIcons.Of("send")@MailTexts.Test.ToString(Texts)</button></form>
+  }
+  <h2>@MailTexts.Letters.ToString(Texts)</h2>
+  @if (Model.Letters.Count == 0)
+  {
+    <p>@MailTexts.NoLetters.ToString(Texts)</p>
+  }
+  else
+  {
+    <ul class="lz-section host-devices">
+      @foreach (var letter in Model.Letters)
+      {
+        <li>
+          <partial name="~/Modules/Settings/Mail/_Letter.cshtml" model="letter" />
+          @if (letter.State == MailOutbox.Failed)
+          {
+            <form method="post" action="~/settings/mail/again" asp-antiforgery="true">
+              <input type="hidden" name="id" value="@letter.MailMessageId">
+              <button type="submit" class="lz-btn" aria-label="@MailTexts.TryAgain.ToString(Texts): @letter.ToAddress">@MailTexts.TryAgain.ToString(Texts)</button>
+            </form>
+          }
+        </li>
+      }
+    </ul>
+  }
+</div>

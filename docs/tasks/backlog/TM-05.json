@@ -1,0 +1,195 @@
+{
+  "id": "TM-05",
+  "title": "Task details and editing",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-05.1",
+      "title": "Panel beside the list",
+      "size": "L",
+      "description": "The task opens in a panel at the side, can be read and edited there, and the list keeps its place.",
+      "depends": [
+        "TM-04.1"
+      ],
+      "acceptance": [
+        "Each field is saved with the version; a conflict shows both values and loses nothing",
+        "The address names the open task and tab, so a link opens the same",
+        "Escape closes the inner thing first and the focus returns to the row"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Page/"
+      ],
+      "required_tests": [
+        "tests/app/task-page.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/TaskChoiceTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`task-page.test.ts`: 4 tests in Chromium, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-05.2",
+      "title": "Full page, tabbed and classic",
+      "size": "L",
+      "description": "Page of one task with tabs for overview, subtasks, checklist, comments, files, dependencies, time, approvals, records and activity.",
+      "depends": [
+        "TM-05.1"
+      ],
+      "acceptance": [
+        "Tabbed at first, then what the person chose",
+        "Typed text stays when the tab or the layout changes, and leaving asks first",
+        "A summary of errors leads to each wrong field"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Page/"
+      ],
+      "required_tests": [
+        "tests/app/task-page.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`task-page.test.ts`: 4 tests in Chromium, 2026-12-24"
+      ],
+      "limitations": [
+        "The tabs for subtasks, checklist, comments, files, dependencies, time and approvals come with their phases"
+      ]
+    },
+    {
+      "id": "TM-05.3",
+      "title": "Preview beside a link",
+      "size": "S",
+      "description": "A small card for a number such as T-1042, opened by pointer and keyboard.",
+      "depends": [
+        "TM-05.1"
+      ],
+      "acceptance": [
+        "A task that the reader may not see gives nothing but the number"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Page/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-overview.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "none",
+        "database": "none",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`tasks-overview.test.ts`: by pointer and keyboard, and nothing but the number of a hidden task, 2026-12-24"
+      ],
+      "limitations": [
+        "Not by touch, where a press opens the task"
+      ]
+    },
+    {
+      "id": "TM-05.4",
+      "title": "Formatted description",
+      "size": "S",
+      "description": "Editor of the component library for the description, cleaned by the server.",
+      "depends": [
+        "TM-05.1",
+        "TM-01.3"
+      ],
+      "acceptance": [
+        "A stored script never runs, in any view",
+        "Direction follows the words of each paragraph"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Page/"
+      ],
+      "required_tests": [
+        "tests/app/task-page.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "Cleaned before it is stored, see `TaskTests.cs`"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-05.5",
+      "title": "Activity",
+      "size": "S",
+      "description": "History of the task in words, in pages.",
+      "depends": [
+        "TM-05.1",
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "Every kind of event has a sentence in both languages"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Page/"
+      ],
+      "required_tests": [
+        "tests/app/task-page.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [],
+      "limitations": [
+        "Kinds of events of later phases bring their sentences with them"
+      ]
+    }
+  ]
+}

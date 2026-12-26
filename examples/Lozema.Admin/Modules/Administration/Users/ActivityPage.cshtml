@@ -1,0 +1,17 @@
+@using Lozema.Admin.Administration
+@model ActivityPageModel
+@{
+    ViewData["Title"] = $"{ActivityTexts.Title.ToString(Texts)}: {Model.DisplayName}";
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Administration/Users/ActivityPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <p><a href="~/people">@PeopleTexts.People.ToString(Texts)</a></p>
+  <h1><bdi>@Model.DisplayName</bdi></h1>
+  <p><bdi>@Model.Username</bdi></p>
+  <div id="activity"></div>
+</div>

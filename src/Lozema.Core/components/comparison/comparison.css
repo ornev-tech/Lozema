@@ -1,0 +1,71 @@
+/* Whole records beside each other. */
+.lz-compare {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-3);
+  min-inline-size: 0;
+}
+.lz-compare > p {
+  margin: 0;
+}
+.lz-compare-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2) var(--lozema-space-4);
+}
+.lz-compare-head > output {
+  flex: 1 1 auto;
+  color: var(--lozema-text-secondary);
+}
+.lz-compare-box {
+  position: relative; /* words for screen readers scroll with the table */
+  overflow-x: auto;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+}
+.lz-compare table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.lz-compare :is(th, td) {
+  min-inline-size: 9rem;
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  text-align: start;
+  vertical-align: top;
+}
+.lz-compare :is(tbody th, tbody td) {
+  border-block-start: var(--lozema-line) var(--lozema-border-default);
+}
+.lz-compare tbody th {
+  color: var(--lozema-text-secondary);
+  font-weight: var(--lozema-body-weight);
+}
+.lz-compare thead .lz-muted {
+  display: block;
+  font-weight: var(--lozema-body-weight);
+}
+/* The names of the fields stay while the records pass by. */
+.lz-compare tr > th:first-child:not([colspan]) {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--lozema-bg-surface);
+}
+.lz-compare .lz-compare-group {
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-primary);
+  font-weight: var(--lozema-weight-medium);
+}
+.lz-compare-other {
+  background: var(--lozema-bg-selected);
+}
+.lz-compare-other > .lz-icon {
+  margin-inline-end: var(--lozema-space-1);
+  color: var(--lozema-accent);
+}
+@media (max-width: 767px) {
+  .lz-compare :is(th, td) {
+    min-inline-size: 7rem;
+  }
+}

@@ -1,0 +1,21 @@
+@model SignInModel
+@{
+    ViewData["Title"] = AccountTexts.SignIn.ToString(Texts);
+}
+<div class="host-sign">
+  <span class="lz-logo" role="img" aria-label="Lozema"></span>
+  <h1>@AccountTexts.SignIn.ToString(Texts)</h1>
+  @if (Model.Failed)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("danger", AccountTexts.WrongNameOrPassword.ToString(Texts))' />
+  }
+  <form method="post" asp-antiforgery="true" action="~/account/sign-in">
+    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl">
+    <div class="lz-field">
+      <label for="username">@AccountTexts.Username.ToString(Texts)</label>
+      <input class="lz-input" id="username" name="username" value="@Model.Username" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus="@(!Model.Failed)" required>
+    </div>
+    <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("password", AccountTexts.Password, "current-password", Focus: Model.Failed)' />
+    <button type="submit" class="lz-btn lz-btn-main">@AccountTexts.Enter.ToString(Texts)</button>
+  </form>
+</div>

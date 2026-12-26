@@ -1,0 +1,73 @@
+@using Lozema.Admin.Settings
+@model UsageReportModel
+@{
+    ViewData["Title"] = UsageReportTexts.Title.ToString(Texts);
+    var form = Model.Form;
+    var state = Model.Receiver is null ? UsageReportTexts.NoReceiver : Model.Consent.IsOn == true ? UsageReportTexts.AskAgain : UsageReportTexts.IsOff;
+}
+<div class="host-account">
+  <h1>@UsageReportTexts.Title.ToString(Texts)</h1>
+  <p>@UsageReportTexts.Help.ToString(Texts)</p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  else if (!Model.MaySend)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage(Model.Consent.IsOn == true ? "warning" : "info", state.ToString(Texts))' />
+  }
+  @if (Model.MaySend)
+  {
+    @if (Model.Consent.Problem is not null)
+    {
+      <p>@UsageReportTexts.LastFailed.ToString(Texts) <bdi dir="ltr">@Model.Consent.Problem</bdi></p>
+    }
+    @if (Model.Consent.SentDate is DateTime sent)
+    {
+      <p>@UsageReportTexts.LastSent.ToString(Texts) <bdi class="lz-num"><time datetime="@sent.ToUniversalTime().ToString("O")" data-local>@sent.ToUniversalTime().ToString("dd/MM/yyyy HH:mm") UTC</time></bdi></p>
+    }
+    else if (Model.Consent.Problem is null)
+    {
+      <p>@UsageReportTexts.NotSentYet.ToString(Texts)</p>
+    }
+  }
+  <section class="lz-section host-panel" aria-labelledby="content">
+    <h2 id="content">@((Model.MaySend ? UsageReportTexts.Next : UsageReportTexts.Fullest).ToString(Texts))</h2>
+    @if (!Model.MaySend)
+    {
+      <p>@UsageReportTexts.FullestHint.ToString(Texts)</p>
+    }
+    <pre class="host-report" dir="ltr" tabindex="0" aria-labelledby="content"><code>@Model.Next</code></pre>
+    <p>@UsageReportTexts.Accounts.ToString(Texts)</p>
+    <p class="lz-strong">@UsageReportTexts.Never.ToString(Texts)</p>
+  </section>
+  @if (Model.Receiver is not null || Model.Consent.IsOn == true)
+  {
+    <form method="post" action="~/settings/usage-report" asp-antiforgery="true" class="lz-section host-panel">
+      @if (Model.Receiver is not null)
+      {
+        <div>
+          <p class="lz-strong">@UsageReportTexts.Receiver.ToString(Texts)</p>
+          <p><bdi dir="ltr">@Model.Receiver.AbsoluteUri</bdi></p>
+          <p class="lz-field-hint">@UsageReportTexts.ReceiverHint.ToString(Texts)</p>
+          <input type="hidden" name="Receiver" value="@Model.Receiver.AbsoluteUri">
+        </div>
+      }
+      <div>
+        <label class="lz-check"><input type="checkbox" role="switch" class="lz-switch" name="IsOn" value="true" checked="@form.IsOn" aria-describedby="on-help"><span class="lz-check-text lz-strong">@UsageReportTexts.IsOn.ToString(Texts)</span></label>
+        <p class="lz-field-hint" id="on-help">@SystemSettingsTexts.OffByDefault.ToString(Texts)</p>
+      </div>
+      <div>
+        <label class="lz-check"><input type="checkbox" class="lz-check-box" name="WithModules" value="true" checked="@form.WithModules" aria-describedby="modules-help"><span class="lz-check-text">@UsageReportTexts.WithModules.ToString(Texts)</span></label>
+        <p class="lz-field-hint" id="modules-help">@UsageReportTexts.WithModulesHint.ToString(Texts)</p>
+      </div>
+      <div class="lz-field">
+        <label for="Country">@UsageReportTexts.Country.ToString(Texts)</label>
+        <input class="lz-input" id="Country" name="Country" value="@form.Country" dir="ltr" maxlength="2" autocapitalize="characters" spellcheck="false" autocomplete="off" aria-describedby="country-help">
+        <p class="lz-field-hint" id="country-help">@UsageReportTexts.CountryHint.ToString(Texts)</p>
+      </div>
+      <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("current", AccountTexts.CurrentPassword, "current-password")' />
+      <div><button type="submit" class="lz-btn lz-btn-main">@SystemSettingsTexts.Save.ToString(Texts)</button></div>
+    </form>
+  }
+</div>

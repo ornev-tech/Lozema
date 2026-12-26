@@ -1,0 +1,142 @@
+/* Forms that the framework builds from C# definitions: a caption, an editor, and a mark for an error. */
+input, select, textarea, .form-control {
+  transition-duration: var(--lozema-motion-fast);
+}
+.field {
+  --lz-caption: 9.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: calc(var(--lozema-field-gap) / 2) var(--lozema-space-3);
+}
+.field:has(> textarea) {
+  align-items: start;
+}
+.field .caption {
+  inline-size: var(--lz-caption);
+  margin-inline: 0 var(--lozema-space-3);
+  color: var(--lozema-text-primary);
+  font-weight: var(--lozema-weight-medium);
+  line-height: var(--lozema-body-line);
+  text-align: start;
+}
+.field:has(> textarea) > .caption {
+  padding-block-start: var(--lozema-space-1-5);
+}
+/* The message stands below the field in words. The framework shows a mark, and the words only to a resting mouse. */
+.field > :is(.vx, .lz-field-hint) {
+  flex: 0 0 100%;
+  order: 1;
+  block-size: auto;
+  inline-size: auto;
+  margin-block-start: var(--lozema-space-1);
+  padding-inline-start: calc(var(--lz-caption) + var(--lozema-space-3));
+}
+.field:has(> .caption[hidden]) > :is(.vx, .lz-field-hint) {
+  padding-inline-start: 0;
+}
+:is(.s-vertical-form, .s-labels-top) .field > :is(.vx, .lz-field-hint) {
+  padding-inline-start: 0;
+}
+:is(.s-vertical-form, .s-labels-top) .field .caption {
+  inline-size: auto;
+  margin-block-end: var(--lozema-space-1);
+  text-align: start;
+}
+@media (max-width: 760px) {
+  .field > :is(.vx, .lz-field-hint) {
+    padding-inline-start: 0;
+  }
+  .field .caption {
+    inline-size: auto;
+    margin-block-end: var(--lozema-space-1);
+    text-align: start;
+  }
+}
+/* An editor takes what is left beside the caption, and never a line of its own. */
+:is(.field, .lz-framework-editor) > :is(.editor, .editor-like, .input-group) {
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+/* The place of an editor inside a React field. */
+.lz-framework-editor {
+  display: flex;
+  align-items: center;
+}
+/* These three keep their own width; the framework stretches every editor. */
+:is(.field, .lz-framework-editor) > .editor:is([type="checkbox"], [type="radio"]) {
+  flex: none;
+}
+/* A date and the buttons beside it stay on one line on a phone. */
+.field:has(> .ui-datepicker-trigger) > .editor {
+  flex-basis: 8rem;
+  min-inline-size: 0;
+}
+.caption sup {
+  inset-block-start: auto;
+  line-height: inherit;
+  vertical-align: baseline;
+  padding-inline: 0 var(--lozema-space-1);
+  color: var(--lozema-danger-text);
+}
+.vx .error {
+  display: flex;
+  gap: var(--lozema-space-1);
+  color: var(--lozema-danger-text);
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+}
+.vx .error::before {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  margin-block-start: 0.2em;
+  background: currentColor;
+  mask: var(--s-icon-exclamation-circle) center / contain no-repeat;
+  content: "";
+}
+.vx .checked {
+  display: none;
+}
+.s-FilterPanel div.v span.error {
+  margin-inline: var(--lozema-space-1) 0;
+}
+.s-FilterPanel div.v span.error::before {
+  color: var(--lozema-danger-text);
+}
+.category-title,
+.category > .category-title {
+  margin-inline: 0;
+  padding-inline: var(--lozema-space-3);
+  color: var(--lozema-text-section);
+  font-size: var(--lozema-body-strong-size);
+  font-weight: var(--lozema-body-strong-weight);
+}
+/* The form cuts off what stands over its edge. */
+.category-title:focus-visible {
+  outline-offset: -2px;
+}
+.category-title a {
+  color: inherit;
+  font-weight: inherit;
+}
+.category-title::before {
+  content: none;
+}
+.category-title::after {
+  margin-inline: var(--lozema-space-3) 0;
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.category.collapsible .category-title > i {
+  margin-inline: var(--lozema-space-2) 0;
+}
+.property-tabs {
+  margin-block-end: var(--lozema-space-3);
+  padding-inline: 0;
+}
+:is(.s-Form .fieldset, .s-Form .value-box) {
+  border-color: var(--lozema-border-subtle);
+  background: none;
+}
+.s-password-indicator {
+  font-size: var(--lozema-caption-size);
+}

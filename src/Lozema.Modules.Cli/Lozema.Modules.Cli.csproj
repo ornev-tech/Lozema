@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>The command lozema-module: starts a new Lozema module, checks it, and makes and signs its package.</Description>
+    <OutputType>Exe</OutputType>
+    <IsPackable>true</IsPackable>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>lozema-module</ToolCommandName>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <NoWarn>$(NoWarn);CA1303</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The files of a new module. They are compiled there and not here. -->
+    <Compile Remove="template/**" />
+    <None Remove="template/**" />
+    <EmbeddedResource Include="template/**" WithCulture="false" LogicalName="template/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <ProjectReference Include="../Lozema.Modules/Lozema.Modules.csproj" />
+  </ItemGroup>
+</Project>

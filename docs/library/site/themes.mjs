@@ -1,0 +1,2 @@
+/* The names that the owner chose, in Arabic and English. The ids stay as they are in the code. */
+export const themeNames = { 'azure-accessible': ['هالي بلو', 'Haly Blue'], haly: ['هالي تيل', 'Haly Teal'], 'haly-red': ['هالي ريد', 'Haly Red'], 'lozema-white': ['هالي وايت', 'Haly White'], 'azure-classic': ['هالي بلو كلاسيك', 'Haly Blue Classic'], 'azure-dark': ['هالي بلو دارك', 'Haly Blue Dark'] };

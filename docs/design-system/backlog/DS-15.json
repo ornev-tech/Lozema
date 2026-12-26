@@ -1,0 +1,55 @@
+{
+  "id": "DS-15",
+  "title": "Complete Visual Theme Editor",
+  "stream": "Tokens and theme editor",
+  "depends": [
+    "DS-10"
+  ],
+  "tasks": [
+    {
+      "id": "DS-15.1",
+      "title": "Token groups A to G",
+      "done": [
+        "Type, space, borders, sizes, density and motion beside colors"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/theme-editor/sizes.ts",
+        "docs/theme-editor/theme-editor.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-15.2",
+      "title": "Preview that can be used",
+      "done": [
+        "Click, type, open, sort"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "tests/browser/theme-editor.test.ts, \"whole pages with their frame wear the draft\""
+      ],
+      "left": [
+        "The page with the main data grid of the admin framework joins the preview by itself once the library has one (DS-07)"
+      ]
+    }
+  ]
+}

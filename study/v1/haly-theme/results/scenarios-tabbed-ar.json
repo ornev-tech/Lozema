@@ -24,13 +24,6 @@
    "stored": true
   }
  },
- "02 create a product": {
-  "pass": true,
-  "detail": {
-   "back": true,
-   "stored": true
-  }
- },
  "05 edit inventory": {
   "pass": true,
   "detail": {
@@ -38,21 +31,11 @@
    "stored": true
   }
  },
- "08 change the main image": {
+ "02 create a product": {
   "pass": true,
   "detail": {
-   "first": true,
-   "flag": true,
-   "header": true
-  }
- },
- "06 upload images": {
-  "pass": true,
-  "detail": {
-   "progress": true,
-   "added": true,
-   "shown": true,
-   "wrongTypeRefused": true
+   "back": true,
+   "stored": true
   }
  },
  "07 reorder images (drag, buttons, keyboard)": {
@@ -62,6 +45,14 @@
    "button": true,
    "keyboard": true,
    "focusKept": true
+  }
+ },
+ "08 change the main image": {
+  "pass": true,
+  "detail": {
+   "first": true,
+   "flag": true,
+   "header": true
   }
  },
  "10 switch layouts": {
@@ -75,22 +66,13 @@
    "focus": true
   }
  },
- "12 switch layouts during an upload": {
+ "06 upload images": {
   "pass": true,
   "detail": {
-   "running": true,
-   "notRestarted": true,
-   "done": true,
-   "oneUpload": true
-  }
- },
- "11 switch layouts with unsaved changes": {
-  "pass": true,
-  "detail": {
-   "same": true,
+   "progress": true,
+   "added": true,
    "shown": true,
-   "stillUnsaved": true,
-   "noSave": true
+   "wrongTypeRefused": true
   }
  },
  "09 switch tabs": {
@@ -110,6 +92,15 @@
    "noRequest": true
   }
  },
+ "11 switch layouts with unsaved changes": {
+  "pass": true,
+  "detail": {
+   "same": true,
+   "shown": true,
+   "stillUnsaved": true,
+   "noSave": true
+  }
+ },
  "13 errors in sections that are not open": {
   "pass": true,
   "detail": {
@@ -121,6 +112,15 @@
    "message": true,
    "clears": true,
    "link": true
+  }
+ },
+ "12 switch layouts during an upload": {
+  "pass": true,
+  "detail": {
+   "running": true,
+   "notRestarted": true,
+   "done": true,
+   "oneUpload": true
   }
  },
  "14 save": {
@@ -141,15 +141,6 @@
    "notSaved": true
   }
  },
- "15 failed save (network, server, permission)": {
-  "pass": true,
-  "detail": {
-   "network": true,
-   "forbidden": true,
-   "duplicate": true,
-   "onField": true
-  }
- },
  "17 refresh the browser": {
   "pass": true,
   "detail": {
@@ -158,14 +149,6 @@
    "layout": true,
    "tab": true,
    "unsaved": true
-  }
- },
- "18 reopen after saving": {
-  "pass": true,
-  "detail": {
-   "value": true,
-   "loadedAgain": true,
-   "clean": true
   }
  },
  "20-21 Arabic, right to left": {
@@ -178,19 +161,27 @@
    "fields": true
   }
  },
- "22 restricted permissions": {
+ "18 reopen after saving": {
   "pass": true,
   "detail": {
-   "priceLocked": true,
-   "stockOpen": true,
-   "nameOpen": true,
-   "saves": true
+   "value": true,
+   "loadedAgain": true,
+   "clean": true
+  }
+ },
+ "15 failed save (network, server, permission)": {
+  "pass": true,
+  "detail": {
+   "network": true,
+   "forbidden": true,
+   "duplicate": true,
+   "onField": true
   }
  },
  "19 layout remembered per person and company": {
   "pass": true,
   "detail": {
-   "classicFirst": true,
+   "tabbedFirst": true,
    "kept": true,
    "person": true,
    "company": true,
@@ -215,6 +206,15 @@
    "noSave": true,
    "told": true,
    "noRequest": true
+  }
+ },
+ "22 restricted permissions": {
+  "pass": true,
+  "detail": {
+   "priceLocked": true,
+   "stockOpen": true,
+   "nameOpen": true,
+   "saves": true
   }
  },
  "25 a lot of data": {

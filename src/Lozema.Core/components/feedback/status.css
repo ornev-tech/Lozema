@@ -1,0 +1,152 @@
+/* Small marks: badges, dots, tags, a count on a button, and a wait. The words carry the meaning, the color only helps. */
+.lz-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  min-block-size: var(--lozema-badge-height);
+  padding-inline: var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-mark-edge);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-neutral-bg);
+  color: var(--lozema-neutral-on-bg);
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-body-strong-weight);
+  white-space: nowrap;
+}
+.lz-badge-success {
+  background: var(--lozema-success-bg);
+  color: var(--lozema-success-on-bg);
+}
+.lz-badge-warning {
+  background: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.lz-badge-danger {
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+}
+.lz-badge-info {
+  background: var(--lozema-info-bg);
+  color: var(--lozema-info-on-bg);
+}
+
+.lz-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1-5);
+}
+.lz-dot::before {
+  content: "";
+  flex: none;
+  inline-size: var(--lozema-dot-size);
+  block-size: var(--lozema-dot-size);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-text-muted);
+}
+/* The colors of a bar too, see bar.css. */
+.lz-bar-ok::before,
+.lz-dot-success::before {
+  background: var(--lozema-success-text);
+}
+.lz-bar-warn::before,
+.lz-dot-warning::before {
+  background: var(--lozema-warning-solid);
+}
+.lz-bar-bad::before,
+.lz-dot-danger::before {
+  background: var(--lozema-danger-text);
+}
+.lz-dot-info::before {
+  background: var(--lozema-info-text);
+}
+.lz-dot-live::before {
+  animation: lz-pulse var(--lozema-motion-pulse) ease-in-out infinite;
+}
+
+/* The number sits inside its button, at the end corner, and never moves what is beside it. */
+.lz-btn.lz-btn-counted {
+  position: relative;
+  inline-size: auto;
+  padding-inline: var(--lozema-space-2) var(--lozema-space-4);
+}
+.lz-count {
+  position: absolute;
+  inset-block-start: 1px;
+  inset-inline-end: 1px;
+  min-inline-size: var(--lozema-space-4);
+  padding-inline: 2px;
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-count-bg);
+  color: var(--lozema-count-text);
+  font-size: var(--lozema-tiny-size);
+  font-weight: var(--lozema-body-strong-weight);
+  line-height: var(--lozema-space-4);
+  text-align: center;
+}
+
+.lz-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-1);
+  max-inline-size: 100%;
+}
+.lz-tag-list > li {
+  max-inline-size: 100%;
+}
+.lz-tag:is(button) {
+  cursor: pointer;
+}
+.lz-tag:is(button):hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-tag[aria-pressed="true"] {
+  border-color: var(--lozema-accent);
+  background: var(--lozema-bg-selected);
+}
+
+.lz-wait {
+  display: inline-flex;
+  animation: lz-late 1ms steps(1) var(--lz-wait, 0ms) backwards;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  color: var(--lozema-text-secondary);
+}
+.lz-wait-large > .lz-spin {
+  inline-size: var(--lozema-space-8);
+  block-size: var(--lozema-space-8);
+}
+.lz-skeleton {
+  display: grid;
+  gap: var(--lozema-space-4);
+}
+.lz-bone {
+  display: block;
+  block-size: 0.9em;
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-track);
+  animation: lz-pulse var(--lozema-motion-pulse) ease-in-out infinite;
+}
+.lz-bone-short {
+  inline-size: 40%;
+}
+.lz-bone-block {
+  block-size: var(--lozema-space-14);
+}
+.lz-skeleton-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--lozema-space-4);
+}
+.lz-skeleton-pair {
+  display: grid;
+  gap: var(--lozema-space-2);
+}
+.lz-progress {
+  display: grid;
+  gap: var(--lozema-space-1);
+}
+.lz-progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--lozema-space-3);
+}

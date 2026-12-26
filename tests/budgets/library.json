@@ -1,0 +1,15 @@
+{
+  "about": "What a page of the component library may load when it opens, compressed bytes. The frame of its playground counts too. Fonts and pictures do not. Checked by library.mjs; a limit is never raised to make a change pass.",
+  "kinds": {
+    "text": { "scripts": 20000, "styles": 35000, "why": "Only the header, the menu and the search are alive on these pages." },
+    "guide": { "scripts": 100000, "styles": 35000, "why": "The copy buttons of the code are React components." },
+    "component": { "scripts": 150000, "styles": 35000, "why": "The target of the owner for ordinary pages, with the example, the playground and its frame." },
+    "pattern": { "scripts": 165000, "styles": 35000, "why": "The frame holds a whole page of an application, with its header, menu, table, chart and dates." },
+    "framework": { "scripts": 175000, "styles": 38000, "framework": 500000, "why": "The lists run on the grid of the admin framework, which stands in the frame only. Its files come as the framework ships them." },
+    "richText": { "scripts": 290000, "styles": 35000, "why": "The text editor itself is 142 KB." },
+    "tool": { "scripts": 150000, "styles": 35000, "why": "One page that is a tool, and holds no example." },
+    "everything": { "scripts": 400000, "styles": 40000, "why": "Every component at once, in the frame of the theme editor." }
+  },
+  "pages": { "theme-editor": "tool", "coverage": "tool", "stage/all-components": "everything", "RichTextEditor": "richText" },
+  "heavy": { "the data grid": "globalThis.Serenity", "the board": "lz-kanban-row", "the charts": "lz-chart-line", "the text editor": "ProseMirror", "the calendar of events": "lz-events" }
+}

@@ -1,0 +1,67 @@
+/* The framework sets the root to 13px. Lozema counts in rem and follows the text size that a person chose in the browser. */
+html {
+  font-size: 1em;
+}
+body {
+  font-feature-settings: normal; /* the framework turns off ligatures, which joined Arabic letters need */
+}
+/* The framework paints keys as dark boxes, also the one in the search button of the header. */
+kbd {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--lozema-label-size);
+}
+/* The framework makes every line faint. This one has its own color. */
+.lz-menu-line {
+  opacity: 1;
+}
+.s-Panel,
+.s-DataGrid,
+.card {
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-lg);
+  background: var(--lozema-bg-surface);
+  box-shadow: var(--lozema-shadow-card);
+  padding: var(--lozema-space-4);
+}
+.grid-title,
+.panel-titlebar {
+  color: var(--lozema-text-primary);
+  font-size: var(--lozema-section-size);
+  font-weight: var(--lozema-section-weight);
+  line-height: var(--lozema-section-line);
+  margin-block-end: var(--lozema-space-3);
+}
+.grid-title > .subtitle-text {
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+}
+.panel-titlebar-close {
+  margin-inline: auto 0;
+  padding-inline: 0;
+  color: var(--lozema-icon-button);
+}
+.badge {
+  border-radius: var(--lozema-radius-full);
+  font-size: var(--lozema-micro-size);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.drag-helper {
+  border-radius: var(--lozema-radius-md);
+  z-index: var(--lozema-layer-popover);
+}
+.drag-helper::before {
+  margin-inline: 0 var(--lozema-space-1);
+  color: var(--lozema-success-text);
+}
+.drag-helper.reject::before {
+  color: var(--lozema-danger-text);
+}
+/* A list page as high as the window: its rows scroll inside it, so names, totals and pages stay in view. */
+@media (min-width: 768px) {
+  .full-height-page section.content {
+    block-size: calc(100dvh - var(--lozema-header-height));
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "Controls": {
+    "Pager": {
+      "PageStatus": "السجلات من {from} إلى {to} من {total}"
+    },
+    "ImageUpload": {
+      "FailedScan": "تعذر فحص الملف بحثًا عن الفيروسات، فلم يُرفع. حاول مرة أخرى، وإذا تكرر الخطأ فأخبر مدير النظام."
+    }
+  },
+  "Db": {
+    "Administration": {
+      "Role": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      },
+      "User": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      },
+      "Invitation": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      }
+    },
+    "Sales": {
+      "Category": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      },
+      "Product": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      },
+      "Order": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      },
+      "CustomerNotice": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      }
+    },
+    "Texts": {
+      "SavedText": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      }
+    },
+    "Settings": {
+      "Company": {
+        "InsertDate": "تاريخ الإنشاء",
+        "InsertUserId": "أنشأه",
+        "UpdateDate": "آخر تعديل",
+        "UpdateUserId": "آخر من عدّله"
+      }
+    }
+  }
+}

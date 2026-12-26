@@ -1,0 +1,94 @@
+/* Numbers as tones of one color. The strongest one has the text of a main button on it. */
+.lz-heat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+  margin: 0;
+}
+.lz-heat > figcaption {
+  font-weight: var(--lozema-weight-medium);
+  overflow-wrap: anywhere;
+}
+.lz-heat-box {
+  position: relative; /* words for screen readers scroll with the table */
+  overflow-x: auto;
+}
+.lz-heat table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 2px;
+  font-size: var(--lozema-caption-size);
+}
+.lz-heat th {
+  padding: var(--lozema-space-1);
+  color: var(--lozema-text-secondary);
+  font-weight: var(--lozema-body-weight);
+  text-align: center;
+  white-space: nowrap;
+}
+/* The names of the rows stay while the hours pass by. */
+.lz-heat tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--lozema-bg-surface);
+  text-align: start;
+}
+.lz-heat td {
+  min-inline-size: var(--lozema-space-10);
+  block-size: var(--lozema-space-8);
+  padding: var(--lozema-space-1);
+  border-radius: var(--lozema-radius-sm);
+  text-align: center;
+}
+.lz-heat-none {
+  color: var(--lozema-text-muted);
+}
+.lz-heat-1 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 6%, var(--lozema-bg-surface));
+}
+.lz-heat-2 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 16%, var(--lozema-bg-surface));
+}
+.lz-heat-3 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 28%, var(--lozema-bg-surface));
+}
+.lz-heat-4 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 42%, var(--lozema-bg-surface));
+}
+.lz-heat-5 {
+  background: var(--lozema-action-bg);
+  color: var(--lozema-text-on-action);
+}
+.lz-heat-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+}
+.lz-heat-scale > [class^="lz-heat-"] {
+  inline-size: var(--lozema-space-6);
+  block-size: var(--lozema-space-3);
+  border-radius: var(--lozema-radius-sm);
+}
+.lz-heat-scale > :nth-child(2) {
+  margin-inline-end: var(--lozema-space-2);
+}
+.lz-heat-scale > :last-child {
+  margin-inline-start: var(--lozema-space-2);
+}
+@media (forced-colors: active) {
+  .lz-heat td {
+    border: var(--lozema-border-width) solid;
+  }
+  /* The tones are the message here, and may stand without numbers. Each brings its own text color. */
+  .lz-heat :is(.lz-heat-1, .lz-heat-2, .lz-heat-3, .lz-heat-4, .lz-heat-5) {
+    forced-color-adjust: none;
+  }
+  .lz-heat :is(.lz-heat-1, .lz-heat-2, .lz-heat-3, .lz-heat-4) {
+    color: var(--lozema-text-primary);
+  }
+}

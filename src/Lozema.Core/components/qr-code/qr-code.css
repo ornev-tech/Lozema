@@ -1,0 +1,41 @@
+/* A code that a camera reads. Dark on light in every theme, also in high contrast and on paper. */
+.lz-qr {
+  display: inline-grid;
+  justify-items: start;
+  gap: var(--lozema-space-3);
+  max-inline-size: 100%;
+}
+.lz-qr > svg {
+  max-inline-size: 100%;
+  block-size: auto;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+.lz-qr > svg > rect {
+  fill: #fff /* lint-ok: a camera needs it */;
+}
+.lz-qr > svg > path {
+  fill: #000 /* lint-ok: a camera needs it */;
+}
+/* The same place, before there is a text. */
+.lz-qr-none {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--lz-width);
+  max-inline-size: 100%;
+  aspect-ratio: 1;
+  padding: var(--lozema-space-3);
+  border: var(--lozema-border-width) dashed var(--lozema-border-control);
+  border-radius: var(--lozema-radius-sm);
+  text-align: center;
+}
+.lz-qr-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+}
+@media print {
+  .lz-qr-tools {
+    display: none;
+  }
+}

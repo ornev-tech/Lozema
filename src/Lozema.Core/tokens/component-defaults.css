@@ -1,0 +1,131 @@
+/* Tokens of single components. The defaults point at shared tokens; a theme changes only what it needs. */
+:root,
+[data-lz-theme] {
+  --lozema-nav-active-bg: transparent;
+  --lozema-nav-active-weight: 700;
+  --lozema-nav-hover-bg: transparent;
+  --lozema-nav-hover-text: var(--lozema-nav-active-text);
+  --lozema-nav-hover-icon: var(--lozema-nav-active-icon);
+  --lozema-nav-section: var(--lozema-text-section);
+  --lozema-nav-section-size: var(--lozema-caption-size);
+  --lozema-nav-section-case: uppercase;
+  --lozema-rail-active-bg: var(--lozema-header-hover);
+  --lozema-rail-active-icon: var(--lozema-header-text);
+  --lozema-rail-line: var(--lozema-header-hover);
+  --lozema-header-edge: transparent;
+  --lozema-header-focus: var(--lozema-header-text);
+  /* The header beside the app menu, which wears the header colors above. A theme gives the bar a color of its own here. */
+  --lozema-bar-bg: var(--lozema-nav-bg);
+  --lozema-bar-edge: var(--lozema-border-subtle);
+  --lozema-bar-text: var(--lozema-text-primary);
+  --lozema-bar-icon: var(--lozema-icon-button);
+  --lozema-bar-mark: var(--lozema-nav-active-icon);
+  --lozema-bar-hover: var(--lozema-bg-hover);
+  --lozema-bar-focus: var(--lozema-border-focus);
+  --lozema-bar-search-edge: var(--lozema-border-control);
+  --lozema-bar-action-bg: var(--lozema-action-bg);
+  --lozema-bar-action-hover: var(--lozema-action-bg-hover);
+  --lozema-bar-action-text: var(--lozema-text-on-action);
+  --lozema-icon-header: 1.15em;
+  --lozema-icon-nav: 1.15em;
+  --lozema-icon-nav-stroke: 1.8;
+  --lozema-check-size: 18px;
+  /* Lines, weights and room inside a part. The editor of themes offers them, see docs/design-system/tokens.md. */
+  --lozema-border-width: 1px;
+  --lozema-border-style: solid;
+  --lozema-line: var(--lozema-border-width) var(--lozema-border-style);
+  --lozema-focus-width: 2px;
+  --lozema-weight-medium: 500;
+  --lozema-letter-spacing: normal;
+  --lozema-icon-size: 1.15em;
+  --lozema-button-weight: var(--lozema-weight-medium);
+  --lozema-button-pad: var(--lozema-space-3);
+  --lozema-field-pad: 0.65rem;
+  --lozema-card-pad: var(--lozema-space-4);
+  --lozema-dialog-pad: var(--lozema-space-5);
+  --lozema-cell-pad: var(--lozema-space-3);
+  --lozema-row-compact: 1.875rem;
+  --lozema-row-comfortable: 2.25rem;
+  --lozema-row-touch: 3rem;
+  --lozema-row-head-compact: var(--lozema-row-compact);
+  --lozema-row-head-comfortable: 2rem;
+  --lozema-row-head-touch: 2.75rem;
+  --lozema-count-bg: var(--lozema-danger-action-bg);
+  --lozema-count-text: var(--lozema-danger-on-action);
+  --lozema-text-muted-chosen: var(--lozema-text-muted);
+  --lozema-check-on: var(--lozema-accent);
+  --lozema-switch-on: var(--lozema-accent);
+  --lozema-switch-on-hover: var(--lozema-switch-on);
+  --lozema-tab-line: var(--lozema-tab-active);
+  --lozema-bg-picked: var(--lozema-action-bg);
+  --lozema-bg-menu-checked: var(--lozema-action-bg);
+  --lozema-text-menu-checked: var(--lozema-text-on-action);
+  --lozema-bg-mark: var(--lozema-bg-selected);
+  --lozema-stat-mark: var(--lozema-stat-text);
+  --lozema-stat-soft: var(--lozema-stat-text);
+  --lozema-stat-up: var(--lozema-stat-text);
+  --lozema-stat-down: var(--lozema-stat-text);
+  --lozema-stat-link: var(--lozema-stat-text);
+  --lozema-disabled-bg: var(--lozema-bg-disabled);
+  --lozema-disabled-border: var(--lozema-border-default);
+  --lozema-border-control-hover: var(--lozema-text-muted);
+  --lozema-field-focus-edge: var(--lozema-border-control);
+  --lozema-shadow-panel: var(--lozema-shadow);
+  --lozema-radius-dialog: var(--lozema-radius-lg);
+  --lozema-page-glow: none;
+  --lozema-notes-width: 360px;
+  --lozema-search-width: 364px;
+  --lozema-radius-sm: 3.5px;
+  --lozema-radius-md: 5.25px;
+  --lozema-radius-lg: 7px;
+  --lozema-button-border: var(--lozema-border-default);
+  --lozema-button-text: var(--lozema-text-primary);
+  --lozema-button-icon: var(--lozema-icon-button);
+  --lozema-button-hover-bg: var(--lozema-bg-surface);
+  --lozema-button-hover-text: var(--lozema-text-primary);
+  --lozema-header-search-bg: var(--lozema-bg-surface);
+  --lozema-header-search-text: var(--lozema-text-muted);
+  --lozema-header-search-border: var(--lozema-border-default);
+  --lozema-header-search-edge-hover: var(--lozema-text-muted);
+  --lozema-header-search-key: var(--lozema-text-secondary);
+  --lozema-ring-field-invalid: var(--lozema-ring-field);
+}
+
+/* Quiet text on a chosen part, or on an entry under the pointer. The rows are those of the framework's table. */
+.lz-items > li:hover,
+.lz-drop-over,
+.lz-cal .lz-in-range,
+.lz-card-choice:has(:checked:not(:disabled)),
+.slick-row.checked-row,
+:is(.slick-highlight-active-row, .slick-row-navigation) .slick-row.active {
+  --lozema-text-muted: var(--lozema-text-muted-chosen);
+}
+
+/* The header and the bar above the side menu, which is a part of it, have colors of their own. With data-lz-header="menu" on the body they wear those of the app menu. */
+.lz-app:not([data-lz-header="menu"]) :is(.lz-top, .lz-area > header),
+.lz-app:not([data-lz-header="menu"]) .lz-side::after {
+  --lozema-header-bg: var(--lozema-bar-bg);
+  --lozema-header-edge: var(--lozema-bar-edge);
+  --lozema-header-text: var(--lozema-bar-text);
+  --lozema-header-icon: var(--lozema-bar-icon);
+  --lozema-header-hover: var(--lozema-bar-hover);
+  --lozema-header-focus: var(--lozema-bar-focus);
+  --lozema-header-search-bg: var(--lozema-bg-field);
+  --lozema-header-search-border: var(--lozema-bar-search-edge);
+  --lozema-header-search-edge-hover: var(--lozema-border-control-hover);
+  --lozema-header-search-text: var(--lozema-text-placeholder);
+  --lozema-header-search-key: var(--lozema-text-muted);
+}
+.lz-top-actions .lz-btn-main {
+  --lozema-action-bg: var(--lozema-bar-action-bg);
+  --lozema-action-bg-hover: var(--lozema-bar-action-hover);
+  --lozema-text-on-action: var(--lozema-bar-action-text);
+}
+@media (max-width: 991px) {
+  .lz-app:not([data-lz-header="menu"]) .lz-shell > .lz-side > .lz-side-own {
+    --lozema-header-icon: var(--lozema-bar-icon);
+    --lozema-header-hover: var(--lozema-bar-hover);
+    --lozema-header-text: var(--lozema-bar-text);
+    --lozema-header-focus: var(--lozema-bar-focus);
+  }
+}

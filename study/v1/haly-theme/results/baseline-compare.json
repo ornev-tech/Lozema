@@ -1,0 +1,16 @@
+{
+ "before": "base1",
+ "after": "base2",
+ "pictures": 1080,
+ "same": 1079,
+ "tolerance": "up to 12 pixels: the browser does not always draw rounded edges identically",
+ "tiny": [
+  {
+   "picture": "haly-red/ar/desktop/dashboard",
+   "pixels": 7
+  }
+ ],
+ "changed": [],
+ "missing": [],
+ "added": []
+}

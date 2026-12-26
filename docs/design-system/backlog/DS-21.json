@@ -1,0 +1,60 @@
+{
+  "id": "DS-21",
+  "title": "Final external comparison",
+  "stream": "Program",
+  "depends": [
+    "DS-07",
+    "DS-08",
+    "DS-12",
+    "DS-15",
+    "DS-16"
+  ],
+  "tasks": [
+    {
+      "id": "DS-21.1",
+      "title": "Read the references again and close the matrix",
+      "done": [
+        "Every gap is closed or named with its reason"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        218
+      ],
+      "evidence": [
+        "study/v2/comparison/README.md",
+        "study/v2/entries.mjs"
+      ],
+      "left": [
+        "The names were read in version 6.7.4 of antd; 6.7.5, published since, exports the same ones. The other five have no newer version"
+      ]
+    },
+    {
+      "id": "DS-21.2",
+      "title": "Private comparison page",
+      "done": [
+        "Filter by component; only public addresses, no private pictures"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "study/v2/page.mjs",
+        "study/v2/page.html"
+      ],
+      "left": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+@using Lozema.Admin.Reports
+@model ReportsPageModel
+@{
+    ViewData["Title"] = ReportTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Reports/ReportsPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <div id="reports"></div>
+</div>

@@ -1,0 +1,68 @@
+{
+  "id": "DS-30",
+  "title": "Comparison with eight systems",
+  "stream": "Program",
+  "depends": [
+    "DS-29"
+  ],
+  "tasks": [
+    {
+      "id": "DS-30.1",
+      "title": "The commercial edition of the admin framework",
+      "done": [
+        "Thirteen areas compared from the public demo and documentation"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [],
+      "left": []
+    },
+    {
+      "id": "DS-30.2",
+      "title": "The common workshop tool for components",
+      "done": [
+        "Thirteen points compared from the public documentation"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [],
+      "left": []
+    },
+    {
+      "id": "DS-30.3",
+      "title": "Seven dimensions for each system",
+      "done": [
+        "Existence, interface, behaviour, look, documentation, accessibility and use by developers stand apart",
+        "What was not measured says so"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [],
+      "left": []
+    }
+  ]
+}

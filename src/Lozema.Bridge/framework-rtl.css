@@ -1,0 +1,7 @@
+/* The style sheets of the admin framework for pages that read right to left, below everything of Lozema. The addresses are those of the application.
+   A rule in a layer loses against every rule outside of one, so nothing here changes a Lozema component by accident.
+   For "!important" it is the other way round: there the first layer wins, which is what lozema-fix is for (theme/utilities.css). */
+@layer lozema-fix, framework;
+@import url("../../Serenity.Assets/bootstrap/css/bootstrap.rtl.min.css") layer(framework);
+@import url("../../Serenity.Assets/line-awesome/css/line-awesome-fa.min.css") layer(framework);
+@import url("../../Serenity.Extensions/common-theme.css") layer(framework);

@@ -1,4 +1,17 @@
 {
+ "1440x900 Haly has the same boxes as White": {
+  "pass": true,
+  "detail": {
+   "pages": 18,
+   "boxes": 12130
+  }
+ },
+ "1440x900 White is unchanged by the new theme": {
+  "pass": true,
+  "detail": {
+   "pages": 16
+  }
+ },
  "1600x900 Haly has the same boxes as White": {
   "pass": true,
   "detail": {
@@ -9,7 +22,7 @@
  "1600x900 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
-   "pages": 17
+   "pages": 16
   }
  },
  "1920x1080 Haly has the same boxes as White": {
@@ -22,33 +35,7 @@
  "1920x1080 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
-   "pages": 17
-  }
- },
- "1440x900 Haly has the same boxes as White": {
-  "pass": true,
-  "detail": {
-   "pages": 18,
-   "boxes": 12130
-  }
- },
- "1440x900 White is unchanged by the new theme": {
-  "pass": true,
-  "detail": {
-   "pages": 17
-  }
- },
- "1280x760 Haly has the same boxes as White": {
-  "pass": true,
-  "detail": {
-   "pages": 18,
-   "boxes": 12128
-  }
- },
- "1280x760 White is unchanged by the new theme": {
-  "pass": true,
-  "detail": {
-   "pages": 17
+   "pages": 16
   }
  },
  "1024x768 Haly has the same boxes as White": {
@@ -61,7 +48,7 @@
  "1024x768 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
-   "pages": 17
+   "pages": 16
   }
  },
  "1366x768 Haly has the same boxes as White": {
@@ -74,7 +61,20 @@
  "1366x768 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
-   "pages": 17
+   "pages": 16
+  }
+ },
+ "1280x760 Haly has the same boxes as White": {
+  "pass": true,
+  "detail": {
+   "pages": 18,
+   "boxes": 12128
+  }
+ },
+ "1280x760 White is unchanged by the new theme": {
+  "pass": true,
+  "detail": {
+   "pages": 16
   }
  },
  "390x844 Haly has the same boxes as White": {
@@ -87,7 +87,7 @@
  "390x844 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
-   "pages": 17
+   "pages": 16
   }
  },
  "768x1024 Haly has the same boxes as White": {
@@ -100,7 +100,7 @@
  "768x1024 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
-   "pages": 17
+   "pages": 16
   }
  }
 }

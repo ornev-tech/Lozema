@@ -1,0 +1,19 @@
+/* Keyboard focus. One ring for everything that takes focus; a part on a colored surface changes only the color. */
+:focus-visible {
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: 2px;
+}
+/* The first stop of the Tab key on every page: past the menus, to the content. */
+.lz-skip {
+  position: fixed;
+  inset-block-start: calc(-1 * var(--lozema-space-14));
+  inset-inline-start: calc(var(--lozema-rail-width) + var(--lozema-space-1)); /* the logo stays free */
+  z-index: var(--lozema-layer-toast);
+  padding: var(--lozema-space-2-5) var(--lozema-space-3-5);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-raised);
+}
+.lz-skip:focus {
+  inset-block-start: var(--lozema-space-1-5);
+}

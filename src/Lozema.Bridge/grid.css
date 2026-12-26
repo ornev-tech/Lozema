@@ -1,0 +1,7 @@
+/* The table of records for an application that takes only the grid (@serenity-is/sleekgrid) and none of the framework's own styles.
+   One file in place of the framework sheets and lozema-bridge.css: the structure of the grid below, the Lozema design above. */
+@layer lozema-fix, framework;
+@import "@serenity-is/sleekgrid/css/slick.grid.css" layer(framework);
+@import "./theme/utilities.css" layer(lozema-fix);
+@import "./theme/grid-alone.css";
+@import "./theme/grid.css";

@@ -1,0 +1,16 @@
+export const usage = {
+  FormulaEditor: {
+    when: ['لحقل محسوب أو عمولة أو شرط يحدده مسؤول النظام بنفسه دون مبرمج.', 'For a computed field, a commission or a condition that an administrator sets without a programmer.'],
+    not: ['لشروط بسيطة استخدم `FilterBuilder`، ولقاعدة لها إجراءات `RuleBuilder`. وللرقم الواحد `NumberInput`.', 'For simple conditions use `FilterBuilder`, for a rule with actions `RuleBuilder`, for one number `NumberInput`.'],
+    keys: [['ArrowDown ArrowUp', 'بين الاقتراحات.', 'Through the suggestions.'], ['Enter', 'يدرج الاقتراح، أو سطرًا جديدًا إن لم توجد اقتراحات.', 'Inserts the suggestion, or a new line when there are none.'], ['Escape', 'يغلق الاقتراحات.', 'Closes the suggestions.'], ['Backspace', 'بعد حقل يحذفه كله.', 'After a field deletes all of it.']],
+    reader: ['حقل نص باقتراحات يُعلن عددها. الخطأ مربوط بالحقل ويُقرأ معه، والنتيجة في وصفه.', 'A text field with suggestions whose number is announced. A mistake is tied to the field and read with it, the result is in its description.'],
+    arabic: ['المعادلة من اليسار إلى اليمين في اللغتين، وأسماء الحقول العربية معزولة فلا يختل الترتيب. تُقبل الأرقام العربية والفاصلة العربية، وتُحفظ بشكلها الموحد. أسماء الدوال إنجليزية كما في جداول البيانات، وشرحها بالعربية.', 'The formula runs from left to right in both languages, and Arabic names are kept apart so that the order stays. Arabic digits and the Arabic comma are taken and stored in one form. The names of the functions are English as in spreadsheets, and explained in Arabic.'],
+    anatomy: [['tools', 'قائمة الحقول وقائمة الدوال.', 'A menu of the fields and one of the functions.'], ['text', 'المعادلة بأسماء الحقول.', 'The formula with the names of the fields.'], ['foot', 'معنى الدالة الحالية، ثم الخطأ وموضعه أو النتيجة بقيم المثال.', 'What the current function takes, then the mistake with its place, or the result with the example values.']],
+    responsive: ['يملأ عرض مكانه، وتنتقل القائمتان إلى سطر جديد إن ضاق.', 'It fills the width of its place. The two menus go to a new line where there is no room.'],
+    performance: ['تُقرأ المعادلة مع كل حرف، حتى 2,000 حرف. لا طلبات للخادم أثناء الكتابة.', 'The formula is read with every letter, up to 2,000 letters. No request goes to the server while typing.'],
+    right: [['اقرأ المعادلة ثانية على الخادم عند الحفظ وعند الحساب بـ `Formula.TryRead`، بالحقول نفسها.', 'Read the formula again on the server with `Formula.TryRead` when it is saved and when it is used, with the same fields.'], ['أعطِ كل حقل قيمة مثال ليرى الناس ما ينتج.', 'Give every field an example, so that people see what comes out.']],
+    wrong: [['لا تحسبها بـ `eval` ولا داخل استعلام SQL.', 'Never work it out with `eval` or inside an SQL query.'], ['لا تعطِ حقولًا لا يجوز لكاتب المعادلة رؤيتها. النتيجة قد تكشفها.', 'Do not offer fields that the writer may not see. The result can give them away.']],
+    limits: [['سبع وعشرون دالة، بلا حلقات ولا وصول لسجلات أخرى.', 'Twenty-seven functions, without loops and without access to other records.'], ['قيمة فارغة في حساب تعطي نتيجة فارغة. استخدم `IFEMPTY` لبديل. أما `SUM` و`MIN` و`MAX` فتتجاوز الفارغ.', 'An empty value in a calculation gives an empty result. Use `IFEMPTY` for something else. `SUM`, `MIN` and `MAX` pass over what is empty.']],
+    near: 'FilterBuilder RuleBuilder NumberInput',
+  },
+};

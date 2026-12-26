@@ -1,0 +1,80 @@
+/* Formatted text: one frame around the tools and the text, as in lozema-rich-text.css. The element takes the classes of its textarea, `error` included. */
+[data-editor-provider="tiptap"] {
+  display: grid;
+  align-content: start;
+  block-size: auto;
+  min-inline-size: 0;
+  padding: 0;
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-field);
+  font-size: var(--lozema-control-font);
+  line-height: var(--lozema-body-line);
+}
+[data-editor-provider="tiptap"]:has(.ProseMirror:focus) {
+  border-color: var(--lozema-field-focus-edge);
+  outline: var(--lozema-focus-width) solid transparent; /* shows in the high contrast mode of the system */
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field);
+}
+[data-editor-provider="tiptap"].error {
+  border-color: var(--lozema-danger-field);
+}
+[data-editor-provider="tiptap"].error:has(.ProseMirror:focus) {
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field-invalid);
+}
+[data-editor-provider="tiptap"] .btn-toolbar {
+  gap: 2px;
+  padding: var(--lozema-space-1);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+[data-editor-provider="tiptap"] .btn-toolbar .btn {
+  color: var(--lozema-button-icon);
+}
+[data-editor-provider="tiptap"] .btn-toolbar .btn:disabled {
+  border-color: transparent;
+  background: none;
+  color: var(--lozema-text-disabled);
+}
+[data-editor-provider="tiptap"] .btn-toolbar .btn.active {
+  background: var(--lozema-button-hover-bg);
+  color: var(--lozema-button-hover-text);
+}
+[data-editor-provider="tiptap"] .ProseMirror {
+  min-block-size: 10rem;
+  max-block-size: 60vh;
+  padding: var(--lozema-space-3);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+}
+[data-editor-provider="tiptap"] .ProseMirror:focus {
+  outline: 0; /* the frame shows it */
+}
+[data-editor-provider="tiptap"] .ProseMirror > :first-child {
+  margin-block-start: 0;
+}
+[data-editor-provider="tiptap"] .ProseMirror > :last-child {
+  margin-block-end: 0;
+}
+[data-editor-provider="tiptap"] .ProseMirror :is(ul, ol) {
+  padding-inline-start: var(--lozema-space-6);
+}
+[data-editor-provider="tiptap"] .ProseMirror ul {
+  list-style: disc;
+}
+[data-editor-provider="tiptap"] .ProseMirror ol {
+  list-style: decimal;
+}
+/* A text to read: no box, so that nobody tries to type in it. */
+[data-editor-provider="tiptap"]:has(.ProseMirror[contenteditable="false"]) {
+  border-color: transparent;
+  background: none;
+}
+[data-editor-provider="tiptap"] .ProseMirror[contenteditable="false"] {
+  min-block-size: 0;
+  max-block-size: none;
+  padding: 0;
+}
+[data-editor-provider="tiptap"]:has(.ProseMirror[contenteditable="false"]) .btn-toolbar {
+  display: none;
+}

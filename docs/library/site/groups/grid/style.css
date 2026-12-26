@@ -1,0 +1,6 @@
+@import "../../../../../src/Lozema.Core/components/grid-panels/grid-panels.css";
+
+/* The lists of these pages. An application gives its list the rest of the window. */
+.grid-demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-3); }
+.grid-demo-list > .s-DataGrid { block-size: 32rem; }
+.grid-demo-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-6); }

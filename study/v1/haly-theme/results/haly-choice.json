@@ -123,23 +123,23 @@
    "haly"
   ]
  },
- "layout and theme are independent, Classic is still the first layout": {
+ "layout and theme are independent, Tabbed is the first layout": {
   "pass": true,
   "detail": [
    [
     "haly",
+    "tabbed",
+    "tabbed"
+   ],
+   [
+    "haly",
     "classic",
-    "classic"
+    "tabbed"
    ],
    [
     "haly",
-    "tabbed",
-    "classic"
-   ],
-   [
-    "haly",
-    "tabbed",
-    "classic"
+    "classic",
+    "tabbed"
    ]
   ]
  },

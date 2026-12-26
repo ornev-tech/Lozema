@@ -1,0 +1,70 @@
+/* The logo: white on its own red box, the same in every theme and in high contrast. It never mirrors.
+   Up to 1199px only the L is shown, and in the app menu always.
+     <a class="lz-logo lz-logo-header" href="/" aria-label="Lozema"></a>    at the top of the app menu
+     <span class="lz-logo" role="img" aria-label="Lozema"></span>           on its own, for example on the sign-in page */
+.lz-logo {
+  --lz-logo-box: 129px;
+  --lz-logo-art: 106.4px;
+  --lz-logo-shape: var(--lz-logo-word);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  overflow: hidden;
+  inline-size: var(--lz-logo-box);
+  block-size: var(--lozema-space-8);
+  border-radius: var(--lozema-radius-md);
+  background: #e52405 /* lint-ok: the official red, which belongs to the logo alone */;
+  color: #fff /* lint-ok: the logo is white in every theme */;
+  forced-color-adjust: none;
+  print-color-adjust: exact;
+}
+.lz-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  mask: var(--lz-logo-shape) 50% calc(50% + 0.3px) / var(--lz-logo-art) auto no-repeat;
+}
+.lz-logo-header:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -5px;
+}
+/* The owner's animation lies exactly over the still logo while it plays. */
+.lz-logo > svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: var(--lz-logo-art);
+  block-size: auto;
+  overflow: visible;
+  translate: 0 0.3px;
+}
+.lz-logo:has(> svg)::after {
+  visibility: hidden;
+}
+@media (max-width: 1199px) {
+  .lz-logo {
+    --lz-logo-box: 32px;
+    --lz-logo-art: 21px;
+    --lz-logo-shape: var(--lz-logo-mark);
+  }
+}
+/* The mark of another company in the same place. */
+.lz-logo-own {
+  display: grid;
+  grid-area: 1 / 1;
+  place-items: center;
+  overflow: hidden;
+  block-size: var(--lozema-header-height);
+}
+.lz-logo-own > * {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+}
+.lz-logo-header {
+  --lz-logo-art: 28px;
+  --lz-logo-shape: var(--lz-logo-mark);
+  inline-size: auto;
+  block-size: var(--lozema-header-height);
+  border-radius: 0;
+}

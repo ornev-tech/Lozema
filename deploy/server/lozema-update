@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Brings a newer version of Lozema to a server that deploy/staging/lozema-staging looks after.
+#   lozema-update check    says whether there is one, and changes nothing
+#   lozema-update apply    fetches it, checks it, and puts it in the place of the running one
+# The build that runs now does the checking: the signature of the list, the checksum of the file, and whether the modules that are on fit the new
+# version. lozema-staging then stops the application, copies the database, migrates, starts, looks whether it is healthy, and goes back otherwise.
+set -euo pipefail
+umask 077
+
+BASE=${LOZEMA_BASE:-$HOME/lozema}
+DEPLOY=${LOZEMA_DEPLOY:-$BASE/bin/lozema-staging}
+[ -L "$BASE/current" ] || { echo 'no build runs here yet' >&2; exit 1; }
+
+folder=$(mktemp -d "$BASE/update.XXXXXX")
+trap 'rm -rf "$folder"' EXIT
+
+fetch() (
+  set -a
+  # shellcheck source=/dev/null
+  . "$BASE/config/app.env"
+  set +a
+  cd "$BASE/current"
+  ./Lozema.Admin fetch-update "$folder" | tail -n 1
+)
+
+case ${1:-} in
+  check | apply) ;;
+  *) echo 'use: lozema-update check or lozema-update apply' >&2; exit 2 ;;
+esac
+code=0
+found=$(fetch) || code=$?
+# 3 means that the newest version runs already.
+[ "$code" != 3 ] || exit 0
+[ "$code" = 0 ] || exit "$code"
+read -r commit version file <<<"$found"
+[[ $commit =~ ^[0-9a-f]{40}$ ]] && [ -f "$file" ] || { echo "the running build answered something else: $found" >&2; exit 1; }
+echo "Lozema $version ($commit) is signed and fits."
+[ "$1" = apply ] || exit 0
+SSH_ORIGINAL_COMMAND='' "$DEPLOY" deploy "$commit" <"$file"

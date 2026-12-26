@@ -1,0 +1,80 @@
+/* Short messages. They stand at the lower end corner, where they do not cover the title or the buttons of a page.
+   Their place is in utilities.css. */
+[id="toast-container"] {
+  display: grid;
+  gap: var(--lozema-space-2);
+  z-index: var(--lozema-layer-toast);
+}
+[id="toast-container"] > div:is(*, :hover) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-1) var(--lozema-space-2);
+  inline-size: 100%;
+  max-inline-size: none;
+  min-block-size: var(--lozema-control-height);
+  margin: 0;
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background-color: var(--lozema-bg-raised);
+  box-shadow: var(--lozema-shadow);
+  color: var(--lozema-text-primary);
+  font-size: var(--lozema-body-size);
+  opacity: 1;
+}
+/* The mark is one of the framework, in the color of the text. */
+[id="toast-container"] > div::before {
+  content: "";
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background: currentColor;
+  mask: var(--s-icon-info-circle) center / contain no-repeat;
+}
+[id="toast-container"] > .toast-success::before {
+  mask-image: var(--s-icon-check-circle);
+}
+[id="toast-container"] > :is(.toast-error, .toast-warning)::before {
+  mask-image: var(--s-icon-exclamation-circle);
+}
+[id="toast-container"] > .toast-success:is(*, :hover) {
+  border-color: transparent;
+  background-color: var(--lozema-toast-success-bg);
+  color: var(--lozema-text-on-status);
+}
+[id="toast-container"] > .toast-error:is(*, :hover) {
+  border-color: transparent;
+  background-color: var(--lozema-toast-danger-bg);
+  color: var(--lozema-text-on-status);
+}
+[id="toast-container"] > .toast-warning:is(*, :hover) {
+  border-color: var(--lozema-warning-edge);
+  background-color: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.toast-message {
+  flex: 1;
+  min-inline-size: 0;
+}
+.toast-title {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.toast-message :is(a, label, a:hover) {
+  color: inherit;
+}
+.toast-close-button,
+.toast-close-button:is(:hover, :focus) {
+  position: static;
+  float: none;
+  order: 1;
+  inline-size: var(--lozema-target-min);
+  block-size: var(--lozema-target-min);
+  color: inherit;
+  font-size: var(--lozema-dialog-title-size);
+  text-shadow: none;
+}
+.toast-progress {
+  inset-inline-start: 0;
+  background: currentColor;
+}

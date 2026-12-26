@@ -1,0 +1,158 @@
+/* Steps and the lines between them, in lozema-diagram.css. The shapes and lines are drawn, the words stand on them as ordinary text. */
+.lz-diagram {
+  display: grid;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+}
+.lz-diagram .lz-toolbar .lz-input {
+  max-inline-size: 14rem;
+}
+.lz-diagram-box {
+  position: relative;
+  max-block-size: var(--lz-height, none);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  overflow: auto;
+}
+.lz-diagram-box > p {
+  margin: 0;
+  padding: var(--lozema-space-6);
+  text-align: center;
+}
+.lz-diagram-page {
+  position: relative;
+  inline-size: var(--lz-width);
+  block-size: var(--lz-row);
+  margin-inline: auto;
+  zoom: var(--lz-value);
+}
+.lz-diagram-page > svg {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+.lz-diagram-page > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-diagram-page li {
+  position: absolute;
+  inset-block-start: var(--lz-row);
+  inset-inline-start: var(--lz-min);
+}
+.lz-diagram-line {
+  fill: none;
+  stroke: var(--lozema-text-muted);
+  stroke-width: 1.5;
+}
+.lz-diagram-head {
+  fill: var(--lozema-text-muted);
+}
+.lz-diagram-line.lz-diagram-lit,
+.lz-diagram-new {
+  stroke: var(--lozema-action-bg);
+  stroke-width: 2;
+}
+.lz-diagram-new {
+  stroke-dasharray: 5 4;
+}
+.lz-diagram-head.lz-diagram-lit {
+  fill: var(--lozema-action-bg);
+}
+.lz-diagram-dim {
+  opacity: 0.35;
+}
+.lz-diagram-shape {
+  fill: var(--lozema-bg-raised);
+  stroke: var(--lozema-border-control);
+}
+.lz-diagram-info {
+  fill: var(--lozema-info-bg);
+  stroke: var(--lozema-info-text);
+}
+.lz-diagram-success {
+  fill: var(--lozema-success-bg);
+  stroke: var(--lozema-success-text);
+}
+.lz-diagram-warning {
+  fill: var(--lozema-warning-bg);
+  stroke: var(--lozema-warning-text);
+}
+.lz-diagram-danger {
+  fill: var(--lozema-danger-bg);
+  stroke: var(--lozema-danger-text);
+}
+.lz-diagram-chosen {
+  stroke: var(--lozema-action-bg);
+  stroke-width: 2;
+}
+/* Readable over a line too. */
+.lz-diagram text {
+  fill: var(--lozema-text-secondary);
+  stroke: var(--lozema-bg-surface);
+  stroke-width: 6;
+  paint-order: stroke;
+  font-size: var(--lozema-caption-size);
+}
+.lz-diagram-node {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  inline-size: 168px /* lint-ok: the drawing below it is made in the same measures */;
+  block-size: 56px /* lint-ok: the drawing below it is made in the same measures */;
+  padding: 0 var(--lozema-space-4);
+  border: 0;
+  border-radius: var(--lozema-radius-md);
+  background: none;
+  color: var(--lozema-text-primary);
+  font: inherit;
+  font-weight: var(--lozema-weight-medium);
+  line-height: 1.35;
+  text-align: center;
+}
+button.lz-diagram-node {
+  cursor: pointer;
+}
+.lz-diagram-node > bdi {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-diagram-node > .lz-diagram-note {
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-caption-weight);
+}
+/* Pulling a line out of a node. The keyboard connects with the menu above. */
+.lz-diagram-grip {
+  position: absolute;
+  inset-block-start: calc(50% - var(--lozema-space-3));
+  inset-inline-end: calc(-1 * var(--lozema-space-3));
+  display: grid;
+  place-items: center;
+  inline-size: var(--lozema-space-6);
+  block-size: var(--lozema-space-6);
+  cursor: crosshair;
+  opacity: 0;
+}
+.lz-diagram-grip::before {
+  inline-size: var(--lozema-space-2-5);
+  block-size: var(--lozema-space-2-5);
+  border: 2px solid var(--lozema-bg-surface);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-action-bg);
+  content: '';
+}
+.lz-diagram-page li:hover > .lz-diagram-grip,
+[aria-pressed='true'] + .lz-diagram-grip {
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  .lz-diagram-grip::before {
+    background: Highlight;
+  }
+}

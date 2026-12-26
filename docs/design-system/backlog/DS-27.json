@@ -1,0 +1,98 @@
+{
+  "id": "DS-27",
+  "title": "Four essential components",
+  "stream": "React library",
+  "depends": [
+    "DS-23"
+  ],
+  "tasks": [
+    {
+      "id": "DS-27.1",
+      "title": "QR code",
+      "done": [
+        "Every point of the order, LZ-ADD-01"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-27.2",
+      "title": "Splitter",
+      "done": [
+        "Every point of the order, LZ-ADD-02"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-27.3",
+      "title": "Attachment manager",
+      "done": [
+        "Every point of the order, LZ-ADD-03"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-27.4",
+      "title": "Divider",
+      "done": [
+        "Every point of the order, LZ-ADD-04"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        227
+      ],
+      "evidence": [
+        "study/v2/additions.md: every measure of the first inventory",
+        "tests/browser/library.test.ts: Arabic, English, seven widths, six themes, barriers"
+      ],
+      "left": []
+    }
+  ]
+}

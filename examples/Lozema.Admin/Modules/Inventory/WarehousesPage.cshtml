@@ -1,0 +1,17 @@
+@using Lozema.Admin.Inventory
+@model InventoryPageModel
+@{
+    ViewData["Title"] = InventoryTexts.Warehouses.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Inventory/WarehousesPage.js" asp-append-version="true"></script>
+}
+<div class="host-screen">
+  <header class="lz-in-content">
+    <h1>@InventoryTexts.Warehouses.ToString(Texts)</h1>
+  </header>
+  <div id="filters" class="host-above"></div>
+  <div id="list" class="host-grid"></div>
+</div>

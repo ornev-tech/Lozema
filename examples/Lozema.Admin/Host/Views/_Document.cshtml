@@ -1,0 +1,65 @@
+@inject Lozema.Admin.Settings.Preferences Preferences
+@inject IPermissionService Permissions
+@inject Lozema.Modules.Hosting.ModuleRuntime Modules
+@inject IWebHostEnvironment Environment
+@{
+    var look = Preferences.ShownTo(User);
+    var nonce = Html.CspNonce();
+    Context.SetScriptNonce(nonce);
+    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+    var other = culture.Name == LozemaCultures.Arabic ? LozemaCultures.English : LozemaCultures.Arabic;
+}
+<!DOCTYPE html>
+<html lang="@culture.Name" dir="@LozemaCultures.Direction(culture)" data-digits="@(culture.Name == LozemaCultures.Arabic ? look.Digits : Lozema.Admin.Settings.Appearance.LatinDigits)" data-lz-theme="@look.ShownTheme" data-grid-density="@look.GridDensity" data-record-layout="@look.RecordLayout">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@ViewData["Title"] - Lozema</title>
+  <link rel="home" id="ApplicationPath" href="~/">
+  @if (look.FollowsDevice)
+  {
+    @* Before the styles, so that the page never appears in the light theme first. *@
+    <script nonce="@nonce">
+      { const dark = matchMedia('(prefers-color-scheme: dark)'), root = document.documentElement, chosen = root.dataset.lzTheme;
+        const show = () => { root.dataset.lzTheme = dark.matches ? 'azure-dark' : chosen; };
+        show(); dark.addEventListener('change', show); }
+    </script>
+  }
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-core.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/host/host.css" asp-append-version="true">
+  <script type="module" src="~/host/account.js" asp-append-version="true"></script>
+  @if (IsSectionDefined("Head"))
+  {
+    @* The scripts of the page ask for it once they run. This way it is there by then. *@
+    <link rel="modulepreload" href="~/pages/words/@(culture.TwoLetterISOLanguageName).js">
+  }
+  @await RenderSectionAsync("Head", required: false)
+  <link rel="stylesheet" media="print" href="~/_content/Lozema/lozema-print.css" asp-append-version="true">
+</head>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    var sections = MainMenu.For(Permissions, Modules, Environment);
+    var marked = MainMenu.Marked(sections, Context.Request.PathBase + Context.Request.Path, address => Url.Content(address)!);
+    // Nothing stands beside the icons on a page that is a section by itself, so it has the full width.
+    // The header names a page of the menu itself. On a page below it, such as one order, it leads back to the list.
+    var isTop = marked is not null && MainMenu.IsAt(Url.Content(marked.Address)!, Context.Request.PathBase + Context.Request.Path) && (string?)ViewData["Title"] == marked.Name.ToString(Texts);
+    var hasPanel = sections.Any(section => !section.IsPage && section.Pages.Contains(marked!));
+<body class="lz-app" data-lz-side="@(!hasPanel ? "none" : look.MenuCollapsed ? "closed" : "open")" data-lz-title="@(isTop ? "top" : null)" data-theme-choice="@ShellLook.ThemeChoice(look)">
+  <partial name="~/Host/Views/_Shell.cshtml" view-data="@(new ViewDataDictionary(ViewData) { ["Body"] = RenderBody(), ["IsSideOpen"] = hasPanel && !look.MenuCollapsed, ["Sections"] = sections, ["Marked"] = marked, ["IsTop"] = isTop, ["Digits"] = look.Digits })" />
+  <script type="module" src="~/host/shell.js" asp-append-version="true"></script>
+</body>
+}
+else
+{
+<body class="host-outside">
+  <main>@RenderBody()</main>
+  <footer class="host-footer">
+    <form method="post" action="~/account/language" asp-antiforgery="true">
+      <input type="hidden" name="returnUrl" value="@(Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString)">
+      <button name="language" value="@other" lang="@other" dir="@(other == LozemaCultures.Arabic ? "rtl" : "ltr")" class="lz-btn lz-btn-quiet">@LozemaIcons.Of("globe")@(other == LozemaCultures.Arabic ? "العربية" : "English")</button>
+    </form>
+    <small dir="ltr">Lozema @LozemaBuild.Of(typeof(AdminHost).Assembly)</small>
+  </footer>
+</body>
+}
+</html>

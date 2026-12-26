@@ -4,7 +4,7 @@
 
 ## Where things stand
 
-Research, previews and the plan are finished as far as they can go without the owner. **No design is approved, production is on hold, and no product code exists.** After preview P3 the owner asked for an audit and more themes, so P3 is neither approved nor rejected. The newest preview is `study/v1/haly-theme/`: six themes, the red logo, a new header and side menu, and the product page in two layouts. All of it is on GitHub `main` since `fc778ee`; the official logo files came with `a13cef1`.
+**Implementation started on 2026-12-23.** The owner approved the design direction, both product layouts and the start of the build; the exact words are in approval-checklist.md. The Design Freeze, merging into `main` and every release still need the owner's own words. The live state of the build is in [docs/IMPLEMENTATION-STATUS.md](../../../docs/IMPLEMENTATION-STATUS.md). The approved design is `study/v1/haly-theme/`, revision P4.
 
 ## Counts
 
@@ -20,7 +20,7 @@ Research, previews and the plan are finished as far as they can go without the o
 | `preview/` | P3, three blue themes | No, it is the unchanged starting point |
 | `white-proposal/` | Audit result, Haly White, checks, rules, baselines | No, dated record of 2026-12-22 |
 | `pilot-product-page/` | Product page in two layouts, on the Haly White app | No |
-| `haly-theme/` | Newest: the pilot plus Haly themes, logo and shell. `sh build.sh` builds it | Yes, for PV-18, after O-1 |
+| `haly-theme/` | Approved revision P4: the pilot plus Haly themes, official logo and shell. `sh build.sh` builds it | Only for a new revision the owner asks for |
 
 Each one builds on the one before it.
 
@@ -35,17 +35,13 @@ Each one builds on the one before it.
 
 ## Next step
 
-1. The owner decides O-1, the Haly design.
-2. PV-18: final preview with the official logo files, then pictures and speed of all six themes.
-3. The owner decides O-5 and names that revision. Copy the exact words into approval-checklist.md and set RV-03 to Approved.
-4. Start with IM-01.1, then IM-01.5, the checks and baselines. Tokens and the server host follow.
-
-If changes are requested, change the newest preview, give it a new revision, test again and update approval-checklist.md.
+Read [docs/IMPLEMENTATION-STATUS.md](../../../docs/IMPLEMENTATION-STATUS.md). It names the active branches, the finished tasks and what each workstream does next.
 
 ## Rules that stay
 
-- Work directly on `main`. The owner does not want extra branches.
-- No push, release, deployment or DNS change without the owner's request.
+- `main` is stable, `develop` is for integration and staging, work happens on `feature/*`, `fix/*` and `docs/*` with pull requests. This replaces the earlier rule to work directly on `main`.
+- Cloud first: every tested batch is pushed. Nothing may exist only on one computer or in a temporary environment. No force-push and no rewritten history.
+- No merge of implementation into `main`, release, production deployment, DNS change or paid service without the owner's own words.
 - Never add reference pictures. This repository is public; `study/v1/Haly/` is ignored by git for that reason.
 - Theme ids and locked values do not change. Components never name a theme.
 - The logo keeps its red box in every design.
@@ -56,6 +52,6 @@ If changes are requested, change the newest preview, give it a new revision, tes
 
 ## Known problems
 
-- Opening a component page directly by its address writes the script error `LZ.ownRadios is not a function`. Planned in PV-18.
-- Two sample texts in the preview library name Serenity. Planned in PV-18 and checked again in QA-05.
+- Opening a component page directly by its address writes the script error `LZ.ownRadios is not a function`. Fixed in PV-18.
+- Two sample texts in the preview library name Serenity. Replaced in PV-18; checked again in QA-05.
 - Only Chromium was tested. Safari, Firefox, Windows, real phones and screen readers are planned in QA-02.1.

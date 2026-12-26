@@ -1,0 +1,305 @@
+/* Showing records: cards, lists, people, activity, steps and sections that open. */
+.lz-card {
+  min-inline-size: 0;
+  padding: calc(var(--lozema-card-pad) - var(--lozema-space-1)) var(--lozema-card-pad) var(--lozema-card-pad);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  box-shadow: var(--lozema-shadow-card);
+  overflow-wrap: anywhere;
+}
+.lz-card > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  margin-block-end: var(--lozema-space-3);
+}
+.lz-card > header > :first-child {
+  flex: 1;
+  min-inline-size: 8rem;
+}
+.lz-card > header a {
+  color: inherit;
+}
+/* Up to the edges of the card. */
+.lz-card-cover {
+  display: block;
+  inline-size: calc(100% + 2 * var(--lozema-space-4));
+  max-inline-size: none;
+  margin: calc(-1 * var(--lozema-space-3)) calc(-1 * var(--lozema-space-4)) var(--lozema-space-3);
+  aspect-ratio: 16 / 9;
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+  background: var(--lozema-bg-subtle);
+  object-fit: cover;
+}
+.lz-card > footer {
+  margin-block-start: var(--lozema-space-3);
+  padding-block-start: var(--lozema-space-3);
+  border-block-start: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-card-info {
+  border-block-start: 3px solid var(--lozema-info-text);
+}
+.lz-card-success {
+  border-block-start: 3px solid var(--lozema-success-text);
+}
+.lz-card-warning {
+  border-block-start: 3px solid var(--lozema-warning-text);
+}
+.lz-card-danger {
+  border-block-start: 3px solid var(--lozema-danger-text);
+}
+
+.lz-items,
+.lz-feed {
+  padding: 0;
+}
+.lz-items > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-3);
+  padding: var(--lozema-space-2);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-items > li:last-child {
+  border: 0;
+}
+.lz-items > li:hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-items > li[aria-current] {
+  background: var(--lozema-bg-selected);
+  box-shadow: inset 0 0 0 1px var(--lozema-accent);
+}
+/* Quiet text is too weak on this background in some themes. */
+.lz-items > li:is(:hover, [aria-current]) .lz-muted {
+  color: var(--lozema-text-primary);
+}
+/* A long value goes under the name, and neither is crushed. */
+.lz-items > li > * {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.lz-items > li > .lz-items-text {
+  flex: 1 1 9rem;
+  overflow-wrap: anywhere;
+}
+
+.lz-facts-box,
+.lz-track-box {
+  container-type: inline-size;
+}
+.lz-facts {
+  display: grid;
+  gap: var(--lozema-space-2) var(--lozema-space-5);
+}
+.lz-facts > div {
+  min-inline-size: 0;
+}
+.lz-facts dt {
+  color: var(--lozema-text-muted);
+}
+.lz-facts dd {
+  overflow-wrap: anywhere;
+}
+.lz-facts dd > bdi {
+  white-space: normal;
+}
+.lz-facts-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--lozema-space-4) var(--lozema-space-6);
+}
+@container (min-width: 20rem) {
+  .lz-facts:not(.lz-facts-grid) {
+    grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  }
+  .lz-facts:not(.lz-facts-grid) > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+}
+
+.lz-avatar {
+  position: relative;
+}
+.lz-avatar-lg {
+  inline-size: var(--lozema-space-12);
+  block-size: var(--lozema-space-12);
+  font-size: var(--lozema-section-size);
+}
+/* The ring in the color of the page keeps the dot apart from the picture. */
+.lz-avatar > .lz-dot {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  border-radius: var(--lozema-radius-full);
+  outline: var(--lozema-focus-width) solid var(--lozema-bg-surface);
+}
+.lz-avatar > img {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.lz-person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.lz-person > :last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-person > :last-child > .lz-muted {
+  display: block;
+}
+
+.lz-feed-box {
+  display: grid;
+  justify-items: start;
+  gap: var(--lozema-space-4);
+}
+.lz-feed-box > :is(section, ul) {
+  inline-size: 100%;
+}
+.lz-feed-box h3,
+.lz-feed-box h4 {
+  margin-block-end: var(--lozema-space-3);
+}
+.lz-feed > li {
+  position: relative;
+  display: flex;
+  gap: var(--lozema-space-3);
+  padding-block-end: var(--lozema-space-4);
+}
+.lz-feed > li:last-child {
+  padding: 0;
+}
+.lz-feed > li > :last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-feed > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lozema-space-8) + 2px) 2px;
+  inset-inline-start: calc(var(--lozema-space-8) / 2);
+  border-inline-start: var(--lozema-line) var(--lozema-border-default);
+}
+
+.lz-track {
+  display: grid;
+  gap: var(--lozema-space-4);
+  padding: 0;
+}
+.lz-track > li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--lozema-space-3);
+  color: var(--lozema-text-secondary);
+}
+.lz-track > li > :last-child {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-track > li > :last-child > .lz-muted {
+  display: block;
+}
+.lz-track > li[aria-current] {
+  color: var(--lozema-text-primary);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-track-mark {
+  display: grid;
+  flex: none;
+  place-content: center;
+  inline-size: var(--lozema-space-8);
+  block-size: var(--lozema-space-8);
+  border: 2px solid var(--lozema-border-control);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-bg-surface);
+}
+/* The line to the next step. */
+.lz-track > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  inset-block: calc(var(--lozema-space-8) + 2px) calc(2px - var(--lozema-space-4));
+  inset-inline-start: calc(var(--lozema-space-8) / 2 - 1px);
+  border-inline-start: 2px solid var(--lozema-border-default);
+}
+.lz-track > .lz-track-done > .lz-track-mark {
+  border-color: var(--lozema-success-text);
+  color: var(--lozema-success-text);
+}
+.lz-track > li:has(+ .lz-track-done)::before {
+  border-color: var(--lozema-success-text);
+}
+.lz-track > .lz-track-current > .lz-track-mark {
+  border-color: var(--lozema-accent);
+}
+.lz-track > .lz-track-late > .lz-track-mark {
+  border-color: var(--lozema-danger-text);
+}
+.lz-track-late :is(.lz-icon, .lz-track-word) {
+  color: var(--lozema-danger-text);
+}
+@container (min-width: 32rem) {
+  .lz-track {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+  .lz-track > li {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .lz-track > li:not(:last-child)::before {
+    inset-block: calc(var(--lozema-space-8) / 2 - 1px) auto;
+    inset-inline: calc(50% + var(--lozema-space-5)) calc(var(--lozema-space-1) - 50%);
+    border-block-start: 2px solid var(--lozema-border-default);
+    border-inline-start: 0;
+  }
+}
+
+.lz-accordion > details {
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-accordion summary {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-block-size: max(var(--lozema-control-height), 2.5rem);
+  border-radius: var(--lozema-radius-sm);
+}
+/* The name of a part that opens, also of a section of a form. */
+:is(.lz-accordion summary, .lz-section > summary) {
+  list-style: none;
+  cursor: pointer;
+}
+:is(.lz-accordion summary, .lz-section > summary)::-webkit-details-marker {
+  display: none;
+}
+:is(.lz-accordion summary, .lz-section > summary):hover {
+  background: var(--lozema-bg-hover);
+}
+:is(.lz-accordion summary, .lz-section > summary) > .lz-icon {
+  flex: none;
+  transition: rotate var(--lozema-motion-fast);
+}
+:is(.lz-accordion [open], .lz-section[open]) > summary > .lz-icon {
+  rotate: 90deg;
+}
+[dir="rtl"] :is(.lz-accordion [open], .lz-section[open]) > summary > .lz-icon {
+  rotate: -90deg;
+}
+.lz-accordion > details > div {
+  padding-block-end: var(--lozema-space-4);
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,123 @@
+{
+  "id": "DS-02",
+  "title": "External library comparison",
+  "stream": "Program",
+  "depends": [
+    "DS-00"
+  ],
+  "tasks": [
+    {
+      "id": "DS-02.1",
+      "title": "Read what each reference system offers",
+      "done": [
+        "Package, version and license of each are recorded",
+        "No name is written from memory"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "study/v2/references.json"
+      ],
+      "left": [
+        "The Fluent documentation needs a browser that the build machine may not open; its names come from the published package"
+      ]
+    },
+    {
+      "id": "DS-02.2",
+      "title": "Name the counterpart of each entry with its address",
+      "done": [
+        "Every name exists in the package read",
+        "No address is guessed"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "study/v2/comparison/"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-02.3",
+      "title": "Classify what the references have beyond the 172",
+      "done": [
+        "Core, recommended, future, business or out of scope, each with a reason"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "study/v2/recommended.md"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-02.4",
+      "title": "Compare the data grid feature by feature",
+      "done": [
+        "Every line of section 10 has a state and a place"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "study/v2/grid.md"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-02.5",
+      "title": "Compare properties and events with the references",
+      "done": [
+        "For each entry: what a reference offers and Lozema does not, and whether it matters"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        197
+      ],
+      "evidence": [
+        "study/v2/capabilities.md"
+      ],
+      "left": []
+    }
+  ]
+}

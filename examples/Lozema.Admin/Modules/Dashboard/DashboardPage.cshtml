@@ -1,0 +1,18 @@
+@using Lozema.Admin.Dashboard
+@model DashboardPageModel
+@{
+    ViewData["Title"] = DashboardTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-charts.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Dashboard/DashboardPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <div id="dashboard"></div>
+</div>
+@* It is the first page as well, so it has the parts for both places. *@
+<partial name="~/Modules/AddOns/_Parts.cshtml" model='"home"' />
+<partial name="~/Modules/AddOns/_Parts.cshtml" model='"dashboard"' />

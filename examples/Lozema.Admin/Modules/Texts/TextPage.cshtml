@@ -1,0 +1,13 @@
+@using Lozema.Admin.Texts
+@{
+    ViewData["Title"] = TextManagerTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <script type="module" src="~/pages/Texts/TextPage.js" asp-append-version="true"></script>
+}
+<div class="full-height-page">
+  <section class="content">
+    <div id="GridDiv"></div>
+  </section>
+</div>

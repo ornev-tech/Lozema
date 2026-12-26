@@ -1,0 +1,12 @@
+@* One letter of the outbox: what it is, where it went and what became of it. *@
+@using Lozema.Admin.Settings
+@model MailLine
+<div>
+  <strong><bdi>@Model.Subject</bdi></strong>
+  <span class="lz-badge @(Model.State switch { MailOutbox.Sent => "lz-badge-success", MailOutbox.Failed => "lz-badge-danger", MailOutbox.Waiting => "lz-badge-warning", _ => "" })">@MailTexts.NameOf(Model.State).ToString(Texts)</span>
+  <p><bdi dir="ltr">@Model.ToAddress</bdi> · <bdi class="lz-num"><time datetime="@Model.CreatedDate.ToUniversalTime().ToString("O")" data-local>@Model.CreatedDate.ToUniversalTime().ToString("dd/MM/yyyy HH:mm") UTC</time></bdi></p>
+  @if (Model.LastError is not null)
+  {
+    <p dir="auto">@Model.LastError</p>
+  }
+</div>

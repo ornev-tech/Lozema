@@ -1,0 +1,330 @@
+/* Records by date, in lozema-event-calendar.css. */
+.lz-events {
+  display: grid;
+  gap: var(--lozema-space-3);
+  min-inline-size: 0;
+}
+.lz-events-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-events-head > h2 {
+  flex: 1 1 12rem;
+}
+.lz-events[aria-busy="true"] > :not(.lz-events-head) {
+  opacity: 0.6;
+}
+
+/* One event. Its color stands at the start of the line and never alone: the words are always there. */
+.lz-btn.lz-event {
+  white-space: nowrap;
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: var(--lozema-target-min);
+  padding: 0 var(--lozema-space-1-5);
+  border: 0;
+  border-inline-start: 3px solid var(--lozema-border-control);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-neutral-bg);
+  color: var(--lozema-neutral-on-bg);
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-body-weight);
+  text-align: start;
+  overflow: hidden;
+}
+.lz-btn.lz-event:hover {
+  border-color: currentColor;
+}
+.lz-btn.lz-event-info {
+  border-color: var(--lozema-info-text);
+  background: var(--lozema-info-bg);
+  color: var(--lozema-info-on-bg);
+}
+.lz-btn.lz-event-success {
+  border-color: var(--lozema-success-text);
+  background: var(--lozema-success-bg);
+  color: var(--lozema-success-on-bg);
+}
+.lz-btn.lz-event-warning {
+  border-color: var(--lozema-warning-text);
+  background: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.lz-btn.lz-event-danger {
+  border-color: var(--lozema-danger-text);
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+}
+.lz-event-more {
+  display: grid;
+  gap: var(--lozema-space-1);
+  min-inline-size: 12rem;
+  max-inline-size: 20rem;
+}
+
+.lz-month-day {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  min-inline-size: var(--lozema-target-min);
+  min-block-size: var(--lozema-target-min);
+  padding: 0 var(--lozema-space-1-5);
+  border: 0;
+  border-radius: var(--lozema-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--lozema-body-strong-weight);
+  cursor: pointer;
+}
+.lz-month-day:hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-month-day[aria-current="date"] {
+  background: var(--lozema-action-bg);
+  color: var(--lozema-text-on-action);
+}
+
+/* The frame of the month, of the hours and of the list. */
+.lz-month,
+.lz-hours,
+.lz-agenda {
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-month {
+  table-layout: fixed;
+}
+.lz-month :is(th, td) {
+  padding: var(--lozema-space-1);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  border-inline-end: var(--lozema-line) var(--lozema-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+.lz-month th {
+  padding-inline: calc(var(--lozema-space-1) + var(--lozema-space-1-5));
+}
+.lz-month :is(th, td):last-child {
+  border-inline-end: 0;
+}
+.lz-month tr:last-child > td {
+  border-block-end: 0;
+}
+.lz-month td {
+  block-size: 7.5rem;
+}
+.lz-month td > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  margin-block-start: 2px;
+}
+.lz-month-out {
+  background: var(--lozema-bg-subtle);
+}
+.lz-month-count,
+.lz-to-tablet {
+  display: none;
+}
+@media screen and (max-width: 767px) {
+  /* A phone shows how many there are. The day itself opens with a press. */
+  .lz-month td {
+    block-size: var(--lozema-space-12);
+    padding: 0;
+  }
+  .lz-month th {
+    padding-inline: 0;
+    text-align: center;
+  }
+  .lz-month td > ul {
+    display: none;
+  }
+  .lz-month-day {
+    min-block-size: var(--lozema-target-touch);
+  }
+  .lz-month td > .lz-month-day {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    inline-size: 100%;
+    padding: 0;
+  }
+  .lz-month-count {
+    display: block;
+    font-size: var(--lozema-tiny-size);
+    font-weight: var(--lozema-body-weight);
+  }
+  .lz-month-count::before {
+    content: "• ";
+  }
+  .lz-to-tablet {
+    display: inline;
+  }
+}
+
+/* The hours of one day or of seven. The head stays while the hours scroll. */
+.lz-hours {
+  position: relative;
+  max-block-size: 38rem;
+  overflow: auto;
+}
+/* As wide as its days. In Safari the names of the hours stay in view only inside such a box, when the page runs from right to left. */
+.lz-hours > div {
+  display: grid;
+  grid-template-columns: auto repeat(7, minmax(8rem, 1fr));
+  grid-template-rows: auto auto;
+  min-inline-size: min-content;
+}
+.lz-hours-one > div {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+.lz-hours > div > section,
+.lz-hours-names {
+  display: grid;
+  grid-row: 1 / 3;
+  grid-template-rows: subgrid;
+}
+.lz-hours-names {
+  position: sticky;
+  z-index: 2;
+  inset-inline-start: 0;
+  grid-template-rows: auto repeat(24, var(--lozema-space-12));
+  background: var(--lozema-bg-surface);
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+}
+.lz-hours-names > div {
+  padding-inline: var(--lozema-space-2);
+}
+.lz-hours > div > section > header,
+.lz-hours-corner {
+  position: sticky;
+  z-index: 1;
+  inset-block-start: 0;
+  padding: var(--lozema-space-1);
+  border-block-end: var(--lozema-line) var(--lozema-border-default);
+  background: var(--lozema-bg-surface);
+}
+.lz-hours > div > section {
+  grid-template-columns: minmax(0, 1fr);
+  border-inline-start: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-hours > div > section > header > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+.lz-hours > div > section > ol {
+  position: relative;
+  block-size: calc(24 * var(--lozema-space-12));
+  background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--lozema-space-12) - 1px), var(--lozema-border-subtle) calc(var(--lozema-space-12) - 1px) var(--lozema-space-12));
+}
+.lz-hours > div > section > ol > li {
+  position: absolute;
+  display: flex;
+  inset-block-start: var(--lz-min);
+  inset-inline-start: var(--lz-value);
+  inline-size: var(--lz-width);
+  block-size: var(--lz-height);
+  padding: 1px;
+  container-type: size;
+}
+/* The present time. It lies over the events and lets a press through to them. */
+.lz-hours-today::after {
+  position: absolute;
+  inset-block-start: var(--lz-value);
+  inset-inline: 0;
+  border-block-start: 2px solid var(--lozema-danger-text);
+  content: "";
+  pointer-events: none;
+}
+.lz-hours > div > section > ol .lz-event {
+  align-items: flex-start;
+  block-size: 100%;
+  white-space: normal;
+}
+/* Half an hour has room for one line. */
+@container (max-height: 2.5rem) {
+  .lz-hours > div > section > ol .lz-event {
+    align-items: center;
+    white-space: nowrap;
+  }
+}
+
+.lz-agenda > li {
+  display: grid;
+  gap: var(--lozema-space-1) var(--lozema-space-4);
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-agenda > li:last-child {
+  border: 0;
+}
+.lz-agenda > li > .lz-month-day {
+  justify-self: start;
+}
+.lz-agenda > li > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+}
+@media (min-width: 768px) {
+  .lz-agenda > li {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* On paper the events are read, not pressed. */
+@media print {
+  /* Also the number of those that did not fit. */
+  .lz-events :is(.lz-event, .lz-month td .lz-btn) {
+    display: flex;
+  }
+  .lz-events .lz-btn.lz-event {
+    white-space: normal;
+  }
+  .lz-month .lz-from-tablet {
+    display: inline;
+  }
+  .lz-month-day[aria-current="date"] {
+    border: var(--lozema-line);
+    background: none;
+    color: inherit;
+  }
+  .lz-events-head > :not(h2) {
+    display: none;
+  }
+  /* Seven days with their hours do not fit a sheet, so the events of each day stand below its name. */
+  .lz-hours {
+    display: block;
+    max-block-size: none;
+    border: 0;
+    overflow: visible;
+  }
+  .lz-hours > div {
+    display: block;
+  }
+  .lz-hours > div > section {
+    display: block;
+    border: 0;
+    break-inside: avoid;
+  }
+  .lz-hours > div > .lz-hours-names,
+  .lz-hours-today::after {
+    display: none;
+  }
+  .lz-hours > div > section > :is(header, ol),
+  .lz-hours > div > section > ol > li {
+    position: static;
+    block-size: auto;
+    inline-size: auto;
+    border: 0;
+    background: none;
+    container-type: normal;
+  }
+}

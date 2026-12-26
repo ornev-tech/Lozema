@@ -1,0 +1,24 @@
+/* The high contrast of Windows takes backgrounds away. The icons of the framework are a background behind a mask, and a check box is filled with one. */
+@media (forced-colors: active) {
+  :is(.s-TreeToggle, .slick-group-toggle, .slick-group-expand-all, .slick-group-collapse-all)::before,
+  .slick-pg-btn > span::before,
+  :is(.select2-arrow, .select2-search-choice-close, .select2-search, .select2-search-field, .select2-more-results)::after {
+    background: ButtonText;
+  }
+  input:is([type="checkbox"], [type="radio"]):where(:not([class*="lz-"])):is(:checked, :indeterminate):not(:disabled),
+  .check-box:is(.checked, .partial) {
+    border-color: Highlight;
+    background: Highlight;
+  }
+  input[type="checkbox"]:where(:not([class*="lz-"])):checked:not(.s-switch, :indeterminate)::after,
+  .check-box.checked:not(.partial)::after {
+    border-color: HighlightText;
+  }
+  input:where(:not([class*="lz-"])):is([type="radio"]:checked, .s-switch:checked, [type="checkbox"]:indeterminate)::after,
+  .check-box.partial::after {
+    background: HighlightText;
+  }
+  input[type="checkbox"]:where(:not([class*="lz-"])).s-switch:not(:checked)::after {
+    background: CanvasText;
+  }
+}

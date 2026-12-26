@@ -1,0 +1,97 @@
+/* Formatted text, in lozema-rich-text.css. `lz-rich-text` alone also fits a saved text that the server has cleaned. */
+.lz-rich {
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-field);
+}
+.lz-rich:has([contenteditable="false"]) {
+  border-color: var(--lozema-border-subtle);
+  background: none;
+}
+.lz-rich:has([aria-invalid="true"]) {
+  border-color: var(--lozema-danger-field);
+}
+.lz-rich:has(> div > :focus-visible) {
+  border-color: var(--lozema-field-focus-edge);
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field);
+}
+.lz-rich:has([aria-disabled="true"][role="textbox"]) {
+  border-color: var(--lozema-disabled-border);
+  background: var(--lozema-disabled-bg);
+  color: var(--lozema-text-disabled);
+}
+.lz-rich-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: var(--lozema-space-1);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-rich-tools > .lz-input {
+  flex: 0 1 10rem;
+  inline-size: auto;
+}
+.lz-rich-link {
+  display: grid;
+  gap: var(--lozema-space-3);
+  inline-size: min(20rem, 80vw);
+}
+.lz-rich-text {
+  overflow-wrap: anywhere;
+}
+.lz-rich .lz-rich-text {
+  min-block-size: 10rem;
+  max-block-size: 60vh;
+  padding: var(--lozema-space-3);
+  overflow-y: auto;
+  white-space: break-spaces;
+}
+.lz-rich .lz-rich-text[contenteditable="false"] {
+  min-block-size: 0;
+  max-block-size: none;
+}
+.lz-rich .lz-rich-text:focus-visible {
+  outline: var(--lozema-focus-width) solid transparent; /* shows in the high contrast mode of the system */
+}
+.lz-rich-text > * + * {
+  margin-block-start: var(--lozema-space-2);
+}
+.lz-rich-text :is(h2, h3) {
+  margin-block-start: var(--lozema-space-4);
+}
+.lz-rich-text > :first-child {
+  margin-block-start: 0;
+}
+.lz-rich-text [dir] {
+  text-align: start;
+}
+.lz-rich-text :is(ul, ol) {
+  padding-inline-start: var(--lozema-space-6);
+}
+.lz-rich-text ul {
+  list-style: disc;
+}
+.lz-rich-text ol {
+  list-style: decimal;
+}
+.lz-rich-text table {
+  table-layout: fixed;
+}
+.lz-rich-text :is(th, td) {
+  padding: var(--lozema-space-1) var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+.lz-rich-text th {
+  background: var(--lozema-grid-head-bg);
+}
+.lz-rich-text .selectedCell {
+  background: var(--lozema-bg-selected);
+}
+.lz-rich-text img.ProseMirror-separator {
+  display: inline;
+  inline-size: 0;
+  block-size: 0;
+}

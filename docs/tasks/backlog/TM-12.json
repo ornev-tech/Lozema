@@ -1,0 +1,107 @@
+{
+  "id": "TM-12",
+  "title": "Gantt and timeline",
+  "stream": 4,
+  "tasks": [
+    {
+      "id": "TM-12.1",
+      "title": "Timeline",
+      "size": "L",
+      "description": "Own component without a paid part: bars, hierarchy, milestones, progress, today, four scales.",
+      "depends": [
+        "TM-04.1",
+        "TM-11.1"
+      ],
+      "acceptance": [
+        "500 rows scroll inside the budget, more are loaded by the server",
+        "Right to left the time runs as the approved calendar does",
+        "A list stands beside it for keyboard, screen reader and phone"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Timeline/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-timeline.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-12.2",
+      "title": "Dependencies and new dates",
+      "size": "M",
+      "description": "Lines, dragging and stretching, and a preview of what moves with it.",
+      "depends": [
+        "TM-12.1",
+        "TM-08.4"
+      ],
+      "acceptance": [
+        "No other task moves before the person has confirmed the list of changes",
+        "Tasks that the person may not change are named without their title when hidden"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Timeline/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskScheduleTests.cs",
+        "tests/app/tasks-timeline.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-12.3",
+      "title": "Critical path and baseline",
+      "size": "M",
+      "description": "Calculate which tasks decide the end of the project, and compare with dates that were kept earlier.",
+      "depends": [
+        "TM-12.2"
+      ],
+      "acceptance": [
+        "The path is right for all four kinds of dependencies, checked against examples worked out by hand",
+        "A baseline is kept and compared"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Timeline/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskScheduleTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

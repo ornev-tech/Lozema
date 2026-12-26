@@ -1,0 +1,30 @@
+@inject IPermissionService Permissions
+@{
+    ViewData["Title"] = ModuleStates.Title.ToString(Texts);
+}
+<div class="host-page host-wide">
+  <h1 class="lz-in-content" id="modules">@ModuleStates.Title.ToString(Texts)</h1>
+  <p>@ModuleStates.Help.ToString(Texts)</p>
+  <ul class="host-modules" aria-labelledby="modules">
+    @foreach (var module in ModuleStates.All)
+    {
+      <li>
+        <div>
+          @if (module.Address is null || (module.Right is not null && !Permissions.HasPermission(module.Right)))
+          {
+            <strong>@module.Name.ToString(Texts)</strong>
+          }
+          else
+          {
+            <a href="@Url.Content(module.Address)"><strong>@module.Name.ToString(Texts)</strong></a>
+          }
+          @if (module.Note is not null)
+          {
+            <p>@module.Note.ToString(Texts)</p>
+          }
+        </div>
+        <span class="host-state" data-state="@module.State.ToString().ToLowerInvariant()">@ModuleStates.NameOf(module.State).ToString(Texts)</span>
+      </li>
+    }
+  </ul>
+</div>

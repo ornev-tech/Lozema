@@ -515,9 +515,9 @@
   "src": "Owner rules of 2026-12-22, 17:27 and 21:32 UTC; STRUCTURE G1",
   "out": "New preview revision with fingerprint; picture and speed baseline of all six themes",
   "acc": "Logo comes from the files in logo/; opening a component page directly gives no script error; the two sample texts that name Serenity are replaced; the preview library shows all six themes; pictures of six themes in two languages and three sizes, taken twice and equal; 2,136 locked values equal.",
-  "status": "Proposed",
-  "ev": "None. Not started: it waits for the owner's design decision O-1.",
-  "appr": "The owner decides on the design (O-1) first. Preview work only, no production code."
+  "status": "Review",
+  "ev": "Revision P4: official logo files, #E52405, Haly Teal and Tabbed as defaults, no script error on a direct component page, sample texts replaced. 1,080 pictures taken twice, none changed; 27 speed measures within limits: haly-theme/baseline/README.md. 2,136 locked values equal.",
+  "appr": "O-1 approved on 2026-12-23. The owner reviews the published revision."
  },
  {
   "id": "RV-01",
@@ -554,9 +554,9 @@
   "src": "STRUCTURE G1; prompt 07; project instructions 8; owner review of 2026-12-22, part 6",
   "out": "approval-checklist.md; handoff.md",
   "acc": "Written approval names the preview revision and the implementation scope.",
-  "status": "In Progress",
-  "ev": "P1: the owner did not accept the colors, 2026-12-22. P2 and the plan were approved at 12:22 UTC and put on hold at 12:26 UTC. P3 was submitted; before deciding, the owner asked for an audit and more themes (PV-10 to PV-16), so P3 is neither approved nor rejected. The Haly preview is now the version to review. Waiting for the owner.",
-  "appr": "GATE G1. Only Husam can approve, in writing, both the preview and the plan."
+  "status": "Approved",
+  "ev": "Approved in writing on 2026-12-23, 05:11 UTC, for the plan at 5ba23ab. Words in approval-checklist.md.",
+  "appr": "GATE G1 passed. It does not cover the Design Freeze, main, or any release."
  },
  {
   "id": "RV-04",

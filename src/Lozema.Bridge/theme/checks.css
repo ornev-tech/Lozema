@@ -1,0 +1,138 @@
+/* Check boxes, radio buttons and switches. The marks are drawn from tokens: the framework uses pictures with a fixed color. */
+input[type="checkbox"]:where(:not([class*="lz-"])),
+input[type="radio"]:where(:not([class*="lz-"])),
+.check-box {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  inline-size: var(--lozema-check-size);
+  block-size: var(--lozema-check-size);
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-field);
+  vertical-align: middle;
+  cursor: pointer;
+}
+input[type="radio"]:where(:not([class*="lz-"])) {
+  border-radius: 50%;
+}
+input[type="checkbox"]:where(:not([class*="lz-"])):is(:checked, :indeterminate),
+input[type="radio"]:where(:not([class*="lz-"])):checked,
+.check-box:is(.checked, .partial) {
+  border-color: var(--lozema-accent);
+  background: var(--lozema-accent);
+}
+input[type="checkbox"]:where(:not([class*="lz-"])):checked:not(.s-switch, :indeterminate)::after,
+.check-box.checked:not(.partial)::after {
+  content: "";
+  inline-size: 0.35em;
+  block-size: 0.65em;
+  border: solid var(--lozema-text-on-action);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+input[type="checkbox"]:where(:not([class*="lz-"])):indeterminate:not(.s-switch)::after,
+.check-box.partial::after {
+  content: "";
+  inline-size: 0.65em;
+  block-size: 2px;
+  background: var(--lozema-text-on-action);
+}
+input[type="radio"]:where(:not([class*="lz-"])):checked::after {
+  content: "";
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: 50%;
+  background: var(--lozema-text-on-action);
+}
+input:is([type="checkbox"], [type="radio"]):where(:not([class*="lz-"])):active {
+  filter: none;
+}
+input:is([type="checkbox"], [type="radio"]):where(:not([class*="lz-"])):is(:focus, :focus-visible) {
+  box-shadow: none;
+}
+input:is([type="checkbox"], [type="radio"]):where(:not([class*="lz-"])):focus-visible {
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: 2px;
+}
+.check-box.checked.grant {
+  border-color: var(--lozema-success-solid);
+  background: var(--lozema-success-solid);
+}
+.check-box.checked.revoke {
+  border-color: var(--lozema-danger-action-bg);
+  background: var(--lozema-danger-action-bg);
+}
+.check-box.checked:is(.grant, .revoke)::after {
+  border-color: var(--lozema-text-on-status);
+}
+/* The switch moves toward the end side of the reader, so on is left in Arabic. */
+input[type="checkbox"]:where(:not([class*="lz-"])).s-switch,
+.form-switch .form-check-input {
+  place-content: center start;
+  inline-size: var(--lozema-space-9);
+  block-size: var(--lozema-space-5);
+  padding: 2px;
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-bg-surface);
+}
+input[type="checkbox"]:where(:not([class*="lz-"])).s-switch::after,
+.form-switch .form-check-input::after {
+  content: "";
+  inline-size: var(--lozema-space-3-5);
+  block-size: var(--lozema-space-3-5);
+  border-radius: 50%;
+  background: var(--lozema-border-control);
+  transform: none;
+  border: 0;
+  transition: margin var(--lozema-motion-fast);
+}
+input[type="checkbox"]:where(:not([class*="lz-"])).s-switch:checked,
+.form-switch .form-check-input:checked {
+  background: var(--lozema-accent);
+}
+input[type="checkbox"]:where(:not([class*="lz-"])).s-switch:checked::after,
+.form-switch .form-check-input:checked::after {
+  margin-inline-start: var(--lozema-space-4);
+  background: var(--lozema-text-on-action);
+}
+input:is([type="checkbox"], [type="radio"]):where(:not([class*="lz-"])):disabled,
+.form-switch .form-check-input:disabled {
+  border-color: var(--lozema-disabled-border);
+  background: var(--lozema-disabled-bg);
+  opacity: 1;
+  cursor: not-allowed;
+}
+input[type="checkbox"]:where(:not([class*="lz-"])):disabled::after {
+  border-color: var(--lozema-text-disabled);
+}
+input[type="checkbox"]:where(:not([class*="lz-"])):is(.s-switch, :indeterminate):disabled::after,
+input[type="radio"]:where(:not([class*="lz-"])):disabled::after {
+  background: var(--lozema-text-disabled);
+}
+.form-check:where(:not(.form-switch)),
+.form-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  padding-inline: 0;
+}
+:is(.form-check, .form-switch) .form-check-input {
+  margin: 0;
+}
+:is(.s-EnumFlagsEditor, .s-RadioButtonEditor).editor:not(.s-segmented) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-1) var(--lozema-space-4);
+}
+:is(.s-EnumFlagsEditor, .s-RadioButtonEditor).editor:not(.s-segmented) label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-target-min);
+  margin: 0;
+}

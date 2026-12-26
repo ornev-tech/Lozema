@@ -1,0 +1,168 @@
+/* The variables of the framework and of Bootstrap point at Lozema tokens. They stand on .lz-scope too, so that a part of a
+   page with a theme of its own gets the colors of that theme. The "-rgb" variables are not here: they need three bare
+   numbers, which a token does not give. The rules that use them are replaced instead. */
+:root,
+.lz-scope {
+  /* text and surfaces */
+  --bs-body-font-family: var(--lozema-font);
+  --bs-body-font-size: var(--lozema-body-size);
+  --bs-body-font-weight: var(--lozema-body-weight);
+  --bs-body-line-height: var(--lozema-body-line);
+  --bs-body-color: var(--lozema-text-primary);
+  --bs-body-bg: var(--lozema-bg-surface);
+  --bs-emphasis-color: var(--lozema-text-primary);
+  --bs-secondary-color: var(--lozema-text-secondary);
+  --bs-secondary-bg: var(--lozema-bg-subtle);
+  --bs-tertiary-color: var(--lozema-text-muted);
+  --bs-tertiary-bg: var(--lozema-bg-hover);
+  --bs-heading-color: inherit;
+  --bs-font-monospace: var(--lozema-font-code);
+  --bs-code-color: var(--lozema-code-text);
+  --bs-highlight-bg: var(--lozema-bg-mark);
+  --bs-highlight-color: inherit;
+  --bs-link-color: var(--lozema-text-link);
+  --bs-link-hover-color: var(--lozema-text-link-hover);
+  --bs-border-color: var(--lozema-border-default);
+  --bs-border-color-translucent: var(--lozema-border-subtle);
+  --bs-border-radius: var(--lozema-radius-md);
+  --bs-border-radius-sm: var(--lozema-radius-sm);
+  --bs-border-radius-lg: var(--lozema-radius-lg);
+  --bs-border-radius-xl: var(--lozema-radius-lg);
+  --bs-border-radius-xxl: var(--lozema-radius-lg);
+  --bs-border-radius-pill: var(--lozema-radius-full);
+  --bs-box-shadow: var(--lozema-shadow);
+  --bs-box-shadow-sm: var(--lozema-shadow-card);
+  --bs-box-shadow-lg: var(--lozema-shadow-dialog);
+  --bs-focus-ring-width: var(--lozema-ring-width);
+  --bs-focus-ring-color: var(--lozema-ring-field);
+
+  /* meanings */
+  --bs-primary: var(--lozema-accent);
+  --bs-primary-text-emphasis: var(--lozema-text-link);
+  --bs-primary-bg-subtle: var(--lozema-bg-selected);
+  --bs-primary-border-subtle: var(--lozema-accent);
+  --bs-secondary: var(--lozema-text-secondary);
+  --bs-secondary-text-emphasis: var(--lozema-neutral-on-bg);
+  --bs-secondary-bg-subtle: var(--lozema-neutral-bg);
+  --bs-secondary-border-subtle: var(--lozema-border-default);
+  --bs-success: var(--lozema-success-solid);
+  --bs-success-text-emphasis: var(--lozema-success-on-bg);
+  --bs-success-bg-subtle: var(--lozema-success-bg);
+  --bs-success-border-subtle: var(--lozema-success-edge);
+  --bs-info: var(--lozema-info-solid);
+  --bs-info-text-emphasis: var(--lozema-info-on-bg);
+  --bs-info-bg-subtle: var(--lozema-info-bg);
+  --bs-info-border-subtle: var(--lozema-info-edge);
+  --bs-warning: var(--lozema-warning-solid);
+  --bs-warning-text-emphasis: var(--lozema-warning-on-bg);
+  --bs-warning-bg-subtle: var(--lozema-warning-bg);
+  --bs-warning-border-subtle: var(--lozema-warning-edge);
+  --bs-danger: var(--lozema-danger-text);
+  --bs-danger-text-emphasis: var(--lozema-danger-on-bg);
+  --bs-danger-bg-subtle: var(--lozema-danger-bg);
+  --bs-danger-border-subtle: var(--lozema-danger-edge);
+  --bs-light: var(--lozema-bg-subtle);
+  --bs-dark: var(--lozema-text-primary);
+  --bs-form-valid-color: var(--lozema-success-text);
+  --bs-form-valid-border-color: var(--lozema-success-solid);
+  --bs-form-invalid-color: var(--lozema-danger-text);
+  --bs-form-invalid-border-color: var(--lozema-danger-field);
+
+  /* color names that widgets of the framework use */
+  --bs-blue: var(--lozema-text-link);
+  --bs-red: var(--lozema-danger-text);
+  --bs-green: var(--lozema-success-text);
+  --bs-teal: var(--lozema-success-text);
+  --bs-orange: var(--lozema-warning-text);
+  --bs-yellow: var(--lozema-warning-text);
+  --bs-purple: var(--lozema-chart-5);
+  --bs-gray: var(--lozema-text-muted);
+
+  /* motion */
+  --s-duration-fast: var(--lozema-motion-fast);
+  --s-duration-base: var(--lozema-motion-base);
+  --s-duration-slow: var(--lozema-motion-slow);
+  --s-ease-out: var(--lozema-motion-ease-out);
+
+  /* distances, fields and buttons */
+  --s-col-gap: var(--lozema-space-3);
+  --s-row-gap: var(--lozema-space-3);
+  --s-tabular-font: var(--lozema-font);
+  --header-font: var(--lozema-font);
+  --s-tool-icon: var(--lozema-button-icon);
+  --s-tool-icon-size: 1.15em;
+  --s-tool-button: var(--lozema-button-text);
+  --s-button-border-color: var(--lozema-button-border);
+  --s-input-padding-v: 0px;
+  --s-input-line-height: var(--lozema-body-line);
+  --s-input-inner-height: calc(var(--lozema-control-height) - 2px);
+  --s-input-bg: var(--lozema-bg-field);
+  --s-input-text: var(--lozema-text-field);
+  --s-input-border-color: var(--lozema-border-control);
+  --s-input-outline: var(--lozema-ring-field);
+  --s-input-outline-error: var(--lozema-ring-field-invalid);
+  --s-input-readonly-bg: transparent;
+  --s-input-clear: var(--lozema-icon-button);
+  --s-placeholder: var(--lozema-text-placeholder);
+  --s-focus-outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  --s-disabled: var(--lozema-text-disabled);
+  --s-inactive: var(--lozema-text-muted);
+  --s-deleted: var(--lozema-text-muted);
+  --s-check-size: var(--lozema-check-size);
+
+  /* lists, menus and cards */
+  --s-menu-item-hover-bg: var(--lozema-bg-menu-hover);
+  --s-option-highlight-bg: var(--lozema-bg-option);
+  --s-option-highlight-color: var(--lozema-text-on-option);
+  --s-no-results: var(--lozema-text-muted);
+  --s-popup-bg: var(--lozema-bg-field);
+  --s-popup-shadow: var(--lozema-shadow);
+  --s-popup-shadow-above: var(--lozema-shadow);
+  --s-card-bg: var(--lozema-bg-surface);
+  --s-card-border: var(--lozema-border-subtle);
+  --s-card-radius: var(--lozema-radius-lg);
+  --s-card-shadow: var(--lozema-shadow-card);
+  --s-category-title: var(--lozema-text-section);
+
+  /* dialogs and tabs */
+  --s-modal-shadow: var(--lozema-shadow-dialog);
+  --s-modal-header-bg: var(--lozema-bg-raised);
+  --s-modal-backdrop-bg: var(--lozema-scrim);
+  --s-modal-backdrop-opacity: 1;
+  --s-tabs-border: var(--lozema-border-subtle);
+  --s-tabs-border-active: var(--lozema-tab-line);
+  --s-tabs-text: var(--lozema-tab-text);
+  --s-tabs-text-active: var(--lozema-tab-active);
+
+  /* grid */
+  --s-column-header: var(--lozema-grid-head-text);
+  --s-column-header-bg: var(--lozema-grid-head-bg);
+  --s-column-header-hover-bg: var(--lozema-bg-hover);
+  --s-column-header-border: var(--lozema-grid-line);
+  --s-header-text: var(--lozema-grid-head-text);
+  --s-column-footer: var(--lozema-text-primary);
+  --s-footer-row-bg: var(--lozema-grid-foot-bg);
+  --s-footer-row-border: var(--lozema-grid-line);
+  --s-cell-border: var(--lozema-grid-line);
+  --s-cell-input-border: var(--lozema-border-control);
+  --s-cell-active-ring: var(--lozema-border-focus);
+  --s-cell-selected-bg: var(--lozema-bg-selected);
+  --s-cell-flash-bg: var(--lozema-bg-active);
+  --s-alt-row-bg: var(--lozema-grid-alt);
+  --s-row-hover-bg: var(--lozema-grid-row-hover);
+  --s-row-active-bg: var(--lozema-bg-active);
+  --s-row-cursor-bg: var(--lozema-bg-active);
+  --s-row-checked-bg: var(--lozema-bg-selected);
+  --s-row-checked-accent: var(--lozema-accent);
+  --s-row-editing-bg: var(--lozema-success-bg);
+  --s-pinned-border: var(--lozema-border-default);
+  --s-pinned-border-style: solid;
+  --s-group-row-bg: var(--lozema-grid-group);
+  --s-group-totals-bg: var(--lozema-grid-foot-bg);
+  --s-group-totals-border: var(--lozema-grid-line);
+  --s-group-totals-text: var(--lozema-text-primary);
+  --s-pager-text: var(--lozema-text-secondary);
+  --s-pager-icon: var(--lozema-icon-button);
+  --s-pager-btn-border: transparent;
+  --s-pager-btn-radius: var(--lozema-radius-md);
+}

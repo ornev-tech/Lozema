@@ -1,0 +1,54 @@
+{
+  "id": "DS-08",
+  "title": "Missing reusable components",
+  "stream": "Library site",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-08.1",
+      "title": "Lookup that creates a record",
+      "done": [
+        "Dialog, rights, errors, choice at once, cancel, refresh"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/samples.tsx, LookupCreate",
+        "tests/browser/extras.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-08.2",
+      "title": "Horizontal bars",
+      "done": [
+        "Long names stay readable in both directions"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "src/Lozema.React/charts/BarChart.tsx",
+        "tests/browser/extras.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

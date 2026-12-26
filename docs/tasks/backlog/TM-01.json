@@ -1,0 +1,123 @@
+{
+  "id": "TM-01",
+  "title": "Database, migrations and permissions",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-01.1",
+      "title": "Tables of teams, projects and tasks",
+      "size": "L",
+      "description": "Teams, workflows, statuses, folders, projects, members, sections, milestones, tasks, people, tags, links and events, each inside a company.",
+      "depends": [
+        "TM-00.2"
+      ],
+      "acceptance": [
+        "Going back removes exactly what going forward made",
+        "The database itself refuses a private task with other people, a status of a wrong category, a section of another project and an end before the beginning",
+        "Version grows with every change of the task and not with a new order of cards"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Migrations/M202612241000_Tasks.cs",
+        "docs/tasks/database.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/DatabaseTests.cs",
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-01.2",
+      "title": "Rights and visibility",
+      "size": "M",
+      "description": "Fourteen rights, and one place that decides who sees which task and project.",
+      "depends": [
+        "TM-01.1"
+      ],
+      "acceptance": [
+        "Private tasks are seen by their owner alone, also against the right to all tasks",
+        "Another company sees nothing",
+        "Leaving a team or project ends the access at the next request, also for somebody who follows",
+        "A migration gives nobody a new right"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/TaskKeys.cs",
+        "examples/Lozema.Admin/Modules/Tasks/TaskAccess.cs",
+        "docs/tasks/permissions.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs",
+        "tests/dotnet/Lozema.Admin.Tests/AccessTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-01.3",
+      "title": "Cleaner for rich text",
+      "size": "S",
+      "description": "SEC-09: text with formatting is cleaned on the server before it is stored, for every module.",
+      "depends": [
+        "TM-00.2"
+      ],
+      "acceptance": [
+        "Scripts, event attributes, styles and unknown addresses are removed, the words stay",
+        "A plain text for the search is made from the same source"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Host/Services/RichText.cs"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "none",
+        "tests": "done",
+        "merged": "done",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    }
+  ]
+}

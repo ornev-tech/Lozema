@@ -1,0 +1,29 @@
+@model ProfileModel
+@{
+    ViewData["Title"] = AccountTexts.Profile.ToString(Texts);
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@AccountTexts.Profile.ToString(Texts)</h1>
+  <p>@AccountTexts.Username.ToString(Texts): <bdi>@Model.Username</bdi></p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  <form method="post" asp-antiforgery="true" action="~/account/profile/name" class="lz-section host-panel">
+    <div class="lz-field">
+      <label for="displayName">@AccountTexts.DisplayName.ToString(Texts)</label>
+      <input class="lz-input" id="displayName" name="displayName" value="@Model.DisplayName" dir="auto" autocomplete="name" maxlength="@UserRow.Fields.DisplayName.Size" required>
+    </div>
+    <div><button type="submit" class="lz-btn lz-btn-main">@AccountTexts.SaveName.ToString(Texts)</button></div>
+  </form>
+  <form method="post" asp-antiforgery="true" action="~/account/profile/email" class="lz-section host-panel">
+    <input type="hidden" name="username" value="@Model.Username" autocomplete="username">
+    <div class="lz-field">
+      <label for="email">@AccountTexts.Email.ToString(Texts)</label>
+      <input class="lz-input" id="email" name="email" type="email" value="@Model.Email" dir="ltr" autocomplete="email" maxlength="@UserRow.Fields.Email.Size" aria-describedby="email-help">
+      <p class="lz-field-hint" id="email-help">@AccountTexts.EmailHelp.ToString(Texts)</p>
+    </div>
+    <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("current", AccountTexts.CurrentPassword, "current-password")' />
+    <div><button type="submit" class="lz-btn lz-btn-main">@AccountTexts.SaveEmail.ToString(Texts)</button></div>
+  </form>
+</div>

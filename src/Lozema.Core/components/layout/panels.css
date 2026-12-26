@@ -1,0 +1,200 @@
+/* A line between two parts, with words on it if needed. */
+.lz-divider {
+  --lz-line: var(--lozema-line) var(--lozema-border-default);
+  --lz-room: var(--lozema-space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-3);
+  margin: 0;
+  margin-block: var(--lz-room);
+  border: 0;
+  color: var(--lozema-text-secondary);
+  font: var(--lozema-caption-weight) var(--lozema-caption-size) / var(--lozema-caption-line) var(--lozema-font);
+}
+.lz-divider::before,
+.lz-divider::after {
+  content: "";
+  flex: 1 1 var(--lozema-space-4);
+  border-block-start: var(--lz-line);
+}
+.lz-divider > span {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  min-inline-size: 0;
+}
+.lz-divider:empty::after {
+  content: none;
+}
+.lz-divider-start::before,
+.lz-divider-end::after {
+  flex: 0 0 var(--lozema-space-4);
+}
+.lz-divider-subtle {
+  --lz-line: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-divider-strong {
+  --lz-line: var(--lozema-line) var(--lozema-border-control);
+}
+.lz-divider-accent {
+  --lz-line: var(--lozema-line) var(--lozema-accent);
+}
+.lz-divider-medium::before,
+.lz-divider-medium::after {
+  border-width: 2px;
+}
+.lz-divider-thick::before,
+.lz-divider-thick::after {
+  border-width: var(--lozema-space-1);
+}
+.lz-divider-none {
+  --lz-room: 0;
+}
+.lz-divider-near {
+  --lz-room: var(--lozema-space-2);
+}
+.lz-divider-far {
+  --lz-room: var(--lozema-space-8);
+}
+.lz-divider-vertical {
+  flex-direction: column;
+  align-self: stretch;
+  display: inline-flex;
+  min-block-size: var(--lozema-space-5);
+  margin-block: 0;
+  margin-inline: var(--lz-room);
+  vertical-align: middle;
+}
+.lz-divider-vertical::before,
+.lz-divider-vertical::after {
+  border-block-start: 0;
+  border-inline-start: var(--lz-line);
+}
+/* Panels with bars between them. The share of each one comes from the page. */
+.lz-split {
+  display: flex;
+  inline-size: 100%;
+  block-size: var(--lz-height, 100%);
+  min-inline-size: 0;
+  overflow: hidden;
+}
+.lz-split-vertical {
+  flex-direction: column;
+}
+.lz-split-panel {
+  flex: var(--lz-value) 1 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  outline-offset: calc(-1 * var(--lozema-focus-width));
+}
+/* Room for the ring around a control that takes the focus. */
+.lz-split-panel > div {
+  box-sizing: border-box;
+  min-block-size: 100%;
+  padding: var(--lozema-space-1);
+}
+.lz-split-panel > div:has(> .lz-split) {
+  block-size: 100%;
+}
+.lz-split-bar {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lozema-space-1);
+  min-inline-size: var(--lozema-space-3);
+}
+.lz-split-vertical > .lz-split-bar {
+  flex-direction: row;
+  min-block-size: var(--lozema-space-3);
+}
+.lz-split-bar > [role="separator"] {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  touch-action: none;
+  outline-offset: calc(-1 * var(--lozema-focus-width));
+}
+.lz-split-vertical > .lz-split-bar > [role="separator"] {
+  cursor: row-resize;
+}
+.lz-split-bar > [role="separator"]::before {
+  /* A border and no background: the high contrast of Windows keeps it. */
+  content: "";
+  block-size: 100%;
+  border-inline-start: var(--lozema-border-width) solid var(--lozema-border-control);
+}
+.lz-split-vertical > .lz-split-bar > [role="separator"]::before {
+  inline-size: 100%;
+  block-size: 0;
+  border-block-start: var(--lozema-border-width) solid var(--lozema-border-control);
+  border-inline-start: 0;
+}
+.lz-split-bar:not(.lz-split-moving) > [role="separator"]:not([aria-disabled]):hover::before {
+  outline: var(--lozema-border-width) solid var(--lozema-border-control);
+}
+.lz-split-moving > [role="separator"]::before {
+  border-color: var(--lozema-accent);
+  outline: var(--lozema-border-width) solid var(--lozema-accent);
+}
+.lz-split-bar > [aria-disabled] {
+  cursor: auto;
+}
+.lz-split-bar > [aria-disabled]::before {
+  border-color: var(--lozema-border-subtle);
+}
+/* Above the line, which ends at the button. */
+.lz-split-bar > .lz-btn {
+  position: relative;
+  min-block-size: var(--lozema-space-8);
+  inline-size: var(--lozema-target-min);
+  border-color: var(--lozema-border-default);
+  background: var(--lozema-bg-surface);
+}
+.lz-split-vertical > .lz-split-bar > .lz-btn {
+  min-block-size: var(--lozema-target-min);
+  block-size: var(--lozema-target-min);
+  inline-size: var(--lozema-space-8);
+}
+/* Text in the panels is not marked while a bar moves over it. */
+.lz-split-pulled {
+  user-select: none;
+}
+/* A finger needs more than a thin bar. */
+@media (pointer: coarse) {
+  .lz-split-bar {
+    min-inline-size: var(--lozema-target-min);
+  }
+  .lz-split-vertical > .lz-split-bar {
+    min-block-size: var(--lozema-target-min);
+  }
+}
+/* Too narrow for the least sizes: one below the other, all of them open. */
+.lz-split-stacked {
+  flex-direction: column;
+  gap: var(--lozema-space-4);
+  block-size: auto;
+}
+.lz-split-stacked > .lz-split-panel {
+  flex: none;
+}
+.lz-split-stacked > .lz-split-bar {
+  display: none;
+}
+@media print {
+  .lz-split {
+    block-size: auto;
+    overflow: visible;
+  }
+  .lz-split-panel {
+    overflow: visible;
+  }
+  .lz-split-bar > * {
+    visibility: hidden;
+  }
+}

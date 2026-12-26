@@ -1,0 +1,105 @@
+{
+  "id": "DS-20",
+  "title": "Automated regression testing",
+  "stream": "Program",
+  "depends": [
+    "DS-04",
+    "DS-07",
+    "DS-11"
+  ],
+  "tasks": [
+    {
+      "id": "DS-20.1",
+      "title": "Test matrix",
+      "done": [
+        "Seven widths, six themes, three browsers; what runs when is written down"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "docs/development/test-matrix.md",
+        "tests/lib/library-matrix.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-20.2",
+      "title": "A new public component without page, example or words fails",
+      "done": [
+        "Proven by a self test"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/browser/library.test.ts",
+        "tests/lib/library-page.mjs",
+        "tests/lib/planted-component.tsx"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-20.3",
+      "title": "Links, pictures, console errors, overflow, translations",
+      "done": [
+        "Checked on every page"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/lib/library-page.mjs",
+        "tests/browser/library.test.ts"
+      ],
+      "left": [
+        "Addresses outside the library are not opened"
+      ]
+    },
+    {
+      "id": "DS-20.4",
+      "title": "Speed of the site and of the grid",
+      "done": [
+        "Budgets in CI"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/budgets/speed.mjs",
+        "tests/budgets/budgets.json"
+      ],
+      "left": [
+        "Every page loads the script of all components, 445 KB packed; it should load only what the page shows"
+      ]
+    }
+  ]
+}

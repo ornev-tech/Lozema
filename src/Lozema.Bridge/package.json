@@ -1,0 +1,56 @@
+{
+  "name": "@lozema/bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Gives the free grids, forms and dialogs of the admin framework the Lozema design.",
+  "keywords": ["design-system", "data-grid", "sleekgrid", "react", "rtl", "arabic"],
+  "homepage": "https://github.com/Lozema/Lozema/tree/develop/src/Lozema.Bridge#readme",
+  "bugs": "https://github.com/Lozema/Lozema/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/Lozema/Lozema.git", "directory": "src/Lozema.Bridge" },
+  "author": "Ornev Tech",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["*.css", "./dist/lozema-bridge.global.js"],
+  "exports": {
+    ".": { "types": "./index.ts", "default": "./dist/lozema-bridge.js" },
+    "./lists": { "types": "./lists.ts", "default": "./dist/lozema-bridge-lists.js" },
+    "./list-grid": { "types": "./list-grid.ts", "default": "./dist/lozema-bridge-list-grid.js" },
+    "./list-keys": { "types": "./list-keys.ts", "default": "./dist/lozema-bridge-list-keys.js" },
+    "./list-local": { "types": "./list-local.ts", "default": "./dist/lozema-bridge-list-local.js" },
+    "./list-parts": { "types": "./list-parts.ts", "default": "./dist/lozema-bridge-list-parts.js" },
+    "./list-summaries": { "types": "./list-summaries.ts", "default": "./dist/lozema-bridge-list-summaries.js" },
+    "./pager-digits": { "types": "./pager-digits.ts", "default": "./dist/lozema-bridge-pager-digits.js" },
+    "./react": { "types": "./react/index.ts", "default": "./dist/lozema-bridge-react.js" },
+    "./record-grid": { "types": "./record-grid.ts", "default": "./dist/lozema-bridge-record-grid.js" },
+    "./rows": { "types": "./rows.ts", "default": "./dist/lozema-bridge-rows.js" },
+    "./global.js": "./dist/lozema-bridge.global.js",
+    "./styles.css": "./dist/lozema-bridge.css",
+    "./grid.css": "./dist/lozema-grid.css",
+    "./dates.css": "./dist/lozema-bridge-dates.css",
+    "./print.css": "./dist/lozema-bridge-print.css",
+    "./framework-rtl.css": "./dist/framework-rtl.css",
+    "./framework-ltr.css": "./dist/framework-ltr.css"
+  },
+  "dependencies": {
+    "@lozema/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@serenity-is/corelib": "10.19.0",
+    "@serenity-is/sleekgrid": "10.19.0",
+    "flatpickr": "4.6.13"
+  },
+  "peerDependencies": {
+    "@serenity-is/corelib": "^10.19.0",
+    "@serenity-is/sleekgrid": "^10.19.0",
+    "@lozema/react": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@serenity-is/corelib": { "optional": true },
+    "@serenity-is/sleekgrid": { "optional": true },
+    "@lozema/react": { "optional": true },
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  }
+}

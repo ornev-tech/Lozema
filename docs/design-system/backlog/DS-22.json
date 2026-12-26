@@ -1,0 +1,52 @@
+{
+  "id": "DS-22",
+  "title": "Staging verification and delivery",
+  "stream": "Program",
+  "depends": [
+    "DS-17",
+    "DS-18",
+    "DS-19",
+    "DS-20",
+    "DS-21"
+  ],
+  "tasks": [
+    {
+      "id": "DS-22.1",
+      "title": "Every page opened on staging",
+      "done": [
+        "Behind the existing password"
+      ],
+      "state": {
+        "implemented": "open",
+        "tested": "open",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "left": [
+        "Pages behind the password need the owner or a signed-in browser"
+      ]
+    },
+    {
+      "id": "DS-22.2",
+      "title": "Final review package",
+      "done": [
+        "The 20 parts of section 27"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "none",
+        "deployed": "none",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "left": [
+        "The owner reads it; it is a private document, outside the repository"
+      ]
+    }
+  ]
+}

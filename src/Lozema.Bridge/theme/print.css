@@ -1,0 +1,26 @@
+/* Lists and forms of the framework on paper: <link rel="stylesheet" media="print" href="lozema-bridge-print.css">, after lozema-print.css.
+   grid/print.ts puts all rows of a list into a table of its own. Its columns share the width of the paper, and its head returns on every page. */
+:is(.quick-filters-bar, .tool-buttons, .tool-button, .panel-titlebar-close, .ui-dialog-buttonpane, .modal-footer, .slick-pg-btn, .slick-pg-size, .inplace-button, .ui-datepicker-trigger, .lz-print-table .slick-group-toggle),
+.slick-container:has(+ .lz-print-table) {
+  display: none;
+}
+.lz-print-table {
+  display: table;
+}
+.lz-print-table :is(th, td) {
+  padding: var(--lozema-space-1) var(--lozema-space-2);
+  border-block-end: 1px solid var(--lozema-grid-line) /* lint-ok: paper has no theme */;
+  text-align: start;
+  vertical-align: top;
+}
+/* A button that opens its row wraps like the text beside it. */
+.lz-print-table button {
+  text-align: start;
+}
+.lz-print-table .align-right {
+  text-align: end;
+}
+.lz-print-table tfoot {
+  display: table-row-group;
+  font-weight: 600 /* lint-ok: paper has no theme */;
+}

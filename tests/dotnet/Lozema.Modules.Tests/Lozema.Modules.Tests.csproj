@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <NoWarn>$(NoWarn);CA1515;CA1707;CA1861</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="../../../src/Lozema.Modules.Hosting/Lozema.Modules.Hosting.csproj" />
+    <ProjectReference Include="../../../src/Lozema.Modules.Cli/Lozema.Modules.Cli.csproj" />
+    <ProjectReference Include="../Lozema.Modules.Probe/Lozema.Modules.Probe.csproj" />
+  </ItemGroup>
+</Project>

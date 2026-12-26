@@ -1,0 +1,3 @@
+/* How a page shares its room: columns, and what stands between two parts. Only pages that use them load this file: lozema-layout.css. */
+@import './columns.css';
+@import './panels.css';

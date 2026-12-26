@@ -1,0 +1,35 @@
+@using Lozema.Admin.Settings
+@model CompanyModel
+@{
+    ViewData["Title"] = CompanyTexts.Title.ToString(Texts);
+    var form = Model.Form;
+    var fields = new (string Name, LocalText Label, LocalText Hint, string? Value, string Direction, string Type, int Longest)[]
+    {
+        (nameof(form.ArabicName), CompanyTexts.ArabicName, CompanyTexts.ArabicNameHint, form.ArabicName, "rtl", "text", CompanyForm.LongestName),
+        (nameof(form.EnglishName), CompanyTexts.EnglishName, CompanyTexts.EnglishNameHint, form.EnglishName, "ltr", "text", CompanyForm.LongestName),
+        (nameof(form.ContactEmail), CompanyTexts.ContactEmail, CompanyTexts.ContactEmailHint, form.ContactEmail, "ltr", "email", CompanyForm.LongestEmail),
+    };
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@CompanyTexts.Title.ToString(Texts)</h1>
+  <p>@CompanyTexts.Help.ToString(Texts)</p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  <form method="post" action="~/settings/company" asp-antiforgery="true" class="lz-section host-panel">
+    @foreach (var field in fields)
+    {
+      <div class="lz-field">
+        <label for="@field.Name">@field.Label.ToString(Texts)</label>
+        <input class="lz-input" id="@field.Name" name="@field.Name" type="@field.Type" value="@field.Value" dir="@field.Direction" maxlength="@field.Longest" autocomplete="off" required="@(field.Name == nameof(form.ArabicName))"
+               aria-invalid="@(Model.WrongField == field.Name ? "true" : null)" autofocus="@(Model.WrongField == field.Name)" aria-describedby="@(field.Name)-help">
+        <p class="lz-field-hint" id="@(field.Name)-help">@field.Hint.ToString(Texts)</p>
+      </div>
+    }
+    <dl class="host-facts">
+      <div><dt>@CompanyTexts.Currency.ToString(Texts)</dt><dd>@CompanyTexts.CurrencyValue.ToString(Texts)<br><span class="lz-field-hint">@CompanyTexts.CurrencyHint.ToString(Texts)</span></dd></div>
+    </dl>
+    <div><button type="submit" class="lz-btn lz-btn-main">@SystemSettingsTexts.Save.ToString(Texts)</button></div>
+  </form>
+</div>

@@ -1,0 +1,241 @@
+/* A few rows from data and columns, as a table or as cards, and the pages of a list. In lozema-simple-table.css. */
+.lz-table {
+  --lz-table-pad: var(--lozema-space-1);
+  /* What only a screen reader reads stands outside the flow. Without this it would widen the page and not the box. */
+  position: relative;
+  overflow: auto;
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+/* As the tables of the page, unless the table says otherwise. */
+:is([data-grid-density="comfortable"] .lz-table:not([data-density]), .lz-table[data-density="comfortable"]) {
+  --lz-table-pad: var(--lozema-space-2);
+}
+@media (pointer: coarse) {
+  .lz-table {
+    --lz-table-pad: var(--lozema-space-2);
+  }
+}
+.lz-table[data-fills] {
+  flex: 1;
+  min-block-size: 0;
+}
+.lz-table > table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.lz-table > table > * > tr > * {
+  padding: var(--lz-table-pad) var(--lozema-space-3);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  background: var(--lozema-bg-surface);
+  font-weight: var(--lozema-body-weight);
+  text-align: start;
+}
+.lz-table > table > tbody:last-child > tr:last-child > *,
+.lz-table > table > tfoot > tr:last-child > * {
+  border-block-end: 0;
+}
+.lz-table > table > thead > tr > * {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  background: var(--lozema-bg-subtle);
+  font-weight: var(--lozema-body-strong-weight);
+  white-space: nowrap;
+}
+.lz-table > table > * > tr > .lz-at-end {
+  text-align: end;
+}
+.lz-table > table > * > tr > .lz-table-narrow {
+  inline-size: 0;
+  padding-inline-end: 0;
+}
+.lz-table .lz-table-narrow > .lz-check {
+  display: flex;
+}
+.lz-table > table > tfoot > tr > * {
+  background: var(--lozema-bg-subtle);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-table[data-striped] > table > tbody > tr:nth-child(even) > * {
+  background: var(--lozema-bg-subtle);
+}
+.lz-table > table > tbody > tr[data-row]:hover > * {
+  background: var(--lozema-grid-row-hover);
+}
+.lz-table > table > tbody > tr[data-on] > * {
+  background: var(--lozema-bg-selected);
+}
+.lz-table[aria-busy],
+.lz-table-cards[aria-busy] {
+  opacity: 0.6;
+}
+.lz-table-caption {
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  font-weight: var(--lozema-body-strong-weight);
+  text-align: start;
+}
+.lz-table-sort {
+  display: inline-flex;
+  gap: var(--lozema-space-1);
+  align-items: center;
+  min-block-size: var(--lozema-target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+/* The words end where the numbers below them end. */
+.lz-at-end > .lz-table-sort {
+  flex-direction: row-reverse;
+}
+/* The arrow shows on the sorted column, and faintly where a press would sort. */
+.lz-table-sort > .lz-icon {
+  opacity: 0;
+}
+.lz-table-sort:is(:hover, :focus-visible) > .lz-icon {
+  opacity: 0.6;
+}
+[aria-sort] > .lz-table-sort > .lz-icon {
+  opacity: 1;
+}
+.lz-table[data-pinned] > table > * > tr > .lz-table-name {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  border-inline-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lz-table[data-pinned] > table > thead > tr > .lz-table-name {
+  z-index: 2;
+}
+
+/* Rows that open. */
+.lz-table-toggle > .lz-icon,
+.lz-table-cards [aria-expanded] > .lz-icon {
+  transition: rotate var(--lozema-motion-fast);
+}
+.lz-table-toggle[aria-expanded="false"] > .lz-icon {
+  rotate: 90deg;
+}
+[dir="ltr"] .lz-table-toggle[aria-expanded="false"] > .lz-icon {
+  rotate: -90deg;
+}
+.lz-table-cards [aria-expanded="true"] > .lz-icon {
+  rotate: 180deg;
+}
+.lz-table > table > tbody > .lz-table-details > td {
+  padding: var(--lozema-space-3) var(--lozema-space-6);
+  background: var(--lozema-bg-page);
+}
+
+.lz-table-cards > ul {
+  display: grid;
+  gap: var(--lozema-space-2);
+  align-items: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* On a wide screen as many beside each other as fit. */
+@media (min-width: 768px) {
+  .lz-table-cards > ul {
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+}
+.lz-table-cards > ul > li,
+.lz-table-card-totals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-2);
+  align-content: start;
+  padding: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  overflow-wrap: anywhere;
+}
+.lz-table-cards > ul > li[data-on] {
+  background: var(--lozema-bg-selected);
+}
+.lz-table-card-totals {
+  margin-block-start: var(--lozema-space-2);
+  background: var(--lozema-bg-subtle);
+}
+.lz-table-card-head,
+.lz-table-tools {
+  display: flex;
+  gap: var(--lozema-space-2);
+  align-items: center;
+}
+.lz-table-card-head > strong {
+  flex: 1;
+  min-inline-size: 0;
+}
+.lz-table-tools {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block-end: var(--lozema-space-2);
+}
+.lz-table-cards dl {
+  margin: 0;
+}
+.lz-table-cards dl > div {
+  display: flex;
+  gap: var(--lozema-space-3);
+  justify-content: space-between;
+}
+.lz-table-cards > ul > li > dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-1);
+}
+.lz-table-cards dt {
+  color: var(--lozema-text-secondary);
+}
+.lz-table-cards dd {
+  min-inline-size: 0;
+  margin: 0;
+  text-align: end;
+}
+/* A long state goes on in the next line, as every other value of a card does. */
+.lz-table-cards dd > .lz-badge {
+  block-size: auto;
+  white-space: normal;
+}
+.lz-table-cards > ul > li > .lz-btn {
+  justify-self: start;
+}
+
+/* The pages of a list. */
+.lz-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+  align-items: center;
+  color: var(--lozema-text-secondary);
+}
+.lz-pager > output {
+  margin-inline-end: auto;
+}
+.lz-pager > select {
+  inline-size: auto;
+}
+.lz-pager-buttons {
+  display: flex;
+}
+
+/* The high contrast of Windows takes the backgrounds away that mark a chosen row and set the totals apart. */
+@media (forced-colors: active) {
+  .lz-table > table > tbody > tr[data-on],
+  .lz-table-cards > ul > li[data-on] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .lz-table > table > tfoot > tr:first-child > * {
+    border-block-start: 1px solid CanvasText;
+  }
+}

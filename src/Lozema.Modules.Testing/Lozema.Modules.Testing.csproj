@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Runs a Lozema module in a test, as the application does, on a real PostgreSQL database of its own.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- One test compares the tables here with those of the application. -->
+    <InternalsVisibleTo Include="Lozema.Admin.Tests" />
+    <ProjectReference Include="../Lozema.Modules.Hosting/Lozema.Modules.Hosting.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

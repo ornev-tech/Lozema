@@ -1,0 +1,56 @@
+@using Lozema.Admin.Host.Services
+@using Lozema.Admin.Sales
+@using Lozema.Admin.Settings
+@model SystemSettingsModel
+@{
+    ViewData["Title"] = SystemSettingsTexts.Title.ToString(Texts);
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@SystemSettingsTexts.Title.ToString(Texts)</h1>
+  <p>@SystemSettingsTexts.Help.ToString(Texts)</p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  <form method="post" action="~/settings" asp-antiforgery="true" class="lz-section host-panel">
+    <fieldset class="host-choice" aria-describedby="length-help">
+      <legend>@SystemSettingsTexts.SessionLength.ToString(Texts)</legend>
+      <p class="lz-field-hint" id="length-help">@SystemSettingsTexts.SessionLengthHelp.ToString(Texts)</p>
+      <div class="lz-cards">
+        @foreach (var minutes in SystemSettings.SessionLengths)
+        {
+          <label class="lz-check lz-card-choice"><input type="radio" class="lz-check-box" name="sessionMinutes" value="@minutes" checked="@(minutes == Model.SessionMinutes)"><span class="lz-check-text">@SystemSettingsTexts.LengthOf(minutes).ToString(Texts)@if (minutes == SystemSettingsRow.DefaultMinutes) { <small class="lz-field-hint"> (@SettingsTexts.Default.ToString(Texts))</small> }</span></label>
+        }
+      </div>
+    </fieldset>
+    <div>
+      <label class="lz-check"><input type="checkbox" role="switch" class="lz-switch" name="needsSecondStep" aria-describedby="step-help" value="true" checked="@Model.NeedsSecondStep"><span class="lz-check-text lz-strong">@SystemSettingsTexts.NeedsSecondStep.ToString(Texts)</span></label>
+      <p class="lz-field-hint" id="step-help">@SystemSettingsTexts.NeedsSecondStepHelp.ToString(Texts)@(Model.AdministratorsNeedSecondStep ? $" {SystemSettingsTexts.AdministratorsNeedIt.ToString(Texts)}" : "") @SystemSettingsTexts.OffByDefault.ToString(Texts)</p>
+    </div>
+    <fieldset class="host-choice" aria-describedby="shipping-help">
+      <legend>@SystemSettingsTexts.ShippingRefund.ToString(Texts)</legend>
+      <p class="lz-field-hint" id="shipping-help">@SystemSettingsTexts.ShippingRefundHelp.ToString(Texts)</p>
+      <div class="lz-cards">
+        @foreach (var (policy, name) in EnumNames.Of(typeof(ShippingRefund), Texts))
+        {
+          <label class="lz-check lz-card-choice"><input type="radio" class="lz-check-box" name="shippingRefund" value="@policy" checked="@(policy == Model.ShippingRefund)"><span class="lz-check-text">@name@if (policy == ShippingRefund.Unshipped) { <small class="lz-field-hint"> (@SettingsTexts.Default.ToString(Texts))</small> }</span></label>
+        }
+      </div>
+    </fieldset>
+    <div>
+      <label class="lz-check"><input type="checkbox" role="switch" class="lz-switch" name="refundsDamaged" aria-describedby="damaged-help" value="true" checked="@Model.RefundsDamaged"><span class="lz-check-text lz-strong">@SystemSettingsTexts.RefundsDamaged.ToString(Texts)</span></label>
+      <p class="lz-field-hint" id="damaged-help">@SystemSettingsTexts.RefundsDamagedHelp.ToString(Texts) @SystemSettingsTexts.OnByDefault.ToString(Texts)</p>
+    </div>
+    <div>
+      <label class="lz-check"><input type="checkbox" role="switch" class="lz-switch" name="refundNeedsSecond" aria-describedby="second-help" value="true" checked="@Model.RefundNeedsSecond"><span class="lz-check-text lz-strong">@SystemSettingsTexts.RefundNeedsSecond.ToString(Texts)</span></label>
+      <p class="lz-field-hint" id="second-help">@SystemSettingsTexts.RefundNeedsSecondHelp.ToString(Texts) @SystemSettingsTexts.OnByDefault.ToString(Texts)</p>
+    </div>
+    <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("current", AccountTexts.CurrentPassword, "current-password")' />
+    <div><button type="submit" class="lz-btn lz-btn-main">@SystemSettingsTexts.Save.ToString(Texts)</button></div>
+  </form>
+  <section class="lz-section host-panel" aria-labelledby="usage-report">
+    <h2 id="usage-report">@UsageReportTexts.Title.ToString(Texts)</h2>
+    <p>@UsageReportTexts.Help.ToString(Texts)</p>
+    <p><a href="~/settings/usage-report">@UsageReportTexts.Open.ToString(Texts)</a></p>
+  </section>
+</div>

@@ -1,0 +1,537 @@
+/* Work over time: rows of people with their hours, and tasks with their days. */
+.lz-plan,
+.lz-gantt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-3);
+  min-inline-size: 0;
+}
+.lz-plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-plan-head > h2 {
+  flex: 1 1 12rem;
+}
+.lz-plan-box,
+.lz-gantt-box {
+  position: relative;
+  overflow: auto;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-plan[aria-busy="true"] > .lz-plan-box {
+  opacity: 0.6;
+}
+.lz-plan-box > table,
+.lz-gantt-box > table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+/* Named through the table, so that a page's own rule for `td` does not move the rows away from the bars and arrows. */
+:is(.lz-plan-box, .lz-gantt-box) > table :is(th, td) {
+  padding: 0;
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  font-weight: var(--lozema-body-weight);
+  text-align: start;
+}
+:is(.lz-plan-box, .lz-gantt-box) tbody > tr:last-child > * {
+  border-block-end: 0;
+}
+/* The names stay while the time passes by. */
+:is(.lz-plan-box, .lz-gantt-box) tr > :first-child {
+  position: sticky;
+  z-index: 2; /* above the bars of the same table only */
+  inset-inline-start: 0;
+  border-inline-end: var(--lozema-line) var(--lozema-border-default);
+  background: var(--lozema-bg-surface);
+}
+.lz-plan-busy,
+.lz-plan-busy * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* ---------- people and hours ---------- */
+.lz-plan-box > table {
+  table-layout: fixed;
+  inline-size: 100%;
+}
+.lz-plan-day {
+  min-inline-size: calc(10rem + var(--lz-columns) * 2 * var(--lozema-space-9));
+}
+.lz-plan-week {
+  min-inline-size: calc(10rem + var(--lz-columns) * 8rem);
+}
+.lz-plan-box tr > :first-child {
+  inline-size: 10rem;
+}
+.lz-plan-box tbody th > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-1);
+  padding: var(--lozema-space-2);
+}
+.lz-plan-box tbody th .lz-muted {
+  display: block;
+  font-size: var(--lozema-caption-size);
+}
+.lz-plan-hours {
+  display: flex;
+}
+.lz-plan-hours > * {
+  flex: 1 1 0;
+  padding: var(--lozema-space-1-5) var(--lozema-space-1);
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+}
+/* Outside the hours of work the ground is darker. */
+.lz-plan-track {
+  block-size: calc(var(--lz-height) * var(--lozema-space-9) + var(--lozema-space-1));
+}
+.lz-plan-ground {
+  position: relative;
+  vertical-align: top;
+}
+.lz-plan-ground::before {
+  --plan-line: var(--lozema-border-subtle);
+  --plan-rest: var(--lozema-bg-subtle);
+
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to right, var(--plan-line) 0 1px, transparent 1px calc(100% / var(--lz-columns))),
+    linear-gradient(to right, var(--plan-rest) var(--lz-min), transparent var(--lz-min) var(--lz-value), var(--plan-rest) var(--lz-value));
+}
+[dir="rtl"] .lz-plan-ground::before {
+  scale: -1 1;
+}
+.lz-plan-track > li {
+  position: absolute;
+  inset-block-start: calc(var(--lz-row) * var(--lozema-space-9) + var(--lozema-space-1));
+  inset-inline-start: var(--lz-min);
+  inline-size: var(--lz-width);
+  block-size: var(--lozema-space-8);
+  padding-inline-end: 1px;
+}
+.lz-plan-track > .lz-plan-now {
+  inset-block: 0;
+  inline-size: 0;
+  block-size: auto;
+  padding: 0;
+  border-inline-start: 2px solid var(--lozema-danger-text);
+  pointer-events: none;
+}
+/* An event. Its color stands at its start and never alone: the words are always there. */
+.lz-btn.lz-plan-event {
+  display: block; /* only so are long words cut with dots */
+  inline-size: 100%;
+  min-block-size: var(--lozema-target-min);
+  padding: 0 var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-inline-start-width: 3px;
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-neutral-bg);
+  color: var(--lozema-neutral-on-bg);
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-body-weight);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lz-plan-track .lz-plan-event {
+  block-size: 100%;
+}
+.lz-btn.lz-plan-event:hover {
+  border-color: currentColor;
+}
+.lz-btn.lz-plan-event.lz-plan-info {
+  border-color: var(--lozema-info-text);
+  background: var(--lozema-info-bg);
+  color: var(--lozema-info-on-bg);
+}
+.lz-btn.lz-plan-event.lz-plan-success {
+  border-color: var(--lozema-success-text);
+  background: var(--lozema-success-bg);
+  color: var(--lozema-success-on-bg);
+}
+.lz-btn.lz-plan-event.lz-plan-warning {
+  border-color: var(--lozema-warning-text);
+  background: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.lz-btn.lz-plan-event.lz-plan-danger {
+  border-color: var(--lozema-danger-text);
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+}
+:is(.lz-plan-track > li, .lz-gantt-bar) > [data-end] {
+  position: absolute;
+  inset-block: 0;
+  inline-size: var(--lozema-space-2);
+  cursor: ew-resize;
+}
+[data-end="start"] {
+  inset-inline-start: 0;
+}
+[data-end="end"] {
+  inset-inline-end: 0;
+}
+.lz-plan-taken {
+  opacity: 0.4;
+}
+.lz-plan-box .lz-plan-wish {
+  display: flex;
+  align-items: center;
+  padding-inline: var(--lozema-space-2);
+  border: var(--lozema-border-width) dashed var(--lozema-accent);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-selected);
+  color: var(--lozema-text-primary);
+  font-size: var(--lozema-caption-size);
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lz-plan-more {
+  display: grid;
+  gap: var(--lozema-space-2);
+  min-inline-size: 14rem;
+}
+.lz-plan-more > fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--lozema-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lz-plan-week td {
+  border-inline-start: var(--lozema-line) var(--lozema-border-subtle);
+  vertical-align: top;
+}
+.lz-plan-week td > ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: var(--lozema-space-1);
+}
+.lz-plan-off {
+  background: var(--lozema-bg-subtle);
+}
+.lz-plan-date {
+  inline-size: 100%;
+  min-block-size: var(--lozema-target-min);
+  padding: var(--lozema-space-1-5) var(--lozema-space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.lz-plan-date:hover {
+  background: var(--lozema-bg-hover);
+}
+[aria-current="date"] > .lz-plan-date {
+  color: var(--lozema-text-link);
+  font-weight: var(--lozema-body-strong-weight);
+}
+
+/* ---------- tasks and days ---------- */
+.lz-gantt {
+  container-type: inline-size;
+}
+.lz-gantt-box {
+  isolation: isolate;
+  max-block-size: 40rem;
+}
+.lz-gantt-box > table {
+  table-layout: fixed;
+  inline-size: calc(18rem + 1px + var(--lz-width));
+  min-inline-size: 100%;
+}
+.lz-gantt-box tr > :first-child {
+  inline-size: 18rem;
+}
+.lz-gantt-box thead > tr > * {
+  position: sticky;
+  z-index: 1; /* above the bars of the same table only */
+  inset-block-start: 0;
+  block-size: var(--lozema-space-12);
+  background: var(--lozema-bg-surface);
+}
+.lz-gantt-box thead > tr > :first-child {
+  z-index: 3; /* above both the head and the names */
+  padding-inline: var(--lozema-space-3);
+  font-weight: var(--lozema-body-strong-weight);
+}
+/* The dates are read out from a column of one pixel, and stand here in a narrow place. */
+.lz-gantt-box tr > .lz-gantt-dates {
+  inline-size: 1px;
+}
+.lz-gantt-dates > div {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.lz-gantt-time > div {
+  display: flex;
+  block-size: var(--lozema-space-6);
+}
+/* Together with the line below it, the head is as high as the marks expect. */
+.lz-gantt-time > div:last-child {
+  block-size: calc(var(--lozema-space-6) - var(--lozema-border-width));
+}
+.lz-gantt-time span {
+  flex: none;
+  inline-size: var(--lz-width);
+  padding-inline: var(--lozema-space-1);
+  border-inline-start: var(--lozema-line) var(--lozema-border-subtle);
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* All of one height, because the arrows between the bars count on it. */
+.lz-gantt-box tbody > tr {
+  block-size: var(--lozema-space-10);
+}
+.lz-gantt-box tbody > tr:focus-visible {
+  outline-offset: calc(-1 * var(--lozema-focus-width));
+}
+.lz-gantt-box tbody > tr:hover > :first-child {
+  background: var(--lozema-bg-hover);
+}
+.lz-gantt-box tbody th > div {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  padding-inline: calc(var(--lozema-space-1) + var(--lz-value) * var(--lozema-space-4)) var(--lozema-space-1);
+}
+/* For a finger it is as high as the row, and must not make the row higher. */
+.lz-gantt-box tbody th .lz-btn {
+  margin-block: -1px;
+}
+.lz-gantt-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[aria-expanded] > th .lz-gantt-name {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-gantt-fold {
+  flex: none;
+  display: inline-grid;
+  place-content: center;
+  inline-size: var(--lozema-target-min);
+  block-size: var(--lozema-target-min);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+span.lz-gantt-fold {
+  cursor: default;
+}
+.lz-gantt-wrong {
+  color: var(--lozema-danger-text);
+}
+.lz-gantt-track {
+  position: relative;
+}
+.lz-gantt-bar {
+  position: absolute;
+  inset-block-start: var(--lozema-space-2);
+  inset-inline-start: var(--lz-min);
+  inline-size: var(--lz-width);
+  block-size: var(--lozema-space-6);
+  border: var(--lozema-border-width) solid var(--lozema-accent);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-selected);
+  overflow: hidden;
+}
+.lz-gantt-done {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: var(--lz-value);
+  block-size: var(--lozema-space-1-5);
+  background: var(--lozema-accent);
+}
+.lz-gantt-free {
+  cursor: grab;
+}
+.lz-gantt-sum {
+  inset-block-start: calc(var(--lozema-space-10) / 2 - var(--lozema-space-1-5));
+  block-size: var(--lozema-space-3);
+  border-color: var(--lozema-text-secondary);
+  background: var(--lozema-bg-subtle);
+}
+.lz-gantt-sum > .lz-gantt-done {
+  background: var(--lozema-text-secondary);
+}
+.lz-gantt-mark {
+  inset-block-start: var(--lozema-space-3);
+  inline-size: var(--lozema-space-4);
+  block-size: var(--lozema-space-4);
+  border-radius: var(--lozema-radius-xs);
+  background: var(--lozema-accent);
+  rotate: 45deg;
+}
+.lz-gantt-bar.lz-plan-success {
+  border-color: var(--lozema-success-text);
+  background: var(--lozema-success-bg);
+}
+.lz-plan-success > .lz-gantt-done {
+  background: var(--lozema-success-text);
+}
+.lz-gantt-bar.lz-plan-warning {
+  border-color: var(--lozema-warning-text);
+  background: var(--lozema-warning-bg);
+}
+.lz-plan-warning > .lz-gantt-done {
+  background: var(--lozema-warning-text);
+}
+.lz-gantt-bar.lz-plan-danger {
+  border-color: var(--lozema-danger-text);
+  background: var(--lozema-danger-bg);
+}
+.lz-plan-danger > .lz-gantt-done {
+  background: var(--lozema-danger-text);
+}
+.lz-gantt-bar.lz-plan-info {
+  border-color: var(--lozema-info-text);
+  background: var(--lozema-info-bg);
+}
+.lz-plan-info > .lz-gantt-done {
+  background: var(--lozema-info-text);
+}
+.lz-gantt-wish {
+  border-style: dashed;
+}
+/* The free days, today and the arrows, behind the bars. */
+.lz-gantt-marks {
+  position: absolute;
+  z-index: -1; /* behind the table of the same box only */
+  inset-block-start: var(--lozema-space-12);
+  inset-inline-start: calc(18rem + 1px);
+  inline-size: var(--lz-width);
+  block-size: calc(var(--lz-height) * var(--lozema-space-10));
+  pointer-events: none;
+}
+.lz-gantt-marks > span {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--lz-min);
+}
+.lz-gantt-off {
+  inline-size: var(--lz-width);
+  background: var(--lozema-bg-subtle);
+}
+.lz-gantt-today {
+  border-inline-start: 2px solid var(--lozema-danger-text);
+}
+.lz-gantt-marks > svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--lozema-text-secondary);
+}
+.lz-gantt-marks path {
+  vector-effect: non-scaling-stroke;
+}
+[dir="rtl"] .lz-gantt-marks > svg {
+  scale: -1 1;
+}
+.lz-gantt-marks marker {
+  fill: var(--lozema-text-secondary);
+  stroke: none;
+}
+.lz-gantt-marks > svg > path.lz-gantt-late {
+  stroke: var(--lozema-danger-text);
+}
+.lz-gantt-marks marker.lz-gantt-late {
+  fill: var(--lozema-danger-text);
+}
+/* No room for the time: a list with dates. */
+@container (max-width: 40rem) {
+  .lz-gantt-box > table,
+  .lz-gantt-box tr > :first-child {
+    inline-size: 100%;
+  }
+  .lz-gantt-box > table {
+    table-layout: auto;
+  }
+  .lz-gantt-time,
+  .lz-gantt-track,
+  .lz-gantt-marks {
+    display: none;
+  }
+  .lz-gantt-box thead > tr > * {
+    block-size: auto;
+    padding: var(--lozema-space-2);
+  }
+  .lz-gantt-box tr > :first-child {
+    border-inline-end: 0;
+  }
+  .lz-gantt-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .lz-gantt-box tr > .lz-gantt-dates {
+    inline-size: auto;
+    padding: var(--lozema-space-1-5) var(--lozema-space-2);
+  }
+  .lz-gantt-dates > div {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    clip-path: none;
+  }
+  .lz-gantt-dates .lz-muted {
+    display: block;
+    font-size: var(--lozema-caption-size);
+  }
+}
+@media (forced-colors: active) {
+  /* The browser would take the lines of the hours away. */
+  .lz-plan-ground::before {
+    --plan-line: GrayText;
+    --plan-rest: color-mix(in srgb, GrayText 30%, Canvas);
+
+    forced-color-adjust: none;
+  }
+  .lz-plan-week .lz-plan-off {
+    border-inline-start: var(--lozema-border-width) dotted;
+  }
+  .lz-gantt-done {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+  .lz-gantt-off {
+    border-inline: var(--lozema-border-width) dotted GrayText;
+  }
+  .lz-gantt-marks > svg,
+  .lz-gantt-marks > svg > path.lz-gantt-late {
+    stroke: CanvasText;
+  }
+  .lz-gantt-marks marker,
+  .lz-gantt-marks marker.lz-gantt-late {
+    fill: CanvasText;
+  }
+}

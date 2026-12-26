@@ -1,0 +1,110 @@
+{
+  "id": "DS-25",
+  "title": "Speed and size of the library site",
+  "stream": "Packages",
+  "depends": [
+    "DS-23"
+  ],
+  "tasks": [
+    {
+      "id": "DS-25.1",
+      "title": "Budgets before the work",
+      "done": [
+        "A limit for ordinary pages and a justified one for each heavy page",
+        "The state before is measured"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        223
+      ],
+      "evidence": [
+        "tests/budgets/library.json",
+        "tests/budgets/library.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-25.2",
+      "title": "Each page loads what it shows",
+      "done": [
+        "The page of the button loads no grid, board, chart or editor",
+        "Less than 150 KB of packed JavaScript at first on ordinary pages"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        223
+      ],
+      "evidence": [
+        "docs/library/site/entries.mjs",
+        "docs/development/library-speed.md"
+      ],
+      "left": [
+        "The theme editor loads about as much as before, because it shows every component",
+        "The data grid pages load 309 KB of scripts and styles of the admin framework, in their frame",
+        "The pages on staging were not looked at: the check has no sign-in for the server yet"
+      ]
+    },
+    {
+      "id": "DS-25.3",
+      "title": "Fonts, styles, icons and search",
+      "done": [
+        "Loaded when they are needed, and kept by the browser"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        223
+      ],
+      "evidence": [
+        "examples/Lozema.Admin/Host/ComponentLibrary.cs",
+        "tests/staging/smoke.mjs",
+        "docs/development/library-speed.md"
+      ],
+      "left": [
+        "Fonts are 246 KB of an ordinary page. Fewer weights would change the approved look",
+        "Compression and keeping were tried with the published application, not on the staging server"
+      ]
+    },
+    {
+      "id": "DS-25.4",
+      "title": "Measured before and after",
+      "done": [
+        "JavaScript, styles, fonts, load, time to use, memory, drawing, moving layout, slow phone, cold and warm"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        223
+      ],
+      "evidence": [
+        "tests/budgets/library-speed.mjs",
+        "docs/development/library-speed.md"
+      ],
+      "left": [
+        "Measured on a simulated phone. No real phone and not staging itself"
+      ]
+    }
+  ]
+}

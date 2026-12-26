@@ -1,0 +1,150 @@
+{
+  "id": "DS-12",
+  "title": "Six deferred components",
+  "stream": "Library site",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-12.1",
+      "title": "Kanban board",
+      "done": [
+        "Drag, keyboard, columns, cards, order, lanes, limits, phone, both directions",
+        "The task board uses it"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203,
+        199
+      ],
+      "evidence": [
+        "src/Lozema.React/kanban/Kanban.tsx",
+        "tests/browser/kanban.test.ts",
+        "docs/library/site/groups/kanban/catalog.mjs"
+      ],
+      "left": [
+        "The task board that uses it comes with pull request 199"
+      ]
+    },
+    {
+      "id": "DS-12.2",
+      "title": "Rating",
+      "done": [
+        "Half steps, read-only, keyboard"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "src/Lozema.React/extras/Rating.tsx",
+        "tests/browser/extras.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-12.3",
+      "title": "Signature pad",
+      "done": [
+        "Says that it proves no identity"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "src/Lozema.React/extras/SignaturePad.tsx",
+        "tests/browser/extras.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-12.4",
+      "title": "Image carousel",
+      "done": [
+        "Stops by itself for reduced motion"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "src/Lozema.React/extras/ImageCarousel.tsx",
+        "tests/browser/extras.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-12.5",
+      "title": "Map",
+      "done": [
+        "Works without a paid key; the provider can be changed"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "src/Lozema.React/extras/MapView.tsx",
+        "tests/browser/extras.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-12.6",
+      "title": "Footer",
+      "done": [
+        "In the frame of the application"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204,
+        208
+      ],
+      "evidence": [
+        "src/Lozema.React/extras/Footer.tsx",
+        "tests/browser/extras.test.ts",
+        "examples/Lozema.Admin/Host/Views/_Shell.cshtml",
+        "tests/app/header.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

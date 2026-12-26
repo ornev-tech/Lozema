@@ -1,0 +1,74 @@
+name: Pages of the application
+
+# Draws every page with invented data in both languages, on three sizes, in every theme, before and after a change. It takes
+# longer than the checks of ci.yml and may run beside them, so it is a workflow of its own.
+on:
+  pull_request:
+    branches: [develop, main]
+    paths: ["src/**", "examples/**", "tests/app/**", "tests/app-pictures/**", "tests/lib/**", "pnpm-lock.yaml", "Directory.Packages.props", ".github/workflows/pages.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    name: Pictures of the real pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: lozema_test
+          POSTGRES_PASSWORD: only-for-this-test-run
+          POSTGRES_DB: lozema_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lozema_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LOZEMA_TEST_DATABASE: Host=localhost;Port=5432;Database=lozema_test;Username=lozema_test;Password=only-for-this-test-run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { fetch-depth: 2 }
+      # The change is checked out merged into the newest target branch. Its first parent is that branch, so only the change differs.
+      - run: git worktree add --detach .base HEAD^1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with: { global-json-file: global.json }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: node tests/app-pictures/compare.mjs --self-test
+      - name: Publish the version of this change
+        run: |
+          pnpm build
+          dotnet publish examples/Lozema.Admin -c Release -o artifacts/staging
+      # A target branch from before the application has nothing to publish or draw: every page then counts as new.
+      - name: Publish the version of the target branch
+        if: hashFiles('.base/examples/Lozema.Admin/Lozema.Admin.csproj') != ''
+        working-directory: .base
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          dotnet publish examples/Lozema.Admin -c Release -o artifacts/staging
+      - name: Draw the pages of the target branch
+        # A page that only the change has cannot be drawn here, and counts as new.
+        if: hashFiles('.base/examples/Lozema.Admin/Lozema.Admin.csproj') != ''
+        continue-on-error: true
+        env: { LOZEMA_APP: .base/artifacts/staging, LOZEMA_PICTURES: before }
+        run: pnpm check:pages
+      - name: Draw and measure the pages of this change
+        run: pnpm check:pages
+      - name: Compare
+        if: ${{ !cancelled() }}
+        env:
+          DESIGN_CHANGE: ${{ contains(github.event.pull_request.labels.*.name, 'design-change') }}
+        run: node tests/app-pictures/compare.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with: { name: pages, path: artifacts/pages, retention-days: 14, if-no-files-found: ignore }

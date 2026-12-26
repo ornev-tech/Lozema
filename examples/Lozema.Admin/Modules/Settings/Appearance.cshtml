@@ -1,0 +1,84 @@
+@using Lozema.Admin.Settings
+@model Appearance
+@inject Preferences Preferences
+@{
+    ViewData["Title"] = SettingsTexts.Appearance.ToString(Texts);
+    var cards = new (string Name, LocalText Title, LocalText Help, string Value, string Default, (string Value, LocalText Text)[] Options)[]
+    {
+        (nameof(Model.Theme), SettingsTexts.Theme, SettingsTexts.ThemeHelp, Model.Theme, Preferences.Defaults.Theme, [.. SettingsTexts.Themes]),
+        (nameof(Model.GridDensity), SettingsTexts.GridDensity, SettingsTexts.GridDensityHelp, Model.GridDensity, Preferences.Defaults.GridDensity,
+            [(Appearance.Compact, SettingsTexts.Compact), (Appearance.Comfortable, SettingsTexts.Comfortable)]),
+        (nameof(Model.RecordLayout), SettingsTexts.RecordLayout, SettingsTexts.RecordLayoutHelp, Model.RecordLayout, Preferences.Defaults.RecordLayout,
+            [(Appearance.Tabbed, SettingsTexts.Tabbed), (Appearance.Classic, SettingsTexts.Classic)]),
+        (nameof(Model.Digits), SettingsTexts.Digits, SettingsTexts.DigitsHelp, Model.Digits, Preferences.Defaults.Digits,
+            [(Appearance.LatinDigits, SettingsTexts.DigitsLatin), (Appearance.ArabicDigits, SettingsTexts.DigitsArabic)]),
+    };
+    var switches = new (string Name, LocalText Title, LocalText Help, bool On)[]
+    {
+        (nameof(Model.DarkWithDevice), SettingsTexts.DarkWithDevice, SettingsTexts.DarkWithDeviceHelp, Model.DarkWithDevice),
+        (nameof(Model.HighContrast), SettingsTexts.HighContrast, SettingsTexts.HighContrastHelp, Model.HighContrast),
+    };
+    void Save(LocalText title)
+    {
+      <div class="host-actions">
+        <button type="submit" class="lz-btn lz-btn-main" aria-label="@SettingsTexts.Save.ToString(Texts): @title.ToString(Texts)">@SettingsTexts.Save.ToString(Texts)</button>
+        <span class="host-saved" role="status"></span>
+      </div>
+    }
+    // A small drawing of what the choice does. A theme is drawn with its own colors.
+    void Drawing(string name, string value)
+    {
+      if (name == nameof(Model.Theme))
+      {
+        <span class="host-look host-look-theme" data-lz-theme="@value" aria-hidden="true"><span class="host-look-top"></span><span class="host-look-side"><i></i><i></i><i></i></span><span class="host-look-page"><i></i><b></b></span></span>
+      }
+      else if (name == nameof(Model.Digits))
+      {
+        <bdi class="lz-num" aria-hidden="true">@(value == Appearance.ArabicDigits ? "١٬٢٣٤٫٥٠" : "1,234.50")</bdi>
+      }
+      else
+      {
+        <span class="host-look host-look-@value" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      }
+    }
+}
+@section Head {
+  <script type="module" src="~/host/appearance.js" asp-append-version="true"></script>
+}
+<div class="host-account" data-saved="@SettingsTexts.Saved.ToString(Texts)" data-not-saved="@SettingsTexts.NotSaved.ToString(Texts)">
+  <h1 class="lz-in-content">@SettingsTexts.Appearance.ToString(Texts)</h1>
+  <p>@SettingsTexts.AppearanceHelp.ToString(Texts)</p>
+  @foreach (var choice in cards)
+  {
+    <form method="post" action="~/account/appearance" asp-antiforgery="true" class="lz-section host-panel" data-choice="@choice.Name">
+      <fieldset class="host-choice" aria-describedby="@(choice.Name)-help">
+        <legend>@choice.Title.ToString(Texts)</legend>
+        <p class="lz-field-hint" id="@(choice.Name)-help">@choice.Help.ToString(Texts)</p>
+        <div class="lz-cards">
+          @foreach (var option in choice.Options)
+          {
+            <label class="lz-check lz-card-choice"><input type="radio" class="lz-check-box" name="@choice.Name" value="@option.Value" checked="@(option.Value == choice.Value)">
+              <span class="lz-check-text">
+                <span>@option.Text.ToString(Texts)@if (option.Value == choice.Default) { <small class="lz-field-hint"> (@SettingsTexts.Default.ToString(Texts))</small> }</span>
+                @{ Drawing(choice.Name, option.Value); }
+              </span>
+            </label>
+          }
+        </div>
+      </fieldset>
+      @{ Save(choice.Title); }
+    </form>
+  }
+  @foreach (var choice in switches)
+  {
+    <form method="post" action="~/account/appearance" asp-antiforgery="true" class="lz-section host-panel" data-choice="@choice.Name">
+      <div>
+        <label class="lz-check"><input type="checkbox" role="switch" class="lz-switch" name="@choice.Name" aria-describedby="@(choice.Name)-help" value="true" checked="@choice.On"><span class="lz-check-text lz-strong">@choice.Title.ToString(Texts)</span></label>
+        @* A switch that is off sends nothing, and then this value counts. *@
+        <input type="hidden" name="@choice.Name" value="false">
+        <p class="lz-field-hint" id="@(choice.Name)-help">@choice.Help.ToString(Texts)</p>
+      </div>
+      @{ Save(choice.Title); }
+    </form>
+  }
+</div>

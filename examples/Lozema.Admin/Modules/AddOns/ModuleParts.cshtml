@@ -1,0 +1,25 @@
+@using Lozema.Admin.AddOns
+@model IReadOnlyList<ModulePart>
+@{
+    Layout = null;
+    var language = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+}
+@foreach (var part in Model)
+{
+  var files = $"~/m/{part.Module.Id}/files/{part.Module.Version}/";
+  <section class="host-card host-fields" data-module="@(part.Frame is null ? Url.Content($"~/m/{part.Module.Id}") : null)" data-scripts="@string.Join(' ', (part.Reply?.Scripts ?? []).Select(script => Url.Content(files + script)))" data-styles="@string.Join(' ', (part.Reply?.Styles ?? []).Select(style => Url.Content(files + style)))" data-failed="@AddOnTexts.Failed.ToString(Texts)">
+    <h2>@(part.Reply?.Title is { Length: > 0 } title ? title : part.Module.Name.In(language))</h2>
+    @if (part.Frame is not null)
+    {
+      <iframe class="host-frame" sandbox="allow-scripts allow-forms" title="@part.Module.Name.In(language)" src="@Url.Content(part.Frame)" data-module-frame="@Url.Content($"~/m/{part.Module.Id}")" data-failed="@AddOnTexts.Failed.ToString(Texts)"></iframe>
+    }
+    else if (part.Reply is null)
+    {
+      <p class="lz-muted">@AddOnTexts.Failed.ToString(Texts)</p>
+    }
+    else
+    {
+      @Html.Raw(part.Reply.Html)
+    }
+  </section>
+}

@@ -1,0 +1,97 @@
+/* Type. Poppins with IBM Plex Sans Arabic for text; the figures of Plex for numbers, dates and codes in tables. */
+h1 {
+  font-size: var(--lozema-page-title-size);
+  font-weight: var(--lozema-page-title-weight);
+  line-height: var(--lozema-page-title-line);
+}
+h2 {
+  font-size: var(--lozema-section-size);
+  font-weight: var(--lozema-section-weight);
+  line-height: var(--lozema-section-line);
+}
+h3, h4, legend, .lz-strong {
+  font-size: var(--lozema-body-strong-size);
+  font-weight: var(--lozema-body-strong-weight);
+  line-height: var(--lozema-body-strong-line);
+}
+/* 600 and not 700: the Latin figures of Plex have no 700 file, and a bold number would fall back to another font. */
+strong, b, th {
+  font-weight: var(--lozema-body-strong-weight);
+}
+small, .lz-small {
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+}
+.lz-muted {
+  color: var(--lozema-text-muted);
+}
+.lz-soft {
+  color: var(--lozema-text-secondary);
+}
+/* Goes on a <bdi> inside the cell, not on the cell: in Arabic a minus sign, or a time after its date, would change sides. Dates also take .lz-ltr. */
+.lz-num {
+  font-family: var(--lozema-font-number);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.lz-figure {
+  font-size: var(--lozema-figure-size);
+  font-weight: var(--lozema-body-strong-weight);
+  line-height: var(--lozema-figure-line);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+kbd {
+  font-family: var(--lozema-font-code);
+}
+code {
+  font-family: var(--lozema-font-code);
+  font-size: var(--lozema-code-size);
+}
+code:where(:not(td *)) {
+  color: var(--lozema-code-text);
+}
+a {
+  color: var(--lozema-text-link);
+}
+/* Nothing in Lozema is underlined, also not under the pointer (the owner's rule, checked by tests/design and tests/lib/underlines.mjs). */
+:is(a, abbr, ins, u) {
+  text-decoration: none;
+}
+/* Between other words a link differs by more than its color. */
+a:where(p *, dd *, .lz-callout *, .lz-rich-text *) {
+  font-weight: var(--lozema-body-strong-weight);
+}
+a:where(:hover) {
+  color: var(--lozema-text-link-hover);
+}
+/* Letters that a search found. */
+mark {
+  background: var(--lozema-bg-mark);
+  color: inherit;
+  font-weight: var(--lozema-body-strong-weight);
+}
+/* Arabic has no italics and its letters are joined: emphasis is weight, and letters are never spaced out. */
+:lang(ar) {
+  letter-spacing: 0;
+}
+:is(em, i, cite, dfn, address):where(:lang(ar)) {
+  font-style: normal;
+}
+em:where(:lang(ar)) {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* For screen readers only. */
+.lz-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

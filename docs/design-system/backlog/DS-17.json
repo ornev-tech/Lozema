@@ -1,0 +1,126 @@
+{
+  "id": "DS-17",
+  "title": "Accessibility and internationalization",
+  "stream": "Program",
+  "depends": [
+    "DS-07",
+    "DS-09",
+    "DS-11",
+    "DS-12",
+    "DS-13"
+  ],
+  "tasks": [
+    {
+      "id": "DS-17.1",
+      "title": "Automatic check of every page",
+      "done": [
+        "Both languages, all themes, no serious fault"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/browser/library.test.ts"
+      ],
+      "left": [
+        "The page around an example is checked in the default theme, the example in all"
+      ]
+    },
+    {
+      "id": "DS-17.2",
+      "title": "Keyboard and focus of every part",
+      "done": [
+        "Tested in a browser, not read from the code"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/browser/library-keys.test.ts"
+      ],
+      "left": [
+        "Goes through with Tab; arrow keys inside of a part are tested one by one in the file of its group"
+      ]
+    },
+    {
+      "id": "DS-17.3",
+      "title": "Mixed text, digits, dates, amounts and addresses",
+      "done": [
+        "Both directions"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/lib/order.mjs",
+        "tests/browser/library-keys.test.ts"
+      ],
+      "left": [
+        "The grid of the framework writes numbers for the culture of the server; the choice of digits does not reach it"
+      ]
+    },
+    {
+      "id": "DS-17.4",
+      "title": "Zoom and touch targets",
+      "done": [
+        "400 percent and 24 pixels"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        209
+      ],
+      "evidence": [
+        "tests/browser/library.test.ts",
+        "tests/browser/library-keys.test.ts",
+        "src/Lozema.Core/base/forced-colors.css"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-17.5",
+      "title": "Checks by people",
+      "done": [
+        "Counted apart from the automatic ones"
+      ],
+      "state": {
+        "implemented": "open",
+        "tested": "open",
+        "merged": "open",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "left": [
+        "Needs people with a screen reader and real devices"
+      ]
+    }
+  ]
+}

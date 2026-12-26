@@ -1,0 +1,23 @@
+/** Where a pair of colors is used, in Arabic. The English words are in tests/tokens/color-pairs.ts, and a test compares the two. */
+export const placesInArabic: Readonly<Record<string, string>> = {
+  'better': 'قيمة تحسنت', 'worse': 'قيمة ساءت', 'figure label': 'اسم الرقم', 'chart': 'الرسم البياني',
+  'page': 'الصفحة', 'card': 'البطاقة', 'quiet area': 'مساحة هادئة', 'code': 'الشيفرة',
+  'section title': 'عنوان قسم', 'section title on card': 'عنوان قسم على بطاقة',
+  'chosen': 'عنصر مختار', 'row hover': 'مرور على صف', 'chosen row hover': 'مرور على صف مختار', 'group row': 'صف المجموعة', 'table header': 'رأس الجدول',
+  'entry of a list under the pointer': 'عنصر قائمة تحت المؤشر',
+  'field': 'حقل', 'empty field': 'حقل فارغ', 'field edge': 'حد الحقل', 'field edge on page': 'حد الحقل على الصفحة', 'field in use': 'حقل قيد الكتابة', 'wrong field': 'حقل فيه خطأ', 'wrong field in use': 'حقل فيه خطأ قيد الكتابة', 'disabled field, not required': 'حقل معطّل، غير مطلوب',
+  'checked box': 'مربع مختار', 'switch on': 'مفتاح مفعّل', 'progress bar': 'شريط التقدم',
+  'link': 'رابط', 'link hover': 'مرور على رابط', 'link, row hover': 'رابط في صف عليه المؤشر', 'link, chosen row': 'رابط في صف مختار', 'link, chosen row hover': 'رابط في صف مختار عليه المؤشر', 'link in information panel': 'رابط في لوحة معلومات',
+  'main button': 'الزر الرئيسي', 'main button hover': 'مرور على الزر الرئيسي', 'danger button': 'زر الخطر', 'danger button hover': 'مرور على زر الخطر', 'secondary button': 'الزر الثانوي', 'secondary button on page': 'الزر الثانوي على الصفحة', 'secondary button hover': 'مرور على الزر الثانوي', 'secondary button edge': 'حد الزر الثانوي', 'disabled button, not required': 'زر معطّل، غير مطلوب', 'icon hover': 'مرور على أيقونة',
+  'notification count': 'عدد الإشعارات', 'initials': 'الأحرف الأولى من الاسم',
+  'header': 'الشريط العلوي', 'header icon': 'أيقونة الشريط العلوي', 'header icon hover': 'مرور على أيقونة الشريط العلوي', 'header focus': 'التركيز في الشريط العلوي', 'header search': 'بحث الشريط العلوي', 'search hover': 'مرور على البحث', 'shortcut hint': 'اختصار لوحة المفاتيح', 'pressed header button': 'زر مضغوط في الشريط العلوي', 'rail current': 'القسم الحالي',
+  'app menu': 'قائمة التطبيق', 'app menu icon': 'أيقونة قائمة التطبيق', 'app menu icon hover': 'مرور على أيقونة قائمة التطبيق', 'app menu focus': 'التركيز في قائمة التطبيق', 'icon of the page in the header': 'أيقونة الصفحة في الشريط العلوي', 'main button in the header': 'الزر الرئيسي في الشريط العلوي', 'main button in the header, hover': 'مرور على الزر الرئيسي في الشريط العلوي',
+  'side menu': 'القائمة الجانبية', 'side menu hover': 'مرور على القائمة الجانبية', 'side menu current': 'الصفحة الحالية في القائمة', 'side menu current icon': 'أيقونة الصفحة الحالية في القائمة', 'side menu icon': 'أيقونة القائمة الجانبية', 'side menu section': 'عنوان قسم في القائمة',
+  'tab': 'تبويب', 'current tab': 'التبويب الحالي', 'current tab line': 'خط التبويب الحالي',
+  'list option': 'خيار في قائمة', 'checked menu item': 'عنصر قائمة مختار', 'menu hover': 'مرور على قائمة', 'search match': 'ما وجده البحث',
+  'focus': 'التركيز', 'focus on chosen': 'التركيز على عنصر مختار', 'focus on row hover': 'التركيز على صف عليه المؤشر',
+  'success': 'نجاح', 'success badge': 'شارة نجاح', 'success message': 'رسالة نجاح', 'done step': 'خطوة منتهية',
+  'error': 'خطأ', 'error badge': 'شارة خطأ', 'error message': 'رسالة خطأ',
+  'warning': 'تحذير', 'warning badge': 'شارة تحذير', 'warning icon': 'أيقونة تحذير',
+  'information': 'معلومة', 'information badge': 'شارة معلومة', 'neutral badge': 'شارة محايدة',
+};

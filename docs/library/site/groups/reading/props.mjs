@@ -1,0 +1,16 @@
+export const propWords = {
+  'ShortText.text': 'نص عادي. تبقى أسطره كما كُتبت.',
+  'ShortText.lines': 'كم سطرًا يظهر وهو مغلق.',
+  'ShortText.defaultOpen': ['مفتوح من البداية.', 'Open from the start.'],
+  'ShortText.onOpenChange': ['بعد فتح النص أو إغلاقه.', 'After the text was opened or closed.'],
+  'CodeBlock.code': ['الشيفرة كما هي. هذا ما يُنسخ.', 'The code as it is. This is what is copied.'],
+  'CodeBlock.label': 'ما هذه الشيفرة، لقارئ الشاشة، مثل «رد الخادم».',
+  'CodeBlock.title': 'يُكتب فوق الشيفرة، مثل اسم الملف أو اللغة.',
+  'CodeBlock.numbers': 'أرقام قبل السطور. لا تُنسخ.',
+  'CodeBlock.marked': 'أرقام السطور المهمة، من 1.',
+  'CodeBlock.wrap': 'يكسر السطر الطويل بدل تمريره.',
+  'AvatarGroup.label': 'من هم معًا، مثل «المسؤولون».',
+  'AvatarGroup.people': ['الأشخاص بترتيب أهميتهم. لكل واحد `id` و`name`، وما يعرضه `Person`.', 'The people, the most important first. Each has `id` and `name`, and what `Person` shows.'],
+  'AvatarGroup.max': 'كم صورة تظهر. الباقون يصبحون رقمًا واحدًا.',
+  'AvatarGroup.size': ['حجم الصور.', 'The size of the pictures.'],
+};

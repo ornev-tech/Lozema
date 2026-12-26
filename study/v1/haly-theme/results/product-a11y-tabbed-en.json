@@ -3,15 +3,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly 1440 section basic": {
-  "pass": true,
-  "detail": "no violation"
- },
  "haly-red 390 section basic": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 1440 section basic": {
   "pass": true,
   "detail": "no violation"
  },
@@ -23,19 +15,19 @@
   "pass": true,
   "detail": "no violation"
  },
+ "haly 1440 section basic": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 1440 section basic": {
+  "pass": true,
+  "detail": "no violation"
+ },
  "haly 390 section pricing": {
   "pass": true,
   "detail": "no violation"
  },
  "haly-red 390 section pricing": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 1440 section pricing": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 1440 section pricing": {
   "pass": true,
   "detail": "no violation"
  },
@@ -47,11 +39,31 @@
   "pass": true,
   "detail": "no violation"
  },
+ "haly 1440 section pricing": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 1440 section pricing": {
+  "pass": true,
+  "detail": "no violation"
+ },
  "haly 390 section media": {
   "pass": true,
   "detail": "no violation"
  },
  "haly-red 390 section media": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "azure-accessible 1440 section media": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 390 section text": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "azure-dark 1440 section media": {
   "pass": true,
   "detail": "no violation"
  },
@@ -63,31 +75,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "azure-accessible 1440 section media": {
-  "pass": true,
-  "detail": "no violation"
- },
- "azure-dark 1440 section media": {
-  "pass": true,
-  "detail": "no violation"
- },
  "haly-red 390 section text": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 390 section text": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 1440 section text": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 1440 section text": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 390 section specs": {
   "pass": true,
   "detail": "no violation"
  },
@@ -103,6 +91,30 @@
   "pass": true,
   "detail": "no violation"
  },
+ "haly-red 1440 section text": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 390 section specs": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 section text": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 390 section vars": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "azure-accessible 1440 section specs": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "azure-dark 1440 section specs": {
+  "pass": true,
+  "detail": "no violation"
+ },
  "haly-red 1440 section specs": {
   "pass": true,
   "detail": "no violation"
@@ -111,31 +123,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "azure-accessible 1440 section specs": {
-  "pass": true,
-  "detail": "no violation"
- },
  "haly-red 390 section vars": {
-  "pass": true,
-  "detail": "no violation"
- },
- "azure-dark 1440 section specs": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 390 section vars": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 1440 section vars": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 1440 section vars": {
-  "pass": true,
-  "detail": "no violation"
- },
- "azure-accessible 1440 section vars": {
   "pass": true,
   "detail": "no violation"
  },
@@ -143,7 +131,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 390 section ship": {
+ "azure-accessible 1440 section vars": {
   "pass": true,
   "detail": "no violation"
  },
@@ -151,7 +139,15 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 1440 section ship": {
+ "haly-red 1440 section vars": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 390 section ship": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 section vars": {
   "pass": true,
   "detail": "no violation"
  },
@@ -159,15 +155,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly 1440 section ship": {
-  "pass": true,
-  "detail": "no violation"
- },
  "azure-accessible 1440 section ship": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 390 section more": {
   "pass": true,
   "detail": "no violation"
  },
@@ -175,7 +163,15 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 1440 section more": {
+ "haly-red 390 section more": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 1440 section ship": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 section ship": {
   "pass": true,
   "detail": "no violation"
  },
@@ -187,7 +183,11 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly 1440 section more": {
+ "azure-dark 1440 section more": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 1440 section more": {
   "pass": true,
   "detail": "no violation"
  },
@@ -195,23 +195,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "azure-dark 1440 section more": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 1440 section log": {
-  "pass": true,
-  "detail": "no violation"
- },
- "azure-accessible 1440 section log": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 1440 section log": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 390 preview controls": {
+ "haly 1440 section more": {
   "pass": true,
   "detail": "no violation"
  },
@@ -219,15 +203,23 @@
   "pass": true,
   "detail": "no violation"
  },
+ "azure-accessible 1440 section log": {
+  "pass": true,
+  "detail": "no violation"
+ },
  "azure-dark 1440 section log": {
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 1440 preview controls": {
+ "haly-red 1440 section log": {
   "pass": true,
   "detail": "no violation"
  },
- "azure-accessible 1440 preview controls": {
+ "haly-red 390 preview controls": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 section log": {
   "pass": true,
   "detail": "no violation"
  },
@@ -235,11 +227,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly 1440 preview controls": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly-red 390 errors": {
+ "azure-accessible 1440 preview controls": {
   "pass": true,
   "detail": "no violation"
  },
@@ -247,7 +235,15 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 1440 errors": {
+ "haly-red 390 errors": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 1440 preview controls": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 preview controls": {
   "pass": true,
   "detail": "no violation"
  },
@@ -255,19 +251,11 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 390 images selected": {
-  "pass": true,
-  "detail": "no violation"
- },
- "haly 1440 errors": {
-  "pass": true,
-  "detail": "no violation"
- },
  "azure-accessible 1440 errors": {
   "pass": true,
   "detail": "no violation"
  },
- "azure-dark 1440 errors": {
+ "haly-red 1440 errors": {
   "pass": true,
   "detail": "no violation"
  },
@@ -275,11 +263,19 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 390 image preview": {
+ "haly-red 390 images selected": {
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 1440 images selected": {
+ "azure-dark 1440 errors": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 errors": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly-red 390 image preview": {
   "pass": true,
   "detail": "no violation"
  },
@@ -287,7 +283,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "haly 1440 images selected": {
+ "azure-dark 1440 images selected": {
   "pass": true,
   "detail": "no violation"
  },
@@ -295,11 +291,19 @@
   "pass": true,
   "detail": "no violation"
  },
- "azure-dark 1440 images selected": {
+ "haly-red 1440 images selected": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "haly 1440 images selected": {
   "pass": true,
   "detail": "no violation"
  },
  "haly-red 390 new product": {
+  "pass": true,
+  "detail": "no violation"
+ },
+ "azure-dark 1440 image preview": {
   "pass": true,
   "detail": "no violation"
  },
@@ -315,15 +319,11 @@
   "pass": true,
   "detail": "no violation"
  },
- "azure-dark 1440 image preview": {
-  "pass": true,
-  "detail": "no violation"
- },
  "azure-accessible 1440 new product": {
   "pass": true,
   "detail": "no violation"
  },
- "haly-red 1440 new product": {
+ "azure-dark 1440 new product": {
   "pass": true,
   "detail": "no violation"
  },
@@ -331,7 +331,7 @@
   "pass": true,
   "detail": "no violation"
  },
- "azure-dark 1440 new product": {
+ "haly-red 1440 new product": {
   "pass": true,
   "detail": "no violation"
  }

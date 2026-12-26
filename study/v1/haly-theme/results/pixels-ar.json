@@ -1,4 +1,8 @@
 {
+ "azure-accessible": {
+  "pass": true,
+  "detail": "7 pages equal"
+ },
  "contrast": {
   "pass": true,
   "detail": "7 pages equal"
@@ -8,10 +12,6 @@
   "detail": "7 pages equal"
  },
  "lozema-white": {
-  "pass": true,
-  "detail": "7 pages equal"
- },
- "azure-accessible": {
   "pass": true,
   "detail": "7 pages equal"
  },

@@ -1,0 +1,284 @@
+/* Folders and files of a server. The rows of uploads are those of a file field. */
+.lz-fm {
+  container-type: inline-size;
+}
+.lz-fm-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-3);
+}
+.lz-fm-bar,
+.lz-fm-adds,
+.lz-fm-picked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-fm-bar > :first-child {
+  flex: 1 1 12rem;
+  max-inline-size: 20rem;
+}
+.lz-fm-adds {
+  margin-inline-start: auto;
+}
+.lz-fm-picked {
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-selected);
+}
+.lz-fm-picked > output {
+  margin-inline-end: auto;
+  font-weight: var(--lozema-body-strong-weight);
+}
+
+/* Words that are pressed: no box of the browser around them. */
+.lz-fm-name,
+.lz-fm-table > thead button,
+.lz-fm-path button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lz-fm-table > thead button {
+  padding: 0;
+}
+.lz-fm .lz-fm-name {
+  padding-inline: 0;
+  color: var(--lozema-text-link);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-fm .lz-fm-name:disabled {
+  color: var(--lozema-text-primary);
+  cursor: default;
+}
+
+/* ---------- where the reader is ---------- */
+.lz-fm-path > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-1);
+}
+.lz-fm-path li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  min-inline-size: 0;
+  color: var(--lozema-text-secondary);
+}
+.lz-fm-path :is(button, [aria-current]) {
+  max-inline-size: 16rem;
+  min-block-size: var(--lozema-target-min);
+  padding-inline: var(--lozema-space-1);
+  border-radius: var(--lozema-radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-fm-path button:hover {
+  background: var(--lozema-bg-hover);
+  color: var(--lozema-text-primary);
+}
+.lz-fm-path [aria-current] {
+  align-content: center;
+  color: var(--lozema-text-primary);
+  font-weight: var(--lozema-body-strong-weight);
+}
+
+/* ---------- as a list ---------- */
+.lz-fm-table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.lz-fm-table :is(th, td) {
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  text-align: start;
+  vertical-align: middle;
+}
+.lz-fm-table > thead > tr > * {
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-secondary);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-fm-table > thead button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  min-block-size: var(--lozema-target-min);
+}
+.lz-fm-table > tbody > tr:hover > * {
+  background: var(--lozema-grid-row-hover);
+}
+.lz-fm-tick {
+  inline-size: 2.75em;
+}
+.lz-fm-tick > .lz-check {
+  display: flex;
+}
+.lz-fm-size {
+  inline-size: 7.5rem;
+}
+.lz-fm-changedAt {
+  inline-size: 11rem;
+}
+.lz-fm-changedAt > .lz-muted {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-fm-end {
+  inline-size: 3.5em;
+}
+.lz-fm-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-fm-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  block-size: var(--lozema-space-8);
+  inline-size: var(--lozema-space-8);
+  border-radius: var(--lozema-radius-sm);
+  color: var(--lozema-text-muted);
+  overflow: hidden;
+}
+:is(.lz-fm-mark, .lz-fm-picture) > img {
+  block-size: 100%;
+  inline-size: 100%;
+  object-fit: cover;
+}
+.lz-fm-name {
+  display: flex;
+  align-items: center;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--lozema-target-min);
+  text-align: start;
+}
+
+/* ---------- as cards ---------- */
+.lz-fm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--lozema-space-3);
+}
+.lz-fm-cards > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-fm-cards > li:hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-fm-cards .lz-fm-more {
+  grid-column: 3;
+}
+.lz-fm-cards > li > :is(.lz-fm-picture, .lz-fm-name, .lz-muted) {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.lz-fm-cards > li > .lz-fm-picture {
+  display: grid;
+  justify-self: stretch;
+  place-items: center;
+  block-size: 5rem;
+  margin-block: var(--lozema-space-1);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-muted);
+  overflow: hidden;
+}
+.lz-fm-picture > .lz-icon {
+  block-size: var(--lozema-space-8);
+  inline-size: var(--lozema-space-8);
+}
+
+/* ---------- chosen, pulled and dropped ---------- */
+.lz-fm-table > tbody > .lz-fm-chosen > *,
+.lz-fm-cards > .lz-fm-chosen {
+  background: var(--lozema-bg-selected);
+}
+.lz-fm-pulled {
+  opacity: 0.6;
+}
+.lz-fm-target {
+  outline: var(--lozema-focus-width) solid var(--lozema-accent);
+  outline-offset: -2px;
+}
+.lz-fm-ghost {
+  position: fixed;
+  z-index: var(--lozema-layer-header);
+  inset-block-start: calc(var(--lz-row) + var(--lozema-space-3));
+  inset-inline-start: calc(var(--lz-min) + var(--lozema-space-3));
+  max-inline-size: 20rem;
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  box-shadow: var(--lozema-shadow);
+  pointer-events: none;
+}
+.lz-fm-over > :not(.lz-fm-drop) {
+  opacity: 0.35;
+}
+.lz-fm-drop {
+  position: absolute;
+  z-index: var(--lozema-layer-sticky);
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lozema-space-2);
+  border: var(--lozema-focus-width) dashed var(--lozema-accent);
+  border-radius: var(--lozema-radius-md);
+  font-weight: var(--lozema-body-strong-weight);
+  pointer-events: none;
+}
+
+/* ---------- choosing a folder ---------- */
+.lz-fm-folders {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-3);
+  min-block-size: 14rem;
+  align-content: start;
+}
+.lz-fm-folders > ul[aria-busy] {
+  opacity: 0.6;
+}
+
+/* On a narrow place the name and the actions stay. The size and the day stand in the cards too. */
+@container (max-width: 40rem) {
+  .lz-fm-changedAt {
+    display: none;
+  }
+}
+@container (max-width: 26rem) {
+  .lz-fm-table .lz-fm-size {
+    display: none;
+  }
+  .lz-fm-bar > :first-child {
+    max-inline-size: none;
+  }
+  .lz-fm-adds {
+    margin-inline-start: 0;
+  }
+}
+@media print {
+  :is(.lz-fm-bar, .lz-fm-tick, .lz-fm-more, .lz-fm-picked) {
+    display: none;
+  }
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <Description>Lozema for ASP.NET Core: serves the shared design and holds the server parts that need no other framework.</Description>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>_content/Lozema</StaticWebAssetBasePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="icons/icons.json" LogicalName="Lozema.icons.json" />
+  </ItemGroup>
+  <!-- wwwroot is copied from src/Lozema.Core/dist by "node build/build.mjs". Without it the package would ship no design. -->
+  <Target Name="CheckDesignFiles" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/wwwroot/lozema-core.css')" Text="The design files are missing. Run: node build/build.mjs" />
+  </Target>
+</Project>

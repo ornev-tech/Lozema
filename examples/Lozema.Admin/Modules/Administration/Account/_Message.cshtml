@@ -1,0 +1,6 @@
+@* A message of the page. The words of an error say what to do next. *@
+@model AccountMessage
+<div class="lz-callout lz-callout-@Model.Tone">
+  @LozemaIcons.Of(Model.Tone switch { "danger" => "stop", "warning" => "alert", "info" => "info", _ => "done" })
+  <p id="message" role="@(Model.Tone == "danger" ? "alert" : "status")">@Model.Text</p>
+</div>

@@ -1,0 +1,14 @@
+@using Lozema.Admin.Jobs
+@model bool
+@{
+    ViewData["Title"] = JobTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">{"MayRun":@(Model ? "true" : "false")}</script>
+  <script type="module" src="~/pages/Jobs/JobsPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <div id="jobs"></div>
+</div>

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "example.announcements",
+  "version": "1.0.0",
+  "name": { "ar": "الإعلانات", "en": "Announcements" },
+  "description": {
+    "ar": "إعلانات قصيرة لموظفي المنشأة، تظهر أيضًا في لوحة المعلومات. هذه وحدة تعليمية.",
+    "en": "Short announcements for the people of a company, also shown on the dashboard. This is the example for developers."
+  },
+  "publisher": "Lozema contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/Lozema/Lozema",
+  "core": ">=0.1.0 <1.0.0",
+  "assembly": "Example.Announcements.dll",
+  "rights": [
+    { "key": "View", "name": { "ar": "عرض الإعلانات", "en": "See announcements" } },
+    { "key": "Manage", "name": { "ar": "كتابة الإعلانات وحذفها", "en": "Write and delete announcements" }, "implies": ["View"] }
+  ],
+  "menu": [
+    { "page": "", "name": { "ar": "الإعلانات", "en": "Announcements" }, "icon": "bell", "right": "View" }
+  ],
+  "access": {
+    "events": ["core/sales.order/update"]
+  },
+  "features": [
+    { "key": "writer-names", "kind": "switch", "name": { "ar": "إظهار اسم الكاتب", "en": "Show who wrote it" }, "default": true },
+    { "key": "on-dashboard", "kind": "number", "name": { "ar": "عدد الإعلانات في لوحة المعلومات", "en": "Announcements on the dashboard" }, "default": 3, "least": 1, "most": 10 }
+  ]
+}

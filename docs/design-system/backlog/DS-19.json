@@ -1,0 +1,58 @@
+{
+  "id": "DS-19",
+  "title": "Documentation and open-source readiness",
+  "stream": "Packages and guides",
+  "depends": [
+    "DS-18"
+  ],
+  "tasks": [
+    {
+      "id": "DS-19.1",
+      "title": "README, CONTRIBUTING, CHANGELOG, SECURITY",
+      "done": [
+        "No command that was not run",
+        "No reporting address is invented"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        198
+      ],
+      "evidence": [
+        "README.md",
+        "CONTRIBUTING.md",
+        "CHANGELOG.md",
+        "SECURITY.md"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-19.2",
+      "title": "Guides",
+      "done": [
+        "Nine guides of section 23"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        198
+      ],
+      "evidence": [
+        "docs/guides/",
+        "tests/guides/guides.mjs",
+        "tests/browser/guides.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

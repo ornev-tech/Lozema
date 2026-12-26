@@ -1,0 +1,219 @@
+/* What a person does with a list as a whole: its columns, its look, the chosen rows, and a file of it. In lozema-grid-panels.css. */
+.lz-chooser {
+  display: grid;
+  gap: var(--lozema-space-2);
+  justify-items: start;
+}
+.lz-chooser > ul {
+  justify-self: stretch;
+  max-block-size: min(24rem, 50vh);
+  /* Room for the outline of the focus, which the edge would cut off. */
+  margin: calc(-1 * var(--lozema-space-1));
+  padding: var(--lozema-space-1);
+  overflow-y: auto;
+  list-style: none;
+}
+.lz-chooser li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+}
+.lz-chooser li > :first-child {
+  flex: 1;
+  min-inline-size: 8rem;
+}
+/* They keep the focus at the first and last place, so they are not switched off for the keyboard. */
+.lz-chooser [aria-disabled="true"] {
+  color: var(--lozema-text-disabled);
+  cursor: default;
+}
+.lz-chooser .lz-check-box[aria-disabled="true"] {
+  border-color: var(--lozema-disabled-border);
+  background: var(--lozema-disabled-bg);
+}
+.lz-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2) var(--lozema-space-3);
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-raised);
+}
+/* The live text has to be on the page before it says something. */
+.lz-chosen[hidden] {
+  display: block;
+  block-size: 0;
+  padding: 0;
+  border: 0;
+}
+.lz-chosen-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+}
+.lz-chosen > .lz-progress {
+  flex: 1;
+  min-inline-size: 12rem;
+}
+.lz-problems {
+  max-block-size: 12rem;
+  margin: 0;
+  padding-inline-start: var(--lozema-space-4);
+  overflow-y: auto;
+}
+.lz-menu-place {
+  position: fixed;
+  inset-block-start: var(--lz-height);
+  inset-inline-start: var(--lz-width);
+}
+.lz-export {
+  display: grid;
+  gap: var(--lozema-space-4);
+}
+.lz-export-state {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-export-state:empty {
+  position: absolute;
+}
+/* A list as cards, in place of its table. */
+.lz-row-cards {
+  display: grid;
+  align-content: start;
+  gap: var(--lozema-space-3);
+  margin: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  padding: var(--lozema-space-3);
+  overflow-y: auto;
+  list-style: none;
+}
+.lz-row-cards > li {
+  display: grid;
+  align-content: start;
+  gap: var(--lozema-space-2);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 11rem;
+  padding: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-row-cards > li[data-chosen] {
+  border-color: var(--lozema-accent);
+  background: var(--lozema-bg-selected);
+}
+.lz-row-cards > li > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-3);
+  min-inline-size: 0;
+}
+.lz-row-cards > li > div > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-row-cards > li > div:first-child > :not(input) {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-row-cards > li > div:first-child > :first-child:not(input),
+.lz-row-cards input + div {
+  flex: 1;
+}
+/* The details of a row stand at the end of its card, as wide as it. */
+.lz-row-cards .lz-detail {
+  display: block;
+  position: static;
+  inline-size: auto;
+  margin: 0;
+  border-radius: var(--lozema-radius-sm);
+}
+.lz-row-cards a {
+  text-decoration: none;
+}
+.lz-row-cards-group {
+  grid-column: 1 / -1;
+}
+/* The framework gives every element a transition of 1ms for people who ask for less motion. A card out of sight can miss its end,
+   and then keeps the colors of the theme before. The rows of the table have the same rule in the bridge. */
+@media (prefers-reduced-motion: reduce) {
+  .lz-row-cards * {
+    transition-property: none;
+  }
+}
+/* The list could not be loaded. */
+.lz-grid-problem {
+  margin-block-end: var(--lozema-space-2);
+}
+.lz-grid-problem[hidden] {
+  display: none;
+}
+/* Rows of the data grid that open. The details lie over empty rows, see rows/details.ts of the bridge. */
+.lz-detail-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  block-size: 100%;
+}
+.lz-detail-cell > :last-child {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lz-detail-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--lozema-space-6);
+  block-size: var(--lozema-space-6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--lozema-radius-sm);
+  background: none;
+  color: var(--lozema-text-secondary);
+}
+button.lz-detail-toggle {
+  cursor: pointer;
+}
+button.lz-detail-toggle:hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-detail-toggle:focus-visible {
+  outline-offset: -2px;
+}
+.lz-detail-toggle[aria-expanded="true"] > .lz-icon {
+  rotate: 90deg;
+}
+.lz-detail-toggle[aria-expanded="true"]:dir(rtl) > .lz-icon {
+  rotate: -90deg;
+}
+.slick-row.lz-detail-holder {
+  z-index: 1;
+}
+.slick-row.lz-detail-part > .slick-cell {
+  overflow: visible;
+  border-color: transparent;
+  background: var(--lozema-bg-subtle);
+}
+.lz-detail {
+  position: sticky;
+  inset-block-start: var(--lz-value);
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: var(--lz-width);
+  max-block-size: var(--lz-height);
+  margin-inline: calc(-1 * var(--sg-padding-h, 0px));
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+  overflow: auto;
+  background: var(--lozema-bg-subtle);
+  line-height: 1.5;
+  white-space: normal;
+}
+.lz-detail-problem {
+  color: var(--lozema-danger-text);
+}

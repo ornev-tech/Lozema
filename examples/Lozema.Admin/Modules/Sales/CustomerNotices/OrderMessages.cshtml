@@ -1,0 +1,55 @@
+@using Lozema.Admin.Sales
+@using Lozema.Admin.Settings
+@model OrderMessagesModel
+@{
+    var title = string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomerNoticeTexts.MessagesOf.ToString(Texts), Model.OrderId);
+    ViewData["Title"] = title;
+}
+<div class="host-account">
+  <p><a href="~/orders/@Model.OrderId">@string.Format(System.Globalization.CultureInfo.CurrentCulture, CustomerNoticeTexts.BackToOrder.ToString(Texts), Model.OrderId)</a></p>
+  <h1>@title</h1>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  @if (!Model.IsLive)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("info", CustomerNoticeTexts.NotLive.ToString(Texts))' />
+  }
+  @if (Model.MayEdit)
+  {
+    <form method="post" action="~/orders/@Model.OrderId/messages" asp-antiforgery="true" class="lz-section host-panel">
+      <div class="lz-field">
+        <label for="email">@Texts.Get("Db.Sales.Order.CustomerEmail")</label>
+        <input class="lz-input" id="email" name="email" type="email" value="@Model.Email" dir="ltr" maxlength="@CustomerContact.LongestEmail" autocomplete="off" aria-describedby="email-help">
+        <p class="lz-field-hint" id="email-help">@CustomerNoticeTexts.AddressHelp.ToString(Texts)</p>
+      </div>
+      <fieldset class="host-choice">
+        <legend>@Texts.Get("Db.Sales.Order.CustomerLanguage")</legend>
+        @foreach (var (value, name) in Model.Languages)
+        {
+          <label class="lz-check"><input type="radio" class="lz-check-box" name="language" value="@value" checked="@(value == Model.Language)"><span class="lz-check-text">@name</span></label>
+        }
+      </fieldset>
+      <div><button type="submit" class="lz-btn lz-btn-main">@CustomerNoticeTexts.Save.ToString(Texts)</button></div>
+    </form>
+  }
+  else
+  {
+    <p>@if (Model.Email is null) { @CustomerNoticeTexts.NoAddress.ToString(Texts) } else { <bdi dir="ltr">@Model.Email</bdi> }</p>
+  }
+  <h2>@CustomerNoticeTexts.Messages.ToString(Texts)</h2>
+  @if (Model.Messages.Count == 0)
+  {
+    <p>@CustomerNoticeTexts.NoMessages.ToString(Texts)</p>
+  }
+  else
+  {
+    <ul class="lz-section host-devices">
+      @foreach (var letter in Model.Messages)
+      {
+        <li><partial name="~/Modules/Settings/Mail/_Letter.cshtml" model="letter" /></li>
+      }
+    </ul>
+  }
+</div>

@@ -1,0 +1,11 @@
+@* The parts of modules at one place of a page. Nothing is asked for when no module has one here. *@
+@using Lozema.Admin.AddOns
+@using Lozema.Modules.Hosting
+@model string
+@inject ModuleRuntime Modules
+@inject IPermissionService Permissions
+@if (ModuleParts.At(Modules, Permissions, Model.Split('?')[0]).Any())
+{
+  <div class="host-record host-parts" data-module-parts="@Url.Content($"~/m/parts/{Model}")"></div>
+  <script type="module" src="~/host/modules.js" asp-append-version="true"></script>
+}

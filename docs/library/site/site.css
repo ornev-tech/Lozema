@@ -1,0 +1,483 @@
+@import "../examples/examples.css";
+
+/* The pages of the library around the components. */
+.site-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--lozema-space-4);
+  padding: 0;
+  list-style: none;
+}
+.site-live {
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.site-code {
+  max-block-size: 24rem;
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-subtle);
+  overflow: auto;
+  text-align: start;
+}
+.site-code > pre {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.site-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--lozema-space-4);
+}
+.site-themes > figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+.site-themes figcaption {
+  margin-block-end: var(--lozema-space-1);
+}
+.lib-part[aria-labelledby="themes"] > p,
+.lib-part[aria-labelledby="tests"] > p {
+  margin-block-end: var(--lozema-space-3);
+}
+.lib-part[aria-labelledby="tests"] ul {
+  margin-block: var(--lozema-space-1) var(--lozema-space-3);
+  padding-inline-start: var(--lozema-space-5);
+  list-style: disc;
+}
+/* The path of a file breaks where it must, and each one is large enough for a finger. */
+.site-list > li > .lz-ltr {
+  display: inline-block;
+  min-block-size: var(--lozema-target-min);
+  overflow-wrap: anywhere;
+}
+.site-themes .lz-scope {
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  overflow: hidden;
+}
+/* The variants and states beside each other. */
+.site-looks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--lozema-space-4);
+}
+.site-looks > figure {
+  min-inline-size: 0;
+  margin: 0;
+}
+.site-looks figcaption {
+  margin-block-end: var(--lozema-space-1);
+  color: var(--lozema-text-secondary);
+}
+.site-look {
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  overflow: hidden;
+}
+
+/* The playground. */
+.site-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: var(--lozema-space-3) var(--lozema-space-4);
+}
+.site-properties {
+  display: grid;
+  gap: var(--lozema-space-4);
+  min-inline-size: 0;
+  margin: var(--lozema-space-4) 0 0;
+  padding: 0;
+  border: 0;
+}
+.site-properties > legend {
+  margin-block-end: var(--lozema-space-2);
+  padding: 0;
+  font-weight: var(--lozema-body-strong-weight);
+}
+.site-frame {
+  margin-block-start: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-subtle);
+  overflow-x: auto;
+}
+.site-frame > iframe {
+  display: block;
+  margin-inline: auto;
+  border: 0;
+}
+.site-frame > iframe:not([width]) {
+  inline-size: 100%;
+}
+.site-stage {
+  padding: var(--lozema-space-5) var(--lozema-space-4);
+  background: var(--lozema-bg-surface);
+}
+.site-table {
+  inline-size: 100%;
+  margin-block-end: var(--lozema-space-4);
+  border-collapse: collapse;
+}
+.site-table > caption {
+  margin-block-end: var(--lozema-space-2);
+  font-weight: var(--lozema-body-strong-weight);
+  text-align: start;
+}
+.lib-scroll > .site-table {
+  min-inline-size: 40rem;
+  white-space: normal;
+}
+.site-table :is(th, td) {
+  padding: var(--lozema-space-2);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  vertical-align: top;
+}
+.site-table > tbody th {
+  font-weight: var(--lozema-body-weight);
+}
+:is(.site-table, .site-page) code {
+  overflow-wrap: anywhere;
+}
+
+/* When to use it, its keys, its tokens. */
+.site-usage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--lozema-space-4);
+  margin: 0;
+}
+.site-usage > div {
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.site-usage dt {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  margin-block-end: var(--lozema-space-1);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.site-usage dd {
+  margin: 0;
+}
+.lib-scroll > .site-keys {
+  min-inline-size: 0;
+}
+.site-keys kbd {
+  display: inline-block;
+  min-inline-size: 1.5rem;
+  padding-inline: var(--lozema-space-1);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-subtle);
+  font-family: inherit;
+  text-align: center;
+}
+.site-near,
+.site-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2) var(--lozema-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-tokens {
+  margin-block-start: var(--lozema-space-2);
+}
+.site-tokens > li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  min-inline-size: 0;
+}
+.site-tokens code {
+  overflow-wrap: anywhere;
+}
+.site-swatch {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lz-swatch);
+}
+
+/* The list of sections beside the page, and what only some pages have. */
+.site-page {
+  align-items: start;
+}
+.site-page > nav {
+  max-block-size: 14rem;
+  overflow-y: auto;
+}
+@media (min-width: 1200px) {
+  .site-page > nav {
+    max-block-size: calc(100dvh - var(--lozema-header-height) - 2 * var(--lozema-space-4));
+  }
+}
+.site-page > div {
+  min-inline-size: 0;
+}
+.site-page h2 {
+  scroll-margin-block-start: calc(var(--lozema-header-height) + var(--lozema-space-4));
+}
+.site-live-frame {
+  display: block;
+  inline-size: 100%;
+  block-size: 40rem;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+}
+.site-stage[data-whole] {
+  padding: 0;
+  background: none;
+}
+.site-code-box {
+  position: relative;
+}
+.site-code-box > :first-child {
+  position: absolute;
+  inset-block-start: var(--lozema-space-1);
+  inset-inline-end: var(--lozema-space-1);
+  z-index: 1;
+}
+/* The column may be narrower than a long name, which then breaks. */
+.site-pairs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-2);
+  margin: 0;
+}
+.site-pairs dt {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.site-pairs dd {
+  margin: 0;
+}
+.site-list {
+  margin: 0;
+  padding-inline-start: var(--lozema-space-5);
+  list-style: disc;
+}
+
+/* A guide is plain text with headings, lists, tables and code. */
+.site-guide {
+  min-inline-size: 0;
+}
+/* Between other words a link differs by more than its color, also in a list and in a table. */
+.site-guide :is(li, td) a,
+.site-list a {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.site-guide :is(li, p) code {
+  overflow-wrap: anywhere;
+}
+.site-guide > .lib-scroll > table {
+  white-space: normal;
+}
+.site-guide > .lib-scroll :is(th, td) {
+  min-inline-size: 7rem;
+  white-space: normal;
+}
+.site-guide > * + * {
+  margin-block-start: var(--lozema-space-3);
+}
+.site-guide > :is(h2, h3) {
+  margin-block-start: var(--lozema-space-6);
+}
+.site-guide :is(ul, ol) {
+  padding-inline-start: var(--lozema-space-5);
+  list-style: revert;
+}
+.site-guide :is(th, td) {
+  padding: var(--lozema-space-2);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+/* How complete the library is */
+.cov-measures {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
+  gap: var(--lozema-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cov-measures p {
+  margin-block: var(--lozema-space-2) 0;
+}
+.cov-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--lozema-space-4);
+}
+.cov-filters + output {
+  display: block;
+  margin-block: var(--lozema-space-2);
+}
+.cov-filters > * {
+  min-inline-size: 0;
+}
+
+.site-more + h3 {
+  margin-block: var(--lozema-space-4) var(--lozema-space-2);
+}
+
+/* The playground: its tools, the log of events and the data. */
+.site-tools {
+  margin-block: var(--lozema-space-4) var(--lozema-space-3);
+}
+.site-more {
+  margin-block-start: var(--lozema-space-3);
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.site-more > summary {
+  padding-block: var(--lozema-space-1);
+  font-weight: var(--lozema-body-strong-weight);
+  cursor: pointer;
+}
+.site-more[open] > summary {
+  margin-block-end: var(--lozema-space-2);
+}
+.site-told {
+  max-block-size: 14rem;
+  overflow: auto;
+  margin: var(--lozema-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.site-data {
+  margin-block-end: var(--lozema-space-4);
+}
+.site-data > button {
+  margin-block-start: var(--lozema-space-2);
+}
+.site-frame:fullscreen {
+  overflow: auto;
+  background: var(--lozema-bg-surface);
+}
+.site-frame:fullscreen > iframe {
+  block-size: 100%;
+}
+
+/* One role with its background and text. */
+.site-role {
+  padding: var(--lozema-space-3);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-success-bg);
+  color: var(--lozema-success-on-bg);
+}
+.site-role[data-role='info'] {
+  background: var(--lozema-info-bg);
+  color: var(--lozema-info-on-bg);
+}
+.site-role[data-role='warning'] {
+  background: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.site-role[data-role='danger'] {
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+}
+
+/* A property that was found by the search. */
+.site-table tr {
+  scroll-margin-block-start: calc(var(--lozema-header-height) + var(--lozema-space-10));
+}
+.site-table tr:target {
+  background: var(--lozema-bg-selected);
+}
+
+/* States with an example of their own. */
+.site-scenes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: var(--lozema-space-4);
+  margin-block-start: var(--lozema-space-4);
+}
+.site-scenes > figure {
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+}
+/* A dialog and a panel need the width of a screen. */
+.site-scenes > figure:has(iframe) {
+  grid-column: 1 / -1;
+}
+.site-scenes figcaption {
+  margin-block-end: var(--lozema-space-3);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.site-scene-room {
+  overflow-x: auto;
+}
+.site-scene-frame:not([width]) {
+  inline-size: 100%;
+}
+.site-scene-frame {
+  display: block;
+  block-size: 26rem;
+  margin-block-start: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+}
+/* Little room on purpose, whatever the width of the page. */
+.site-narrow {
+  max-inline-size: 16rem;
+}
+
+/* A long name or type breaks rather than widening the page of a phone. */
+.site-pairs code {
+  overflow-wrap: anywhere;
+}
+
+/* What an event gives, one below the other. */
+.site-gives {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* A name is never cut in two: the table scrolls instead. */
+.site-table th[scope="row"] code {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.site-written {
+  min-inline-size: 11rem;
+}
+.site-written code {
+  overflow-wrap: break-word;
+}
+/* Many names on little room, on the page of the playground. */
+.site-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2) var(--lozema-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-names a {
+  display: inline-block;
+  min-block-size: var(--lozema-target-min);
+}

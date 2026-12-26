@@ -1,0 +1,4 @@
+bin/
+obj/
+*.lzmod
+*.private.pem

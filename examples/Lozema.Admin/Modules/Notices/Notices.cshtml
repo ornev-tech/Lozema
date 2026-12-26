@@ -1,0 +1,22 @@
+@using Lozema.Admin.Notices
+@model NoticesModel
+@{
+    ViewData["Title"] = NoticeTexts.Title.ToString(Texts);
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@NoticeTexts.Title.ToString(Texts)</h1>
+  <p>@NoticeTexts.Kept.ToString(Texts) <a href="~/account/notices/choices">@NoticeTexts.Choose.ToString(Texts)</a></p>
+  <div class="lz-section lz-notices host-notices">
+    <ul><partial name="~/Modules/Notices/_Notices.cshtml" model="Model.Notices" /></ul>
+  </div>
+  <div class="host-actions">
+    @if (Model.Notices.Any(notice => notice.IsNew))
+    {
+      <form method="post" asp-antiforgery="true" action="~/account/notices/read" data-lz-when-unread><button type="submit" class="lz-btn">@NoticeTexts.ReadAll.ToString(Texts)</button></form>
+    }
+    @if (Model.HasOlder)
+    {
+      <a class="lz-btn" href="~/account/notices?before=@Model.Notices[^1].Id">@NoticeTexts.Older.ToString(Texts)</a>
+    }
+  </div>
+</div>

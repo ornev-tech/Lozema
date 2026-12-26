@@ -52,39 +52,6 @@
    ]
   }
  },
- "ar: narrower, two arrows at the foot": {
-  "pass": true,
-  "detail": {
-   "width": 240,
-   "menu": true,
-   "arrows": 2,
-   "foot": 8,
-   "label": "إخفاء القائمة الجانبية",
-   "focus": false,
-   "cut": [],
-   "out": false
-  }
- },
- "ar: the arrows close it, stay at the foot and keep the focus": {
-  "pass": true,
-  "detail": {
-   "width": 46,
-   "menu": false,
-   "arrows": 2,
-   "foot": 8,
-   "label": "إظهار القائمة الجانبية",
-   "focus": true,
-   "cut": [],
-   "out": false
-  }
- },
- "ar: closed is remembered, and the arrows open it again": {
-  "pass": true,
-  "detail": [
-   46,
-   240
-  ]
- },
  "en: narrower, two arrows at the foot": {
   "pass": true,
   "detail": {
@@ -118,11 +85,48 @@
    264
   ]
  },
- "1440: the header stays on screen at the end of every page": {
+ "ar: narrower, two arrows at the foot": {
   "pass": true,
-  "detail": []
+  "detail": {
+   "width": 240,
+   "menu": true,
+   "arrows": 2,
+   "foot": 8,
+   "label": "إخفاء القائمة الجانبية",
+   "focus": false,
+   "cut": [],
+   "out": false
+  }
  },
- "1024: the header stays on screen at the end of every page": {
+ "ar: the arrows close it, stay at the foot and keep the focus": {
+  "pass": true,
+  "detail": {
+   "width": 46,
+   "menu": false,
+   "arrows": 2,
+   "foot": 8,
+   "label": "إظهار القائمة الجانبية",
+   "focus": true,
+   "cut": [],
+   "out": false
+  }
+ },
+ "ar: closed is remembered, and the arrows open it again": {
+  "pass": true,
+  "detail": [
+   46,
+   240
+  ]
+ },
+ "en: no menu name is cut, and none wraps outside the library": {
+  "pass": true,
+  "detail": {}
+ },
+ "ar: no menu name is cut, and none wraps outside the library": {
+  "pass": true,
+  "detail": {}
+ },
+ "390: the header stays on screen at the end of every page": {
   "pass": true,
   "detail": []
  },
@@ -130,16 +134,12 @@
   "pass": true,
   "detail": []
  },
- "390: the header stays on screen at the end of every page": {
+ "1440: the header stays on screen at the end of every page": {
   "pass": true,
   "detail": []
  },
- "ar: no menu name is cut, and none wraps outside the library": {
+ "1024: the header stays on screen at the end of every page": {
   "pass": true,
-  "detail": {}
- },
- "en: no menu name is cut, and none wraps outside the library": {
-  "pass": true,
-  "detail": {}
+  "detail": []
  }
 }

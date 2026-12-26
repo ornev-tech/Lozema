@@ -1,0 +1,98 @@
+/* The calendar of a date field. */
+.lz-pop-pad {
+  padding: var(--lozema-space-3);
+  border-color: var(--lozema-border-default);
+  background: var(--lozema-bg-raised);
+}
+.lz-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-2);
+}
+.lz-cal {
+  inline-size: auto;
+  margin-block: var(--lozema-space-1);
+  border-spacing: 1px;
+  border-collapse: separate;
+}
+.lz-cal :is(th, td) {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: center;
+}
+.lz-cal th {
+  block-size: var(--lozema-space-7);
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-body-weight);
+}
+.lz-cal .lz-cal-week {
+  padding-inline: var(--lozema-space-1) var(--lozema-space-2);
+}
+/* Eight columns on the narrowest phone. */
+.lz-cal:has(.lz-cal-week) .lz-day {
+  inline-size: min(var(--lozema-space-9), 10vw);
+}
+.lz-cal-two {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto;
+  align-items: start;
+  column-gap: var(--lozema-space-5);
+}
+.lz-day {
+  display: grid;
+  place-content: center;
+  inline-size: var(--lozema-space-9);
+  block-size: var(--lozema-space-9);
+  padding: 0;
+  border: 0;
+  border-radius: var(--lozema-radius-md);
+  background: none;
+  color: var(--lozema-text-primary);
+  line-height: 1.1;
+  cursor: pointer;
+}
+.lz-day:hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-day[aria-current="date"] {
+  box-shadow: inset 0 0 0 1px var(--lozema-text-muted);
+}
+.lz-cal .lz-in-range {
+  background: var(--lozema-bg-selected);
+}
+.lz-cal [aria-selected="true"] > .lz-day {
+  background: var(--lozema-bg-picked);
+  color: var(--lozema-text-on-action);
+}
+.lz-day[aria-disabled="true"] {
+  background: none;
+  color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+.lz-day > small {
+  font-size: var(--lozema-tiny-size);
+}
+@media (pointer: coarse) {
+  .lz-day {
+    inline-size: max(var(--lozema-space-9), min(var(--lozema-target-touch), 12vw));
+    block-size: var(--lozema-target-touch);
+  }
+  .lz-cal:has(.lz-cal-week) .lz-day {
+    inline-size: min(var(--lozema-target-touch), 10vw);
+  }
+}
+/* Two fields that belong together, such as from and to. */
+.lz-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: var(--lozema-space-2);
+}
+.lz-pair-item {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}

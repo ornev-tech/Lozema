@@ -1,0 +1,10 @@
+[Unit]
+Description=Looks for a newer version of Lozema every night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

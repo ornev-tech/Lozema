@@ -1,0 +1,146 @@
+{
+  "id": "TM-00",
+  "title": "Audit of the system and architecture",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-00.1",
+      "title": "Audit of what exists",
+      "size": "S",
+      "description": "Read the application, its rules, jobs, notices, audit log, search, lists and tests, and say what the tasks reuse.",
+      "depends": [],
+      "acceptance": [
+        "Every existing part that the tasks use is named with its file",
+        "Nothing that exists is built a second time"
+      ],
+      "source": [
+        "docs/tasks/architecture.md"
+      ],
+      "required_tests": [
+        "none, a document"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "none",
+        "database": "none",
+        "tests": "none",
+        "merged": "done",
+        "staging": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-00.2",
+      "title": "Architecture and decision record",
+      "size": "M",
+      "description": "Borders of the module, its contracts and the decisions that are hard to change later.",
+      "depends": [
+        "TM-00.1"
+      ],
+      "acceptance": [
+        "ADR-17 is in the architecture proposal",
+        "Each contract for other modules has an example"
+      ],
+      "source": [
+        "docs/tasks/architecture.md",
+        "docs/tasks/integration.md",
+        "study/v1/results/architecture-proposal.md"
+      ],
+      "required_tests": [
+        "none, a document"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "none",
+        "database": "none",
+        "tests": "none",
+        "merged": "done",
+        "staging": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-00.3",
+      "title": "Backlog, matrix and critical path",
+      "size": "M",
+      "description": "One file for each phase, from which the readable backlog, the matrix and the critical path are made.",
+      "depends": [
+        "TM-00.2"
+      ],
+      "acceptance": [
+        "Every phase of the order has tasks with every field that the owner asked for",
+        "A check fails for an unknown dependency, a circle, a missing field or a file that is gone",
+        "The 54 build tasks and their matrix are untouched"
+      ],
+      "source": [
+        "docs/tasks/backlog/",
+        "docs/tasks/make.mjs"
+      ],
+      "required_tests": [
+        "pnpm check:tasks"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "none",
+        "database": "none",
+        "tests": "done",
+        "merged": "done",
+        "staging": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-00.4",
+      "title": "Study of other products",
+      "size": "S",
+      "description": "Read how nine products solve the same, for the way of working and not for the look.",
+      "depends": [
+        "TM-00.1"
+      ],
+      "acceptance": [
+        "What was read is linked, and what was not read is named"
+      ],
+      "source": [
+        "docs/tasks/decisions.md"
+      ],
+      "required_tests": [
+        "none, a document"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "none",
+        "database": "none",
+        "tests": "none",
+        "merged": "done",
+        "staging": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [],
+      "limitations": [
+        "The page of Odoo could not be opened"
+      ]
+    }
+  ]
+}

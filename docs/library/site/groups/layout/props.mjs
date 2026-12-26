@@ -1,0 +1,17 @@
+export const propWords = {
+  'Divider.label': 'كلمة أو كلمتان على الخط، مثل «أو» بين طريقتين لتسجيل الدخول.',
+  'Divider.icon': ['أيقونة على الخط، وحدها أو قبل الكلمة.', 'An icon on the line, alone or before the words.'],
+  'Divider.align': 'مكان الكلمات على الخط.',
+  'Divider.vertical': 'بين أشياء متجاورة. ارتفاعه من ارتفاع الصف.',
+  'Divider.thickness': ['سمك الخط: رفيع أو متوسط أو سميك.', 'How heavy the line is.'],
+  'Divider.tone': 'اللون بحسب دوره: `subtle` داخل بطاقة، و`strong` بين أجزاء الصفحة، و`accent` للأهم.',
+  'Divider.spacing': 'المسافة على جانبي الخط.',
+  'Divider.decorative': 'للعين فقط. لا يسمع قارئ الشاشة عن الخط، لكنه يقرأ الكلمات.',
+  'Splitter.panels': 'لوحتان أو أكثر بترتيب القراءة. لكل لوحة `id` و`label` و`content`، ومعها إن لزم `size` بالمئة، و`min` و`max` بالبكسل، و`collapsible` و`collapsed`.',
+  'Splitter.vertical': 'لوحة فوق أخرى. من دونه تقف اللوحات متجاورة.',
+  'Splitter.height': 'بالبكسل. من دونه يملأ ارتفاع مكانه.',
+  'Splitter.disabled': 'تثبت الحدود وتختفي أزرارها، ويبقى التقسيم كما هو.',
+  'Splitter.saveAs': 'يحفظ التقسيم في هذا المتصفح بهذا الاسم.',
+  'Splitter.layout': 'التقسيم عند البداية، مثل تقسيم يحفظه الخادم.',
+  'Splitter.onLayout': 'بعد كل تغيير مكتمل، لا أثناء السحب.',
+};

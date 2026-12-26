@@ -1,0 +1,55 @@
+@using Lozema.Admin.Sales
+@using Lozema.Admin.Settings
+@model CustomerNoticesModel
+@{
+    ViewData["Title"] = CustomerNoticeTexts.Title.ToString(Texts);
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@CustomerNoticeTexts.Title.ToString(Texts)</h1>
+  <p>@CustomerNoticeTexts.Help.ToString(Texts)</p>
+  @if (Model.Message is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model="Model.Message" />
+  }
+  @if (!Model.IsLive)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("info", CustomerNoticeTexts.NotLive.ToString(Texts))' />
+  }
+  else if (!Model.IsMailOn)
+  {
+    <p>@CustomerNoticeTexts.MailIsOff.ToString(Texts) <a href="~/settings/mail">@CustomerNoticeTexts.MailPage.ToString(Texts)</a></p>
+  }
+  <form method="post" action="~/settings/customer-notices" asp-antiforgery="true" class="lz-section host-panel">
+    <table class="host-choices">
+      <thead>
+        <tr><th scope="col">@CustomerNoticeTexts.Event.ToString(Texts)</th>@foreach (var channel in Model.Channels) {<th scope="col">@channel.Name.ToString(Texts)</th>}</tr>
+      </thead>
+      <tbody>
+        @foreach (var line in Model.Lines)
+        {
+          var name = line.Kind.Name.ToString(Texts);
+          <tr>
+            <th scope="row">@name</th>
+            @foreach (var channel in Model.Channels)
+            {
+              <td>
+                @if (line.ByChannel.TryGetValue(channel.Key, out var row))
+                {
+                  <span class="host-choice-line">
+                    <input type="checkbox" class="lz-check-box" name="on" value="@line.Kind.Key @channel.Key" checked="@(row.IsOn == true)" aria-label="@name: @channel.Name.ToString(Texts)">
+                    <a href="~/settings/customer-notices/@line.Kind.Key/@channel.Key" aria-label="@CustomerNoticeTexts.EditTexts.ToString(Texts): @name">@CustomerNoticeTexts.EditTexts.ToString(Texts)</a>
+                    @if (row.ArabicSubject is not null || row.ArabicText is not null || row.EnglishSubject is not null || row.EnglishText is not null)
+                    {
+                      <span class="lz-badge">@CustomerNoticeTexts.OwnText.ToString(Texts)</span>
+                    }
+                  </span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    <div><button type="submit" class="lz-btn lz-btn-main">@CustomerNoticeTexts.Save.ToString(Texts)</button></div>
+  </form>
+</div>

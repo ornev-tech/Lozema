@@ -1,0 +1,62 @@
+/* Things that people put in order. */
+.lz-arrange {
+  display: grid;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-arrange-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+}
+.lz-arrange > [data-item],
+.lz-arrange-ghost {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+  min-block-size: var(--lozema-target-touch);
+  padding: var(--lozema-space-1) var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  color: var(--lozema-text-primary);
+}
+.lz-arrange > [data-item] > div,
+.lz-arrange-ghost > div {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-arrange-free,
+.lz-arrange-free [data-grip] {
+  cursor: grab;
+}
+.lz-arrange-busy,
+.lz-arrange-busy * {
+  cursor: grabbing;
+  user-select: none;
+}
+.lz-arrange-pin {
+  display: inline-grid;
+  place-content: center;
+  inline-size: var(--lozema-control-height);
+  color: var(--lozema-text-muted);
+}
+/* The place that waits for it. */
+.lz-arrange > .lz-arrange-held {
+  border-color: var(--lozema-accent);
+  border-style: dashed;
+  background: var(--lozema-bg-selected);
+}
+.lz-arrange > .lz-arrange-held > * {
+  visibility: hidden;
+}
+.lz-arrange-ghost {
+  position: fixed;
+  inset: 0 auto auto 0; /* follows the pointer, which has no reading direction */
+  margin: 0;
+  pointer-events: none;
+  box-shadow: var(--lozema-shadow-dialog);
+}

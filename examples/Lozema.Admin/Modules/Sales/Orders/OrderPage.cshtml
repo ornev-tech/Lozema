@@ -1,0 +1,15 @@
+@using Lozema.Admin.Sales
+@model OrderPageModel
+@{
+    ViewData["Title"] = $"{OrderTexts.Order.ToString(Texts)} {Model.OrderId}";
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Sales/Orders/OrderPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <p><a href="~/orders">@OrderTexts.Title.ToString(Texts)</a></p>
+  <div id="order"></div>
+</div>
+<partial name="~/Modules/AddOns/_Parts.cshtml" model='$"order?record={Model.OrderId}"' />

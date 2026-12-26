@@ -1,0 +1,141 @@
+/* The top of a page: where it is, its name, and what can be done on it. */
+.lz-crumbs > ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-1-5);
+  color: var(--lozema-text-secondary);
+}
+.lz-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1-5);
+  min-inline-size: 0;
+}
+.lz-crumbs a {
+  display: inline-block;
+  min-block-size: var(--lozema-target-min);
+  color: inherit;
+}
+.lz-crumbs :is(a, [aria-current]) {
+  max-inline-size: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--lozema-space-3);
+  margin-block-end: var(--lozema-space-4);
+}
+.lz-page-head > :first-child {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.lz-page-head h1 > .lz-badge {
+  vertical-align: middle;
+}
+
+/* Tabs in a row, or as a list at the start side. */
+.lz-tabs {
+  display: flex;
+  gap: var(--lozema-space-1);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+:is(.lz-tabs, .lz-tabs-list) > * {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--lozema-space-1-5);
+  border: 0;
+  background: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+:is(.lz-tabs, .lz-tabs-list) > *:disabled {
+  color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+:is(.lz-tabs, .lz-tabs-list) > *:focus-visible {
+  outline-offset: -2px;
+}
+.lz-tabs > button {
+  min-block-size: calc(var(--lozema-control-height) + var(--lozema-space-1-5));
+  padding: 0 var(--lozema-space-3);
+  border-block-end: 2px solid transparent;
+  color: var(--lozema-tab-text);
+}
+.lz-tabs > button:not(:disabled):is(:hover, [aria-selected="true"]) {
+  color: var(--lozema-tab-active);
+}
+.lz-tabs > button[aria-selected="true"] {
+  border-color: var(--lozema-tab-line);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-tab-panel {
+  padding-block-start: var(--lozema-space-4);
+}
+.lz-tabs-above {
+  min-inline-size: 0; /* The row of tabs scrolls inside a grid too, and not the page. */
+}
+.lz-tabs-beside {
+  display: grid;
+  gap: var(--lozema-space-4) var(--lozema-space-6);
+}
+.lz-tabs-beside .lz-tab-panel {
+  padding-block-start: 0;
+}
+.lz-tabs-list {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+}
+.lz-tabs-list > * {
+  min-block-size: var(--lozema-control-height);
+  padding-inline: var(--lozema-space-3);
+  border-radius: var(--lozema-radius-md);
+  color: var(--lozema-nav-text);
+  text-align: start;
+  white-space: normal;
+}
+.lz-tabs-list > .lz-inner {
+  padding-inline-start: var(--lozema-space-6);
+}
+.lz-tabs-list > * > .lz-icon {
+  color: var(--lozema-nav-icon);
+}
+.lz-tabs-list > *:not(:disabled):hover {
+  background: var(--lozema-nav-hover-bg);
+  color: var(--lozema-nav-hover-text);
+}
+.lz-tabs-list > :is([aria-selected="true"], [aria-current]) {
+  background: var(--lozema-nav-active-bg);
+  color: var(--lozema-nav-active-text);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-tabs-list > :is([aria-selected="true"], [aria-current]) > .lz-icon {
+  color: var(--lozema-nav-active-icon);
+}
+@media (min-width: 768px) {
+  .lz-tabs-beside {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    align-items: start;
+  }
+  .lz-tabs-beside > nav {
+    position: sticky;
+    inset-block-start: calc(var(--lozema-header-height) + var(--lozema-space-4));
+  }
+}

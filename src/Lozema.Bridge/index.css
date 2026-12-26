@@ -1,0 +1,19 @@
+/* Lozema Bridge: gives the free grids, forms and dialogs of the admin framework the Lozema design.
+   Load order on a page: framework-rtl.css or framework-ltr.css, then lozema-core.css, then this file.
+   The framework stays in a layer below, so the short selectors here win. Colors and sizes are tokens only. */
+@import "./theme/utilities.css" layer(lozema-fix);
+@import "./theme/variables.css";
+@import "./theme/page.css";
+@import "./theme/buttons.css";
+@import "./theme/fields.css";
+@import "./theme/checks.css";
+@import "./theme/select.css";
+@import "./theme/rich-text.css";
+@import "./theme/files.css";
+@import "./theme/form.css";
+@import "./theme/menus.css";
+@import "./theme/dialogs.css";
+@import "./theme/messages.css";
+@import "./theme/grid.css";
+@import "./theme/filters.css";
+@import "./theme/forced-colors.css";

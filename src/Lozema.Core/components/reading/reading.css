@@ -1,0 +1,137 @@
+/* Long text, code and several people. For pages that show them. */
+.lz-short-text {
+  display: grid;
+  justify-items: start;
+  gap: var(--lozema-space-1);
+  min-inline-size: 0;
+}
+.lz-short-text > p {
+  inline-size: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.lz-short {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+.lz-short.lz-short-1 {
+  -webkit-line-clamp: 1;
+}
+.lz-short.lz-short-2 {
+  -webkit-line-clamp: 2;
+}
+.lz-short.lz-short-3 {
+  -webkit-line-clamp: 3;
+}
+.lz-short.lz-short-4 {
+  -webkit-line-clamp: 4;
+}
+.lz-short.lz-short-5 {
+  -webkit-line-clamp: 5;
+}
+.lz-short.lz-short-6 {
+  -webkit-line-clamp: 6;
+}
+
+.lz-code {
+  min-inline-size: 0;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-primary);
+}
+.lz-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-2);
+  padding-inline-start: var(--lozema-space-3);
+  border-block-end: var(--lozema-line) var(--lozema-border-default);
+  font-size: var(--lozema-caption-size);
+}
+.lz-code > section {
+  overflow-x: auto;
+}
+.lz-code > section:focus-visible {
+  outline-offset: calc(var(--lozema-focus-width) * -1);
+}
+.lz-code pre {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  margin: 0;
+  padding-block: var(--lozema-space-2);
+  font-family: var(--lozema-font-code);
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-body-line);
+}
+.lz-code code {
+  color: inherit;
+  font: inherit;
+  counter-reset: line;
+}
+.lz-code-line {
+  display: block;
+  padding-inline: var(--lozema-space-3);
+  background: none;
+  color: inherit;
+}
+.lz-code-numbers .lz-code-line {
+  counter-increment: line;
+}
+.lz-code-numbers .lz-code-line::before {
+  content: counter(line);
+  display: inline-block;
+  inline-size: 3ch;
+  margin-inline-end: var(--lozema-space-3);
+  color: var(--lozema-text-muted);
+  text-align: end;
+}
+/* The bar says it without the color. */
+mark.lz-code-line {
+  font-weight: inherit;
+  background: var(--lozema-bg-selected);
+  box-shadow: inset 3px 0 0 var(--lozema-accent);
+}
+.lz-code-wrap pre {
+  inline-size: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.lz-avatars {
+  position: relative;
+  display: inline-flex;
+  max-inline-size: 100%;
+}
+.lz-avatars > .lz-avatar {
+  outline: var(--lozema-focus-width) solid var(--lozema-bg-surface);
+}
+.lz-avatars > .lz-avatar + .lz-avatar {
+  margin-inline-start: calc(var(--lozema-focus-width) * -1);
+}
+.lz-avatars > .lz-btn {
+  position: absolute;
+  inset: calc(var(--lozema-space-1) * -1);
+  inline-size: auto;
+  min-inline-size: 0;
+  block-size: auto;
+  min-block-size: 0;
+  border-color: transparent;
+  border-radius: var(--lozema-radius-full);
+  background: none;
+}
+.lz-avatars > .lz-btn > .lz-icon {
+  visibility: hidden;
+}
+.lz-avatars > .lz-btn:hover {
+  border-color: var(--lozema-border-control-hover);
+}
+.lz-avatars-all {
+  display: grid;
+  gap: var(--lozema-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lz-theme="haly">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>مقارنة مكونات لوزيما</title>
+<meta name="claude:search" content="Interactive comparison of the 172 components of the Lozema design system with IBM Carbon, SAP Fiori, Microsoft Fluent UI, Ant Design and DevExtreme. A person picks a component, filters by group, state or missing part, and reads what is built, what lacks and the public page of each system. Arabic and English.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+<style>/*CORE*/</style>
+<style>
+.cmp { max-inline-size: 1240px; margin-inline: auto; padding: var(--lozema-space-4); display: grid; gap: var(--lozema-space-6); }
+.cmp * { min-inline-size: 0; }
+#components { inline-size: 100%; padding: 0; }
+.one h2 { font-size: 1.6rem; }
+.one h3 { font-size: 1.05rem; }
+.cmp h1 { margin: 0; font-size: clamp(1.7rem, 4.5vw, 2.6rem); line-height: 1.25; text-wrap: balance; }
+.cmp h2, .cmp h3 { margin: 0; }
+.top { display: flex; flex-wrap: wrap; gap: var(--lozema-space-3); align-items: center; justify-content: space-between; }
+.intro { display: grid; gap: var(--lozema-space-3); }
+.intro p { margin: 0; max-inline-size: 70ch; }
+.groups { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.groups button { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr) 4.5rem; gap: var(--lozema-space-3); align-items: center; inline-size: 100%; min-block-size: 36px; padding: 0 var(--lozema-space-2); border: 0; border-radius: var(--lozema-radius-md); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.groups button:hover { background: var(--lozema-bg-hover); }
+.groups button[aria-pressed="true"] { background: var(--lozema-bg-selected); font-weight: 600; }
+.bar { display: flex; gap: 2px; block-size: 18px; }
+.bar i { border-radius: 3px; }
+.whole { background: var(--lozema-accent); }
+.part { background: repeating-linear-gradient(45deg, var(--lozema-warning-solid) 0 4px, transparent 4px 7px), var(--lozema-warning-bg); border: 1px solid var(--lozema-warning-solid); }
+.none { border: 1px dashed var(--lozema-danger-text); }
+.other { background: var(--lozema-border-default); }
+.key { display: flex; flex-wrap: wrap; gap: var(--lozema-space-4); margin: 0; font-size: 0.875rem; }
+.key span { display: inline-flex; align-items: center; gap: 6px; }
+.key i { inline-size: 18px; block-size: 12px; border-radius: 3px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: var(--lozema-space-3); align-items: end; }
+.filters label { display: grid; gap: 4px; font-weight: 500; }
+.filters :is(input, select) { min-block-size: 40px; font-size: 1rem; inline-size: 100%; }
+.look { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: var(--lozema-space-5); align-items: start; }
+.list { max-block-size: 44rem; overflow: auto; margin: 0; padding: 4px; list-style: none; border: 1px solid var(--lozema-border-default); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-surface); }
+.list button { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 8px; align-items: center; inline-size: 100%; min-block-size: 40px; padding: 0 var(--lozema-space-2); border: 0; border-radius: var(--lozema-radius-sm); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.list button:hover { background: var(--lozema-bg-hover); }
+.list button[aria-current] { background: var(--lozema-bg-selected); font-weight: 600; }
+.list i { inline-size: 12px; block-size: 12px; border-radius: 3px; }
+.list small { color: var(--lozema-text-muted); font-weight: 400; }
+.one { display: grid; gap: var(--lozema-space-5); padding: var(--lozema-space-5); border: 1px solid var(--lozema-border-default); border-radius: var(--lozema-radius-lg); background: var(--lozema-bg-surface); }
+.one section { display: grid; gap: var(--lozema-space-2); }
+.systems { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr)); gap: var(--lozema-space-3); margin: 0; padding: 0; list-style: none; }
+.systems li { display: grid; gap: 4px; align-content: start; padding: var(--lozema-space-3); border: 1px solid var(--lozema-border-default); border-radius: var(--lozema-radius-md); }
+.systems li.ours { border: 2px solid var(--lozema-accent); }
+.systems li.no { border-style: dashed; color: var(--lozema-text-muted); }
+.one ul.plain { margin: 0; padding-inline-start: 1.2rem; }
+.one dl { display: grid; grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr); gap: 6px var(--lozema-space-3); margin: 0; }
+.one dt { font-weight: 600; } .one dd { margin: 0; overflow-wrap: anywhere; }
+.one summary { min-block-size: 32px; cursor: pointer; font-weight: 600; }
+.wide { overflow-x: auto; border: 1px solid var(--lozema-border-default); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-surface); }
+.wide table { inline-size: 100%; border-collapse: collapse; }
+.wide :is(th, td) { padding: 8px 12px; border-block-end: 1px solid var(--lozema-border-subtle); text-align: start; vertical-align: top; }
+.wide thead th { background: var(--lozema-bg-subtle); }
+.wide code { overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+@media (max-width: 760px) {
+  .look { grid-template-columns: minmax(0, 1fr); }
+  .list { max-block-size: 16rem; }
+  .groups button { grid-template-columns: minmax(0, 1fr) 4.5rem; padding-block: 4px; }
+  .groups .bar { grid-row: 2; grid-column: 1 / -1; block-size: 12px; }
+  .one { padding: var(--lozema-space-3); }
+  .one dl { grid-template-columns: minmax(0, 1fr); } .one dd { margin-block-end: 6px; }
+  .wide thead { display: none; } .wide tr { display: grid; padding: 8px 0; border-block-end: 1px solid var(--lozema-border-default); } .wide :is(th, td) { border: 0; padding: 2px 12px; }
+}
+</style>
+</head>
+<body>
+<main class="cmp">
+  <div class="top"><span class="lz-logo" role="img" aria-label="Lozema"></span><button type="button" class="lz-btn" id="language"></button></div>
+  <header class="intro"><h1 id="title"></h1><p id="lead"></p></header>
+  <div class="lz-tabs" role="tablist" id="tabs"></div>
+  <div id="components" class="cmp" role="tabpanel" aria-labelledby="tab-components">
+    <section class="intro"><p class="key" id="key"></p><ul class="groups" id="groups"></ul></section>
+    <section class="filters" id="filters"></section>
+    <p id="count" role="status" style="margin:0"></p>
+    <div class="look"><ul class="list" id="list"></ul><article class="one" id="one" aria-live="polite"></article></div>
+  </div>
+  <div id="grid" role="tabpanel" aria-labelledby="tab-grid" hidden></div>
+  <div id="outside" role="tabpanel" aria-labelledby="tab-outside" hidden></div>
+  <p class="lz-muted" id="foot" style="margin:0"></p>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = text => String(text).replace(/[&<>"']/g, one => `&#${one.charCodeAt(0)};`);
+const plain = text => text.toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[\u064b-\u0652]/g, '');
+let ar = true, now = { tab: 'components', group: '', state: '', without: '', gap: '', text: '', id: 'LZ-ACT-01' };
+try { now = { ...now, ...JSON.parse(localStorage.getItem('lozema-comparison') ?? '{}') }; ar = now.ar ?? true; } catch {}
+const hash = () => { const id = location.hash.slice(1).toUpperCase(); if (D.entries.some(one => one.id === id)) now = { ...now, id, tab: 'components' }; };
+hash();
+const t = (a, e) => (ar ? a : e);
+const name = one => (ar ? one.ar : one.en);
+const states = { whole: ['مبني بالكامل', 'Built'], part: ['مبني وتنقصه أشياء', 'Built, something lacks'], none: ['غير مبني', 'Not built'], other: ['مختلف عن المواصفة عمدًا', 'Different on purpose'] };
+const gridStates = { page: ['يعمل في صفحة حقيقية', 'Works on a real page'], code: ['مبني ولم يوضع في صفحة', 'Built, on no page'], part: ['ناقص', 'Something lacks'], none: ['غير موجود', 'Not there'] };
+const kinds = { exists: ['موجود في لوزيما', 'Lozema has it'], core: ['مطلوب للمكتبة الأساسية', 'Needed for the core'], recommended: ['موصى به', 'Recommended'], large: ['كبير، طُلب لاحقًا', 'Large, ordered later'], business: ['يخص تطبيقًا بعينه', 'Belongs to a module'], out: ['خارج النطاق', 'Out of scope'] };
+const parts = { purpose: ['الغرض', 'Purpose'], anatomy: ['الأجزاء', 'Parts'], states: ['الحالات', 'States'], properties: ['الخصائص', 'Properties'], events: ['الأحداث', 'Events'], keyboard: ['لوحة المفاتيح', 'Keyboard'], accessibility: ['سهولة الوصول', 'Accessibility'], rtl: ['من اليمين إلى اليسار', 'Right to left'], responsive: ['الشاشات', 'Screens'], tokens: ['رموز التصميم', 'Tokens'], test: ['الاختبار', 'Test'] };
+const say = both => (both ? both[ar ? 0 : 1] : '');
+const save = () => { try { localStorage.setItem('lozema-comparison', JSON.stringify({ ...now, ar })); } catch {} };
+const out = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${text}</a>`;
+const en = text => `<bdi lang="en" dir="ltr">${esc(text)}</bdi>`;
+
+const matches = one => (!now.group || one.category === now.group) && (!now.state || one.build === now.state)
+  && (!now.without || (now.without === 'all' ? !one.references.length : !one.references.some(r => r.system === now.without)))
+  && (!now.gap || (now.gap === 'gaps' ? one.gaps.length : now.gap === 'wanted' ? one.wanted.length : !one.page))
+  && plain(`${one.id} ${one.en} ${one.ar} ${one.references.map(r => r.name).join(' ')}`).includes(plain(now.text.trim()));
+
+function draw() {
+  document.documentElement.lang = ar ? 'ar' : 'en'; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  const count = state => D.entries.filter(one => one.build === state).length;
+  $('language').textContent = t('English', 'العربية'); $('language').lang = ar ? 'en' : 'ar';
+  $('title').textContent = t(`لوزيما بجانب خمسة أنظمة تصميم: ${count('whole')} من ${D.entries.length} مبني بالكامل`, `Lozema beside five design systems: ${count('whole')} of ${D.entries.length} are built`);
+  $('lead').textContent = t('اختر مكوّنًا لترى ما طلبته المواصفة وما بُني منه وما ينقصه، وصفحته في كل نظام آخر. اضغط على مجموعة لعرض مكوناتها وحدها.', 'Choose a component to see what its specification asks for, what is built, what it lacks, and its page in each other system. Press a group to see only its components.');
+  $('tabs').innerHTML = [['components', `المكونات ${D.entries.length}`, `Components ${D.entries.length}`], ['grid', `مزايا جدول البيانات ${D.grid.length}`, `Features of the data grid ${D.grid.length}`], ['outside', `خارج القائمة ${D.outside.length}`, `Beyond the list ${D.outside.length}`]].map(([id, a, e]) => `<button type="button" role="tab" id="tab-${id}" aria-controls="${id}" aria-selected="${now.tab === id}" tabindex="${now.tab === id ? 0 : -1}" data-tab="${id}">${t(a, e)}</button>`).join('');
+  for (const id of ['components', 'grid', 'outside']) $(id).hidden = now.tab !== id;
+  $('key').innerHTML = Object.entries(states).map(([id, both]) => `<span><i class="${id}"></i>${say(both)}: ${count(id)}</span>`).join('');
+  $('groups').innerHTML = D.groups.map(group => {
+    const all = D.entries.filter(one => one.category === group.en), whole = all.filter(one => one.build === 'whole').length;
+    return `<li><button type="button" data-group="${esc(group.en)}" aria-pressed="${now.group === group.en}"><span>${esc(name(group))}</span><span class="bar" aria-hidden="true">${Object.keys(states).map(id => { const n = all.filter(one => one.build === id).length; return n ? `<i class="${id}" style="inline-size:${n / 22 * 100}%"></i>` : ''; }).join('')}</span><span>${t(`${whole} من ${all.length}`, `${whole} of ${all.length}`)}</span></button></li>`;
+  }).join('');
+  const pick = (id, label, all) => `<label for="f-${id}">${label}<select class="lz-input" id="f-${id}" data-filter="${id}">${all.map(([value, text]) => `<option value="${esc(value)}"${now[id] === value ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></label>`;
+  $('filters').innerHTML = `<label for="f-text">${t('بحث', 'Search')}<input class="lz-input" id="f-text" type="search" value="${esc(now.text)}" placeholder="${t('الزر أو Table أو LZ-GRD-01', 'Button, Table or LZ-GRD-01')}"></label>`
+    + pick('state', t('الحالة في لوزيما', 'State in Lozema'), [['', t('الكل', 'All')], ...Object.entries(states).map(([id, both]) => [id, say(both)])])
+    + pick('gap', t('ما ينقص', 'What lacks'), [['', t('الكل', 'All')], ['gaps', t('ينقصه جزء من المواصفة', 'A part of the specification')], ['wanted', t('ستضاف إليه خاصية', 'A property will be added')], ['page', t('بلا صفحة في المكتبة', 'No page in the library')]])
+    + pick('without', t('غير موجود في', 'Not found in'), [['', t('أي نظام', 'Any system')], ...D.systems.map(one => [one, one]), ['all', t('الأنظمة الخمسة كلها', 'All five systems')]])
+    + `<button type="button" class="lz-btn" id="clear" style="min-block-size:40px">${t('إلغاء التصفية', 'Clear filters')}</button>`;
+  $('foot').textContent = t(`مأخوذ من مستودع لوزيما في ${D.day}. الأسماء والعناوين من الصفحات العامة والحزم المنشورة فقط. قورنت الخصائص والأحداث واحدة واحدة مع Ant Design وSAP Fiori، والباقي على مستوى المكوّن. صفحات المكتبة على خادم التجربة تحتاج كلمة المرور.`, `Taken from the Lozema repository on ${D.day}. Names and addresses come only from public pages and published packages. Properties and events were compared one by one with Ant Design and SAP Fiori, the others by component. The library pages on the staging server need the password.`);
+  $('grid').innerHTML = `<div class="wide"><table><thead><tr><th>${t('الميزة', 'Feature')}</th><th>${t('في لوزيما', 'In Lozema')}</th><th>DevExtreme</th><th>Ant Design</th></tr></thead><tbody>${D.grid.map(one => `<tr><th scope="row">${esc(name(one))}</th><td>${say(gridStates[one.state])}${one.note ? `<br><small class="lz-muted" lang="en" dir="ltr">${esc(one.note)}</small>` : ''}</td><td><code dir="ltr">${esc(one.dx)}</code></td><td><code dir="ltr">${esc(one.ant)}</code></td></tr>`).join('')}</tbody></table></div>`;
+  $('outside').innerHTML = `<div class="wide"><table><thead><tr><th>${t('المكوّن', 'Component')}</th><th>${t('الرأي', 'Verdict')}</th><th>${t('السبب', 'Why')}</th></tr></thead><tbody>${Object.keys(kinds).flatMap(kind => D.outside.filter(one => one.kind === kind)).map(one => `<tr><th scope="row">${esc(name(one))}</th><td>${say(kinds[one.kind])}</td><td><span lang="en" dir="ltr">${esc(one.why)}</span></td></tr>`).join('')}</tbody></table></div>`;
+  drawList();
+}
+function drawList() {
+  const found = D.entries.filter(matches);
+  if (found.length && !found.some(one => one.id === now.id)) now.id = found[0].id;
+  $('count').textContent = t(`يظهر ${found.length} من ${D.entries.length}`, `Showing ${found.length} of ${D.entries.length}`);
+  $('list').innerHTML = found.map(one => `<li><button type="button" data-id="${one.id}"${one.id === now.id ? ' aria-current="true"' : ''}><i class="${one.build}" title="${say(states[one.build])}"></i><span>${esc(name(one))}</span><small dir="ltr">${one.id.slice(3)}</small></button></li>`).join('') || `<li style="padding:12px">${t('لا شيء بهذه التصفية.', 'Nothing with these filters.')}</li>`;
+  $('one').hidden = !found.length;
+  if (found.length) drawOne(D.entries.find(one => one.id === now.id));
+  save();
+}
+function drawOne(one) {
+  const page = one.page ? `https://staging.lozema.com/library/${ar ? 'ar' : 'en'}/${one.page}.html` : '';
+  $('one').innerHTML = `<section><h2>${esc(name(one))}</h2><p class="lz-muted" style="margin:0">${ar ? en(one.en) : esc(one.ar)} · <span dir="ltr">${one.id}</span> · ${esc(name(D.groups.find(group => group.en === one.category)))}</p></section>
+  <section><h3>${t('في كل نظام', 'In each system')}</h3><ul class="systems"><li class="ours"><strong>Lozema</strong><span>${say(states[one.build])}</span>${page ? out(page, t('صفحته في المكتبة', 'Its page in the library')) : `<span class="lz-muted">${t('لا صفحة له بعد', 'No page yet')}</span>`}${one.code.slice(0, 1).map(file => out(`https://github.com/Lozema/Lozema/blob/develop/${file}`, t('الشيفرة', 'Code'))).join('')}</li>${D.systems.map(system => { const all = one.references.filter(r => r.system === system); return all.length ? `<li><strong lang="en">${system}</strong>${all.map(r => `<span>${en(r.name)}</span>${out(r.href, r.own ? t('صفحته العامة', 'Its public page') : t('صفحة النظام العامة', 'Public page of the system'))}`).join('')}</li>` : `<li class="no"><strong lang="en">${system}</strong><span>${t('لم نجد مثله', 'Nothing like it was found')}</span></li>`; }).join('')}</ul></section>
+  <section><h3>${t('ما ينقصه عن مواصفته', 'What it lacks against its specification')}</h3>${one.gaps.length ? `<ul class="plain">${one.gaps.map(gap => `<li>${esc(name(gap))} <span class="lz-muted" dir="ltr">${esc(gap.work)}</span></li>`).join('')}</ul>` : `<p style="margin:0">${t('لا شيء معروف.', 'Nothing known.')}</p>`}</section>
+  ${one.wanted.length ? `<section><h3>${t('سيضاف إليه بعد المقارنة', 'Will be added after the comparison')}</h3><ul class="plain">${one.wanted.map(w => `<li>${esc(name(w))}</li>`).join('')}</ul></section>` : ''}
+  ${one.demo.length ? `<section><h3>${t('مثال عام من إطار الإدارة', 'Public example of the admin framework')}</h3><p style="margin:0">${one.demo.map(d => out(d.href, en(d.name))).join('، ')}</p></section>` : ''}
+  <details open><summary>${t('ما تطلبه المواصفة', 'What the specification asks for')}${ar ? ' <span class="lz-muted">(بالإنجليزية)</span>' : ''}</summary><dl>${Object.entries(parts).filter(([id]) => one.required[id]).map(([id, both]) => `<dt>${say(both)}</dt><dd lang="en" dir="ltr" style="text-align:start">${esc(one.required[id])}</dd>`).join('')}</dl></details>`;
+}
+const theme = () => { const own = document.documentElement.dataset.theme; document.documentElement.dataset.lzTheme = (own ? own === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) ? 'azure-dark' : 'haly'; };
+theme();
+new MutationObserver(theme).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+document.addEventListener('click', event => {
+  const at = event.target.closest('button'); if (!at) return;
+  if (at.id === 'language') { ar = !ar; draw(); $('language').focus(); }
+  else if (at.id === 'clear') { now = { ...now, group: '', state: '', without: '', gap: '', text: '' }; draw(); $('f-text').focus(); }
+  else if (at.dataset.tab) { now.tab = at.dataset.tab; draw(); $(`tab-${now.tab}`).focus(); save(); }
+  else if (at.dataset.group) { now.group = now.group === at.dataset.group ? '' : at.dataset.group; draw(); document.querySelector(`[data-group="${at.dataset.group}"]`).focus(); }
+  else if (at.dataset.id) { now.id = at.dataset.id; const box = $('list').scrollTop; drawList(); $('list').scrollTop = box; document.querySelector(`[data-id="${now.id}"]`).focus({ preventScroll: true }); history.replaceState(null, '', `#${now.id.toLowerCase()}`); if (matchMedia('(max-width: 760px)').matches) $('one').scrollIntoView(); }
+});
+document.addEventListener('input', event => { if (event.target.id === 'f-text') { now.text = event.target.value; drawList(); } });
+document.addEventListener('change', event => { if (event.target.dataset.filter) { now[event.target.dataset.filter] = event.target.value; drawList(); } });
+$('tabs').addEventListener('keydown', event => {
+  const step = { ArrowLeft: ar ? 1 : -1, ArrowRight: ar ? -1 : 1 }[event.key]; if (!step) return;
+  const all = ['components', 'grid', 'outside']; now.tab = all[(all.indexOf(now.tab) + step + 3) % 3]; draw(); $(`tab-${now.tab}`).focus();
+});
+addEventListener('hashchange', () => { hash(); draw(); });
+draw();
+}
+</script>
+</body>
+</html>

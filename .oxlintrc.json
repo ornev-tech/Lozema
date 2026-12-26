@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "jsx-a11y", "react"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": { "react/react-in-jsx-scope": "off", "eslint/no-console": "off", "unicorn/consistent-function-scoping": "off" },
+  "overrides": [
+    {
+      "files": ["examples/react-app/**"],
+      "rules": { "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }] }
+    },
+    {
+      "files": ["tests/app/**", "tests/browser/**"],
+      "rules": {
+        "eslint/no-restricted-imports": ["error", { "paths": [{ "name": "playwright", "importNames": ["chromium", "firefox", "webkit"], "message": "Use launch() of tests/lib/browser.mjs, so that the test runs in Firefox and WebKit too." }] }]
+      }
+    }
+  ],
+  "ignorePatterns": ["study/**", "**/dist/**", "**/node_modules/**", "**/bin/**", "**/obj/**"]
+}

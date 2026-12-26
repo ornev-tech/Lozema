@@ -1,0 +1,200 @@
+{
+  "id": "TM-06",
+  "title": "Lists, search and saved views",
+  "stream": 2,
+  "tasks": [
+    {
+      "id": "TM-06.1",
+      "title": "List of all tasks",
+      "size": "L",
+      "description": "Grid of the application with groups, subtasks that unfold, columns, density and cards on a phone.",
+      "depends": [
+        "TM-04.1"
+      ],
+      "acceptance": [
+        "Groups by status, person, project, priority, due day, team, milestone and tag, counted by the server",
+        "Columns can be sized, moved, hidden and kept",
+        "Order by several columns; filters, order and view stand in the address, one button empties them"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/List/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-list.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-06.2",
+      "title": "Change in the row and several at once",
+      "size": "M",
+      "description": "Edit a cell in its place, and one change for all chosen tasks.",
+      "depends": [
+        "TM-06.1"
+      ],
+      "acceptance": [
+        "Status, person, priority and dates in the row and for up to 200 tasks",
+        "Refused ones are named and stay chosen"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/List/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-list.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-06.3",
+      "title": "Search expressions",
+      "size": "M",
+      "description": "status:open priority:high assignee:me due:today project:marketing created:me blocked:true has:attachment has:subtasks, also in Arabic words.",
+      "depends": [
+        "TM-02.2"
+      ],
+      "acceptance": [
+        "Each expression of the order works in both languages, with and without other words",
+        "A wrong one is named, not ignored",
+        "The server reads the expression; a hidden project gives the same answer as a missing one"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Search/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskSearchTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-06.4",
+      "title": "Saved and shared views",
+      "size": "S",
+      "description": "Views of the person and views for everybody, with the existing service.",
+      "depends": [
+        "TM-06.1"
+      ],
+      "acceptance": [
+        "A shared view shows each reader only their own tasks"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/List/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/SavedViewTests.cs",
+        "tests/app/tasks-list.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-06.5",
+      "title": "Tasks in the search of the application",
+      "size": "S",
+      "description": "Group \"Tasks\" and \"Projects\" in the command palette.",
+      "depends": [
+        "TM-02.2"
+      ],
+      "acceptance": [
+        "T-1042 finds the task",
+        "Titles of others are never shown"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Search/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskSearchTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-06.6",
+      "title": "Archive page",
+      "size": "S",
+      "description": "Archived tasks with restore and final removal.",
+      "depends": [
+        "TM-06.1"
+      ],
+      "acceptance": [
+        "Final removal asks first and is written to the audit log"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/List/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-list.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

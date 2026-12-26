@@ -1,0 +1,204 @@
+{
+  "id": "TM-04",
+  "title": "My tasks and quick creation",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-04.1",
+      "title": "Menu, client and shared parts",
+      "size": "M",
+      "description": "Menu group \"Task Management\", the typed client of the services, and the small parts that every page of the tasks uses: status, priority, person, due day.",
+      "depends": [
+        "TM-02.1",
+        "TM-02.2"
+      ],
+      "acceptance": [
+        "Somebody without the right sees no menu group",
+        "Status and priority say their name and have an icon beside the color",
+        "No page grows over 102,400 bytes of scripts"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Host/MainMenu.cs",
+        "examples/Lozema.Admin/Modules/Tasks/client.ts",
+        "examples/Lozema.Admin/Modules/Tasks/parts.tsx"
+      ],
+      "required_tests": [
+        "tests/app/tasks-mine.test.ts",
+        "pnpm check:size"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "none",
+        "database": "none",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "Heaviest page 102,279 bytes, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-04.2",
+      "title": "Quick creation from everywhere",
+      "size": "M",
+      "description": "A button in the header, a key and a command open one small form over the page that is open.",
+      "depends": [
+        "TM-04.1"
+      ],
+      "acceptance": [
+        "Only the title is needed; other fields are shown on request",
+        "The page behind keeps its place, its filters and typed text",
+        "The key does not collide with the application or the browsers, and works in Arabic keyboard layout",
+        "It loads only when it is opened"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Quick/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-mine.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/TaskMarkTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`tasks-mine.test.ts`: 5 tests in Chromium, 2026-12-24"
+      ],
+      "limitations": [
+        "Opened from lists, boards, the calendar and business records when those pages are built"
+      ]
+    },
+    {
+      "id": "TM-04.3",
+      "title": "My tasks",
+      "size": "L",
+      "description": "The fifteen views of the order, with sections that fold, own order and several at once.",
+      "depends": [
+        "TM-04.1"
+      ],
+      "acceptance": [
+        "Today, overdue, tomorrow, this week, upcoming, without a date, assigned, created, delegated, watching, waiting for my approval, blocked, completed, favorites and last seen",
+        "Complete, priority, date, delegate and archive for one and for several",
+        "A private task is marked as private"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Mine/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-mine.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/TaskMarkTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`tasks-mine.test.ts`: 5 tests in Chromium, 2026-12-24"
+      ],
+      "limitations": [
+        "\"Waiting for my approval\" fills with TM-14, snoozing with TM-10",
+        "The own order is changed by the menu and Alt with the arrow keys, not by dragging",
+        "Saved views come with TM-06"
+      ]
+    },
+    {
+      "id": "TM-04.4",
+      "title": "Personal marks",
+      "size": "S",
+      "description": "Favorites, own order, last seen and muted, for each person.",
+      "depends": [
+        "TM-02.1"
+      ],
+      "acceptance": [
+        "Nobody sees the marks of another person",
+        "A mark of a task that is no longer visible shows nothing"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Marks/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskMarkTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`TaskMarkTests.cs`: 3 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-04.5",
+      "title": "Overview page",
+      "size": "M",
+      "description": "What is due, what is new and how projects stand, for the person who looks.",
+      "depends": [
+        "TM-04.3"
+      ],
+      "acceptance": [
+        "Each number opens the list it counts, with the same number"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Overview/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-overview.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "done",
+        "backend": "done",
+        "database": "none",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        182
+      ],
+      "evidence": [
+        "`tasks-overview.test.ts`: every number equals the rows of its list, 2026-12-24"
+      ],
+      "limitations": [
+        "The names of projects become links when the pages of projects exist (TM-03)"
+      ]
+    }
+  ]
+}

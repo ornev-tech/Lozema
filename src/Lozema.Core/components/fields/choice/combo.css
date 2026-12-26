@@ -1,0 +1,121 @@
+/* A list to choose from: the native select, and a field that searches. */
+/* The browser adds a little space of its own. */
+select.lz-input {
+  padding-inline-start: 0.4rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+select.lz-input option {
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-field);
+}
+/* Safari draws a list of its own: taller than the other fields, and a long choice makes the page wider than a phone. Only Safari knows this property. */
+@supports (hanging-punctuation: first) {
+  select:not([multiple]):not([size]) {
+    --at: calc(100% - 0.75rem);
+
+    padding-inline: var(--lozema-field-pad) 1.75rem;
+    background-image: linear-gradient(45deg, transparent 50%, currentcolor 0), linear-gradient(-45deg, transparent 50%, currentcolor 0);
+    background-position: calc(var(--at) - 4px) 50%, var(--at) 50%;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    appearance: none;
+  }
+  select:not([multiple]):not([size]):dir(rtl) {
+    --at: 0.75rem;
+
+    background-position: var(--at) 50%, calc(var(--at) + 4px) 50%;
+  }
+}
+.lz-combo {
+  flex-wrap: wrap;
+}
+.lz-combo > .lz-input {
+  flex: 1 1 5rem;
+}
+.lz-combo-end {
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+.lz-combo-end > .lz-btn {
+  min-inline-size: var(--lozema-target-min);
+  min-block-size: 0;
+  padding-inline: var(--lozema-space-1);
+  border: 0;
+  background: none;
+  color: var(--lozema-text-primary);
+}
+.lz-combo-end > .lz-btn:not(:disabled):hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-combo-end > .lz-btn:disabled {
+  color: var(--lozema-text-disabled);
+}
+.lz-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  max-inline-size: 100%;
+  padding-block: 2px;
+  padding-inline-start: var(--lozema-space-1);
+}
+.lz-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--lozema-target-min);
+  padding-inline: var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-primary);
+}
+.lz-tag > button {
+  display: grid;
+  flex: none;
+  place-content: center;
+  inline-size: var(--lozema-target-min);
+  block-size: var(--lozema-target-min);
+  margin-inline-end: calc(-1 * var(--lozema-space-2));
+  padding: 0;
+  border: 0;
+  border-radius: var(--lozema-radius-sm);
+  background: none;
+  color: var(--lozema-text-secondary);
+  cursor: pointer;
+}
+.lz-tag > button:hover {
+  background: var(--lozema-bg-hover);
+  color: var(--lozema-text-primary);
+}
+.lz-pop-list {
+  max-block-size: min(20rem, 100dvh - 2 * var(--lozema-space-2));
+}
+.lz-pop-list > p {
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  color: var(--lozema-text-muted);
+}
+.lz-option {
+  color: var(--lozema-text-field);
+  scroll-margin-block: var(--lozema-space-1);
+}
+.lz-option[aria-selected="true"] {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-option-active:not([aria-disabled="true"]) {
+  background: var(--lozema-bg-option);
+  color: var(--lozema-text-on-option);
+}
+.lz-option-active .lz-muted {
+  color: inherit;
+}
+.lz-option mark {
+  background: none;
+  color: inherit;
+  font-weight: var(--lozema-body-strong-weight);
+}

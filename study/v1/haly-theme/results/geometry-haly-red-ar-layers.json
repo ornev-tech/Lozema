@@ -1,5 +1,5 @@
 {
- "390 open layers and states have the same boxes": {
+ "1440 open layers and states have the same boxes": {
   "pass": true,
   "detail": {
    "layers": [
@@ -16,7 +16,7 @@
    ]
   }
  },
- "1440 open layers and states have the same boxes": {
+ "390 open layers and states have the same boxes": {
   "pass": true,
   "detail": {
    "layers": [

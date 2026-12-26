@@ -1,0 +1,125 @@
+@import "../../../src/Lozema.Core/components/charts/charts.css";
+@import "../../../src/Lozema.Core/components/extras/extras.css";
+@import "../../../src/Lozema.Core/components/advanced-forms/advanced-forms.css";
+@import "../../../src/Lozema.Core/components/rich-text/rich-text.css";
+@import "../../../src/Lozema.Core/components/event-calendar/event-calendar.css";
+@import "../../../src/Lozema.Core/components/simple-table/simple-table.css";
+@import "../../../src/Lozema.Core/components/advanced-data/advanced-data.css";
+
+/* The page around the examples. The components bring their own look. */
+.lib-page {
+  padding: var(--lozema-page-gap);
+}
+.lib-part {
+  margin-block-start: var(--lozema-space-6);
+}
+.lib-part > h2 {
+  margin-block-end: var(--lozema-space-3);
+}
+.lib-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-3);
+}
+.lib-name {
+  inline-size: 40%;
+  font-weight: var(--lozema-weight-medium);
+  text-align: start;
+}
+.lib-page td,
+.lib-page th {
+  padding-block: var(--lozema-space-1);
+}
+.lib-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--lozema-space-4) var(--lozema-space-6);
+}
+.lib-list {
+  margin-block-start: var(--lozema-space-4);
+  padding: 0;
+  list-style: none;
+}
+.lib-list > li {
+  padding-block: var(--lozema-space-2);
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+}
+.lib-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  align-items: start;
+  gap: var(--lozema-space-4);
+  margin-block-start: var(--lozema-space-4);
+}
+.lib-cards > * > .lz-card-body {
+  display: grid;
+  gap: var(--lozema-space-4);
+}
+.lib-long {
+  min-block-size: 18rem;
+}
+.lib-scroll {
+  overflow-x: auto;
+}
+.lib-scroll > table {
+  inline-size: 100%;
+  white-space: nowrap;
+}
+.lib-scroll :is(th, td) {
+  text-align: start;
+}
+.lib-head {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+}
+
+/* The colors and icons of the foundations. */
+.site-colors,
+.site-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: var(--lozema-space-3);
+  padding: 0;
+  list-style: none;
+}
+.site-colors > li,
+.lz-filters + .site-icons { margin-block-start: var(--lozema-space-4); }
+.site-icons > li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+}
+.site-color {
+  flex: none;
+  inline-size: 3rem;
+  block-size: 2rem;
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-sm);
+}
+.site-colors code {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.site-color[data-color="bg-page"] { background: var(--lozema-bg-page); }
+.site-color[data-color="bg-surface"] { background: var(--lozema-bg-surface); }
+.site-color[data-color="bg-subtle"] { background: var(--lozema-bg-subtle); }
+.site-color[data-color="bg-selected"] { background: var(--lozema-bg-selected); }
+.site-color[data-color="text-primary"] { background: var(--lozema-text-primary); }
+.site-color[data-color="text-secondary"] { background: var(--lozema-text-secondary); }
+.site-color[data-color="text-muted"] { background: var(--lozema-text-muted); }
+.site-color[data-color="text-link"] { background: var(--lozema-text-link); }
+.site-color[data-color="border-default"] { background: var(--lozema-border-default); }
+.site-color[data-color="border-control"] { background: var(--lozema-border-control); }
+.site-color[data-color="action-bg"] { background: var(--lozema-action-bg); }
+.site-color[data-color="accent"] { background: var(--lozema-accent); }
+.site-color[data-color="success-text"] { background: var(--lozema-success-text); }
+.site-color[data-color="warning-text"] { background: var(--lozema-warning-text); }
+.site-color[data-color="danger-text"] { background: var(--lozema-danger-text); }
+.site-color[data-color="chart-1"] { background: var(--lozema-chart-1); }
+.site-color[data-color="chart-2"] { background: var(--lozema-chart-2); }
+.site-color[data-color="chart-3"] { background: var(--lozema-chart-3); }
+.site-color[data-color="chart-4"] { background: var(--lozema-chart-4); }
+.site-color[data-color="chart-5"] { background: var(--lozema-chart-5); }

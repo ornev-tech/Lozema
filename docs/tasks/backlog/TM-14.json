@@ -1,0 +1,83 @@
+{
+  "id": "TM-14",
+  "title": "Approvals and delegation",
+  "stream": 5,
+  "tasks": [
+    {
+      "id": "TM-14.1",
+      "title": "Approvals",
+      "size": "L",
+      "description": "Ask, approve, refuse, ask for changes; one after the other or all at once; needed before completion when the status says so.",
+      "depends": [
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "The contract does not know tasks, so other modules can use it",
+        "Nobody approves their own work when the rule is on",
+        "The history names who acted and for whom"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Approvals/",
+        "examples/Lozema.Admin/Modules/Tasks/Approvals/",
+        "docs/tasks/approvals.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/ApprovalTests.cs",
+        "tests/app/tasks-approvals.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "`ApprovalTests.cs`: 6 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet"
+      ]
+    },
+    {
+      "id": "TM-14.2",
+      "title": "Stand-in",
+      "size": "S",
+      "description": "Somebody else decides during an absence.",
+      "depends": [
+        "TM-14.1"
+      ],
+      "acceptance": [
+        "It begins and ends by itself, and gives no other right"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Approvals/",
+        "docs/tasks/approvals.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/ApprovalTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "`ApprovalTests.cs`: 6 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet"
+      ]
+    }
+  ]
+}

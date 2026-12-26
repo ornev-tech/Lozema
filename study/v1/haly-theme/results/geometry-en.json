@@ -1,12 +1,12 @@
 {
- "1920x1080 Haly has the same boxes as White": {
+ "1600x900 Haly has the same boxes as White": {
   "pass": true,
   "detail": {
    "pages": 18,
    "boxes": 12132
   }
  },
- "1920x1080 White is unchanged by the new theme": {
+ "1600x900 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
    "pages": 17
@@ -25,40 +25,14 @@
    "pages": 17
   }
  },
- "1600x900 Haly has the same boxes as White": {
+ "1920x1080 Haly has the same boxes as White": {
   "pass": true,
   "detail": {
    "pages": 18,
    "boxes": 12132
   }
  },
- "1600x900 White is unchanged by the new theme": {
-  "pass": true,
-  "detail": {
-   "pages": 17
-  }
- },
- "1366x768 Haly has the same boxes as White": {
-  "pass": true,
-  "detail": {
-   "pages": 18,
-   "boxes": 12130
-  }
- },
- "1366x768 White is unchanged by the new theme": {
-  "pass": true,
-  "detail": {
-   "pages": 17
-  }
- },
- "1024x768 Haly has the same boxes as White": {
-  "pass": true,
-  "detail": {
-   "pages": 18,
-   "boxes": 13793
-  }
- },
- "1024x768 White is unchanged by the new theme": {
+ "1920x1080 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
    "pages": 17
@@ -77,14 +51,27 @@
    "pages": 17
   }
  },
- "768x1024 Haly has the same boxes as White": {
+ "1024x768 Haly has the same boxes as White": {
+  "pass": true,
+  "detail": {
+   "pages": 18,
+   "boxes": 13793
+  }
+ },
+ "1024x768 White is unchanged by the new theme": {
+  "pass": true,
+  "detail": {
+   "pages": 17
+  }
+ },
+ "1366x768 Haly has the same boxes as White": {
   "pass": true,
   "detail": {
    "pages": 18,
    "boxes": 12130
   }
  },
- "768x1024 White is unchanged by the new theme": {
+ "1366x768 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
    "pages": 17
@@ -98,6 +85,19 @@
   }
  },
  "390x844 White is unchanged by the new theme": {
+  "pass": true,
+  "detail": {
+   "pages": 17
+  }
+ },
+ "768x1024 Haly has the same boxes as White": {
+  "pass": true,
+  "detail": {
+   "pages": 18,
+   "boxes": 12130
+  }
+ },
+ "768x1024 White is unchanged by the new theme": {
   "pass": true,
   "detail": {
    "pages": 17

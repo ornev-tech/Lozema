@@ -1,0 +1,10 @@
+@* "New task" in the header of every page. shell.js loads the form when it is asked for. *@
+@using Lozema.Admin.Tasks
+@inject IPermissionService Permissions
+@if (Permissions.HasPermission(TaskPermissions.Create))
+{
+  var title = TaskTexts.New.ToString(Texts);
+  <div>
+    <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" data-task-new data-lz-command="@title" aria-haspopup="dialog" aria-keyshortcuts="Alt+N" aria-label="@title" data-lz-name>@LozemaIcons.Of("plus")</button>
+  </div>
+}

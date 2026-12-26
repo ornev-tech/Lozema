@@ -2,53 +2,53 @@
  "less motion: the logo stands still": {
   "pass": true
  },
- "390 top: plays when it opens and ends by itself": {
-  "pass": true,
-  "detail": [
-   true,
-   400,
-   []
-  ]
- },
- "390 top: the last frame meets the still logo": {
-  "pass": true,
-  "detail": 0.011543436819172113
- },
  "390 sign-in: plays when it opens and ends by itself": {
   "pass": true,
   "detail": [
    true,
-   401,
+   736,
    []
   ]
  },
  "390 sign-in: the last frame meets the still logo": {
   "pass": true,
-  "detail": 0.011738710635769459
+  "detail": 0.033095662507427216
+ },
+ "390 top: plays when it opens and ends by itself": {
+  "pass": true,
+  "detail": [
+   true,
+   716,
+   []
+  ]
+ },
+ "390 top: the last frame meets the still logo": {
+  "pass": true,
+  "detail": 0.017286220043572983
  },
  "1440 top: plays when it opens and ends by itself": {
   "pass": true,
   "detail": [
    true,
-   2302,
+   2501,
    []
   ]
  },
  "1440 top: the last frame meets the still logo": {
   "pass": true,
-  "detail": 0.01480639018197207
+  "detail": 0.02038663187097381
  },
  "1440 sign-in: plays when it opens and ends by itself": {
   "pass": true,
   "detail": [
    true,
-   2605,
+   2763,
    []
   ]
  },
  "1440 sign-in: the last frame meets the still logo": {
   "pass": true,
-  "detail": 0.0239312585499316
+  "detail": 0.032950486396108834
  },
  "not on every page, once under the pointer, no loop": {
   "pass": true,

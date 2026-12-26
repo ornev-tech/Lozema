@@ -1,0 +1,88 @@
+/* Menus of buttons, and tabs. */
+.dropdown-menu,
+.ui-menu {
+  --bs-dropdown-link-active-bg: var(--lozema-bg-menu-checked);
+  --bs-dropdown-link-active-color: var(--lozema-text-menu-checked);
+  padding: var(--lozema-space-1);
+  border: var(--lozema-line) var(--lozema-border-menu);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-menu);
+  color: var(--lozema-text-primary);
+  box-shadow: var(--lozema-shadow);
+  font-size: var(--lozema-body-size);
+  z-index: var(--lozema-layer-popover);
+}
+.dropdown-item,
+.ui-menu-item > a {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-menu-item);
+  padding: 2px var(--lozema-space-3);
+  border-radius: var(--lozema-radius-sm);
+  color: inherit;
+  font-weight: var(--lozema-body-weight);
+  text-align: start;
+}
+.dropdown-item:is(:hover, :focus) {
+  background: var(--lozema-bg-menu-hover);
+  color: var(--lozema-text-primary);
+}
+.dropdown-item:is(.active, :active) {
+  background: var(--lozema-bg-menu-checked);
+  color: var(--lozema-text-menu-checked);
+}
+.dropdown-item:focus-visible {
+  outline-offset: -2px;
+}
+.dropdown-item:is(.disabled, :disabled) {
+  background: none;
+  color: var(--lozema-text-muted);
+  opacity: 1;
+}
+.dropdown-divider {
+  margin: var(--lozema-space-1);
+  border-color: var(--lozema-border-menu);
+  opacity: 1;
+}
+.dropdown-header {
+  padding: var(--lozema-space-1-5) var(--lozema-space-3) 2px;
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+}
+/* Tabs are words with a line under the open one, not boxes. */
+.nav-tabs {
+  flex-wrap: nowrap;
+  gap: var(--lozema-space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-tabs .nav-link,
+.nav-tabs .nav-link:is(:hover, :focus) {
+  min-block-size: calc(var(--lozema-control-height) + var(--lozema-space-1-5));
+  margin: 0;
+  padding: 0 var(--lozema-space-3);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--lozema-tab-text);
+  font-weight: var(--lozema-body-weight);
+  white-space: nowrap;
+}
+.nav-tabs .nav-link:hover {
+  color: var(--lozema-tab-active);
+}
+.nav-tabs :is(.nav-link.active, .nav-item.show .nav-link) {
+  border-color: var(--lozema-tab-line);
+  background: none;
+  color: var(--lozema-tab-active);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.nav-link:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+.nav-tabs .nav-link:is(.disabled, :disabled) {
+  color: var(--lozema-text-muted);
+}

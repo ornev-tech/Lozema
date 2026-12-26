@@ -1,0 +1,10 @@
+[Unit]
+Description=An encrypted copy of Lozema every night
+
+[Timer]
+OnCalendar=*-*-* 02:15:00
+RandomizedDelaySec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

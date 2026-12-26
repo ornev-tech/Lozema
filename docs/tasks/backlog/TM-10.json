@@ -1,0 +1,127 @@
+{
+  "id": "TM-10",
+  "title": "Notices and reminders",
+  "stream": 5,
+  "tasks": [
+    {
+      "id": "TM-10.1",
+      "title": "Notices of tasks",
+      "size": "M",
+      "description": "Twelve events of the order, to those who are concerned and still see the task.",
+      "depends": [
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "Nobody is told about what they did themselves",
+        "One change tells a person once",
+        "Access is asked again when the notice is read"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Notices/",
+        "docs/tasks/notices.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskNoticeTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        181
+      ],
+      "evidence": [
+        "`TaskNoticeTests.cs`: 6 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "The notice about a completed dependency comes with TM-11"
+      ]
+    },
+    {
+      "id": "TM-10.2",
+      "title": "Reminders",
+      "size": "M",
+      "description": "At, before and after the due day, own times, repeated while overdue, put off, and to a manager when set.",
+      "depends": [
+        "TM-10.1"
+      ],
+      "acceptance": [
+        "A job that runs twice, or on two servers, reminds once",
+        "Days are those of the person"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Reminders/",
+        "docs/tasks/notices.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskReminderTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        181
+      ],
+      "evidence": [
+        "`TaskReminderTests.cs`: 6 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet",
+        "Letters of the job have no link"
+      ]
+    },
+    {
+      "id": "TM-10.3",
+      "title": "Choices of a person",
+      "size": "M",
+      "description": "Each event on or off, daily and weekly summary, quiet hours, muted tasks.",
+      "depends": [
+        "TM-10.1"
+      ],
+      "acceptance": [
+        "Notices during quiet hours come afterwards, together",
+        "Without a mail server everything inside works"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Notices/",
+        "docs/tasks/notices.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskNoticeTests.cs",
+        "tests/app/tasks-notices.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        181
+      ],
+      "evidence": [
+        "`TaskNoticeTests.cs`: quiet hours, mute and choices, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet"
+      ]
+    }
+  ]
+}

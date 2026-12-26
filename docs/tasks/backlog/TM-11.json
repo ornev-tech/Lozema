@@ -1,0 +1,107 @@
+{
+  "id": "TM-11",
+  "title": "Calendar and recurrence",
+  "stream": 4,
+  "tasks": [
+    {
+      "id": "TM-11.1",
+      "title": "Work calendar",
+      "size": "S",
+      "description": "Work days, holidays and first day of the week of the company.",
+      "depends": [
+        "TM-02.1"
+      ],
+      "acceptance": [
+        "Friday and Saturday can be the weekend",
+        "Used by calendar, Gantt, recurrence and workload alike"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/WorkDays/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/WorkDayTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-11.2",
+      "title": "Calendar page",
+      "size": "L",
+      "description": "Day, week, month and agenda, for a person, a team or a project, with tasks without a date beside it.",
+      "depends": [
+        "TM-04.1",
+        "TM-11.1"
+      ],
+      "acceptance": [
+        "Drag, stretch and create on a day, each also by keyboard",
+        "A day stays the same day in every zone; tested where clocks change",
+        "A phone gets the agenda first"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Calendar/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-calendar.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-11.3",
+      "title": "Recurring tasks",
+      "size": "L",
+      "description": "All rules of the order, with exceptions, pause, end and count.",
+      "depends": [
+        "TM-11.1",
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "Month ends, leap years and clock changes are tested",
+        "Two jobs at the same time make one task",
+        "Change of one, of the following and of all"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Recurrence/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskRecurrenceTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "DS-18",
+  "title": "Independent package consumption",
+  "stream": "Packages and guides",
+  "depends": [
+    "DS-00"
+  ],
+  "tasks": [
+    {
+      "id": "DS-18.1",
+      "title": "Clean example outside the workspace",
+      "done": [
+        "Installs the locally built packages and builds for production"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        198
+      ],
+      "evidence": [
+        "examples/react-app/",
+        "tests/packages/install.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-18.2",
+      "title": "Sizes, tree shaking and dependencies",
+      "done": [
+        "Measured and written down"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        198
+      ],
+      "evidence": [
+        "docs/development/packages.md",
+        "tests/packages/shaking.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-18.3",
+      "title": "Package data and release settings",
+      "done": [
+        "Nothing is published"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        198
+      ],
+      "evidence": [
+        "build/packages.mjs",
+        "tests/packages/metadata.mjs"
+      ],
+      "left": [
+        "The owner decides about a release"
+      ]
+    }
+  ]
+}

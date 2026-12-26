@@ -1,0 +1,52 @@
+{
+  "id": "DS-00",
+  "title": "Repository inspection and coordination",
+  "stream": "Program",
+  "depends": [],
+  "tasks": [
+    {
+      "id": "DS-00.1",
+      "title": "Read the latest develop and name what changed after 2541141",
+      "done": [
+        "Every change is named with its pull request"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "docs/design-system/README.md, \"Since the last audit\""
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-00.2",
+      "title": "Divide the work so that no two streams build the same thing",
+      "done": [
+        "Each stream has its own folders and phases"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        196,
+        197
+      ],
+      "evidence": [
+        "docs/design-system/README.md, \"Who builds what\""
+      ],
+      "left": []
+    }
+  ]
+}

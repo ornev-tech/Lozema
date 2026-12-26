@@ -17,13 +17,6 @@
    "header": true
   }
  },
- "02 create a product": {
-  "pass": true,
-  "detail": {
-   "back": true,
-   "stored": true
-  }
- },
  "04 edit pricing": {
   "pass": true,
   "detail": {
@@ -38,6 +31,13 @@
    "stored": true
   }
  },
+ "02 create a product": {
+  "pass": true,
+  "detail": {
+   "back": true,
+   "stored": true
+  }
+ },
  "07 reorder images (drag, buttons, keyboard)": {
   "pass": true,
   "detail": {
@@ -47,23 +47,6 @@
    "focusKept": true
   }
  },
- "08 change the main image": {
-  "pass": true,
-  "detail": {
-   "first": true,
-   "flag": true,
-   "header": true
-  }
- },
- "06 upload images": {
-  "pass": true,
-  "detail": {
-   "progress": true,
-   "added": true,
-   "shown": true,
-   "wrongTypeRefused": true
-  }
- },
  "09 switch Details, History and Orders": {
   "pass": true,
   "detail": {
@@ -71,6 +54,14 @@
    "ord": true,
    "data": true,
    "noRequest": true
+  }
+ },
+ "08 change the main image": {
+  "pass": true,
+  "detail": {
+   "first": true,
+   "flag": true,
+   "header": true
   }
  },
  "10 switch layouts": {
@@ -84,13 +75,13 @@
    "focus": true
   }
  },
- "12 switch layouts during an upload": {
+ "06 upload images": {
   "pass": true,
   "detail": {
-   "running": true,
-   "notRestarted": true,
-   "done": true,
-   "oneUpload": true
+   "progress": true,
+   "added": true,
+   "shown": true,
+   "wrongTypeRefused": true
   }
  },
  "11 switch layouts with unsaved changes": {
@@ -111,6 +102,15 @@
    "noRequest": true
   }
  },
+ "12 switch layouts during an upload": {
+  "pass": true,
+  "detail": {
+   "running": true,
+   "notRestarted": true,
+   "done": true,
+   "oneUpload": true
+  }
+ },
  "14 save": {
   "pass": true,
   "detail": {
@@ -129,15 +129,6 @@
    "notSaved": true
   }
  },
- "15 failed save (network, server, permission)": {
-  "pass": true,
-  "detail": {
-   "network": true,
-   "forbidden": true,
-   "duplicate": true,
-   "onField": true
-  }
- },
  "17 refresh the browser": {
   "pass": true,
   "detail": {
@@ -146,14 +137,6 @@
    "layout": true,
    "tab": true,
    "unsaved": true
-  }
- },
- "18 reopen after saving": {
-  "pass": true,
-  "detail": {
-   "value": true,
-   "loadedAgain": true,
-   "clean": true
   }
  },
  "20-21 Arabic, right to left": {
@@ -166,22 +149,32 @@
    "fields": true
   }
  },
- "22 restricted permissions": {
+ "18 reopen after saving": {
   "pass": true,
   "detail": {
-   "priceLocked": true,
-   "stockOpen": true,
-   "nameOpen": true,
-   "saves": true
+   "value": true,
+   "loadedAgain": true,
+   "clean": true
   }
  },
- "23 read-only access": {
+ "15 failed save (network, server, permission)": {
   "pass": true,
   "detail": {
-   "nothingEditable": true,
-   "noSave": true,
-   "told": true,
-   "noRequest": true
+   "network": true,
+   "forbidden": true,
+   "duplicate": true,
+   "onField": true
+  }
+ },
+ "19 layout remembered per person and company": {
+  "pass": true,
+  "detail": {
+   "tabbedFirst": true,
+   "kept": true,
+   "person": true,
+   "company": true,
+   "back": true,
+   "order": true
   }
  },
  "24 nearly empty product": {
@@ -194,15 +187,22 @@
    "noBadText": true
   }
  },
- "19 layout remembered per person and company": {
+ "23 read-only access": {
   "pass": true,
   "detail": {
-   "classicFirst": true,
-   "kept": true,
-   "person": true,
-   "company": true,
-   "back": true,
-   "order": true
+   "nothingEditable": true,
+   "noSave": true,
+   "told": true,
+   "noRequest": true
+  }
+ },
+ "22 restricted permissions": {
+  "pass": true,
+  "detail": {
+   "priceLocked": true,
+   "stockOpen": true,
+   "nameOpen": true,
+   "saves": true
   }
  },
  "25 a lot of data": {
@@ -223,20 +223,20 @@
    "kept": true
   }
  },
- "28 phone, touch": {
-  "pass": true,
-  "detail": {
-   "value": true,
-   "width": true,
-   "saved": true
-  }
- },
  "27 keyboard only": {
   "pass": true,
   "detail": {
    "fields": true,
    "switched": true,
    "back": true,
+   "saved": true
+  }
+ },
+ "28 phone, touch": {
+  "pass": true,
+  "detail": {
+   "value": true,
+   "width": true,
    "saved": true
   }
  },

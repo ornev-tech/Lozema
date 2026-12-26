@@ -124,6 +124,28 @@ Core and React can be used in projects without Serenity. Dependencies point one 
 - **Proposed:** one form with one state, one field list and one rule set. A layout is only a template with places, so Classic and Tabbed never hold a field twice.
 - **Status:** works in the product page pilot with a simulated server. Which layouts stay is decision O-4. Other modules are not covered.
 
+### ADR-16 One project, and its meeting points
+- **Changed by the owner, 2026-12-25:** Lozema is one project in one public repository, without a paid edition. Lozema-Enterprise stays as it is and nobody works on it. The rest of this record is the decision before. Of it still holds: the core works without anything private, the border and its check, the three formats below, and that another repository, domain or host needs the approval of the owner.
+- **Decided by the owner, 2026-12-23:** the public repository Lozema holds the whole core under MIT. One private repository, Lozema-Enterprise, holds the commercial modules and the owner's services, each with its own build, tests, package, version and deployment. The only domain is lozema.com, with the hosts lozema.com, staging.lozema.com and console.lozema.com. Another repository, domain or host needs the owner's approval. This replaces the earlier plan of two private repositories.
+- **The border:** the core works without anything private, also when it is built and tested. Private code uses released packages of the core. The two meet in three signed or open formats, and every address is a setting of the server:
+
+| Meeting point | Direction | Who asks is known by | Described in |
+| --- | --- | --- | --- |
+| List of releases and packages | A server fetches | An access token for each publisher. The core's own list needs none | `docs/modules/updates.md` |
+| Values of features | A server fetches | Its name and the access token | `docs/modules/features.md` |
+| Usage report | A server sends, only with consent | Nobody, on purpose | `docs/usage-report.md` |
+
+- **Proposed form:** these addresses for customers stand under `lozema.com/api/v1/`, and `console.lozema.com` answers the owner only. The way in, the rights and the program are not shared between the two. Addresses, isolation on one server and the move to several: `docs/development/deployment-plan.md`.
+- **Kept by a check:** `tests/boundary/boundary.mjs` refuses private projects, old repository names and hosts that nobody approved.
+- **Status:** the public side of all three works and is tested with receivers and publishers of the tests. The private side does not exist yet.
+
+### ADR-17 Task management in the core
+- **Decided by the owner, 2026-12-24:** task management is a free part of the core, in this repository, without a license, a paid part or a service outside.
+- **Form:** it stands beside the other modules of the application, `Modules/Tasks`, and is not a package of the module kit, because every installation has it and other pages show it. One class decides who sees a task and one class writes tasks, for pages, rules and jobs alike. Other modules take part through two contracts: a provider that makes their records known, and a listener that is told about each change and can refuse it. Statuses are free in each workflow and have one of eight fixed meanings, which reports count. Teams are new and belong to the whole application.
+- **Not chosen:** a package of the module kit, whose modules pass only data and can be missing; a service of its own, which would need a second sign-in; a ready component for the Gantt chart, because the good ones are sold.
+- **Kept by a check:** tests ask every service as a person without the right, of another company, and with a private task. Architecture, contracts and backlog: `docs/tasks/`.
+- **Status:** tables, rights and services work on PostgreSQL. The pages follow.
+
 ## Data
 
 - Every table has an ID, created and changed times in UTC, and the user who did it.

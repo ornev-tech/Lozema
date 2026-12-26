@@ -1,0 +1,41 @@
+@import '../../../../../src/Lozema.Core/components/layout/columns.css';
+
+/* The examples of the foundations. What they show comes from tokens; only its place is set here. */
+.fnd-steps, .fnd-levels { display: grid; gap: var(--lozema-space-3); margin: 0; padding: 0; list-style: none; }
+.fnd-steps > li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--lozema-space-3); align-items: center; }
+.fnd-steps code { overflow-wrap: anywhere; }
+.fnd-bar { inline-size: var(--fnd-step); max-inline-size: 100%; block-size: var(--lozema-space-4); background: var(--lozema-accent); border-radius: var(--lozema-radius-sm); }
+.fnd-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-field-gap); max-inline-size: 26rem; margin-block-start: var(--lozema-space-5); }
+.fnd-levels { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--lozema-space-5); padding: var(--lozema-space-4); background: var(--lozema-bg-page); }
+.fnd-level { display: grid; gap: var(--lozema-space-1); min-block-size: 6rem; padding: var(--lozema-space-3); border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-raised); align-content: center; }
+.fnd-level code { overflow-wrap: anywhere; }
+.fnd-flat { border-color: var(--lozema-border-default); }
+.fnd-card { box-shadow: var(--lozema-shadow-card); }
+.fnd-menu { border-color: var(--lozema-border-menu); box-shadow: var(--lozema-shadow); }
+.fnd-panel { border-color: var(--lozema-border-default); box-shadow: var(--lozema-shadow-panel); }
+.fnd-dialog { border-color: var(--lozema-border-default); border-radius: var(--lozema-radius-dialog); box-shadow: var(--lozema-shadow-dialog); }
+.fnd-corner-sm { border-radius: var(--lozema-radius-sm); }
+.fnd-corner-md { border-radius: var(--lozema-radius-md); }
+.fnd-corner-lg { border-radius: var(--lozema-radius-lg); }
+.fnd-corner-full { border-radius: var(--lozema-radius-full); }
+.fnd-moves { display: grid; gap: var(--lozema-space-4); margin-block-start: var(--lozema-space-4); }
+.fnd-track { padding: var(--lozema-space-2); border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-md); }
+.fnd-runner { inline-size: var(--lozema-space-8); block-size: var(--lozema-space-8); margin-inline-start: 0; border-radius: var(--lozema-radius-md); background: var(--lozema-accent); transition: margin-inline-start var(--lozema-motion-base) var(--lozema-motion-ease-out); }
+.fnd-fast { transition-duration: var(--lozema-motion-fast); }
+.fnd-slow { transition-duration: var(--lozema-motion-slow); }
+/* What happens by itself for people who ask their device for less motion. */
+.fnd-still .fnd-runner { transition: none; }
+.fnd-moved .fnd-runner { margin-inline-start: calc(100% - var(--lozema-space-8)); }
+.fnd-place { min-block-size: 4rem; padding: var(--lozema-space-2) 0; text-align: center; border: var(--lozema-line) var(--lozema-border-default); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-selected); }
+.fnd-place.lz-card { padding: var(--lozema-space-2); text-align: start; background: var(--lozema-bg-surface); }
+.fnd-scope { margin-block-start: var(--lozema-space-4); padding: var(--lozema-space-4); border: var(--lozema-line) var(--lozema-border-default); border-radius: var(--lozema-radius-md); }
+.fnd-rings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--lozema-space-4); }
+.fnd-ring { display: grid; gap: var(--lozema-space-2); align-content: start; justify-items: start; padding: var(--lozema-space-4); border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-md); }
+.fnd-on-dark { background: var(--lozema-header-bg); color: var(--lozema-header-text); }
+.fnd-on-dark :focus-visible { outline-color: var(--lozema-header-focus); }
+.fnd-inside { inline-size: 100%; border: var(--lozema-line) var(--lozema-border-default); }
+.fnd-inside > li + li { border-block-start: var(--lozema-line) var(--lozema-border-subtle); }
+.fnd-inside :focus-visible { outline-offset: -2px; }
+@media (forced-colors: active) {
+  .fnd-bar, .fnd-runner { background: Highlight; }
+}

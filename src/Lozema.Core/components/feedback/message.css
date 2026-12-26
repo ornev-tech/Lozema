@@ -1,0 +1,143 @@
+/* Messages: on the page, over the page, in place of missing content, and a small panel of extra content. */
+.lz-callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--lozema-space-1) var(--lozema-space-3);
+  padding: var(--lozema-space-3) var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-info-edge);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-info-bg);
+  color: var(--lozema-info-on-bg);
+}
+.lz-callout > .lz-icon {
+  margin-block-start: 0.2em;
+}
+.lz-callout a {
+  color: inherit;
+}
+.lz-callout > .lz-btn {
+  align-self: start;
+  margin-block: calc(-1 * var(--lozema-space-1));
+  color: inherit;
+}
+.lz-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+  margin-block-start: var(--lozema-space-2);
+}
+.lz-callout-success {
+  border-color: var(--lozema-success-edge);
+  background: var(--lozema-success-bg);
+  color: var(--lozema-success-on-bg);
+}
+.lz-callout-warning {
+  border-color: var(--lozema-warning-edge);
+  background: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.lz-callout-danger {
+  border-color: var(--lozema-danger-edge);
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+}
+
+.lz-toasts {
+  position: fixed;
+  inset: auto;
+  inset-block-end: var(--lozema-space-4);
+  inset-inline-end: var(--lozema-space-4);
+  inline-size: min(var(--lozema-toast-width), 100vw - 2 * var(--lozema-space-4));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  overflow: visible;
+}
+/* The buttons of a dialog stand at the end, so a message never lies there: beside a panel, and at the top of a phone. */
+.lz-dialog-side > .lz-toasts {
+  inset-inline: var(--lozema-space-4) auto;
+}
+@media (max-width: 767px) {
+  .lz-dialog > .lz-toasts {
+    inset-block: var(--lozema-space-4) auto;
+  }
+}
+.lz-toast-list {
+  display: grid;
+  gap: var(--lozema-space-2);
+}
+.lz-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-raised);
+  color: var(--lozema-text-primary);
+  box-shadow: var(--lozema-shadow);
+}
+.lz-toast > span {
+  flex: 1;
+  min-inline-size: 0;
+}
+.lz-toast-success {
+  border-color: transparent;
+  background: var(--lozema-toast-success-bg);
+  color: var(--lozema-text-on-status);
+}
+.lz-toast-danger {
+  border-color: transparent;
+  background: var(--lozema-toast-danger-bg);
+  color: var(--lozema-text-on-status);
+}
+.lz-toast:is(.lz-toast-success, .lz-toast-danger) .lz-btn {
+  border-color: transparent;
+  background: none;
+  color: inherit;
+}
+.lz-toast:is(.lz-toast-success, .lz-toast-danger) .lz-btn:hover {
+  background: var(--lozema-hover-on-status);
+}
+.lz-toast:is(.lz-toast-success, .lz-toast-danger) .lz-btn-sm {
+  border-color: currentColor;
+}
+.lz-toast :focus-visible {
+  outline-color: currentColor;
+}
+
+.lz-empty {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--lozema-space-2);
+  padding: var(--lozema-space-10) var(--lozema-space-4);
+  color: var(--lozema-text-secondary);
+  text-align: center;
+}
+.lz-empty > .lz-icon {
+  --lz-icon-size: var(--lozema-space-8);
+  color: var(--lozema-text-muted);
+}
+.lz-empty > :is(h1, h2, h3) {
+  color: var(--lozema-text-primary);
+}
+.lz-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--lozema-space-2);
+  margin-block-start: var(--lozema-space-2);
+}
+.lz-empty-actions:empty {
+  display: none;
+}
+.lz-popover-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-4);
+  margin-block-end: var(--lozema-space-2);
+}

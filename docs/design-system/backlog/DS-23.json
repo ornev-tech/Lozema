@@ -1,0 +1,80 @@
+{
+  "id": "DS-23",
+  "title": "Previous delivery verified",
+  "stream": "Program and foundation",
+  "depends": [
+    "DS-22"
+  ],
+  "tasks": [
+    {
+      "id": "DS-23.1",
+      "title": "Every check on develop after pull requests 218 and 219",
+      "done": [
+        "Chromium, Firefox and WebKit, application, packages, accessibility and pictures are green on the same commit",
+        "A failure has its cause and its repair"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226,
+        232
+      ],
+      "evidence": [
+        "Run 51683321809 of the checks on 4efc0e34: everything passed",
+        "Run 51683321783 of Firefox and WebKit on 4efc0e34: 8 tests failed"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-23.2",
+      "title": "Deployment to staging confirmed",
+      "done": [
+        "The deployment log and the running version name the same commit",
+        "Pages behind the password are named as not verified"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226,
+        232
+      ],
+      "evidence": [
+        "Job 159773874064 of 4efc0e34: the server keeps a version only if /health/ready answers and the sign-in page shows this commit"
+      ],
+      "left": [
+        "The pages behind the password wait for the secrets STAGING_WEB_USER and STAGING_WEB_PASSWORD of the owner. Until then the run says NOT VERIFIED"
+      ]
+    },
+    {
+      "id": "DS-23.3",
+      "title": "169 and 168 brought together",
+      "done": [
+        "Every document says 168 built, 3 different on purpose, 1 waiting for the owner"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "study/v2/comparison/README.md"
+      ],
+      "left": []
+    }
+  ]
+}

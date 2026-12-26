@@ -1,0 +1,30 @@
+{
+  "name": "lozema-example-react-app",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A small application outside the Lozema workspace. It knows Lozema only from its packages.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lozema/bridge": "file:packages/lozema-bridge-0.1.0.tgz",
+    "@lozema/core": "file:packages/lozema-core-0.1.0.tgz",
+    "@lozema/react": "file:packages/lozema-react-0.1.0.tgz",
+    "@serenity-is/sleekgrid": "10.19.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@serenity-is/domwise": "10.19.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  }
+}

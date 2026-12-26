@@ -1,0 +1,159 @@
+{
+  "id": "TM-18",
+  "title": "Templates and settings",
+  "stream": 3,
+  "tasks": [
+    {
+      "id": "TM-18.1",
+      "title": "Workflows and statuses",
+      "size": "M",
+      "description": "Own names in two languages, order, steps, needed fields and approval, for each project.",
+      "depends": [
+        "TM-02.3"
+      ],
+      "acceptance": [
+        "A status in use can be taken away only with another in its place",
+        "The number of tasks before and after is the same"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Settings/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskSettingTests.cs",
+        "tests/app/tasks-settings.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskSettingTests.cs`: 7 tests, the number of tasks before and after is the same, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows"
+      ]
+    },
+    {
+      "id": "TM-18.2",
+      "title": "Templates",
+      "size": "M",
+      "description": "Of tasks, projects and checklists.",
+      "depends": [
+        "TM-03.3",
+        "TM-08.3"
+      ],
+      "acceptance": [
+        "Dates of a template are distances from the beginning",
+        "A template never holds what its reader may not see"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Templates/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTemplateTests.cs",
+        "tests/app/tasks-templates.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskTemplateTests.cs`: 5 tests, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows",
+        "Templates of checklists come with TM-08.3"
+      ]
+    },
+    {
+      "id": "TM-18.3",
+      "title": "Own fields and categories",
+      "size": "M",
+      "description": "Text, number, date, choice, person and yes or no, for a project or everywhere.",
+      "depends": [
+        "TM-02.1"
+      ],
+      "acceptance": [
+        "They can be filtered, sorted and exported",
+        "A value of a wrong kind is refused by the server"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Fields/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskFieldTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        183
+      ],
+      "evidence": [
+        "`TaskFieldTests.cs`: 7 tests, on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "Server side only, the page follows",
+        "Not in the typed search and not for groups"
+      ]
+    },
+    {
+      "id": "TM-18.4",
+      "title": "Settings page",
+      "size": "S",
+      "description": "One page for workflows, categories, own fields, work days, rules for files and for the task above.",
+      "depends": [
+        "TM-18.1",
+        "TM-11.1"
+      ],
+      "acceptance": [
+        "Every default stands beside its setting",
+        "Without the right the page is not in the menu and its services refuse"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Settings/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-settings.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

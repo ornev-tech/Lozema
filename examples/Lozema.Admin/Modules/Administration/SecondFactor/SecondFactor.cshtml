@@ -1,0 +1,82 @@
+@using Lozema.Admin.Settings
+@model SecondFactorModel
+@{
+    ViewData["Title"] = SecondFactorTexts.Title.ToString(Texts);
+}
+<div class="host-account">
+  <h1 class="lz-in-content">@SecondFactorTexts.Title.ToString(Texts)</h1>
+  @if (Model.Problem is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("danger", Model.Problem)' />
+  }
+  @if (Model.MustSetUp)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("warning", SystemSettingsTexts.SetUpNow.ToString(Texts))' />
+  }
+  @if (Model.Codes is not null)
+  {
+    <partial name="~/Modules/Administration/Account/_Message.cshtml" model='new AccountMessage("success", SecondFactorTexts.IsOn.ToString(Texts))' />
+    <section class="lz-section host-panel" aria-labelledby="codes">
+      <p id="codes">@SecondFactorTexts.SaveCodes.ToString(Texts)</p>
+      <ul class="host-codes" id="recovery-codes">
+        @foreach (var code in Model.Codes)
+        {
+          <li><bdi><code>@code</code></bdi></li>
+        }
+      </ul>
+      <div class="host-actions">
+        <button type="button" class="lz-btn" data-copy="recovery-codes" data-copied="@SecondFactorTexts.Copied.ToString(Texts)" hidden>@LozemaIcons.Of("copy")<span aria-live="polite">@SecondFactorTexts.CopyCodes.ToString(Texts)</span></button>
+        <a class="lz-btn lz-btn-main" href="~/account/second-factor">@SecondFactorTexts.CodesSaved.ToString(Texts)</a>
+      </div>
+    </section>
+  }
+  else if (Model.Key is not null || Model.AskAgain)
+  {
+    <form method="post" asp-antiforgery="true" action="~/account/second-factor/confirm" class="lz-section host-panel">
+      @if (Model.Key is not null)
+      {
+        <p>@SecondFactorTexts.AddKey.ToString(Texts)</p>
+        var picture = Model.Picture;
+        // Scanners need an empty border of four squares.
+        var side = picture.Size + 8;
+        <div class="host-pair">
+          <svg class="host-qr" viewBox="0 0 @side @side" shape-rendering="crispEdges" role="img" aria-label="@SecondFactorTexts.Picture.ToString(Texts)"><path d="@picture.ToGraphicsPath(4)" /></svg>
+          <div>
+            <p class="lz-strong">@SecondFactorTexts.Key.ToString(Texts)</p>
+            <p class="host-key"><bdi><code>@string.Join(' ', Model.Key.Chunk(4).Select(part => new string(part)))</code></bdi></p>
+            <p><a href="@Model.AppAddress">@SecondFactorTexts.OpenApp.ToString(Texts)</a></p>
+          </div>
+        </div>
+      }
+      <div class="lz-field">
+        <label for="code">@SecondFactorTexts.AppCode.ToString(Texts)</label>
+        <input class="lz-input host-code" id="code" name="code" dir="ltr" inputmode="numeric" autocomplete="one-time-code" required>
+      </div>
+      <div><button type="submit" class="lz-btn lz-btn-main">@SecondFactorTexts.TurnOn.ToString(Texts)</button></div>
+    </form>
+  }
+  else if (Model.IsOn)
+  {
+    <p class="lz-dot lz-dot-success">@SecondFactorTexts.IsOn.ToString(Texts)</p>
+    <p>@SecondFactorTexts.CodesLeft.ToString(Texts) <bdi class="lz-num">@Model.CodesLeft</bdi></p>
+    <form method="post" asp-antiforgery="true" class="lz-section host-panel">
+      <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("password", AccountTexts.CurrentPassword, "current-password")' />
+      <div class="lz-field">
+        <label for="code">@SecondFactorTexts.Code.ToString(Texts)</label>
+        <input class="lz-input host-code" id="code" name="code" dir="ltr" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <div class="host-actions">
+        <button type="submit" class="lz-btn" formaction="~/account/second-factor/recovery-codes">@SecondFactorTexts.NewCodes.ToString(Texts)</button>
+        <button type="submit" class="lz-btn lz-btn-danger" formaction="~/account/second-factor/off">@SecondFactorTexts.TurnOff.ToString(Texts)</button>
+      </div>
+    </form>
+  }
+  else
+  {
+    <p>@SecondFactorTexts.IsOff.ToString(Texts)</p>
+    <form method="post" asp-antiforgery="true" action="~/account/second-factor/begin" class="lz-section host-panel">
+      <partial name="~/Modules/Administration/Account/_PasswordField.cshtml" model='new PasswordField("password", AccountTexts.CurrentPassword, "current-password")' />
+      <div><button type="submit" class="lz-btn lz-btn-main">@SecondFactorTexts.Begin.ToString(Texts)</button></div>
+    </form>
+  }
+</div>

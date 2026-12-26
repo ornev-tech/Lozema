@@ -1,0 +1,61 @@
+/* Pages on paper: <link rel="stylesheet" media="print" href="lozema-print.css">, after the other styles.
+   What can only be pressed is left out, and what was cut or scrolled is shown whole. The browser adds the margins and the numbers of the pages. */
+@import "../themes/print.css";
+
+:is(.lz-skip, .lz-crumbs, .lz-page-actions, .lz-filters, .lz-toolbar, .lz-savebar, .lz-toasts, .lz-tip, .lz-pop, .lz-empty-actions, .lz-callout-actions, .lz-record-actions, .lz-tabs, .lz-tabs-list, .lz-drop, .lz-chart-data:not([open]), .lz-file-tools, .lz-combo-end, .lz-wizard-foot),
+.lz-btn:not(.lz-print) {
+  display: none;
+}
+/* Something to leave out, or to show on paper only. */
+.lz-no-print {
+  display: none;
+}
+.lz-main {
+  padding: 0;
+}
+.lz-tabs-beside,
+.lz-beside {
+  display: block;
+}
+.lz-pinned {
+  position: static;
+  display: block;
+  inline-size: auto;
+  max-block-size: none;
+  margin-block-start: var(--lozema-space-4);
+}
+/* A title stays with what follows, and a card or a row is not cut in two. */
+:is(h1, h2, h3, h4, legend) {
+  break-after: avoid;
+}
+:is(tr, .lz-card, .lz-callout, .lz-items > li, .lz-feed > li, .lz-field, .lz-kpi, .lz-chart) {
+  break-inside: avoid;
+}
+thead {
+  display: table-header-group;
+}
+/* A field shows its value, not that it can be filled. */
+:is(.lz-box, .lz-input) {
+  border-color: transparent;
+  background: none;
+}
+.lz-box {
+  padding-inline: 0;
+}
+:is(.lz-clip, .lz-input) {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+:is(input, textarea)::placeholder {
+  color: transparent;
+}
+/* A chart keeps its shape in the width that the paper has. The filled part of a bar is its value, so it is printed. */
+.lz-chart-plot > svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+.lz-bar {
+  border-color: GrayText;
+  print-color-adjust: exact;
+}

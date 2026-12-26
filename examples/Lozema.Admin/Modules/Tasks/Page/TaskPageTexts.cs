@@ -1,0 +1,83 @@
+namespace Lozema.Admin.Tasks;
+
+/// <summary>The words of an open task, in the panel and on its page.</summary>
+[NestedLocalTexts(Prefix = "Site.TaskPage.")]
+public static class TaskPageTexts
+{
+    public static readonly LocalText Task = "المهمة";
+    public static readonly LocalText Overview = "نظرة عامة";
+    public static readonly LocalText Records = "سجلات مرتبطة";
+    public static readonly LocalText Activity = "النشاط";
+    public static readonly LocalText People = "الأشخاص";
+    public static readonly LocalText Place = "المكان";
+    public static readonly LocalText Work = "العمل";
+    public static readonly LocalText NoDescription = "لا يوجد وصف.";
+    public static readonly LocalText EditDescription = "تعديل الوصف";
+    public static readonly LocalText AddDescription = "إضافة وصف";
+    public static readonly LocalText OwnerShares = "صاحب المهمة وحده يغيّر من يراها.";
+    public static readonly LocalText WithParent = "المهمة الفرعية تبقى في مشروع المهمة الأعلى.";
+    public static readonly LocalText TagsHint = "افصل بين الوسوم بفاصلة.";
+    public static readonly LocalText InHours = "الوقت المقدّر بالساعات";
+    public static readonly LocalText InZone = "بتوقيت {0}";
+    public static readonly LocalText TitleNeeded = "اكتب عنوان المهمة.";
+    public static readonly LocalText NotReadable = "تعذرت قراءة: {0}.";
+    public static readonly LocalText Saved = "حُفظت المهمة";
+    public static readonly LocalText Save = "حفظ";
+    public static readonly LocalText Conflict = "عدّل شخص آخر هذه المهمة بعد أن فتحتها";
+    public static readonly LocalText ConflictBoth = "تغيّرت عندكما معًا: {0}. بقي ما كتبته أنت. راجعه ثم احفظ.";
+    public static readonly LocalText ConflictMerged = "أُضيفت تعديلاته إلى الصفحة، وبقي ما كتبته. احفظ ثانية.";
+    public static readonly LocalText FullPage = "فتح الصفحة الكاملة";
+    public static readonly LocalText NotOpened = "لم تُفتح المهمة";
+    public static readonly LocalText Under = "ضمن";
+    public static readonly LocalText InArchive = "هذه المهمة في الأرشيف، ولا يمكن تعديلها قبل استعادتها.";
+    public static readonly LocalText More = "إجراءات أخرى";
+    public static readonly LocalText CopyLink = "نسخ الرابط";
+    public static readonly LocalText LinkCopied = "نُسخ الرابط";
+    public static readonly LocalText LinkNotCopied = "لم يُنسخ الرابط. انسخه من شريط العنوان.";
+    public static readonly LocalText Follow = "متابعة";
+    public static readonly LocalText Unfollow = "إلغاء المتابعة";
+    public static readonly LocalText Followed = "أصبحت تتابع المهمة";
+    public static readonly LocalText NotFollowed = "لم تعد تتابع المهمة";
+    public static readonly LocalText Mute = "إيقاف الإشعارات";
+    public static readonly LocalText Unmute = "تشغيل الإشعارات";
+    public static readonly LocalText Muted = "أُوقفت إشعارات المهمة";
+    public static readonly LocalText Unmuted = "عادت إشعارات المهمة";
+    public static readonly LocalText AddSubtask = "إضافة مهمة فرعية";
+    public static readonly LocalText Archive = "أرشفة";
+    public static readonly LocalText Restore = "استعادة من الأرشيف";
+    public static readonly LocalText Delete = "حذف نهائي";
+    public static readonly LocalText WasArchived = "أُرشفت المهمة";
+    public static readonly LocalText WasRestored = "استُعيدت المهمة من الأرشيف";
+    public static readonly LocalText WasDeleted = "حُذفت المهمة";
+    public static readonly LocalText DeleteOne = "حذف «{0}» نهائيًا؟";
+    public static readonly LocalText DeleteMeaning = "تُحذف المهمة وكل ما فيها، ولا يمكن التراجع.";
+    public static readonly LocalText AddFavorite = "إضافة إلى المفضلة";
+    public static readonly LocalText RemoveFavorite = "إزالة من المفضلة";
+    public static readonly LocalText NoActivity = "لم يُحمّل النشاط";
+    public static readonly LocalText Older = "عرض الأقدم";
+    public static readonly LocalText TheSystem = "النظام";
+    public static readonly LocalText Unknown = "غير معروف";
+    public static readonly LocalText Created = "أُنشئت المهمة";
+    public static readonly LocalText StatusTo = "الحالة: من «{0}» إلى «{1}»";
+    public static readonly LocalText PriorityTo = "الأولوية: من «{0}» إلى «{1}»";
+    public static readonly LocalText DueTo = "تاريخ الاستحقاق: {0}";
+    public static readonly LocalText DueGone = "أُزيل تاريخ الاستحقاق، وكان {0}";
+    public static readonly LocalText AssignedTo = "أُسندت إلى {0}";
+    public static readonly LocalText AssignedGone = "لم تعد مسندة إلى أحد";
+    public static readonly LocalText AssigneeAdded = "أُسندت أيضًا إلى: {0}";
+    public static readonly LocalText AssigneeRemoved = "لم تعد مسندة أيضًا إلى: {0}";
+    public static readonly LocalText ReviewerAdded = "مراجعون جدد: {0}";
+    public static readonly LocalText ReviewerRemoved = "مراجعون أُزيلوا: {0}";
+    public static readonly LocalText FollowerAdded = "متابعون جدد: {0}";
+    public static readonly LocalText FollowerRemoved = "متابعون أُزيلوا: {0}";
+    public static readonly LocalText FieldsChanged = "تغيّر: {0}";
+    /// <summary>In place of its name: a field of a project says something about the project.</summary>
+    public static readonly LocalText OwnField = "حقل أضافته الشركة";
+    public static readonly LocalText Linked = "رُبطت المهمة بسجل";
+    public static readonly LocalText Unlinked = "أُزيل الربط بسجل";
+    public static readonly LocalText SomethingChanged = "تغيّرت المهمة";
+    public static readonly LocalText NoRecords = "لا سجلات مرتبطة";
+    public static readonly LocalText NoRecordsText = "اربط المهمة بطلب أو عميل من صفحته.";
+    public static readonly LocalText Unlink = "إزالة الربط";
+    public static readonly LocalText UnlinkOne = "إزالة الربط: {0}";
+}

@@ -1,0 +1,20 @@
+{
+ "before": "one",
+ "after": "two",
+ "pictures": 3,
+ "same": 1,
+ "tolerance": "up to 12 pixels: the browser does not always draw rounded edges identically",
+ "tiny": [],
+ "changed": [
+  {
+   "picture": "changed",
+   "pixels": 1301,
+   "percent": 0.1,
+   "sameSize": true
+  }
+ ],
+ "missing": [
+  "missing"
+ ],
+ "added": []
+}

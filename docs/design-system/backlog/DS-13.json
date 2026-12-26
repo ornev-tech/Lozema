@@ -1,0 +1,57 @@
+{
+  "id": "DS-13",
+  "title": "Administrative page patterns",
+  "stream": "Shell and page patterns",
+  "depends": [
+    "DS-04",
+    "DS-09"
+  ],
+  "tasks": [
+    {
+      "id": "DS-13.1",
+      "title": "The 15 patterns LZ-ADM-01 to 15",
+      "done": [
+        "Live, with invented data, with anatomy, rights, states and code"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        201
+      ],
+      "evidence": [
+        "docs/library/site/groups/patterns",
+        "tests/browser/patterns.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-13.2",
+      "title": "Classic and tabbed records, split view, page and dialog",
+      "done": [
+        "Each can be tried"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        201
+      ],
+      "evidence": [
+        "docs/library/site/groups/patterns/RecordPage.tsx",
+        "docs/library/site/groups/patterns/SplitView.tsx",
+        "docs/library/site/groups/patterns/ListPage.tsx",
+        "tests/browser/patterns.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

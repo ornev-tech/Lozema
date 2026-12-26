@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# Encrypted copies of everything a server needs to come back: the database, the keys of the cookies and the settings.
+#   lozema-backup key <folder>              on a computer of the owner, not on the server: makes the two halves of the key
+#   lozema-backup make                      on the server: copies, brings the copy back once as a trial, then encrypts it
+#   lozema-backup open <copy> <private key> [folder]   opens a copy and puts its database beside the present one
+# The server holds only the public half (config/backup.pem). It can write copies and read none of them, and neither can whoever steals one.
+# Nothing here changes or drops the database of the application.
+set -euo pipefail
+umask 077
+
+BASE=${LOZEMA_BASE:-$HOME/lozema}
+KEEP=${LOZEMA_BACKUPS_KEPT:-14}
+PUBLIC=$BASE/config/backup.pem
+PLACE=${LOZEMA_BACKUP_FOLDER:-$BASE/backups/sealed}
+
+say() { printf '%s %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
+fail() { say "FAILED: $*"; exit 1; }
+admin() { psql -Xq -d postgres -v ON_ERROR_STOP=1 "$@"; }
+
+settings() {
+  # shellcheck source=/dev/null
+  . "$BASE/config/deploy.env" # PGHOST, PGPORT, PGUSER, PGDATABASE, PGPASSFILE
+  export PGHOST PGPORT PGUSER PGDATABASE PGPASSFILE
+}
+
+# One line for each table with the number of its rows. The database itself builds the questions, so no name is put together here.
+COUNTS="select format('select %L || '' '' || count(*) from %I.%I', schemaname || '.' || tablename, schemaname, tablename) from pg_tables
+  where schemaname <> 'information_schema' and schemaname not like 'pg\_%' order by schemaname, tablename \gexec"
+
+# Brings a dump into a new database and compares the rows of every table with the list that was written with it.
+bring_back() {
+  admin -c "create database \"$3\"" || fail 'no new database could be made'
+  pg_restore --exit-on-error --no-owner -d "$3" "$1" >&2 || return 1
+  psql -XAtq -v ON_ERROR_STOP=1 -d "$3" <<<"$COUNTS" | cmp -s - "$2"
+}
+
+make() {
+  [ -f "$PUBLIC" ] || fail "there is no $PUBLIC. Make a key with \"lozema-backup key\" on another computer and bring the public half here"
+  openssl x509 -in "$PUBLIC" -noout 2>/dev/null || fail "$PUBLIC is not the public half of a key"
+  settings
+  exec 9>"$BASE/.backup-lock"
+  flock -n 9 || fail 'another copy is being made'
+
+  local work name size free trial snapshot reader
+  name=$(date -u +%Y%m%d%H%M%S)
+  mkdir -p "$PLACE"
+  # What an interrupted run left behind.
+  rm -rf "$BASE"/backup.?????? "$PLACE"/*.part
+  size=$(psql -XAtqc 'select pg_database_size(current_database()) / 1024')
+  free=$(df --output=avail -k "$PLACE" | tail -1 | tr -d ' ')
+  # The copy, the same once more encrypted, and the trial database.
+  [ "$free" -gt $((size * 3)) ] || fail "only $((free / 1024)) MB are free, $((size * 3 / 1024)) are needed"
+
+  work=$(mktemp -d "$BASE/backup.XXXXXX")
+  trial="${PGDATABASE}_trial_$name"
+  # shellcheck disable=SC2064 # both names are fixed now
+  trap "rm -rf '$work' '$PLACE/$name.part'; admin -c 'drop database if exists \"$trial\"' || true" EXIT
+  mkdir "$work/copy"
+
+  # One transaction stays open, so the list of rows and the dump show the same moment while people go on working.
+  coproc reader { psql -XAtq -v ON_ERROR_STOP=1; }
+  local from=${reader[0]} to=${reader[1]} pid=$reader_PID line
+  printf '%s\n' 'begin isolation level repeatable read read only;' 'select pg_export_snapshot();' >&"$to"
+  read -r snapshot <&"$from" || fail 'the database does not answer'
+  pg_dump -Fc --snapshot="$snapshot" -f "$work/copy/database.dump"
+  # Users of the database stand outside of it. Their passwords stay out; the settings hold those of the application.
+  pg_dumpall --roles-only --no-role-passwords >"$work/copy/users.sql"
+  printf '%s\n' "$COUNTS" 'commit;' '\echo done' >&"$to"
+  while read -r line <&"$from" && [ "$line" != 'done' ]; do printf '%s\n' "$line"; done >"$work/copy/rows.txt"
+  [ "${line:-}" = 'done' ] || fail 'the rows could not be counted'
+  printf '\\q\n' >&"$to"
+  wait "$pid"
+
+  bring_back "$work/copy/database.dump" "$work/copy/rows.txt" "$trial" || fail 'the copy could not be brought back, so it is not kept'
+  cp -R "$BASE/config" "$BASE/keys" "$work/copy/"
+  rm -f "$work/copy/config/deploy-key"
+  if [ -L "$BASE/current" ]; then basename "$(readlink "$BASE/current")" >"$work/copy/build.txt"; fi
+
+  # In parts, because one encrypted message is read into memory as a whole.
+  mkdir "$PLACE/$name.part"
+  export PUBLIC
+  # shellcheck disable=SC2016 # split sets FILE for each part
+  tar -cf - -C "$work/copy" . | split -b "${LOZEMA_BACKUP_PART:-256M}" -a 4 --filter='openssl cms -encrypt -binary -stream -outform DER -aes-256-gcm -out "$FILE" "$PUBLIC"' - "$PLACE/$name.part/"
+  (cd "$PLACE/$name.part" && sha256sum -- * >SHA256SUMS)
+  mv "$PLACE/$name.part" "$PLACE/$name"
+  find "$PLACE" -mindepth 1 -maxdepth 1 -type d -regextype posix-extended -regex '.*/[0-9]{14}' | sort -r | tail -n "+$((KEEP + 1))" | while read -r old; do rm -rf "$old"; done
+  say "copied, tried and encrypted: $(wc -l <"$work/copy/rows.txt") tables, $(du -sh "$PLACE/$name" | cut -f1)"
+  echo "$PLACE/$name"
+}
+
+open_copy() {
+  local copy=${1:-} key=${2:-} folder=${3:-} part fresh
+  [ -d "$copy" ] && [ -f "$key" ] || fail 'use: lozema-backup open <copy> <private key> [folder]'
+  folder=${folder:-$BASE/opened-$(basename "$copy")}
+  [ ! -e "$folder" ] || fail "$folder exists already"
+  (cd "$copy" && sha256sum --quiet -c SHA256SUMS >&2) || fail 'the copy is damaged or incomplete'
+  mkdir -p "$folder"
+  for part in "$copy"/????; do
+    openssl cms -decrypt -binary -inform DER -in "$part" -inkey "$key" -out "$folder/.part" 2>/dev/null || { rm -rf "$folder"; fail 'this key does not open the copy, or the copy was changed'; }
+    cat "$folder/.part" >>"$folder/.tar"
+  done
+  tar -xf "$folder/.tar" -C "$folder" --no-same-owner
+  rm -f "$folder/.part" "$folder/.tar"
+  settings
+  fresh="${PGDATABASE}_opened_$(date -u +%Y%m%d%H%M%S)"
+  bring_back "$folder/database.dump" "$folder/rows.txt" "$fresh" || fail "the database $fresh does not hold what was copied"
+  say "every table has its rows again in the database $fresh; keys and settings are in $folder"
+  echo "$fresh"
+}
+
+key() {
+  local folder=${1:-}
+  [ -d "$folder" ] || fail 'use: lozema-backup key <folder>'
+  [ ! -e "$folder/backup.private.pem" ] || fail "$folder holds a key already"
+  # openssl asks for the password itself, so it is never an argument or a file.
+  openssl req -x509 -newkey rsa:4096 -sha256 -days 36500 -subj '/CN=Lozema backup' -keyout "$folder/backup.private.pem" -out "$folder/backup.pem" ${LOZEMA_KEY_WITHOUT_PASSWORD:+-noenc}
+  say "backup.pem goes to the server, into lozema/config/. Keep backup.private.pem and its password away from it, in two places: without them no copy can be opened"
+}
+
+action=${1:-}
+[ $# -eq 0 ] || shift
+case $action in
+  key) key "$@" ;;
+  make) make ;;
+  open) open_copy "$@" ;;
+  *) echo 'use: lozema-backup make, lozema-backup open <copy> <private key> [folder], or lozema-backup key <folder>' >&2; exit 2 ;;
+esac

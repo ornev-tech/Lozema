@@ -1,0 +1,35 @@
+
+.lz-viewer {
+  display: grid;
+  gap: var(--lozema-space-2);
+}
+.lz-viewer > p {
+  margin: 0;
+  text-align: center;
+}
+.lz-viewer-place {
+  display: grid;
+  place-items: safe center;
+  block-size: min(60vh, 32rem);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-subtle);
+  overflow: auto;
+}
+.lz-viewer-place > img {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+}
+.lz-viewer-place > .lz-viewer-large {
+  inline-size: var(--lz-width);
+  max-inline-size: none;
+  max-block-size: none;
+}
+.lz-viewer-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lozema-space-2);
+}

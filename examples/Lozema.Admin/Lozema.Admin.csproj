@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <Description>The complete Lozema admin application, with fictional data.</Description>
+    <UserSecretsId>lozema-admin</UserSecretsId>
+    <!-- The framework finds public types and fills the public fields of rows. -->
+    <!-- The types of the framework's scripts come from npm, see package.json, so that they are checked without a .NET build. -->
+    <RestoreNodeTypes>false</RestoreNodeTypes>
+    <!-- It is for the build of the scripts only and is not published. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);node_modules/**;package.json</DefaultItemExcludes>
+    <NoWarn>$(NoWarn);CA1051;CA1515;CA1707</NoWarn>
+  </PropertyGroup>
+  <!-- Files of the build. Both projects have them, and two files of one name stop a publish. -->
+  <ItemGroup>
+    <Content Update="package.json;tsconfig.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Host/Identity/common-passwords.bin" LogicalName="common-passwords.bin" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentMigrator.Runner.Postgres" />
+    <PackageReference Include="HtmlSanitizer" />
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="Net.Codecrete.QrCodeGenerator" />
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="Serenity.Assets" />
+    <PackageReference Include="Serenity.Corelib" />
+    <PackageReference Include="Serenity.Extensions" />
+    <PackageReference Include="Serenity.Net.Web" />
+    <ProjectReference Include="../../src/Lozema.AspNetCore/Lozema.AspNetCore.csproj" />
+    <ProjectReference Include="../../src/Lozema.Bridge/Lozema.Bridge.csproj" />
+    <ProjectReference Include="../../src/Lozema.Modules.Hosting/Lozema.Modules.Hosting.csproj" />
+  </ItemGroup>
+</Project>

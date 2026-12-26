@@ -1,0 +1,130 @@
+{
+  "id": "TM-09",
+  "title": "Comments and files",
+  "stream": 5,
+  "tasks": [
+    {
+      "id": "TM-09.1",
+      "title": "Comments",
+      "size": "L",
+      "description": "Formatted comments with answers, mentions, reactions, pinning, editing with its history, and internal notes.",
+      "depends": [
+        "TM-02.4",
+        "TM-01.3"
+      ],
+      "acceptance": [
+        "Only people who see the task can be mentioned",
+        "Internal notes need a right of their own, also in search, notices and export",
+        "Removing leaves a trace without the words"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Comments/",
+        "docs/tasks/comments-files.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskCommentTests.cs",
+        "tests/app/tasks-comments.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        181
+      ],
+      "evidence": [
+        "`TaskCommentTests.cs`: 11 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet"
+      ]
+    },
+    {
+      "id": "TM-09.2",
+      "title": "Files",
+      "size": "L",
+      "description": "Several at once, by dragging and from the clipboard, with preview of pictures and PDF.",
+      "depends": [
+        "TM-02.4"
+      ],
+      "acceptance": [
+        "Every download asks the rights of that moment; no address works for others",
+        "Size and kinds are settings, the content is checked and not only the name",
+        "Names and bytes of a file cannot run anything in the browser"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Files/",
+        "docs/tasks/comments-files.md",
+        "examples/Lozema.Admin/Host/Files/FileScanner.cs"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskFileTests.cs",
+        "tests/app/tasks-files.test.ts"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        181
+      ],
+      "evidence": [
+        "`TaskFileTests.cs`: 5 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet",
+        "Without ClamAV on the server only pictures are accepted; never tried with ClamAV itself"
+      ]
+    },
+    {
+      "id": "TM-09.3",
+      "title": "Read marks",
+      "size": "S",
+      "description": "What is new since the last visit.",
+      "depends": [
+        "TM-09.1"
+      ],
+      "acceptance": [
+        "Only the person sees what they have read"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Comments/",
+        "docs/tasks/comments-files.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskCommentTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        181
+      ],
+      "evidence": [
+        "`TaskCommentTests.What_is_new_is_counted_for_each_person_alone`, 2026-12-24"
+      ],
+      "limitations": [
+        "No page yet"
+      ]
+    }
+  ]
+}

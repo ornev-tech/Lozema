@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsTestProject>true</IsTestProject>
+    <NoWarn>$(NoWarn);CA1515;CA1707</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="xunit.v3" />
+    <ProjectReference Include="../../../examples/Lozema.Admin/Lozema.Admin.csproj" />
+    <ProjectReference Include="../../../src/Lozema.Modules.Testing/Lozema.Modules.Testing.csproj" />
+    <ProjectReference Include="../Lozema.Modules.Probe/Lozema.Modules.Probe.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The C# examples of the component library. They are compiled here, and LibraryExampleTests asks the framework for their forms. -->
+    <Compile Include="../../../docs/library/site/framework/*.cs" LinkBase="LibraryExamples" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../../src/Lozema.Core/text/cases.json" Link="cases.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../browser/data/audit-entries.json" Link="audit-entries.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

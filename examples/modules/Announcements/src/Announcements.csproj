@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>The example module of Lozema: announcements for the people of a company.</Description>
+    <AssemblyName>Example.Announcements</AssemblyName>
+    <RootNamespace>Example.Announcements</RootNamespace>
+    <!-- "lozema-module pack" copies what stands in the output. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- A module outside this repository uses the package Lozema.Modules instead. -->
+    <ProjectReference Include="../../../../src/Lozema.Modules/Lozema.Modules.csproj" />
+  </ItemGroup>
+</Project>

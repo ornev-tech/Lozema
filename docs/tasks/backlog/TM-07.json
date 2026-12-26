@@ -1,0 +1,107 @@
+{
+  "id": "TM-07",
+  "title": "Kanban board",
+  "stream": 2,
+  "tasks": [
+    {
+      "id": "TM-07.1",
+      "title": "Board",
+      "size": "L",
+      "description": "Columns of a workflow with cards, totals, loading further cards, folding and limits.",
+      "depends": [
+        "TM-04.1"
+      ],
+      "acceptance": [
+        "A board without a project puts statuses of the same meaning into one column",
+        "The most cards of a column are a setting; going over it warns or refuses, as chosen",
+        "Cards show what the person chose, compact or detailed"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Board/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-board.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/TaskBoardTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-07.2",
+      "title": "Move cards",
+      "size": "L",
+      "description": "By pointer, finger and keyboard, between columns and inside one.",
+      "depends": [
+        "TM-07.1"
+      ],
+      "acceptance": [
+        "A failed move puts the card back and says why",
+        "Two people who move at the same time lose nothing",
+        "A menu \"Move to\" does the same without dragging, and a screen reader hears the new place",
+        "Right to left: dragging and scrolling follow the reading direction"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Board/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-board.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-07.3",
+      "title": "Lanes, filters and quick card",
+      "size": "M",
+      "description": "Lanes by person, priority or project; the filters of the list; a new task in a column.",
+      "depends": [
+        "TM-07.1",
+        "TM-06.3"
+      ],
+      "acceptance": [
+        "A new card has the status of its column and the value of its lane"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Board/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-board.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

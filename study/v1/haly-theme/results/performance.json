@@ -1,0 +1,724 @@
+{
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cores": 4,
+  "memoryGB": 16,
+  "system": "linux",
+  "browser": "Chromium",
+  "note": "A cloud machine. Compare before with after. Do not read the times as those of a user device."
+ },
+ "before": "../pilot-product-page/app",
+ "after": "app",
+ "selfTest": true,
+ "rows": [
+  {
+   "measure": "Page code, compressed",
+   "unit": "KB",
+   "before": 125.7,
+   "after": 130.3,
+   "change": "+4%",
+   "limit": 150.8,
+   "pass": true
+  },
+  {
+   "measure": "Component library code, compressed",
+   "unit": "KB",
+   "before": 73.9,
+   "after": 74,
+   "change": "+0%",
+   "limit": 103.5,
+   "pass": true
+  },
+  {
+   "measure": "Font files",
+   "unit": "KB",
+   "before": 284.6,
+   "after": 284.6,
+   "change": "+0%",
+   "limit": 284.6,
+   "pass": true
+  },
+  {
+   "measure": "First load, first paint, fast connection",
+   "unit": "ms",
+   "before": 132,
+   "after": 132,
+   "change": "+0%",
+   "limit": 172,
+   "pass": true
+  },
+  {
+   "measure": "First load, page ready, fast connection",
+   "unit": "ms",
+   "before": 115,
+   "after": 118.5,
+   "change": "+3%",
+   "limit": 155,
+   "pass": true
+  },
+  {
+   "measure": "First load, first paint, slow phone",
+   "unit": "ms",
+   "before": 1780,
+   "after": 1884,
+   "change": "+6%",
+   "limit": 2047,
+   "pass": true
+  },
+  {
+   "measure": "First load, page ready, slow phone",
+   "unit": "ms",
+   "before": 1764.2,
+   "after": 1872,
+   "change": "+6%",
+   "limit": 2028.8,
+   "pass": true
+  },
+  {
+   "measure": "First load, downloaded",
+   "unit": "KB",
+   "before": 405.9,
+   "after": 448.5,
+   "change": "+10%",
+   "limit": 466.8,
+   "pass": true
+  },
+  {
+   "measure": "Open another page",
+   "unit": "ms",
+   "before": 19.9,
+   "after": 20.3,
+   "change": "+2%",
+   "limit": 29.9,
+   "pass": true
+  },
+  {
+   "measure": "Open another page, slowest 5 percent",
+   "unit": "ms",
+   "before": 26.9,
+   "after": 26.3,
+   "change": "-2%",
+   "limit": 46.9,
+   "pass": true
+  },
+  {
+   "measure": "Search, each key",
+   "unit": "ms",
+   "before": 2.4,
+   "after": 2.3,
+   "change": "-4%",
+   "limit": 7.4,
+   "pass": true
+  },
+  {
+   "measure": "Search, each key, slowest 5 percent",
+   "unit": "ms",
+   "before": 4.5,
+   "after": 4.3,
+   "change": "-4%",
+   "limit": 12.5,
+   "pass": true
+  },
+  {
+   "measure": "Table of 10,000 rows, first draw",
+   "unit": "ms",
+   "before": 54.8,
+   "after": 55.2,
+   "change": "+1%",
+   "limit": 69.8,
+   "pass": true
+  },
+  {
+   "measure": "Table of 10,000 rows, sort",
+   "unit": "ms",
+   "before": 59.8,
+   "after": 58.4,
+   "change": "-2%",
+   "limit": 74.8,
+   "pass": true
+  },
+  {
+   "measure": "Table of 10,000 rows, page 60",
+   "unit": "ms",
+   "before": 57.4,
+   "after": 55.4,
+   "change": "-3%",
+   "limit": 72.4,
+   "pass": true
+  },
+  {
+   "measure": "Table of 10,000 rows, filter",
+   "unit": "ms",
+   "before": 56.5,
+   "after": 54.7,
+   "change": "-3%",
+   "limit": 71.5,
+   "pass": true
+  },
+  {
+   "measure": "Table of 10,000 rows, select all",
+   "unit": "ms",
+   "before": 64.3,
+   "after": 67.2,
+   "change": "+5%",
+   "limit": 80.4,
+   "pass": true
+  },
+  {
+   "measure": "Memory after 110 pages",
+   "unit": "MB",
+   "before": 2.17,
+   "after": 2.19,
+   "change": "+1%",
+   "limit": 2.71,
+   "pass": true
+  },
+  {
+   "measure": "Memory growth from page 10 to page 110",
+   "unit": "MB",
+   "before": 0.36,
+   "after": 0.36,
+   "change": "+0%",
+   "limit": 0.86,
+   "pass": true
+  },
+  {
+   "measure": "Page elements after 110 pages",
+   "unit": "",
+   "before": 5187,
+   "after": 5237,
+   "change": "+1%",
+   "limit": 7261.8,
+   "pass": true
+  },
+  {
+   "measure": "Switch between the blue themes",
+   "unit": "ms",
+   "before": 12.5,
+   "after": 7.2,
+   "change": "-42%",
+   "limit": 28.5,
+   "pass": true
+  },
+  {
+   "measure": "Switch to haly",
+   "unit": "ms",
+   "before": null,
+   "after": 8.6,
+   "change": null,
+   "limit": 50,
+   "pass": true
+  },
+  {
+   "measure": "Switch to haly-red",
+   "unit": "ms",
+   "before": null,
+   "after": 17.3,
+   "change": null,
+   "limit": 50,
+   "pass": true
+  },
+  {
+   "measure": "Switch to lozema-white",
+   "unit": "ms",
+   "before": null,
+   "after": 9.1,
+   "change": null,
+   "limit": 50,
+   "pass": true
+  },
+  {
+   "measure": "Switch to azure-accessible",
+   "unit": "ms",
+   "before": null,
+   "after": 15.3,
+   "change": null,
+   "limit": 50,
+   "pass": true
+  },
+  {
+   "measure": "Switch to azure-classic",
+   "unit": "ms",
+   "before": null,
+   "after": 5.3,
+   "change": null,
+   "limit": 50,
+   "pass": true
+  },
+  {
+   "measure": "Switch to azure-dark",
+   "unit": "ms",
+   "before": null,
+   "after": 7.1,
+   "change": null,
+   "limit": 50,
+   "pass": true
+  }
+ ],
+ "raw": {
+  "size": {
+   "before": {
+    "pages": {
+     "raw": 424479,
+     "gzip": 128666,
+     "brotli": 109104
+    },
+    "library": {
+     "raw": 245570,
+     "gzip": 75698,
+     "brotli": 63302
+    },
+    "fonts": {
+     "raw": 291396
+    },
+    "files": {
+     "app.css": {
+      "raw": 58834,
+      "gzip": 11976,
+      "brotli": 10563
+     },
+     "app.js": {
+      "raw": 106374,
+      "gzip": 35222,
+      "brotli": 29579
+     },
+     "catalog.js": {
+      "raw": 114572,
+      "gzip": 36482,
+      "brotli": 30613
+     },
+     "data.js": {
+      "raw": 12993,
+      "gzip": 6233,
+      "brotli": 5158
+     },
+     "library.js": {
+      "raw": 41790,
+      "gzip": 15526,
+      "brotli": 13115
+     },
+     "media-gallery.js": {
+      "raw": 12892,
+      "gzip": 4958,
+      "brotli": 4194
+     },
+     "pilot-media.js": {
+      "raw": 818,
+      "gzip": 494,
+      "brotli": 386
+     },
+     "product-page.js": {
+      "raw": 33375,
+      "gzip": 12151,
+      "brotli": 10479
+     },
+     "product-sample.js": {
+      "raw": 7559,
+      "gzip": 3546,
+      "brotli": 2910
+     },
+     "product-schema.js": {
+      "raw": 29876,
+      "gzip": 10550,
+      "brotli": 8963
+     },
+     "record-page.css": {
+      "raw": 8195,
+      "gzip": 2242,
+      "brotli": 1914
+     },
+     "record-page.js": {
+      "raw": 16180,
+      "gzip": 6244,
+      "brotli": 5380
+     },
+     "specs.js": {
+      "raw": 85334,
+      "gzip": 22647,
+      "brotli": 18687
+     },
+     "states.css": {
+      "raw": 3874,
+      "gzip": 1043,
+      "brotli": 887
+     },
+     "themes.js": {
+      "raw": 18547,
+      "gzip": 2875,
+      "brotli": 2199
+     },
+     "tokens.css": {
+      "raw": 42864,
+      "gzip": 6130,
+      "brotli": 4993
+     },
+     "ui.js": {
+      "raw": 73013,
+      "gzip": 24714,
+      "brotli": 21402
+     },
+     "index.html": {
+      "raw": 2959,
+      "gzip": 1331,
+      "brotli": 984
+     }
+    }
+   },
+   "after": {
+    "pages": {
+     "raw": 450682,
+     "gzip": 133445,
+     "brotli": 112880
+    },
+    "library": {
+     "raw": 245971,
+     "gzip": 75753,
+     "brotli": 63329
+    },
+    "fonts": {
+     "raw": 291396
+    },
+    "files": {
+     "app.css": {
+      "raw": 65730,
+      "gzip": 13995,
+      "brotli": 12255
+     },
+     "app.js": {
+      "raw": 108404,
+      "gzip": 35871,
+      "brotli": 30173
+     },
+     "catalog.js": {
+      "raw": 114880,
+      "gzip": 36517,
+      "brotli": 30621
+     },
+     "data.js": {
+      "raw": 12993,
+      "gzip": 6233,
+      "brotli": 5158
+     },
+     "library.js": {
+      "raw": 41724,
+      "gzip": 15506,
+      "brotli": 13096
+     },
+     "media-gallery.js": {
+      "raw": 12892,
+      "gzip": 4958,
+      "brotli": 4194
+     },
+     "pilot-media.js": {
+      "raw": 818,
+      "gzip": 494,
+      "brotli": 386
+     },
+     "product-page.js": {
+      "raw": 33375,
+      "gzip": 12151,
+      "brotli": 10479
+     },
+     "product-sample.js": {
+      "raw": 7559,
+      "gzip": 3546,
+      "brotli": 2910
+     },
+     "product-schema.js": {
+      "raw": 29876,
+      "gzip": 10550,
+      "brotli": 8963
+     },
+     "record-page.css": {
+      "raw": 8195,
+      "gzip": 2242,
+      "brotli": 1914
+     },
+     "record-page.js": {
+      "raw": 16179,
+      "gzip": 6243,
+      "brotli": 5385
+     },
+     "specs.js": {
+      "raw": 85334,
+      "gzip": 22647,
+      "brotli": 18687
+     },
+     "states.css": {
+      "raw": 4033,
+      "gzip": 1083,
+      "brotli": 925
+     },
+     "themes.js": {
+      "raw": 18547,
+      "gzip": 2875,
+      "brotli": 2199
+     },
+     "tokens.css": {
+      "raw": 59951,
+      "gzip": 8128,
+      "brotli": 6362
+     },
+     "ui.js": {
+      "raw": 73184,
+      "gzip": 24813,
+      "brotli": 21502
+     },
+     "index.html": {
+      "raw": 2979,
+      "gzip": 1346,
+      "brotli": 1000
+     }
+    }
+   }
+  },
+  "load": {
+   "fast": {
+    "before": {
+     "firstPaint": {
+      "median": 132,
+      "p95": 240,
+      "samples": 11
+     },
+     "ready": {
+      "median": 115,
+      "p95": 226,
+      "samples": 11
+     },
+     "kilobytes": {
+      "median": 405.9,
+      "p95": 405.9,
+      "samples": 11
+     },
+     "requests": {
+      "median": 27,
+      "p95": 27,
+      "samples": 11
+     }
+    },
+    "after": {
+     "firstPaint": {
+      "median": 132,
+      "p95": 152,
+      "samples": 11
+     },
+     "ready": {
+      "median": 118.5,
+      "p95": 138.8,
+      "samples": 11
+     },
+     "kilobytes": {
+      "median": 448.5,
+      "p95": 448.5,
+      "samples": 11
+     },
+     "requests": {
+      "median": 29,
+      "p95": 29,
+      "samples": 11
+     }
+    }
+   },
+   "slow": {
+    "before": {
+     "firstPaint": {
+      "median": 1780,
+      "p95": 1840,
+      "samples": 5
+     },
+     "ready": {
+      "median": 1764.2,
+      "p95": 1817.4,
+      "samples": 5
+     },
+     "kilobytes": {
+      "median": 405.9,
+      "p95": 405.9,
+      "samples": 5
+     },
+     "requests": {
+      "median": 27,
+      "p95": 27,
+      "samples": 5
+     }
+    },
+    "after": {
+     "firstPaint": {
+      "median": 1884,
+      "p95": 1900,
+      "samples": 5
+     },
+     "ready": {
+      "median": 1872,
+      "p95": 1886.2,
+      "samples": 5
+     },
+     "kilobytes": {
+      "median": 448.5,
+      "p95": 448.5,
+      "samples": 5
+     },
+     "requests": {
+      "median": 29,
+      "p95": 29,
+      "samples": 5
+     }
+    }
+   }
+  },
+  "work": {
+   "before": {
+    "navigation": {
+     "median": 19.9,
+     "p95": 26.9,
+     "samples": 42
+    },
+    "search": {
+     "median": 2.4,
+     "p95": 4.5,
+     "samples": 120
+    },
+    "table first": {
+     "median": 54.8,
+     "p95": 56.9,
+     "samples": 6
+    },
+    "table sort": {
+     "median": 59.8,
+     "p95": 78.5,
+     "samples": 6
+    },
+    "table page": {
+     "median": 57.4,
+     "p95": 59.5,
+     "samples": 6
+    },
+    "table filter": {
+     "median": 56.5,
+     "p95": 60.7,
+     "samples": 6
+    },
+    "table selectAll": {
+     "median": 64.3,
+     "p95": 72.1,
+     "samples": 6
+    },
+    "theme switch": {
+     "median": 12.5,
+     "p95": 17.3,
+     "samples": 18
+    }
+   },
+   "after": {
+    "navigation": {
+     "median": 20.3,
+     "p95": 26.3,
+     "samples": 42
+    },
+    "search": {
+     "median": 2.3,
+     "p95": 4.3,
+     "samples": 120
+    },
+    "table first": {
+     "median": 55.2,
+     "p95": 59.7,
+     "samples": 6
+    },
+    "table sort": {
+     "median": 58.4,
+     "p95": 68.6,
+     "samples": 6
+    },
+    "table page": {
+     "median": 55.4,
+     "p95": 57.8,
+     "samples": 6
+    },
+    "table filter": {
+     "median": 54.7,
+     "p95": 60.1,
+     "samples": 6
+    },
+    "table selectAll": {
+     "median": 67.2,
+     "p95": 74.4,
+     "samples": 6
+    },
+    "theme switch": {
+     "median": 7.2,
+     "p95": 17.1,
+     "samples": 18
+    },
+    "theme switch to haly": {
+     "median": 8.6,
+     "p95": 10.2,
+     "samples": 6
+    },
+    "theme switch to haly-red": {
+     "median": 17.3,
+     "p95": 17.8,
+     "samples": 6
+    },
+    "theme switch to lozema-white": {
+     "median": 9.1,
+     "p95": 11.5,
+     "samples": 6
+    },
+    "theme switch to azure-accessible": {
+     "median": 15.3,
+     "p95": 17.1,
+     "samples": 6
+    },
+    "theme switch to azure-classic": {
+     "median": 5.3,
+     "p95": 17.1,
+     "samples": 6
+    },
+    "theme switch to azure-dark": {
+     "median": 7.1,
+     "p95": 18.3,
+     "samples": 6
+    }
+   }
+  },
+  "memory": {
+   "before": {
+    "start": {
+     "megabytes": 1.44,
+     "nodes": 1073,
+     "listeners": 43
+    },
+    "after10pages": {
+     "megabytes": 1.81,
+     "nodes": 5187,
+     "listeners": 118
+    },
+    "after110pages": {
+     "megabytes": 2.17,
+     "nodes": 5187,
+     "listeners": 118
+    },
+    "growth": 0.36
+   },
+   "after": {
+    "start": {
+     "megabytes": 1.45,
+     "nodes": 1123,
+     "listeners": 45
+    },
+    "after10pages": {
+     "megabytes": 1.83,
+     "nodes": 5237,
+     "listeners": 120
+    },
+    "after110pages": {
+     "megabytes": 2.19,
+     "nodes": 5237,
+     "listeners": 120
+    },
+    "growth": 0.36
+   }
+  }
+ }
+}

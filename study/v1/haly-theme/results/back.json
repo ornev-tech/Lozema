@@ -1,17 +1,4 @@
 {
- "off on the dashboard at the start": {
-  "pass": true
- },
- "360 ar: logo fills the header, arrow before it, nothing overlaps": {
-  "pass": true,
-  "detail": {
-   "full": true,
-   "before": true,
-   "width": 48,
-   "over": false,
-   "out": false
-  }
- },
  "1440 en: logo fills the header, arrow before it, nothing overlaps": {
   "pass": true,
   "detail": {
@@ -32,12 +19,28 @@
    "out": false
   }
  },
+ "off on the dashboard at the start": {
+  "pass": true
+ },
  "1440 ar: logo fills the header, arrow before it, nothing overlaps": {
   "pass": true,
   "detail": {
    "full": true,
    "before": true,
    "width": 139,
+   "over": false,
+   "out": false
+  }
+ },
+ "on when a page is opened by its address": {
+  "pass": true
+ },
+ "320 en: logo fills the header, arrow before it, nothing overlaps": {
+  "pass": true,
+  "detail": {
+   "full": true,
+   "before": true,
+   "width": 48,
    "over": false,
    "out": false
   }
@@ -52,30 +55,7 @@
    "out": false
   }
  },
- "on when a page is opened by its address": {
-  "pass": true
- },
  "820 ar: logo fills the header, arrow before it, nothing overlaps": {
-  "pass": true,
-  "detail": {
-   "full": true,
-   "before": true,
-   "width": 48,
-   "over": false,
-   "out": false
-  }
- },
- "320 en: logo fills the header, arrow before it, nothing overlaps": {
-  "pass": true,
-  "detail": {
-   "full": true,
-   "before": true,
-   "width": 48,
-   "over": false,
-   "out": false
-  }
- },
- "320 ar: logo fills the header, arrow before it, nothing overlaps": {
   "pass": true,
   "detail": {
    "full": true,
@@ -95,9 +75,29 @@
    "out": false
   }
  },
+ "360 ar: logo fills the header, arrow before it, nothing overlaps": {
+  "pass": true,
+  "detail": {
+   "full": true,
+   "before": true,
+   "width": 48,
+   "over": false,
+   "out": false
+  }
+ },
+ "320 ar: logo fills the header, arrow before it, nothing overlaps": {
+  "pass": true,
+  "detail": {
+   "full": true,
+   "before": true,
+   "width": 48,
+   "over": false,
+   "out": false
+  }
+ },
  "goes to the dashboard then, not out of the app": {
   "pass": true,
-  "detail": "http://127.0.0.1:33901/index.html#dashboard"
+  "detail": "http://127.0.0.1:43223/index.html#dashboard"
  },
  "steps back one page at a time, then turns off": {
   "pass": true,

@@ -1,0 +1,310 @@
+/* The table of records. A person chooses its density apart from the one of the page (data-density), so buttons and fields keep their size.
+   Compact is the default. On a touch screen each choice is one step higher. */
+.slick-container {
+  --lz-table-row: var(--lozema-row-compact);
+  --lz-table-header: var(--lozema-row-head-compact);
+}
+[data-grid-density=comfortable] .slick-container {
+  --lz-table-row: var(--lozema-row-comfortable);
+  --lz-table-header: var(--lozema-row-head-comfortable);
+}
+@media (pointer: coarse) {
+  .slick-container {
+    --lz-table-row: var(--lozema-row-comfortable);
+    --lz-table-header: var(--lozema-row-head-touch);
+  }
+  [data-grid-density=comfortable] .slick-container {
+    --lz-table-row: var(--lozema-row-touch);
+    --lz-table-header: var(--lozema-row-head-touch);
+  }
+}
+.slick-container {
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  --sg-padding-h: var(--lozema-cell-pad);
+}
+:is(.slick-header, .slick-headerrow) {
+  background: var(--lozema-grid-head-bg);
+}
+.slick-header {
+  border-block-end: var(--lozema-line) var(--lozema-grid-line);
+}
+.slick-header-column,
+.slick-group-header-column {
+  align-items: center;
+  min-block-size: var(--lz-table-header);
+  color: var(--lozema-grid-head-text);
+  font-weight: var(--lozema-weight-medium);
+}
+.slick-header-column:hover,
+.slick-header-column-active {
+  background: var(--lozema-bg-hover);
+}
+/* The frame of the list and the cells cut off everything outside, so these rings stand inside. */
+:is(.slick-viewport, .slick-group-toggle, .slick-cell .lz-btn):focus-visible {
+  outline-offset: -2px;
+}
+/* One title over several columns. */
+.slick-header-group {
+  border: 0;
+  border-block-end: var(--lozema-line) var(--lozema-grid-line);
+  border-inline-end: var(--lozema-line) var(--lozema-grid-line);
+  background: none;
+  color: var(--lozema-grid-head-text);
+  font-weight: var(--lozema-weight-medium);
+}
+.slick-header-column.slick-header-group-end {
+  border-inline-end-color: var(--lozema-grid-line);
+}
+/* The mark of the sorted column stands beside the name. */
+.slick-header-column .slick-column-name {
+  flex: 0 1 auto;
+}
+.slick-column-name:focus-visible {
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: -2px;
+  border-radius: var(--lozema-radius-sm);
+}
+.slick-sort-indicator {
+  margin-inline: var(--lozema-space-1) auto;
+  color: var(--lozema-grid-head-text);
+}
+.slick-resizable-handle {
+  inset-inline: auto 0;
+}
+.slick-resizable-handle:hover,
+.slick-resizable-handle-hover {
+  background: var(--lozema-border-focus);
+}
+/* The framework puts its line for a pinned column on a fixed side, and leaves it there when nothing is pinned. */
+:is(.slick-header, .slick-headerrow, .slick-viewport, .slick-footerrow).sg-start {
+  border-inline: 0 solid var(--lozema-border-default);
+  border-inline-end-width: min(1px, var(--sg-start-width, 1px));
+}
+:is(.slick-header, .slick-headerrow, .slick-viewport, .slick-footerrow).sg-end {
+  border-inline: 0 solid var(--lozema-border-default);
+  border-inline-start-width: min(1px, var(--sg-end-width, 1px));
+}
+.slick-cell,
+.slick-cell .lz-num {
+  font-variant-numeric: tabular-nums;
+}
+/* The framework sets lines of 30px under a space of 3px, so the text stands too low. The line fills the row instead. */
+/* A text in the other direction stands where the column starts, and loses its end and not its beginning when it is too long. */
+.slick-cell bdi:not(.lz-num) {
+  display: inline-block;
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.slick-cell:not(.editable) {
+  padding-block: 0;
+  line-height: calc(var(--sg-cell-height, 30px) - 1px);
+}
+/* A cell is one line high. A mark in it keeps its own height. */
+.slick-cell :is(.lz-badge, .lz-change) {
+  line-height: calc(var(--lozema-badge-height) - 2px);
+}
+/* With an icon in front, the lower edge of the icon would stand on the line of the text and lift the mark. */
+.slick-cell .lz-badge:has(> .lz-icon) {
+  vertical-align: middle;
+}
+.slick-row:not(.slick-group):hover > .slick-cell:not(.selected, .editable, .invalid) {
+  background: var(--lozema-grid-row-hover);
+}
+/* "Right" is where numbers end in English. In Arabic they end at the left. */
+.align-right:is(.slick-cell, .slick-header-column, .slick-footerrow-column) {
+  justify-content: end;
+  text-align: end;
+}
+.align-left:is(.slick-cell, .slick-header-column, .slick-footerrow-column) {
+  text-align: start;
+}
+.slick-cell.active {
+  box-shadow: none;
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: -2px;
+}
+.slick-row-navigation .slick-cell.active:not(.editable) {
+  outline: none;
+}
+.slick-cell.invalid {
+  background: var(--lozema-danger-bg);
+  box-shadow: none;
+  outline: 1px solid var(--lozema-danger-field);
+}
+.slick-cell.editable {
+  border: 0;
+  background: var(--lozema-bg-field);
+  box-shadow: none;
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: -2px;
+}
+.slick-row.active .slick-cell-dirty:not(.editable) {
+  background: var(--lozema-warning-bg);
+}
+:is(.slick-reorder-proxy, .slick-reorder-guide) {
+  background: var(--lozema-accent);
+}
+.slick-selection {
+  border: 2px dashed var(--lozema-border-focus);
+}
+:is(.slick-cell, .slick-header-column) :is(.check-box, input[type="checkbox"]) {
+  margin: 0;
+}
+.slick-group .slick-group-cell {
+  text-align: start;
+}
+/* The rest of the line, where the columns end before the table does. */
+.slick-group > .sg-fill {
+  background: var(--lozema-grid-group);
+}
+:is(.s-TreeToggle, .slick-group-toggle, .slick-group-expand-all, .slick-group-collapse-all) {
+  margin-inline-end: var(--lozema-space-1);
+}
+:is(.s-TreeToggle, .slick-group-toggle, .slick-group-expand-all, .slick-group-collapse-all)::before {
+  color: var(--lozema-icon-button);
+}
+:is(.s-TreeExpand, .slick-group-toggle.collapsed):dir(rtl)::before {
+  transform: scaleX(-1);
+}
+/* Sums in the line of a group. */
+.lz-group-total { margin-inline-start: var(--lozema-space-4); color: var(--lozema-text-secondary); }
+/* What a number below a column is stands over it, because both in one line are too long for most columns. */
+.slick-footerrow-column {
+  font-weight: var(--lozema-weight-medium);
+}
+.lz-summary {
+  display: grid;
+  margin-block-start: calc(var(--lozema-space-1) * -1);
+  justify-items: start;
+  line-height: var(--lozema-space-5);
+}
+.lz-summary > :first-child {
+  block-size: var(--lozema-space-6);
+  padding-block: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--lozema-text-secondary);
+}
+.lz-summary > span:first-child {
+  line-height: var(--lozema-space-6);
+}
+.lz-summary > select {
+  inline-size: auto;
+  outline-offset: -2px;
+  margin-inline-start: calc(var(--lozema-space-1) * -1);
+  padding-inline-start: 0;
+}
+/* On a phone the one column has them all, beside each other. */
+.slick-footerrow-column:has(> .lz-summary ~ .lz-summary) {
+  display: flex;
+  gap: var(--lozema-space-4);
+  overflow-x: auto;
+  text-overflow: clip;
+}
+/* Pages. */
+.slick-pg {
+  margin-block-start: var(--lozema-space-2);
+  font-size: var(--lozema-control-font);
+}
+.slick-pg input,
+.slick-pg select {
+  inline-size: auto;
+}
+.slick-pg .slick-pg-current {
+  inline-size: 4em;
+  text-align: center;
+}
+.slick-pg-control {
+  display: flex;
+  align-items: center;
+  margin-inline: 0;
+}
+.slick-pg-btn {
+  inline-size: var(--lozema-control-height);
+  block-size: var(--lozema-control-height);
+  color: var(--lozema-icon-button);
+}
+.slick-pg-btn:hover {
+  background: var(--lozema-bg-hover);
+  color: var(--lozema-text-primary);
+}
+.slick-pg-btn > span::before {
+  color: inherit;
+}
+.slick-pg-btn.slick-pg-disabled > span {
+  color: var(--lozema-text-disabled);
+  opacity: 1;
+}
+.slick-pg-btn:is(.slick-pg-first, .slick-pg-prev, .slick-pg-next, .slick-pg-last) > span:dir(rtl) {
+  transform: scaleX(-1);
+}
+/* The grid adapter measures the height of a row with this. */
+.lz-grid-ruler {
+  position: absolute;
+  visibility: hidden;
+  block-size: var(--lz-table-row);
+}
+/* The rows for paper, see grid/print.ts and print.css. */
+.lz-print-table {
+  display: none;
+}
+/* Editing in the list. A changed cell has a mark in its corner, so that it is not told by the color alone. */
+.lz-cell-changed:not(.editable) {
+  background: linear-gradient(225deg, var(--lozema-warning-text) var(--lozema-space-1-5), transparent 0) var(--lozema-warning-bg);
+}
+.lz-cell-changed:not(.editable):dir(rtl) {
+  background: linear-gradient(135deg, var(--lozema-warning-text) var(--lozema-space-1-5), transparent 0) var(--lozema-warning-bg);
+}
+.lz-cell-wrong:not(.editable) {
+  outline: 1px solid var(--lozema-danger-field);
+  outline-offset: -1px;
+}
+.lz-cell-input {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0 var(--lozema-space-2);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.lz-cell-problem {
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  color: var(--lozema-danger-text);
+}
+.lz-grid-more {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-control-height);
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-control-font);
+}
+/* The columns fill the grid already. The empty cell that fills other grids is a pixel wide here, and the grid would scroll sideways by it. */
+.lz-record-grid .sg-fill {
+  display: none;
+}
+/* The name of a record in `RecordGrid`, which opens it. As high as its cell, which would cut off a ring around it, so the ring stands inside. */
+.lz-grid-open { max-inline-size: 100%; overflow: hidden; padding: 0; border: 0; background: none; color: var(--lozema-text-link); font: inherit; font-weight: var(--lozema-weight-medium); text-overflow: ellipsis; vertical-align: bottom; cursor: pointer; }
+.lz-grid-open:focus-visible { outline-offset: -2px; }
+/* `ListGrid` measures the width of a scroll bar with the first one. On a phone each record is a card in one column. */
+.lz-list-scroll { position: absolute; overflow: scroll; }
+.slick-row > .slick-cell.lz-list-card { padding-block: var(--lozema-space-2); line-height: calc(var(--lozema-row-compact) - var(--lozema-space-1)); }
+/* In a tree the mark that opens a branch stands before the card. */
+.lz-list-card:has(> .s-TreeToggle) { display: flex; }
+.lz-list-card > .s-TreeToggle ~ .lz-list-lines { flex: 1; min-inline-size: 0; }
+.lz-list-lines > div { display: flex; gap: var(--lozema-space-3); justify-content: space-between; block-size: calc(var(--lozema-row-compact) - var(--lozema-space-1)); }
+.lz-list-lines > div > * { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+.lz-list-card > .s-TreeIndent, .lz-list-lines > div > :last-child:not(:first-child) { flex: none; }
+/* For people who ask for less motion the framework gives every element a transition of 1ms.
+   A row: in a long list on a phone these are thousands, and each change of theme took seconds. Nothing in a row waits for the end of one.
+   The list: a page that measures its table at once found it without its padding, and made the columns too wide.
+   Its title: the picture in it got the size of a new theme some frames late, so the rows were measured for the old height.
+   WebKit starts them even for ::before and ::after without any content. */
+@media (prefers-reduced-motion: reduce) {
+  :is(.slick-row, .slick-row *), :is(.slick-row, .slick-row *)::before, :is(.slick-row, .slick-row *)::after, .grid-title, .grid-title *, .s-DataGrid { transition-property: none; }
+}

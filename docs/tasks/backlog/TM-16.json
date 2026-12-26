@@ -1,0 +1,112 @@
+{
+  "id": "TM-16",
+  "title": "Tasks of every business record",
+  "stream": 1,
+  "tasks": [
+    {
+      "id": "TM-16.1",
+      "title": "Contract for records",
+      "size": "M",
+      "description": "Providers for products and orders, links in both directions.",
+      "depends": [
+        "TM-02.1"
+      ],
+      "acceptance": [
+        "An unknown kind and a record that the person may not see get the same answer",
+        "A task opens no record, and a record opens no task"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Records/",
+        "docs/tasks/integration.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "none",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        179
+      ],
+      "evidence": [
+        "`TaskTests.cs`: 52 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-16.2",
+      "title": "Part for record pages",
+      "size": "M",
+      "description": "Open and overdue tasks of a record, a new one, a link to an existing one, on products, orders, returns and refunds.",
+      "depends": [
+        "TM-16.1",
+        "TM-04.2",
+        "TM-05.1"
+      ],
+      "acceptance": [
+        "One line of code adds it to a page",
+        "Counts hold only what the reader sees",
+        "From the task back to the record"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Records/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-records.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    },
+    {
+      "id": "TM-16.3",
+      "title": "Modules of the module kit",
+      "size": "M",
+      "description": "The same for a module in a package.",
+      "depends": [
+        "TM-16.1"
+      ],
+      "acceptance": [
+        "A module that runs apart gives its records through data only",
+        "A working example is built by the tests"
+      ],
+      "source": [
+        "docs/tasks/integration.md",
+        "examples/modules/"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/ModuleTests.cs"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

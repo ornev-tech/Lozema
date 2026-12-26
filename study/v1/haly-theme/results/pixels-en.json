@@ -1,17 +1,17 @@
 {
- "azure-classic": {
-  "pass": true,
-  "detail": "7 pages equal"
- },
- "azure-dark": {
-  "pass": true,
-  "detail": "7 pages equal"
- },
  "azure-accessible": {
   "pass": true,
   "detail": "7 pages equal"
  },
+ "azure-classic": {
+  "pass": true,
+  "detail": "7 pages equal"
+ },
  "contrast": {
+  "pass": true,
+  "detail": "7 pages equal"
+ },
+ "azure-dark": {
   "pass": true,
   "detail": "7 pages equal"
  },

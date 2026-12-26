@@ -1,0 +1,51 @@
+{
+  "id": "DS-33",
+  "title": "Owner review",
+  "stream": "Program",
+  "depends": [
+    "DS-31",
+    "DS-32"
+  ],
+  "tasks": [
+    {
+      "id": "DS-33.1",
+      "title": "One review page",
+      "done": [
+        "All components, before and after, six themes, both languages, phone and desktop, decisions, F-002"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [],
+      "left": []
+    },
+    {
+      "id": "DS-33.2",
+      "title": "Checklist for people and real devices",
+      "done": [
+        "iPhone, Android, Safari on a Mac, Windows, keyboard, VoiceOver, NVDA"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "none",
+        "verified": "none"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "docs/design-system/device-checklist.md"
+      ],
+      "left": []
+    }
+  ]
+}

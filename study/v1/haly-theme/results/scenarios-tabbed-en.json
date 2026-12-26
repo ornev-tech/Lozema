@@ -38,15 +38,6 @@
    "stored": true
   }
  },
- "06 upload images": {
-  "pass": true,
-  "detail": {
-   "progress": true,
-   "added": true,
-   "shown": true,
-   "wrongTypeRefused": true
-  }
- },
  "07 reorder images (drag, buttons, keyboard)": {
   "pass": true,
   "detail": {
@@ -54,6 +45,15 @@
    "button": true,
    "keyboard": true,
    "focusKept": true
+  }
+ },
+ "06 upload images": {
+  "pass": true,
+  "detail": {
+   "progress": true,
+   "added": true,
+   "shown": true,
+   "wrongTypeRefused": true
   }
  },
  "08 change the main image": {
@@ -73,15 +73,6 @@
    "noRequest": true,
    "notDirty": true,
    "focus": true
-  }
- },
- "12 switch layouts during an upload": {
-  "pass": true,
-  "detail": {
-   "running": true,
-   "notRestarted": true,
-   "done": true,
-   "oneUpload": true
   }
  },
  "09 switch tabs": {
@@ -110,6 +101,15 @@
    "noSave": true
   }
  },
+ "12 switch layouts during an upload": {
+  "pass": true,
+  "detail": {
+   "running": true,
+   "notRestarted": true,
+   "done": true,
+   "oneUpload": true
+  }
+ },
  "13 errors in sections that are not open": {
   "pass": true,
   "detail": {
@@ -133,15 +133,6 @@
    "history": true
   }
  },
- "15 failed save (network, server, permission)": {
-  "pass": true,
-  "detail": {
-   "network": true,
-   "forbidden": true,
-   "duplicate": true,
-   "onField": true
-  }
- },
  "16 cancel, with a warning when something would be lost": {
   "pass": true,
   "detail": {
@@ -158,6 +149,15 @@
    "layout": true,
    "tab": true,
    "unsaved": true
+  }
+ },
+ "15 failed save (network, server, permission)": {
+  "pass": true,
+  "detail": {
+   "network": true,
+   "forbidden": true,
+   "duplicate": true,
+   "onField": true
   }
  },
  "18 reopen after saving": {
@@ -187,17 +187,6 @@
    "saves": true
   }
  },
- "19 layout remembered per person and company": {
-  "pass": true,
-  "detail": {
-   "classicFirst": true,
-   "kept": true,
-   "person": true,
-   "company": true,
-   "back": true,
-   "order": true
-  }
- },
  "24 nearly empty product": {
   "pass": true,
   "detail": {
@@ -206,6 +195,17 @@
    "videos": true,
    "ords": true,
    "noBadText": true
+  }
+ },
+ "19 layout remembered per person and company": {
+  "pass": true,
+  "detail": {
+   "tabbedFirst": true,
+   "kept": true,
+   "person": true,
+   "company": true,
+   "back": true,
+   "order": true
   }
  },
  "23 read-only access": {

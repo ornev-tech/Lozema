@@ -1,0 +1,9 @@
+packages:
+  - src/Lozema.Core
+  - src/Lozema.Bridge
+  - src/Lozema.React
+  - docs/library
+  - docs/theme-editor
+  - examples/Lozema.Admin
+onlyBuiltDependencies:
+  - esbuild

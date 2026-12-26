@@ -1,0 +1,19 @@
+@using Lozema.Admin.Sales
+@model ProductPageModel
+@{
+    ViewData["Title"] = Model.Name ?? ProductTexts.Add.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Sales/Products/ProductPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <p><a href="~/products">@ProductTexts.Title.ToString(Texts)</a></p>
+  <div id="product"></div>
+</div>
+@if (Model.ProductId is not null)
+{
+  <partial name="~/Modules/AddOns/_Parts.cshtml" model='$"product?record={Model.ProductId}"' />
+}

@@ -1,6 +1,6 @@
 # Approval checklist
 
-**State on 2026-12-23: nothing is approved and production is on hold.** Only Husam can fill in the last section. Silence, finished research, passing tests, a push or a merge are not approval.
+**State since 2026-12-23, 05:11 UTC: the design direction, both product layouts and the start of implementation are approved. The Design Freeze (O-6) and every release (O-7) are not.** Only the owner can fill in the last section. Silence, finished research, passing tests, a push or a merge are not approval.
 
 ## What to look at
 
@@ -15,9 +15,9 @@
 | Implementation plan, version 2 | task-backlog.md, section "Detailed build tasks" |
 | Architecture, quality targets, risks | architecture-proposal.md, quality-plan.md, risk-register.md |
 
-## Open decisions
+## The seven decisions
 
-Each needs its own answer. A yes to one says nothing about the others.
+O-1 to O-5 are answered; see the last section. O-6 and O-7 are open. The table keeps the wording that was put to the owner. Each needs its own answer. A yes to one says nothing about the others.
 
 | ID | Decision | A yes allows | It does not allow | Recommendation |
 | --- | --- | --- | --- | --- |
@@ -35,12 +35,13 @@ These do not stop the design decision.
 
 | Point | Proposal | Needed before |
 | --- | --- | --- |
-| Red of the logo | The owner's files in `logo/` use #E52405. The previews still show #E31F01, measured from the first picture. The plan follows the files. | PV-18 |
+| Red of the logo | Decided on 2026-12-23: #E52405, as in the files in `logo/`. The older #E31F01 was measured from a picture. | Done in PV-18 |
 | Default digits and calendar in Arabic | 123 and Gregorian, with ١٢٣ and Hijri as each user's choice | AD-03.1; can change later |
 | Partly met audit targets F-020, F-036, F-038 | Improve in the build, or accept the measured result | O-6 |
 | Invitations and activity for each person (F-071) | Build after the audit log, AD-05.4 | O-6 |
 | Arabic theme names | Haly names are set; the Arabic wording is a proposal | PV-18 |
-| How long audit records are kept | 1 year; see security-plan.md | Real data |
+| How long audit records are kept | Decided on 2026-12-23: five years by default, set for each company; see "Decided". | AD-05.2 |
+| What an order does to the stock | Decided on 2026-12-23: reservations; see "Decided". | AD-04.2 |
 | First scope | Core components and the admin first; advanced later | O-5 |
 
 ## Decided
@@ -61,6 +62,9 @@ These do not stop the design decision.
 | Red logo with its red box in every design; only the L on phones and tablets | 2026-12-22, 21:32 UTC |
 | Full-height moving logo, back arrow, header always visible, narrower side menu with two arrows, Haly names | 2026-12-22, 21:53 to 22:19 UTC. The finished result waits in O-1 |
 | Push and merge of all this work into `main` | 2026-12-23, 04:44 and 04:47 UTC. **Not an approval of design or production** |
+| Stock: draft orders change nothing; confirmed orders reserve; processing keeps the reservation; shipping deducts the stock and releases the reservation; delivery deducts nothing; cancelling releases what is not shipped; returns come back only after receipt, inspection and approval. On hand, reserved and available are kept apart, available = on hand - reserved, never below zero by default. Partial shipments, cancellations and returns, several warehouses, a complete ledger of movements, no double deduction | 2026-12-23, 13:02 UTC |
+| Audit log: five years by default, set for each company; the last 12 months are quick to search; older records are archived and stay readable for those with the right; entries are only added; holds; changes of these settings are recorded; **no automatic deletion yet** | 2026-12-23, 13:02 UTC |
+| The owner's visual review comes once, after the implementation; open choices are collected in `docs/PENDING-OWNER-VISUAL-REVIEW.md` | 2026-12-23, 13:03 UTC |
 
 ## Owner's words on approval so far
 
@@ -74,10 +78,17 @@ These do not stop the design decision.
 
 | Decision | Owner's words | Revision named | Date and place |
 | --- | --- | --- | --- |
-| O-1 Haly design | | | |
-| O-2 Look of Haly White | | | |
-| O-3 Default theme | | | |
-| O-4 Product page | | | |
-| O-5 Start of production, G1 | | | |
-| O-6 Design Freeze | | | |
-| O-7 Release | | | |
+| O-1 Haly design | "Haly design direction: APPROVED." "Haly Red: Preserve as an additional theme." "Use the official Lozema logo assets." "Minor visual adjustments will be provided after I review the working implementation." | Plan at `5ba23ab` | 2026-12-23, 05:11 UTC, project thread |
+| O-2 Look of Haly White | "Haly White: APPROVED for implementation." | Same | 2026-12-23, 05:11 UTC, project thread |
+| O-3 Default theme | "Haly Teal: APPROVED as the intended default theme." "Haly Teal as the default theme in development." | Same | 2026-12-23, 05:11 UTC, project thread |
+| O-4 Product page | "I approve both Product Page layouts." "Tabbed View becomes the default layout for applicable record and detail pages. Classic View must remain available." "Keep proposed fields documented separately until their business requirements and database mappings are confirmed." | Same. **The proposed fields are still open.** | 2026-12-23, 05:11 UTC, project thread |
+| O-5 Start of production, G1 | "I explicitly authorize actual implementation to begin. Follow the updated study/v1 roadmap and its ten stages." | Commit `5ba23ab` | 2026-12-23, 05:11 UTC, project thread |
+| O-6 Design Freeze | Not given. "F-002 remains a Design Freeze blocker until verified against the actual application implementation and representative persisted audit records." | | |
+| O-7 Release | Not given. "Do not merge implementation into main without my explicit approval." | | |
+| Haly Red, official red | Chose "Logo and notification count" on the question "Choose where Haly Red uses the official red #E52405". Delete buttons and errors keep their darker red. | Pictures of the three options | 2026-12-23, 07:31:34 UTC, project thread |
+| Contrast of Haly White and Haly Blue Classic | Chose "Correct both themes" on the question "Approve the contrast corrections for these two themes?". It changes locked values in Haly Blue Classic only. | `docs/development/contrast-proposal.md` at `48b7df6` | 2026-12-23, 07:31:44 UTC, project thread |
+| Code text in Haly Blue Classic | Chose "Use Haly Blue's pink" on the question "Also darken the code text in Haly Blue Classic?". `#d63384` becomes `#c62077`, a locked value. | `docs/development/contrast-proposal.md` | 2026-12-23, 08:16:57 UTC, project thread |
+
+### Still needs the owner's own words
+
+Final Design Freeze, merging implementation into `main`, production deployment, public release, paid infrastructure, DNS changes, destructive database operations, major architecture changes.

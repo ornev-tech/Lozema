@@ -1,0 +1,235 @@
+/* Cards in columns, in lozema-kanban.css. The board scrolls in both directions by itself, and the heads of its columns stay in sight.
+   In a page that gives it a height it fills that height. */
+.lz-kanban {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-kanban-heads,
+.lz-kanban-row {
+  display: flex;
+  gap: var(--lozema-space-3);
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  padding-inline: var(--lozema-space-3);
+}
+.lz-kanban-heads {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--lozema-layer-sticky);
+  padding-block: var(--lozema-space-2);
+  background: var(--lozema-bg-surface);
+}
+.lz-kanban > :last-child:not(.lz-kanban-heads) {
+  padding-block-end: var(--lozema-space-3);
+}
+.lz-kanban-head,
+.lz-kanban-cell {
+  flex: 1 0 17rem;
+  box-sizing: border-box;
+  inline-size: 17rem;
+  max-inline-size: 24rem;
+}
+.lz-kanban-head {
+  display: flex;
+  gap: var(--lozema-space-1);
+  align-items: center;
+}
+.lz-kanban-head > :is(h2, h3, h4) {
+  flex: 0 1 auto;
+  overflow: hidden;
+  margin: 0;
+  font-size: var(--lozema-body-strong-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-kanban-head > span:last-of-type {
+  margin-inline-end: auto;
+}
+.lz-kanban [aria-expanded] > .lz-icon {
+  transition: rotate var(--lozema-motion-fast);
+}
+.lz-kanban [data-fold][aria-expanded="false"] > .lz-icon {
+  rotate: 90deg;
+}
+[dir="ltr"] .lz-kanban [data-fold][aria-expanded="false"] > .lz-icon {
+  rotate: -90deg;
+}
+:is(.lz-kanban-head, .lz-kanban-cell)[data-folded] {
+  flex: 0 0 var(--lozema-space-12);
+  inline-size: var(--lozema-space-12);
+}
+.lz-kanban-head[data-folded] {
+  flex-direction: column;
+}
+.lz-kanban-head[data-folded] > :is(h2, h3, h4) {
+  max-block-size: 9rem;
+  writing-mode: vertical-rl;
+}
+.lz-kanban-count,
+.lz-kanban-none {
+  color: var(--lozema-text-secondary);
+  font-weight: var(--lozema-body-weight);
+}
+.lz-kanban-none {
+  margin: 0;
+  padding: var(--lozema-space-2);
+  text-align: center;
+}
+.lz-kanban-limit {
+  flex: none;
+  padding-inline: var(--lozema-space-2);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-bg-hover);
+}
+.lz-kanban-limit[data-level="atLimit"] {
+  background: var(--lozema-warning-bg);
+  color: var(--lozema-warning-on-bg);
+}
+.lz-kanban-limit[data-level="overLimit"] {
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+}
+
+.lz-kanban-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lozema-space-2);
+  min-block-size: 6rem;
+  padding: var(--lozema-space-2);
+  border: var(--lozema-line) transparent;
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-page);
+}
+.lz-kanban-cell[data-folded] {
+  align-items: center;
+}
+.lz-kanban-cell > ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--lozema-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-kanban-cell[data-over] {
+  border-color: var(--lozema-border-focus);
+}
+.lz-kanban-cell[data-closed] {
+  opacity: 0.55;
+}
+
+/* content-visibility: the browser works only on the cards in sight. With 400 of them a drag stops for a moment otherwise. */
+.lz-kanban-card {
+  display: flow-root;
+  padding: var(--lozema-space-2) var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  cursor: grab;
+  overflow-wrap: anywhere;
+  -webkit-touch-callout: none;
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 7rem;
+}
+.lz-kanban-card[data-fixed] {
+  cursor: default;
+}
+.lz-kanban-card:hover,
+.lz-kanban-card:focus-within {
+  border-color: var(--lozema-border-control);
+}
+.lz-kanban-card[data-moving] {
+  opacity: 0.45;
+}
+.lz-kanban-card > :not(.lz-kanban-menu) + * {
+  margin-block-start: var(--lozema-space-1);
+}
+/* Beside the first line of the card, and only that. */
+.lz-kanban-menu {
+  float: inline-end;
+  margin-block: calc(-1 * var(--lozema-space-1));
+  margin-inline-start: var(--lozema-space-2);
+}
+.lz-kanban-title {
+  margin: 0;
+}
+.lz-kanban-title > :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--lozema-text-primary);
+  font: inherit;
+  font-weight: var(--lozema-body-strong-weight);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.lz-kanban-title > :is(a, button):hover {
+  color: var(--lozema-text-link-hover);
+}
+.lz-kanban-drop {
+  block-size: var(--lozema-space-10);
+  border: 2px dashed var(--lozema-border-focus);
+  border-radius: var(--lozema-radius-md);
+}
+.lz-kanban-ghost {
+  position: fixed;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  margin: 0;
+  box-shadow: var(--lozema-shadow-dialog);
+  pointer-events: none;
+}
+
+.lz-kanban-lane > :is(h3, h4, h5) {
+  position: sticky;
+  inset-inline-start: 0;
+  inline-size: max-content;
+  margin: 0;
+  font-size: var(--lozema-body-strong-size);
+}
+.lz-kanban-lane > * > button {
+  display: inline-flex;
+  gap: var(--lozema-space-2);
+  align-items: center;
+  min-block-size: var(--lozema-control-height);
+  padding: 0 var(--lozema-space-4);
+  border: 0;
+  background: none;
+  color: var(--lozema-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.lz-kanban-lane + .lz-kanban-lane {
+  margin-block-start: var(--lozema-space-2);
+}
+
+/* A finger that rests on a card takes it, and must not begin to choose its text. */
+@media (pointer: coarse) {
+  .lz-kanban-card {
+    user-select: none;
+  }
+}
+/* On a phone one column fills the screen, and the next one looks in from the side. */
+@media (max-width: 767px) {
+  .lz-kanban {
+    flex: none;
+    max-block-size: calc(100dvh - 8rem);
+    scroll-snap-type: inline proximity;
+  }
+  .lz-kanban[data-dragging] {
+    scroll-snap-type: none;
+  }
+  :is(.lz-kanban-head, .lz-kanban-cell):not([data-folded]) {
+    flex: 0 0 min(80vw, 20rem);
+    scroll-snap-align: center;
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "commit": "2541141",
+ "values": {
+  "built": [144, 172],
+  "example": [116, 172],
+  "playground": [0, 172],
+  "properties": [0, 523],
+  "events": [0, 123],
+  "variants": null,
+  "states": null,
+  "react": [115, 172],
+  "framework": [0, 128],
+  "accessibility": [116, 172],
+  "arabic": [116, 172],
+  "english": [116, 172],
+  "responsive": [116, 1204],
+  "themes": [696, 1032],
+  "tests": [111, 172],
+  "pictures": [111, 172],
+  "sections": [463, 3268],
+  "references": [113, 151]
+ }
+}

@@ -1,0 +1,79 @@
+/* The framework marks its color classes as "!important". Only an earlier layer can answer that, and only with the same mark. */
+.text-primary, .text-blue, .text-aqua, .text-light-blue, .text-navy {
+  color: var(--lozema-text-link) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-success, .text-green, .text-lime, .text-olive, .text-teal {
+  color: var(--lozema-success-text) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-danger, .text-red, .text-maroon, .text-fuchsia {
+  color: var(--lozema-danger-text) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-warning, .text-orange, .text-yellow {
+  color: var(--lozema-warning-text) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-info {
+  color: var(--lozema-info-text) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-secondary, .text-muted, .text-body-secondary, .text-gray, .text-purple {
+  color: var(--lozema-text-muted) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-body, .text-dark {
+  color: var(--lozema-text-primary) !important /* lint-ok: answers an important rule of the framework */;
+}
+/* Icons in buttons have one color, so that the color of a word keeps its meaning. */
+.tool-button .button-inner > i {
+  color: inherit !important /* lint-ok: answers the color classes above */;
+}
+.text-bg-primary, .bg-primary {
+  background-color: var(--lozema-action-bg) !important /* lint-ok: answers an important rule of the framework */;
+  color: var(--lozema-text-on-action) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-bg-success, .bg-success {
+  background-color: var(--lozema-success-bg) !important /* lint-ok: answers an important rule of the framework */;
+  color: var(--lozema-success-on-bg) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-bg-danger, .bg-danger {
+  background-color: var(--lozema-danger-bg) !important /* lint-ok: answers an important rule of the framework */;
+  color: var(--lozema-danger-on-bg) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-bg-warning, .bg-warning {
+  background-color: var(--lozema-warning-bg) !important /* lint-ok: answers an important rule of the framework */;
+  color: var(--lozema-warning-on-bg) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-bg-info, .bg-info {
+  background-color: var(--lozema-info-bg) !important /* lint-ok: answers an important rule of the framework */;
+  color: var(--lozema-info-on-bg) !important /* lint-ok: answers an important rule of the framework */;
+}
+.text-bg-secondary, .bg-secondary, .text-bg-light, .bg-light {
+  background-color: var(--lozema-neutral-bg) !important /* lint-ok: answers an important rule of the framework */;
+  color: var(--lozema-neutral-on-bg) !important /* lint-ok: answers an important rule of the framework */;
+}
+/* The framework shows a chosen option of a multiple list nowhere else, and hides the text field of a list with "!important". */
+.s-FilterPanel div.display {
+  color: var(--lozema-text-link) !important /* lint-ok: answers an important rule of the framework */;
+}
+/* The framework moves the messages over an open dialog with inline values, and paints a white picture on each one. */
+[id="toast-container"] {
+  position: fixed !important /* lint-ok: answers inline values of the framework */;
+  inset: auto !important /* lint-ok: answers inline values of the framework */;
+  inset-inline-end: var(--lozema-space-4) !important /* lint-ok: answers inline values of the framework */;
+  inset-block-end: var(--lozema-space-4) !important /* lint-ok: answers inline values of the framework */;
+  inline-size: min(var(--lozema-toast-width), calc(100vw - 2 * var(--lozema-space-4))) !important /* lint-ok: answers inline values of the framework */;
+}
+[id="toast-container"] > div {
+  background-image: none !important /* lint-ok: answers inline values of the framework */;
+}
+/* A dialog fills a phone, with its buttons at the lower edge: the messages stay above them. */
+@media (max-width: 767.98px) {
+  body:has(.modal.show) [id="toast-container"] {
+    inset-block-end: calc(var(--lozema-control-height) + 2 * var(--lozema-space-4)) !important /* lint-ok: answers inline values of the framework */;
+  }
+}
+/* The name of a group of rows starts where the row starts, also from right to left. */
+.slick-group .slick-group-cell {
+  text-align: start !important /* lint-ok: answers an important rule of the framework */;
+}
+/* The framework's own underlines. tests/lib/underlines.mjs knows these and refuses any other. */
+:is(.btn-link, .text-decoration-underline) {
+  text-decoration: none !important /* lint-ok: answers an important rule of the framework */;
+}

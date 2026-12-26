@@ -1,0 +1,13 @@
+/* Direction. One sheet serves both: every rule in Lozema says start and end, never left and right. */
+bdi, .lz-ltr {
+  unicode-bidi: isolate;
+}
+/* Codes, email and web addresses, phone numbers, versions, and a date with its time: always left to right. */
+.lz-ltr {
+  direction: ltr;
+  display: inline-block;
+}
+/* Icons that point somewhere are drawn for English and turn around in Arabic. Logos, clocks and check marks never do. */
+.lz-flip:dir(rtl) {
+  transform: scaleX(-1);
+}

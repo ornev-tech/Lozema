@@ -1,0 +1,53 @@
+/* Old and new value. The pair follows the direction of the page and each value keeps its own, so they never trade places. */
+.lz-change {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1-5);
+  max-inline-size: 100%;
+  vertical-align: middle;
+}
+.lz-change > * {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+.lz-change > .lz-icon {
+  flex: none;
+}
+.lz-change > :is(del, ins) {
+  padding: 0 var(--lozema-space-1-5);
+  border: var(--lozema-line) var(--lozema-mark-edge);
+  border-radius: var(--lozema-radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-change > del {
+  background: var(--lozema-danger-bg);
+  color: var(--lozema-danger-on-bg);
+  text-decoration: none;
+}
+/* On the value itself: a line on the part around it would skip dates and codes. */
+.lz-change > del > bdi {
+  text-decoration: line-through;
+}
+.lz-change > ins {
+  background: var(--lozema-success-bg);
+  color: var(--lozema-success-on-bg);
+  text-decoration: none;
+}
+/* A long value gives way to a short one, and to the words Empty and Removed. */
+.lz-change > :is(.lz-change-short, .lz-change-none) {
+  flex-shrink: 0;
+}
+.lz-change-none {
+  color: var(--lozema-text-muted);
+  white-space: nowrap;
+}
+/* On a record's own page there is room for the whole text. */
+.lz-change-wrap {
+  flex-wrap: wrap;
+}
+.lz-change-wrap > :is(del, ins) {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}

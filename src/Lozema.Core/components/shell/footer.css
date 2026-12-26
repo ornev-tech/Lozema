@@ -1,0 +1,12 @@
+/* One quiet line at the foot of a page: the owner, the legal pages and the version. */
+.lz-footer,
+.lz-footer > nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-3);
+}
+.lz-footer {
+  justify-content: space-between;
+  padding-block: var(--lozema-space-3);
+  border-block-start: var(--lozema-line) var(--lozema-border-subtle);
+}

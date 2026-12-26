@@ -1,0 +1,477 @@
+[
+  {
+    "Action": "Insert",
+    "Changes": [
+      {
+        "New": "كرسي شبكي (2026)",
+        "Type": "text",
+        "Field": "Name"
+      },
+      {
+        "New": 1120.00,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "New": 250,
+        "Type": "number",
+        "Field": "Stock"
+      },
+      {
+        "New": "2026-12-22",
+        "Type": "date",
+        "Field": "ShippedOn"
+      },
+      {
+        "New": "2026-12-22T21:30:00Z",
+        "Type": "date",
+        "Field": "CheckedAt"
+      },
+      {
+        "New": false,
+        "Type": "yesNo",
+        "Field": "Listed"
+      }
+    ],
+    "RecordName": "كرسي شبكي (2026)",
+    "RecordType": "Test.TestGoods"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "Mesh Chair (كبير)",
+        "Old": "كرسي شبكي (2026)",
+        "Type": "text",
+        "Field": "Name"
+      },
+      {
+        "New": "15% خصم",
+        "Type": "text",
+        "Field": "Note"
+      },
+      {
+        "New": 1090.50,
+        "Old": 1120.00,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "New": -1250,
+        "Old": 250,
+        "Type": "number",
+        "Field": "Stock"
+      },
+      {
+        "New": "2027-01-03",
+        "Old": "2026-12-22",
+        "Type": "date",
+        "Field": "ShippedOn"
+      },
+      {
+        "New": "2026-12-24T09:00:00Z",
+        "Old": "2026-12-22T21:30:00Z",
+        "Type": "date",
+        "Field": "CheckedAt"
+      },
+      {
+        "New": true,
+        "Old": false,
+        "Type": "yesNo",
+        "Field": "Listed"
+      }
+    ],
+    "RecordName": "Mesh Chair (كبير)",
+    "RecordType": "Test.TestGoods"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "10 × 20 سم",
+        "Old": "Mesh Chair (كبير)",
+        "Type": "text",
+        "Field": "Name"
+      },
+      {
+        "New": "+966 11 234 5678",
+        "Old": "15% خصم",
+        "Type": "text",
+        "Field": "Note"
+      },
+      {
+        "New": 0.00,
+        "Old": 1090.50,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "Old": -1250,
+        "Type": "number",
+        "Field": "Stock"
+      },
+      {
+        "Old": "2027-01-03",
+        "Type": "date",
+        "Field": "ShippedOn"
+      },
+      {
+        "Old": "2026-12-24T09:00:00Z",
+        "Type": "date",
+        "Field": "CheckedAt"
+      },
+      {
+        "Old": true,
+        "Type": "yesNo",
+        "Field": "Listed"
+      }
+    ],
+    "RecordName": "10 × 20 سم",
+    "RecordType": "Test.TestGoods"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "FU-1007/B",
+        "Old": "10 × 20 سم",
+        "Type": "text",
+        "Field": "Name"
+      },
+      {
+        "Old": "+966 11 234 5678",
+        "Type": "text",
+        "Field": "Note"
+      },
+      {
+        "Old": 0.00,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "New": 0,
+        "Type": "number",
+        "Field": "Stock"
+      },
+      {
+        "New": "2026-12-22",
+        "Type": "date",
+        "Field": "ShippedOn"
+      },
+      {
+        "New": false,
+        "Type": "yesNo",
+        "Field": "Listed"
+      }
+    ],
+    "RecordName": "FU-1007/B",
+    "RecordType": "Test.TestGoods"
+  },
+  {
+    "Action": "Insert",
+    "Changes": [
+      {
+        "New": "test-sample",
+        "Type": "text",
+        "Field": "Username"
+      },
+      {
+        "New": "منى",
+        "Type": "text",
+        "Field": "DisplayName"
+      },
+      {
+        "New": "site",
+        "Type": "text",
+        "Field": "Source"
+      },
+      {
+        "New": true,
+        "Type": "yesNo",
+        "Field": "IsActive"
+      }
+    ],
+    "RecordName": "test-sample",
+    "RecordType": "Administration.User"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "Mona Example",
+        "Old": "منى",
+        "Type": "text",
+        "Field": "DisplayName"
+      },
+      {
+        "New": "mona@example.com",
+        "Type": "text",
+        "Field": "Email"
+      }
+    ],
+    "RecordName": "test-sample",
+    "RecordType": "Administration.User"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "منى Example (2)",
+        "Old": "Mona Example",
+        "Type": "text",
+        "Field": "DisplayName"
+      },
+      {
+        "Old": "mona@example.com",
+        "Type": "text",
+        "Field": "Email"
+      },
+      {
+        "New": false,
+        "Old": true,
+        "Type": "yesNo",
+        "Field": "IsActive"
+      },
+      {
+        "Type": "secret",
+        "Field": "Password"
+      }
+    ],
+    "RecordName": "test-sample",
+    "RecordType": "Administration.User"
+  },
+  {
+    "Action": "Insert",
+    "Changes": [
+      {
+        "New": "sample",
+        "Type": "text",
+        "Field": "RoleKey"
+      },
+      {
+        "New": "محرر",
+        "Type": "text",
+        "Field": "RoleName"
+      }
+    ],
+    "RecordName": "محرر",
+    "RecordType": "Administration.Role"
+  },
+  {
+    "Action": "PermissionChange",
+    "Changes": [
+      {
+        "New": "sample",
+        "Type": "text",
+        "Field": "Roles",
+        "NewText": "محرر"
+      }
+    ],
+    "RecordName": "test-sample",
+    "RecordType": "Administration.User"
+  },
+  {
+    "Action": "PermissionChange",
+    "Changes": [
+      {
+        "Old": "sample",
+        "Type": "text",
+        "Field": "Roles",
+        "OldText": "محرر"
+      }
+    ],
+    "RecordName": "test-sample",
+    "RecordType": "Administration.User"
+  },
+  {
+    "Action": "Insert",
+    "Changes": [
+      {
+        "New": "SA-1007",
+        "Type": "text",
+        "Field": "Code"
+      },
+      {
+        "New": "كرسي مكتب 120 × 60",
+        "Type": "text",
+        "Field": "ArabicName"
+      },
+      {
+        "New": 1,
+        "Type": "number",
+        "Field": "CategoryId",
+        "NewText": "كراسي العيّنة"
+      },
+      {
+        "New": "draft",
+        "Type": "text",
+        "Field": "Status"
+      },
+      {
+        "New": 1120.00,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "New": 15,
+        "Type": "number",
+        "Field": "TaxRate"
+      },
+      {
+        "New": "2026-12-22",
+        "Type": "date",
+        "Field": "AvailableSince"
+      }
+    ],
+    "RecordName": "كرسي مكتب 120 × 60",
+    "RecordType": "Sales.Product"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": 1250,
+        "Old": 0,
+        "Type": "number",
+        "Field": "Stock"
+      }
+    ],
+    "RecordName": "كرسي مكتب 120 × 60",
+    "RecordType": "Sales.Product"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "Desk (120 × 60)",
+        "Type": "text",
+        "Field": "EnglishName"
+      },
+      {
+        "New": 2,
+        "Old": 1,
+        "Type": "number",
+        "Field": "CategoryId",
+        "NewText": "طاولات (Tables)",
+        "OldText": "كراسي العيّنة"
+      },
+      {
+        "New": 1090.50,
+        "Old": 1120.00,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "New": 640.00,
+        "Type": "number",
+        "Field": "Cost"
+      },
+      {
+        "New": 0,
+        "Old": 15,
+        "Type": "number",
+        "Field": "TaxRate"
+      },
+      {
+        "New": 10,
+        "Type": "number",
+        "Field": "LowStockLimit"
+      },
+      {
+        "New": "2027-01-03",
+        "Old": "2026-12-22",
+        "Type": "date",
+        "Field": "AvailableSince"
+      },
+      {
+        "New": "خصم 15% حتى 03/01/2027",
+        "Type": "text",
+        "Field": "Note"
+      }
+    ],
+    "RecordName": "كرسي مكتب 120 × 60",
+    "RecordType": "Sales.Product"
+  },
+  {
+    "Action": "Update",
+    "Changes": [
+      {
+        "New": "SA-2008",
+        "Old": "SA-1007",
+        "Type": "text",
+        "Field": "Code"
+      },
+      {
+        "Old": "Desk (120 × 60)",
+        "Type": "text",
+        "Field": "EnglishName"
+      },
+      {
+        "New": "active",
+        "Old": "draft",
+        "Type": "text",
+        "Field": "Status"
+      },
+      {
+        "Old": 640.00,
+        "Type": "number",
+        "Field": "Cost"
+      },
+      {
+        "Old": 10,
+        "Type": "number",
+        "Field": "LowStockLimit"
+      },
+      {
+        "Old": "2027-01-03",
+        "Type": "date",
+        "Field": "AvailableSince"
+      },
+      {
+        "Old": "خصم 15% حتى 03/01/2027",
+        "Type": "text",
+        "Field": "Note"
+      }
+    ],
+    "RecordName": "كرسي مكتب 120 × 60",
+    "RecordType": "Sales.Product"
+  },
+  {
+    "Action": "Delete",
+    "Changes": [
+      {
+        "Old": "SA-2008",
+        "Type": "text",
+        "Field": "Code"
+      },
+      {
+        "Old": "كرسي مكتب 120 × 60",
+        "Type": "text",
+        "Field": "ArabicName"
+      },
+      {
+        "Old": 2,
+        "Type": "number",
+        "Field": "CategoryId",
+        "OldText": "طاولات (Tables)"
+      },
+      {
+        "Old": "active",
+        "Type": "text",
+        "Field": "Status"
+      },
+      {
+        "Old": 1090.50,
+        "Type": "number",
+        "Field": "Price"
+      },
+      {
+        "Old": 0,
+        "Type": "number",
+        "Field": "TaxRate"
+      }
+    ],
+    "RecordName": "كرسي مكتب 120 × 60",
+    "RecordType": "Sales.Product"
+  }
+]

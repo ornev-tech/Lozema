@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# Runs on the staging server, as the Linux user who owns only Lozema staging. GitHub reaches it through one SSH key that may
+# run nothing else (authorized_keys: restrict,command="/path/lozema-staging").
+#   deploy <commit>   reads the package (tar.gz) from standard input, backs up, migrates, switches and checks
+#   rollback          goes back to the build before this one
+#   status            the commit that runs now
+#   first-data [name] once, on the server only: the administrator, the test people and invented data
+# Everything lives in LOZEMA_BASE: releases/, current, previous, backups/, keys/, config/.
+set -euo pipefail
+umask 077
+
+BASE=${LOZEMA_BASE:-$HOME/lozema}
+KEEP_RELEASES=5
+KEEP_BACKUPS=14
+# shellcheck source=/dev/null
+. "$BASE/config/deploy.env" # PGHOST, PGPORT, PGUSER, PGDATABASE, PGPASSFILE, LOZEMA_PORT
+export PGHOST PGPORT PGUSER PGDATABASE PGPASSFILE
+SERVICE=${LOZEMA_SERVICE:-systemctl --user --quiet}
+UNIT=${LOZEMA_UNIT:-lozema-staging.service}
+# A session over SSH does not always bring this, and "systemctl --user" needs it.
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+
+say() { printf '%s %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
+fail() { say "FAILED: $*"; exit 1; }
+name_of() { if [ -L "$BASE/$1" ]; then basename "$(readlink "$BASE/$1")"; fi; }
+service() { $SERVICE "$1" "$UNIT"; }
+point() { ln -sfn "releases/$2" "$BASE/$1.new" && mv -Tf "$BASE/$1.new" "$BASE/$1"; }
+schema() { psql -XAtq -c 'select coalesce(max("Version"), 0) from "VersionInfo"' 2>/dev/null || echo 0; }
+
+# Runs a command of the given build with the settings of the application.
+application() (
+  set -a
+  # shellcheck source=/dev/null
+  . "$BASE/config/app.env"
+  set +a
+  cd "$BASE/releases/$1"
+  shift
+  ./Lozema.Admin "$@"
+)
+
+# The application answers, reaches its database and shows the expected commit.
+healthy() {
+  local page
+  for _ in $(seq 1 "${LOZEMA_TRIES:-40}"); do
+    # Without the header the application answers 307 to HTTPS, which says nothing about its health.
+    if [ "$(curl -s -m 5 -o /dev/null -w '%{http_code}' -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$LOZEMA_PORT/health/ready")" = 200 ]; then
+      page=$(curl -fsS -m 10 -H 'X-Forwarded-Proto: https' "http://127.0.0.1:$LOZEMA_PORT/account/sign-in") || return 1
+      [[ $page == *"${1:0:12}"* ]] && return 0
+      return 1
+    fi
+    sleep 1
+  done
+  return 1
+}
+
+# Puts the saved copy into a new database and swaps the names. Nothing is dropped: the other database stays for a look.
+restore() {
+  local fresh="${PGDATABASE}_restored" aside
+  aside="${PGDATABASE}_failed_$(date -u +%Y%m%d%H%M%S)"
+  psql -Xq -d postgres -v ON_ERROR_STOP=1 -c "create database \"$fresh\"" >&2
+  pg_restore --exit-on-error -d "$fresh" "$1" >&2
+  psql -Xq -d postgres -v ON_ERROR_STOP=1 -c "alter database \"$PGDATABASE\" rename to \"$aside\"" -c "alter database \"$fresh\" rename to \"$PGDATABASE\"" >&2
+  say "the database is back at the copy; the other one is kept as $aside"
+}
+
+deploy() {
+  local commit=$1 before old_schema backup release="$BASE/releases/$1"
+  before=$(name_of current)
+  [ "$commit" != "$before" ] || { cat >/dev/null; say "$commit runs already"; return 0; }
+  rm -rf "$release.part"
+  mkdir -p "$release.part" "$BASE/backups"
+  tar -xzf - --no-same-owner -C "$release.part"
+  [ -x "$release.part/Lozema.Admin" ] || fail 'the package holds no Lozema.Admin'
+  rm -rf "$release"
+  mv "$release.part" "$release"
+
+  # The application stands still from the copy to the check, so going back loses nothing.
+  service stop
+  backup="$BASE/backups/$(date -u +%Y%m%d%H%M%S)-${before:-empty}.dump"
+  if ! { pg_dump -Fc -f "$backup" && pg_restore --list "$backup" >/dev/null; }; then
+    [ -z "$before" ] || service start
+    fail 'no usable copy of the database; nothing was changed'
+  fi
+  old_schema=$(schema)
+  if application "$commit" migrate >&2 && point current "$commit" && service start && healthy "$commit"; then
+    if [ -n "$before" ]; then point previous "$before"; fi
+    # A build that changed tables cannot simply be taken back by hand.
+    if [ -n "$before" ] && [ "$old_schema" != "$(schema)" ]; then touch "$release/.changed-database"; fi
+    say "running $commit"
+    tidy
+    return 0
+  fi
+
+  say "$commit does not work, going back to ${before:-nothing}"
+  service stop || true
+  if [ "$old_schema" != "$(schema)" ]; then restore "$backup"; fi
+  if [ -z "$before" ]; then rm -f "$BASE/current"; fail "$commit does not work and there is no earlier build"; fi
+  point current "$before"
+  service start
+  healthy "$before" || fail "$commit does not work, and $before does not answer either"
+  fail "$commit does not work; $before runs again"
+}
+
+rollback() {
+  local now target
+  now=$(name_of current)
+  target=$(name_of previous)
+  [ -n "$target" ] && [ "$target" != "$now" ] || fail 'there is no earlier build'
+  [ ! -e "$BASE/releases/$now/.changed-database" ] || fail "$now changed the tables; going back needs a person and the copy in backups/"
+  service stop
+  point current "$target"
+  service start
+  if healthy "$target"; then rm -f "$BASE/previous"; say "running $target"; return 0; fi
+  point current "$now"
+  service stop || true
+  service start
+  fail "$target does not work; $now runs again"
+}
+
+# Keeps the builds in use and the newest ones, and the newest copies.
+tidy() {
+  local entry
+  find "$BASE/releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %f\n' | sort -rn | cut -d' ' -f2 | tail -n "+$((KEEP_RELEASES + 1))" | while read -r entry; do
+    case $entry in "$(name_of current)" | "$(name_of previous)") ;; *) rm -rf "${BASE:?}/releases/$entry" ;; esac
+  done
+  find "$BASE/backups" -maxdepth 1 -name '*.dump' -printf '%f\n' | sort -r | tail -n "+$((KEEP_BACKUPS + 1))" | while read -r entry; do rm -f "$BASE/backups/$entry"; done
+}
+
+read -r action commit rest <<<"${SSH_ORIGINAL_COMMAND:-$*}"
+[ -z "${rest:-}" ] || fail 'too many words'
+if [ "$action" != status ]; then
+  exec 9>"$BASE/.lock"
+  flock -w 600 9 || fail 'another deployment is still running'
+fi
+case $action in
+  deploy)
+    [[ ${commit:-} =~ ^[0-9a-f]{40}$ ]] || fail 'deploy needs a full commit'
+    deploy "$commit"
+    ;;
+  rollback) rollback ;;
+  status) name_of current ;;
+  first-data)
+    # Prints new passwords, so it is not for the key of GitHub.
+    [ -z "${SSH_ORIGINAL_COMMAND:-}" ] || fail 'first-data runs only on the server itself'
+    application "$(name_of current)" create-admin "${commit:-admin}"
+    application "$(name_of current)" demo-data
+    ;;
+  *) fail 'use: deploy <commit>, rollback, status or first-data [administrator]' ;;
+esac

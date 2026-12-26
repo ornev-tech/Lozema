@@ -1,0 +1,77 @@
+name: Other browsers
+
+# The tests of the components and of the application in Firefox and in WebKit, the engine of Safari. After each merge into develop that touches the components,
+# by hand, or on a pull request with the label "other-browsers".
+# It is not one of the required checks, and it does not replace a look at real devices.
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+    paths: ['src/**', 'docs/library/**', 'docs/theme-editor/**', 'examples/**', 'tests/browser/**', 'tests/app/**', 'tests/lib/**', 'pnpm-lock.yaml']
+  pull_request:
+    types: [labeled, synchronize]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'other-browsers')
+    name: Browser tests in ${{ matrix.browser }}, half ${{ matrix.half }} of 2
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # In two halves, because the machines differ: the same tests took 16 minutes on one and more than 30 on another.
+      matrix: { browser: [firefox, webkit], half: [1, 2] }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: pnpm build --web
+      - run: pnpm test:browser --shard=${{ matrix.half }}/2
+        env: { LZ_BROWSER: "${{ matrix.browser }}" }
+
+  application:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'other-browsers')
+    name: The application in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix: { browser: [firefox, webkit] }
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: lozema_test
+          POSTGRES_PASSWORD: only-for-this-test-run
+          POSTGRES_DB: lozema_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lozema_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      LOZEMA_TEST_DATABASE: Host=localhost;Port=5432;Database=lozema_test;Username=lozema_test;Password=only-for-this-test-run
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with: { global-json-file: global.json }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
+      - run: dotnet restore Lozema.slnx --locked-mode
+      - run: pnpm build
+      - run: dotnet publish examples/Lozema.Admin -c Release --no-restore -o artifacts/staging
+      - run: cp -R docs/library/dist/site artifacts/staging/library
+      # One file after the other, because some of them measure time and these browsers need more of the machine.
+      - run: pnpm test:app --no-file-parallelism
+        env: { LZ_BROWSER: "${{ matrix.browser }}" }

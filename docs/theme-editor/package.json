@@ -1,0 +1,12 @@
+{
+  "name": "@lozema/theme-editor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Makes a theme of your own from a copy of a Lozema theme. A page of the component library site.",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@lozema/core": "workspace:*",
+    "@lozema/react": "workspace:*"
+  }
+}

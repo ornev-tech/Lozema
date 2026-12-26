@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <Description>The process in which Lozema runs a module that it does not trust. Lozema.Modules.Hosting starts it.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseAppHost>false</UseAppHost>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Lozema.Modules/Lozema.Modules.csproj" />
+    <InternalsVisibleTo Include="Lozema.Modules.Hosting" />
+  </ItemGroup>
+</Project>

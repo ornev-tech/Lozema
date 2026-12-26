@@ -1,0 +1,78 @@
+{
+  "id": "DS-09",
+  "title": "Navigation and application shell",
+  "stream": "Shell and page patterns",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-09.1",
+      "title": "Working examples of the ten entries of the frame",
+      "done": [
+        "Header, side menu, rail, phone menu, skip link, vertical tabs, user menu, language, theme, links"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        201
+      ],
+      "evidence": [
+        "docs/library/site/groups/shell",
+        "tests/browser/frame.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-09.2",
+      "title": "Notification center, C# form and field additions",
+      "done": [
+        "Working examples, not sentences"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        201
+      ],
+      "evidence": [
+        "docs/library/site/groups/shell",
+        "tests/browser/frame.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-09.3",
+      "title": "Frame, look and links as React components",
+      "done": [
+        "AppShell, ThemeProvider and Link in one file of the package",
+        "The pages of the library draw the frame with it"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        218
+      ],
+      "evidence": [
+        "src/Lozema.React/shell",
+        "tests/browser/app-shell.test.ts",
+        "examples/react-app/src/App.tsx"
+      ],
+      "left": []
+    }
+  ]
+}

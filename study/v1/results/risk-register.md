@@ -28,7 +28,7 @@
 | R-20 | Color values of Haly Teal come from pictures of a commercial product | Medium | Medium | Only values are used, no code, icon or picture; own component design; pictures stay private. A legal check before release is the owner's choice | A picture or name of that product in the repository |
 | R-21 | Proposed product fields are mistaken for real ones | Medium | High | They carry a mark in the pilot; the owner confirms each before AD-04.3 | A migration with an unconfirmed field |
 | R-22 | Product page with images loads later than the page of today | Medium | Medium | Measured in the pilot; budget in the build; open tab first | Form ready above the baseline |
-| R-23 | Logo red and shape differ between previews and official files | High | Low | PV-18 uses the files in `logo/` | #E31F01 in a build |
+| R-23 | Logo red and shape differ between previews and official files (solved in revision P4) | Low | Low | PV-18 uses the files in `logo/` | #E31F01 in a build |
 
 ## Licenses
 

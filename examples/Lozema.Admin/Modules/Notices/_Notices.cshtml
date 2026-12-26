@@ -1,0 +1,11 @@
+@* The notices as a list, for the bell and for the page. src/Lozema.Core/components/shell/shell.md explains the markup. *@
+@using Lozema.Admin.Notices
+@model IReadOnlyList<Notice>
+@if (Model.Count == 0)
+{
+  <li class="lz-item lz-muted">@NoticeTexts.None.ToString(Texts)</li>
+}
+@foreach (var notice in Model)
+{
+  <li><a class="lz-item lz-notice @(notice.IsNew ? "lz-notice-new" : null)" data-lz-notice="@notice.Id" href="@Url.Content("~" + (notice.Address ?? NoticePages.Address))">@LozemaIcons.Of(notice.Icon)<span><span>@notice.Text</span><span class="lz-muted"><time datetime="@notice.Time.ToUniversalTime().ToString("O")" data-ago>@notice.Time.ToUniversalTime().ToString("dd/MM/yyyy HH:mm") UTC</time><span class="lz-notice-state"> · @NoticeTexts.Unread.ToString(Texts)</span></span></span></a></li>
+}

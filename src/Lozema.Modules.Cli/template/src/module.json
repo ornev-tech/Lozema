@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "id": "__ID__",
+  "version": "0.1.0",
+  "name": { "ar": "__NAME_AR__", "en": "__NAME_EN__" },
+  "description": { "ar": "ملاحظات قصيرة.", "en": "Short notes." },
+  "publisher": "__PUBLISHER__",
+  "license": "MIT",
+  "core": "__CORE__",
+  "assembly": "__SPACE__.dll",
+  "rights": [
+    { "key": "View", "name": { "ar": "عرض", "en": "See" } },
+    { "key": "Edit", "name": { "ar": "تعديل", "en": "Edit" }, "implies": ["View"] }
+  ],
+  "menu": [
+    { "page": "", "name": { "ar": "__NAME_AR__", "en": "__NAME_EN__" }, "icon": "file", "right": "View" }
+  ]
+}

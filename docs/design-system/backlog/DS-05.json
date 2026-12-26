@@ -1,0 +1,99 @@
+{
+  "id": "DS-05",
+  "title": "Universal Playground",
+  "stream": "Library site",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-05.1",
+      "title": "Playground on every component page",
+      "done": [
+        "Language, theme, density, width, state, content and the public properties"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        192,
+        208
+      ],
+      "evidence": [
+        "tests/browser/library.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-05.2",
+      "title": "All widths, direction apart from the language, full screen",
+      "done": [
+        "320 to 1440, full and own width"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/Playground.tsx",
+        "tests/browser/library.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-05.3",
+      "title": "Undo, redo, event log, configuration as JSON",
+      "done": [
+        "Shared addresses carry data only, never code"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/history.ts",
+        "docs/library/site/trial.ts",
+        "tests/browser/library.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-05.4",
+      "title": "Controls for ranges, colors, dates and structured data",
+      "done": [
+        "Only controls that matter to the component"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/Control.tsx",
+        "tests/browser/library.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

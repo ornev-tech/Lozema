@@ -12,7 +12,7 @@ await end([
   async () => { const { b, p } = await open(); await p.go('order-10479'); ok('on when a page is opened by its address', !await off(p)); await back(p); ok('goes to the dashboard then, not out of the app', await at(p) === 'dashboard' && p.url().startsWith(p.base), p.url()); await b.close(); },
   async () => {
     const { b, p } = await open(); await p.go('products'); await visit(p, 'product-new'); await p.waitForSelector('#pf'); const f = p.locator('#pf input.input:visible').first(); await f.fill('تجربة'); await f.blur(); await p.waitForTimeout(200); await p.click('#back-b'); await p.waitForTimeout(400);
-    const asked = await p.evaluate(() => !!document.querySelector('dialog[open]')); await p.evaluate(() => [...document.querySelectorAll('dialog[open] .btn')].find(x => /تجاهل/.test(x.textContent))?.click()); await p.waitForTimeout(400); ok('asks before unsaved changes are lost, then goes back', asked && (await at(p)).startsWith('products'), [asked, await at(p)]); await b.close();
+    const asked = await p.evaluate(() => !!document.querySelector('dialog[open]')); await p.evaluate(() => [...document.querySelectorAll('dialog[open] .btn')].find(x => /تجاهل/.test(x.textContent))?.click()); await p.waitForFunction(() => location.hash.startsWith('#products'), null, { timeout: 5000 }).catch(() => {}); ok('asks before unsaved changes are lost, then goes back', asked && (await at(p)).startsWith('products'), [asked, await at(p)]); await b.close();
   },
   ...[[1440, 'ar'], [1440, 'en'], [1024, 'ar'], [820, 'ar'], [390, 'ar'], [375, 'en'], [360, 'ar'], [320, 'ar'], [320, 'en']].map(([w, lang]) => async () => {
     const { b, p } = await open({ w, h: 700, touch: w < 1000, p: { lang } }); await p.go('orders');

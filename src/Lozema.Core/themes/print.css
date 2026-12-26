@@ -1,0 +1,57 @@
+/* Paper is white whatever the theme is. The names of the browser for its own page colors, so every theme prints alike.
+   Marks keep their words and their edge, which is what tells them apart without color. */
+:root,
+:root[data-lz-theme] {
+  color-scheme: light;
+  --lozema-bg-page: Canvas;
+  --lozema-bg-surface: Canvas;
+  --lozema-bg-raised: Canvas;
+  --lozema-bg-subtle: Canvas;
+  --lozema-bg-field: Canvas;
+  --lozema-bg-disabled: Canvas;
+  --lozema-bg-selected: Canvas;
+  --lozema-text-primary: CanvasText;
+  --lozema-text-secondary: CanvasText;
+  --lozema-text-muted: CanvasText;
+  --lozema-text-field: CanvasText;
+  --lozema-text-link: CanvasText;
+  --lozema-text-section: CanvasText;
+  --lozema-text-disabled: CanvasText;
+  --lozema-code-text: CanvasText;
+  --lozema-border-subtle: GrayText;
+  --lozema-border-default: GrayText;
+  --lozema-border-control: GrayText;
+  --lozema-grid-head-bg: Canvas;
+  --lozema-grid-head-text: CanvasText;
+  --lozema-grid-foot-bg: Canvas;
+  --lozema-grid-alt: Canvas;
+  --lozema-grid-group: Canvas;
+  --lozema-grid-line: GrayText;
+  --lozema-stat-a-bg: Canvas;
+  --lozema-stat-b-bg: Canvas;
+  --lozema-stat-text: CanvasText;
+  --lozema-stat-soft: CanvasText;
+  --lozema-stat-up: CanvasText;
+  --lozema-stat-down: CanvasText;
+  --lozema-stat-mark: CanvasText;
+  --lozema-tab-active: CanvasText;
+  --lozema-tab-text: CanvasText;
+  --lozema-success-text: CanvasText;
+  --lozema-success-bg: Canvas;
+  --lozema-success-on-bg: CanvasText;
+  --lozema-warning-text: CanvasText;
+  --lozema-warning-bg: Canvas;
+  --lozema-warning-on-bg: CanvasText;
+  --lozema-danger-text: CanvasText;
+  --lozema-danger-bg: Canvas;
+  --lozema-danger-on-bg: CanvasText;
+  --lozema-info-text: CanvasText;
+  --lozema-info-bg: Canvas;
+  --lozema-info-on-bg: CanvasText;
+  --lozema-neutral-bg: Canvas;
+  --lozema-neutral-on-bg: CanvasText;
+  --lozema-track: Canvas;
+  --lozema-shadow: none;
+  --lozema-shadow-card: none;
+  --lozema-shadow-panel: none;
+}

@@ -66,15 +66,16 @@ Stop at G1. The owner decides on the Haly design (O-1). Then PV-18 follows, and 
 - 2026-12-22, 17:27 UTC: shared design enforced by automatic checks, locked blue values, baselines before production changes, truthful finding statuses, separate approvals.
 - 2026-12-22, 21:17 to 22:19 UTC: header #47423E in Haly Teal, red logo fixed in every design, shell changes, Haly names.
 - 2026-12-23: push and merge into `main`; full update of this plan.
+- 2026-12-23, 05:11 UTC: implementation authorized; Haly design, Haly White, Haly Teal as default, both product layouts with Tabbed as default; cloud-first work with `develop`, `feature/*`, `fix/*`, `docs/*` and pull requests; logo red #E52405. Words in approval-checklist.md.
 
 ## Blockers
 
-None for research. Production work is blocked by G1.
+None for the build. F-002 blocks the Design Freeze. Online staging needs a hosting decision; see docs/IMPLEMENTATION-STATUS.md.
 
 ## Inconsistencies in the instructions
 
 - START.md asks for the Wayfind skill first; the owner decided to continue without it. The owner decision is followed.
 - Project instructions ask to keep GitHub synchronized; the newer message says to push only when asked. The newer message is followed.
 - The logo red differs between the first picture (#E31F01) and the official files (#E52405). The files are followed.
-- White was planned as the future default before Haly Teal and Haly Red existed. The default theme is therefore an open question again, O-3.
+- White was planned as the future default before Haly Teal and Haly Red existed. Settled on 2026-12-23: Haly Teal is the default.
 - Prompt 06 asks for key components in the gallery; the project instructions ask for the complete catalog and a playground. The broader version is followed.

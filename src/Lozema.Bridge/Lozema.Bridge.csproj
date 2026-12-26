@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <Description>Gives the free grids, forms and dialogs of the admin framework the Lozema design.</Description>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>_content/Lozema.Bridge</StaticWebAssetBasePath>
+    <!-- The JavaScript package of the same folder is built by build/build.mjs. -->
+    <RestoreNodeTypes>false</RestoreNodeTypes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist/**;node_modules/**;package.json</DefaultItemExcludes>
+  </PropertyGroup>
+  <!-- Files of the build. Both projects have them, and two files of one name stop a publish. -->
+  <ItemGroup>
+    <Content Update="package.json;tsconfig.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Serenity.Assets" />
+    <PackageReference Include="Serenity.Corelib" />
+    <PackageReference Include="Serenity.Extensions" />
+    <PackageReference Include="Serenity.Net.Web" />
+  </ItemGroup>
+  <!-- wwwroot is copied from dist by "node build/build.mjs". -->
+  <Target Name="CheckDesignFiles" BeforeTargets="BeforeBuild">
+    <Error Condition="!Exists('$(MSBuildProjectDirectory)/wwwroot/lozema-bridge.css')" Text="The design files are missing. Run: node build/build.mjs" />
+  </Target>
+</Project>

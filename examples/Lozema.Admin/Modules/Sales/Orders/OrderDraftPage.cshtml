@@ -1,0 +1,15 @@
+@using Lozema.Admin.Sales
+@model OrderPageModel
+@{
+    ViewData["Title"] = Model.OrderId is null ? OrderTexts.Add.ToString(Texts) : $"{OrderTexts.EditDraft.ToString(Texts)} {Model.OrderId}";
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">@Html.Raw(Serenity.JSON.Stringify(Model).Replace("<", "\\u003c", StringComparison.Ordinal))</script>
+  <script type="module" src="~/pages/Sales/Orders/OrderDraftPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <p><a href="~/orders">@OrderTexts.Title.ToString(Texts)</a></p>
+  <div id="draft"></div>
+</div>

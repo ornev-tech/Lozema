@@ -1,0 +1,78 @@
+{
+  "id": "DS-31",
+  "title": "Consistency of all components",
+  "stream": "Program",
+  "depends": [
+    "DS-24",
+    "DS-28"
+  ],
+  "tasks": [
+    {
+      "id": "DS-31.1",
+      "title": "Type, spacing, heights, borders, icons and focus measured in the browser",
+      "done": [
+        "Every component, old and new, in both languages",
+        "Each difference has a reason or a repair"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "docs/design-system/consistency.md",
+        "tests/browser/consistency.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-31.2",
+      "title": "Sizes and colors written by hand",
+      "done": [
+        "Each stands on a token or has a reason"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "docs/design-system/consistency.md",
+        "tests/browser/consistency.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-31.3",
+      "title": "A changed token reaches every component",
+      "done": [
+        "A test changes tokens and looks at the components"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        226
+      ],
+      "evidence": [
+        "docs/design-system/consistency.md",
+        "tests/browser/consistency.test.ts"
+      ],
+      "left": []
+    }
+  ]
+}

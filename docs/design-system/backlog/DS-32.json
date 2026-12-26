@@ -1,0 +1,100 @@
+{
+  "id": "DS-32",
+  "title": "Theme editor audited",
+  "stream": "Themes",
+  "depends": [
+    "DS-28"
+  ],
+  "tasks": [
+    {
+      "id": "DS-32.1",
+      "title": "Every feature used by a test",
+      "done": [
+        "The 21 points of the order"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        224
+      ],
+      "evidence": [
+        "tests/browser/theme-editor.test.ts: colors, palette, contrast, density, drafts, undo and redo, reset of one value, a group and all, import and export, before and after, a preview that can be used",
+        "tests/browser/theme-editor-values.test.ts: Arabic and English fonts, publishing stays off"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-32.2",
+      "title": "Every token changes what it should",
+      "done": [
+        "Measured in the preview"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        224
+      ],
+      "evidence": [
+        "tests/browser/theme-editor-values.test.ts and theme-scenes.ts: 238 values, each typed, shown by a component and taken back",
+        "Repaired: row heights of an open table, the color of a row under the pointer, the preview in Safari; bg-search-option and info-solid are no longer offered"
+      ],
+      "left": [
+        "What components show is read in Chromium only",
+        "Row heights for fingers need a touch screen, the choice Touch on a computer cannot show them"
+      ]
+    },
+    {
+      "id": "DS-32.3",
+      "title": "Round trip and locked themes",
+      "done": [
+        "Export and import give the same values",
+        "No locked theme can be changed"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        224
+      ],
+      "evidence": [
+        "tests/browser/theme-editor-values.test.ts: all values leave and come back the same, twice; the values of all seven themes stay the same, and their names are refused"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-32.4",
+      "title": "New components in the preview",
+      "done": [
+        "All 18"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        224
+      ],
+      "evidence": [
+        "tests/browser/theme-editor.test.ts: the preview draws every component of both inventories"
+      ],
+      "left": []
+    }
+  ]
+}

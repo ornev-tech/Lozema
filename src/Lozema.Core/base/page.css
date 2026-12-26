@@ -1,0 +1,50 @@
+/* The page itself. Element rules have the weight of one element, so every component class wins over them. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-block-start: calc(var(--lozema-header-height) + var(--lozema-space-4));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+/* .lz-scope is a part of a page with a theme, a language or a direction of its own. */
+body,
+.lz-scope {
+  background: var(--lozema-bg-page);
+  color: var(--lozema-text-primary);
+  font: var(--lozema-body-weight) var(--lozema-body-size) / var(--lozema-body-line) var(--lozema-font);
+  letter-spacing: var(--lozema-letter-spacing);
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+ul, ol {
+  list-style: none;
+}
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+}
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+}
+[hidden] {
+  display: none !important /* lint-ok: a hidden part stays hidden whatever its class says */;
+}
+@media print {
+  main {
+    background: none;
+  }
+}

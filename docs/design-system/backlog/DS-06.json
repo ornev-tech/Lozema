@@ -1,0 +1,81 @@
+{
+  "id": "DS-06",
+  "title": "Automatic API documentation",
+  "stream": "Library site",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-06.1",
+      "title": "Properties and events from the types",
+      "done": [
+        "A property without words in both languages fails the check"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        192
+      ],
+      "evidence": [
+        "docs/library/site/api.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-06.2",
+      "title": "Methods, deprecated and version introduced",
+      "done": [
+        "Nothing is invented where it is not known"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/api.mjs",
+        "docs/library/site/handlers.mjs"
+      ],
+      "left": [
+        "No property is marked as deprecated or with a version, because nothing has been released. The table shows both as soon as the comment in the source has them"
+      ]
+    },
+    {
+      "id": "DS-06.3",
+      "title": "Interfaces for the framework and for C#",
+      "done": [
+        "Every published example compiles"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        204
+      ],
+      "evidence": [
+        "docs/library/site/framework.mjs",
+        "docs/library/site/framework",
+        "tests/browser/library-framework.test.ts",
+        "tests/dotnet/Lozema.Admin.Tests/LibraryExampleTests.cs"
+      ],
+      "left": [
+        "44 of the 172 entries have no counterpart in the framework. They are listed on the coverage page, each with its reason, and a test compares the list with the integration map of the study"
+      ]
+    }
+  ]
+}

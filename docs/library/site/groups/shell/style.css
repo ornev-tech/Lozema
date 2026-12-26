@@ -1,0 +1,3 @@
+/* A form of the framework in the library. */
+.frame-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-4); max-inline-size: 48rem; padding: 0; }
+.frame-stack { display: grid; gap: var(--lozema-space-4); max-inline-size: 32rem; margin: 0; padding: 0; list-style: none; }

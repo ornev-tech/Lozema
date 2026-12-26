@@ -1,0 +1,98 @@
+/* Text fields of every kind. An element of the page is a field of the framework when it has one of these classes. */
+.editor:where(input, select, textarea),
+.form-control,
+.form-select,
+.s-QuickSearchInput,
+.slick-pg input,
+.slick-pg select,
+.ui-datepicker-title select,
+.s-FilterPanel :where(input, select) {
+  min-block-size: var(--lozema-control-height);
+  padding: 0 var(--lozema-space-2-5);
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  background-color: var(--lozema-bg-field);
+  color: var(--lozema-text-field);
+  font-size: var(--lozema-control-font);
+  line-height: var(--lozema-body-line);
+}
+textarea.editor {
+  padding-block: var(--lozema-space-1-5);
+  resize: vertical;
+}
+::placeholder {
+  color: var(--lozema-text-placeholder);
+  opacity: 1;
+}
+:is(.editor:where(input, select, textarea), .form-control, .form-select, .s-QuickSearchInput):hover:not(:disabled, :focus, .readonly, .error, [type="checkbox"], [type="radio"]),
+.select2-container:hover:not(.select2-container-disabled, .select2-container-active, .error) {
+  border-color: var(--lozema-border-control-hover);
+}
+/* One ring for a field in use. The transparent outline becomes visible in the high contrast mode of Windows. */
+:is(.editor:where(input, select, textarea), .form-control, .form-select, .s-QuickSearchInput, .slick-pg input, .slick-pg select):focus,
+.select2-container-active {
+  border-color: var(--lozema-field-focus-edge);
+  outline: var(--lozema-focus-width) solid transparent;
+  outline-offset: 0;
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field);
+}
+:is(input, select, textarea, .select2-container).error {
+  border-color: var(--lozema-danger-field);
+}
+:is(input, select, textarea).error:focus,
+.select2-container-active.error {
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field-invalid);
+}
+.editor:where(input, select, textarea):disabled {
+  border-color: var(--lozema-disabled-border);
+  background-color: var(--lozema-disabled-bg);
+  color: var(--lozema-text-disabled);
+  opacity: 1;
+}
+/* A value to read: no box, so that nobody tries to type in it. */
+.editor:where(input, textarea).readonly {
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+  cursor: text;
+}
+/* Addresses, passwords, numbers and dates read left to right; they still start on the side of the reader. */
+.editor:where(input):is([type="email"], [type="url"], [type="password"], .s-DateEditor, .s-DateTimeEditor, .s-DecimalEditor, .s-IntegerEditor, .s-EmailAddressEditor, .s-URLEditor) {
+  direction: ltr;
+}
+.editor:where(input):is([type="email"], [type="url"], [type="password"], .s-DateEditor, .s-DateTimeEditor, .s-DecimalEditor, .s-IntegerEditor, .s-EmailAddressEditor, .s-URLEditor):where(:dir(rtl) > *) {
+  text-align: end;
+}
+/* Buttons beside a field: calendar, now, new record. */
+.ui-datepicker-trigger,
+.inplace-button {
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  inline-size: var(--lozema-control-height);
+  block-size: var(--lozema-control-height);
+  margin-block: 0;
+  margin-inline: var(--lozema-space-1) 0;
+  padding: 0;
+  border: var(--lozema-line) var(--lozema-button-border);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  color: var(--lozema-button-icon);
+  font-size: var(--lozema-control-font);
+  cursor: pointer;
+}
+:is(.ui-datepicker-trigger, .inplace-button):hover {
+  background: var(--lozema-button-hover-bg);
+  color: var(--lozema-button-hover-text);
+}
+.inplace-button b,
+.ui-datepicker-trigger::before {
+  font-size: 1.15em;
+  line-height: 1;
+}
+.input-group-text {
+  padding-inline: var(--lozema-space-2-5);
+  border-color: var(--lozema-border-control);
+  background: var(--lozema-bg-subtle);
+  color: var(--lozema-text-secondary);
+}

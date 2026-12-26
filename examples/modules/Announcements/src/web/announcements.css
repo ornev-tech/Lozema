@@ -1,0 +1,3 @@
+/* Only what the design does not have. Colors and sizes are always variables of the design, so every theme fits. */
+.example-announcements-text { white-space: pre-line; overflow-wrap: anywhere; }
+.example-announcements-all { display: grid; gap: var(--lozema-space-3); min-inline-size: 0; }

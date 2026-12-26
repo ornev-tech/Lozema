@@ -1,0 +1,586 @@
+/* The frame of every admin page. The app menu, a rail with the logo, the sections and the person, and the pages of one section beside it are
+   as tall as the window; the header stands beside them. shell.md has the markup; shell.ts makes it move.
+   Both menus from 1200px, the app menu alone from 992px or when the other one is closed, and a drawer below that. */
+.lz-top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--lozema-layer-header);
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  block-size: var(--lozema-header-height);
+  margin-inline-start: var(--lz-side, 0);
+  padding-inline: var(--lozema-space-3) var(--lozema-page-gap);
+  background: var(--lozema-header-bg);
+  color: var(--lozema-header-text);
+  box-shadow: inset 0 -1px var(--lozema-header-edge);
+}
+.lz-top-end,
+.lz-top-page,
+.lz-top-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-top-actions {
+  margin-inline-start: var(--lozema-space-1);
+}
+.lz-top-actions:empty {
+  display: none;
+}
+/* The name of the open page, or of the list that it belongs to. It gives way before the buttons do. */
+.lz-top-page {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+.lz-top-page > .lz-icon {
+  --lz-icon-size: var(--lozema-icon-header);
+  color: var(--lozema-bar-mark);
+}
+.lz-top-page :is(h1, a) {
+  overflow: hidden;
+  color: var(--lozema-header-text);
+  font-size: var(--lozema-section-size);
+  font-weight: var(--lozema-section-weight);
+  line-height: var(--lozema-page-title-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+[data-lz-page-title] {
+  min-inline-size: 0;
+}
+[data-lz-page-title]:not(:empty) + a {
+  display: none;
+}
+/* Quiet buttons on the colored surfaces of the frame. What opens from them has its own surface. */
+.lz-frame-btn.lz-btn {
+  border-color: transparent;
+  background: none;
+  color: var(--lozema-header-icon);
+}
+.lz-frame-btn.lz-btn > .lz-icon {
+  --lz-icon-size: var(--lozema-icon-header);
+}
+.lz-frame-btn.lz-btn:is(:hover, [aria-current]),
+.lz-frame-btn.lz-btn:has(+ .lz-pop:popover-open) {
+  background: var(--lozema-header-hover);
+  color: var(--lozema-header-text);
+}
+.lz-frame-btn.lz-btn:disabled {
+  border-color: transparent;
+  background: none;
+  color: var(--lozema-header-icon);
+  opacity: 0.4;
+}
+.lz-frame-btn:focus-visible,
+.lz-search-btn:focus-visible {
+  outline-color: var(--lozema-header-focus);
+}
+/* The arrow is drawn pointing ahead. */
+[data-lz-back] > .lz-icon {
+  rotate: 180deg;
+}
+.lz-search-btn.lz-btn {
+  justify-content: flex-start;
+  min-inline-size: 0;
+  inline-size: var(--lozema-search-width);
+  border-color: var(--lozema-header-search-border);
+  background: var(--lozema-header-search-bg);
+  color: var(--lozema-header-search-text);
+  font-weight: var(--lozema-body-weight);
+}
+.lz-search-btn.lz-btn:hover {
+  border-color: var(--lozema-header-search-edge-hover);
+}
+.lz-search-btn.lz-btn > .lz-icon {
+  color: inherit;
+}
+.lz-search-btn > span {
+  flex: 1;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+}
+/* A finger has no keys. */
+@media (hover: none) and (pointer: coarse) {
+  .lz-search-btn > kbd {
+    display: none;
+  }
+}
+.lz-search-btn > kbd {
+  direction: ltr;
+  color: var(--lozema-header-search-key);
+}
+/* In the middle of what the name and the buttons leave. The words and the keys go before the icon does. */
+.lz-top-mid {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-inline-size: var(--lozema-control-height);
+  container: lz-search / inline-size;
+}
+@container lz-search (max-width: 15rem) {
+  .lz-search-btn > kbd {
+    display: none;
+  }
+}
+.lz-avatar {
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  inline-size: var(--lozema-space-8);
+  block-size: var(--lozema-space-8);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-neutral-bg);
+  color: var(--lozema-text-primary);
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-body-strong-weight);
+}
+/* A list of links and buttons that opens from the header. */
+.lz-list-pop {
+  inline-size: max-content;
+  min-inline-size: 12rem;
+}
+.lz-list-pop .lz-item[aria-pressed="true"] {
+  background: var(--lozema-bg-menu-checked);
+  color: var(--lozema-text-menu-checked);
+}
+
+/* The newest notices. */
+.lz-notices {
+  inline-size: min(24rem, 100vw - 2 * var(--lozema-space-2));
+}
+.lz-notices > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-2);
+  padding: var(--lozema-space-1) var(--lozema-space-3);
+}
+.lz-notices > ul {
+  padding: 0;
+}
+.lz-notice.lz-item {
+  align-items: flex-start;
+  padding-block: var(--lozema-space-2);
+  white-space: normal;
+}
+.lz-notice > .lz-icon {
+  flex: none;
+  margin-block-start: 0.2em;
+}
+.lz-notice > span > * {
+  display: block;
+}
+.lz-notice-new > span > :first-child {
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-notice:not(.lz-notice-new) .lz-notice-state {
+  display: none;
+}
+.lz-notices > .lz-item {
+  justify-content: center;
+}
+
+.lz-shell {
+  display: grid;
+  grid-template-columns: var(--lz-side, 0) minmax(0, 1fr);
+  min-block-size: calc(100dvh - var(--lozema-header-height));
+}
+.lz-main {
+  grid-column: 2;
+  min-inline-size: 0;
+  padding: var(--lozema-page-gap-top) var(--lozema-page-gap) var(--lozema-page-gap-end);
+  outline: none;
+}
+.lz-side {
+  display: grid;
+  grid-template: var(--lozema-header-height) minmax(0, 1fr) auto auto / var(--lozema-rail-width) minmax(0, 1fr);
+  container: lz-side / inline-size;
+  background: var(--lozema-nav-bg);
+}
+/* The app menu: the logo, the sections, and at its foot the settings, the notices and the person. */
+.lz-side::before {
+  content: "";
+  grid-area: 1 / 1 / 5;
+  background: var(--lozema-header-bg);
+}
+/* The bar of the header goes on above the pages of the side menu, as one piece in one color. */
+.lz-side::after {
+  content: "";
+  grid-area: 1 / 2;
+  background: var(--lozema-header-bg);
+  box-shadow: inset 0 -1px var(--lozema-header-edge);
+}
+.lz-side > .lz-logo-header {
+  grid-area: 1 / 1;
+}
+.lz-areas,
+.lz-side-end,
+.lz-side-own {
+  grid-area: 2 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  padding-block: var(--lozema-space-2);
+}
+.lz-areas {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.lz-areas > * {
+  flex: none;
+}
+.lz-side-end {
+  grid-row: 3;
+}
+/* Two arrows, which point to where the side menu goes. */
+.lz-side-end .lz-icon + .lz-icon {
+  margin-inline-start: calc(-1 * var(--lozema-space-5));
+}
+.lz-side-end > [aria-expanded="false"][data-lz-toggle-side] > .lz-icon {
+  rotate: 180deg;
+}
+.lz-side-own {
+  grid-row: 4;
+}
+.lz-side-own .lz-btn.lz-btn-counted {
+  inline-size: var(--lozema-control-height);
+  padding: 0;
+}
+.lz-side-own::before {
+  content: "";
+  inline-size: var(--lozema-space-8);
+  border-block-start: var(--lozema-line) var(--lozema-rail-line);
+}
+:is(.lz-areas, .lz-side-end) .lz-btn {
+  inline-size: max(var(--lozema-control-height), var(--lozema-space-9));
+  block-size: max(var(--lozema-control-height), var(--lozema-space-9));
+}
+.lz-frame-btn.lz-btn[aria-current],
+.lz-frame-btn.lz-btn[data-lz-area][aria-expanded="true"] {
+  background: var(--lozema-rail-active-bg);
+  color: var(--lozema-rail-active-icon);
+}
+/* The icon of a section: marked at its edge when the open page belongs to it, and filled when its pages show. */
+.lz-frame-btn.lz-btn[data-lz-area] {
+  position: relative;
+}
+.lz-frame-btn[data-lz-area][aria-current]::before,
+.lz-area a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--lozema-space-1-5);
+  inset-inline-start: 0;
+  inline-size: var(--lozema-space-1);
+  border-radius: var(--lozema-radius-full);
+  background: currentcolor;
+}
+.lz-nav,
+.lz-area {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lz-nav {
+  grid-area: 2 / 2 / 5;
+  padding: 0 var(--lozema-space-2) var(--lozema-space-2);
+  border-inline-end: var(--lozema-line) var(--lozema-border-subtle);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.lz-side:not(.lz-side-areas) > .lz-nav {
+  padding-block-start: var(--lozema-space-2);
+}
+.lz-nav :is(h2, h3) {
+  padding: var(--lozema-space-3) var(--lozema-space-2-5) var(--lozema-space-1);
+  color: var(--lozema-nav-section);
+  font-size: var(--lozema-nav-section-size);
+  font-weight: var(--lozema-body-strong-weight);
+}
+.lz-nav h2:lang(en) {
+  text-transform: var(--lozema-nav-section-case);
+}
+.lz-nav a {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--lozema-space-2-5);
+  min-block-size: var(--lozema-space-8);
+  padding: var(--lozema-space-1) var(--lozema-space-2-5);
+  border-radius: var(--lozema-radius-md);
+  color: var(--lozema-nav-text);
+  font-weight: var(--lozema-weight-medium);
+  text-decoration: none;
+}
+.lz-nav a > .lz-icon {
+  --lz-icon-size: var(--lozema-icon-nav);
+  --lz-icon-line: var(--lozema-icon-nav-stroke);
+  color: var(--lozema-nav-icon);
+}
+.lz-nav a:hover {
+  background: var(--lozema-nav-hover-bg);
+  color: var(--lozema-nav-hover-text);
+}
+.lz-nav a:hover > .lz-icon {
+  color: var(--lozema-nav-hover-icon);
+}
+.lz-nav a[aria-current] {
+  background: var(--lozema-nav-active-bg);
+  color: var(--lozema-nav-active-text);
+  font-weight: var(--lozema-nav-active-weight);
+}
+.lz-nav a[aria-current] > .lz-icon {
+  color: var(--lozema-nav-active-icon);
+}
+.lz-nav a:focus-visible {
+  outline-offset: -2px;
+}
+.lz-nav a > .lz-badge {
+  margin-inline-start: auto;
+}
+@media (pointer: coarse) {
+  .lz-nav a {
+    min-block-size: var(--lozema-target-touch);
+  }
+}
+/* The pages of one section: a field that finds one of them, and the pages. The name of the section and how many pages it has stand in the bar above them, which does not scroll. */
+.lz-area > header {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--lozema-rail-width) 0;
+  display: flex;
+  align-items: center;
+  block-size: var(--lozema-header-height);
+  padding-inline: calc(var(--lozema-space-2) + var(--lozema-space-2-5));
+  color: var(--lozema-header-text);
+}
+.lz-area h2 {
+  padding: 0;
+  color: inherit;
+  font-size: var(--lozema-body-size);
+  line-height: var(--lozema-caption-line);
+  text-transform: none;
+}
+.lz-area > [data-lz-no-page],
+.lz-area > .lz-box > .lz-icon {
+  color: var(--lozema-text-muted);
+}
+.lz-area > header p {
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+}
+.lz-area > .lz-box {
+  flex: none;
+  margin-block: var(--lozema-space-2);
+}
+.lz-area > .lz-box > .lz-icon {
+  flex: none;
+  margin-inline-start: var(--lozema-space-2);
+}
+.lz-area a {
+  position: relative;
+}
+.lz-area a[aria-current]::before {
+  background: var(--lozema-nav-active-icon);
+}
+.lz-area > [data-lz-no-page]:not(:empty) {
+  padding: var(--lozema-space-1) var(--lozema-space-2-5);
+}
+
+/* The drawer. The side menu moves into it, so there is one menu and not two. */
+.lz-drawer {
+  inline-size: min(var(--lozema-side-width-drawer), 88vw);
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  margin-inline-end: auto;
+  border-block: 0;
+  border-inline-start: 0;
+  border-radius: 0;
+}
+.lz-drawer > .lz-side {
+  flex: 1;
+  min-block-size: 0;
+}
+/* The drawer closes with Escape, with a press beside it, or by choosing a page. From 992px it stands where the menus are, and the page stays in sight. */
+@media (min-width: 992px) {
+  .lz-drawer {
+    inline-size: var(--lozema-side-width);
+    box-shadow: var(--lozema-shadow-panel);
+    animation: none;
+  }
+  .lz-drawer::backdrop {
+    background: none;
+  }
+  .lz-app {
+    --lz-side: var(--lozema-rail-width);
+  }
+  .lz-shell > .lz-side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: var(--lozema-layer-header);
+    inline-size: var(--lz-side);
+  }
+  /* The arrows at the foot of the app menu do the same. */
+  .lz-top > [data-lz-toggle-side],
+  /* The header names the page. */
+  [data-lz-title="top"] .lz-in-content {
+    display: none;
+  }
+}
+@media (min-width: 1200px) {
+  /* On a small laptop it gives way a little, so that a table keeps its last column in sight. */
+  .lz-app:not([data-lz-side="closed"], [data-lz-side="none"]) {
+    --lz-side: min(var(--lozema-side-width), max(var(--lozema-side-width-least), 100vw - var(--lozema-list-width)));
+  }
+}
+/* On a phone and a small tablet the menus wait for the drawer. The logo and the person stand at the two ends of the header, where every page has them. */
+@media (max-width: 991px) {
+  .lz-shell > .lz-side {
+    display: contents;
+  }
+  .lz-shell > .lz-side::before,
+  .lz-shell > .lz-side::after,
+  .lz-shell > .lz-side > :is(.lz-areas, .lz-nav, .lz-side-end),
+  .lz-top-page,
+  .lz-top-actions {
+    display: none;
+  }
+  .lz-shell > .lz-side > :is(.lz-logo-header, .lz-logo-own, .lz-side-own) {
+    position: fixed;
+    inset-block-start: 0;
+    z-index: var(--lozema-layer-header);
+  }
+  .lz-shell > .lz-side > :is(.lz-logo-header, .lz-logo-own) {
+    inset-inline-start: 0;
+    inline-size: var(--lozema-rail-width);
+  }
+  .lz-shell > .lz-side > .lz-side-own {
+    inset-inline-end: var(--lozema-space-1);
+    flex-direction: row;
+    gap: var(--lozema-space-1);
+    block-size: var(--lozema-header-height);
+  }
+  .lz-shell > .lz-side > .lz-side-own::before {
+    content: none;
+  }
+  .lz-top {
+    padding-inline: calc(var(--lozema-rail-width) + var(--lozema-space-1)) var(--lozema-space-1);
+  }
+  .lz-top[data-lz-own="1"] {
+    padding-inline-end: calc(var(--lozema-control-height) + var(--lozema-space-2));
+  }
+  .lz-top[data-lz-own="2"] {
+    padding-inline-end: calc(2 * var(--lozema-control-height) + var(--lozema-space-3));
+  }
+}
+/* The pages of another section show: the one of the open page keeps only its mark. */
+@container lz-side (min-width: 6.1rem) {
+  .lz-frame-btn.lz-btn[data-lz-area][aria-current][aria-expanded="false"]:not(:hover) {
+    background: none;
+  }
+}
+/* Closed: one strip with the areas and then the pages of this area. The names stay for screen readers and show beside the icon. */
+@container lz-side (max-width: 6rem) {
+  /* With sections their icons are enough: each one opens its pages. */
+  .lz-side-areas > .lz-nav {
+    display: none;
+  }
+  .lz-nav {
+    grid-area: 2 / 1;
+    align-items: center;
+    gap: var(--lozema-space-1);
+    padding: var(--lozema-space-2) 0;
+    border: 0;
+    background: var(--lozema-header-bg);
+    scrollbar-width: none;
+  }
+  .lz-nav > h2 {
+    display: none;
+  }
+  .lz-nav a {
+    position: relative;
+    justify-content: center;
+    inline-size: var(--lozema-control-height);
+    min-block-size: var(--lozema-control-height);
+    padding: 0;
+  }
+  .lz-nav a > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    min-block-size: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .lz-nav a:not([aria-current]),
+  .lz-nav a:not([aria-current]) > .lz-icon {
+    color: var(--lozema-header-icon);
+  }
+  .lz-nav a:not([aria-current]):hover {
+    background: var(--lozema-header-hover);
+  }
+  .lz-nav a[aria-current],
+  .lz-nav a[aria-current] > .lz-icon {
+    color: var(--lozema-rail-active-icon);
+  }
+  .lz-nav a[aria-current] {
+    background: var(--lozema-rail-active-bg);
+  }
+  .lz-nav a:focus-visible {
+    outline-color: var(--lozema-header-focus);
+  }
+}
+@media (min-width: 768px) {
+  .lz-phone-only {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .lz-top,
+  .lz-top-end {
+    gap: 2px;
+  }
+  /* The same choices are in the menu of the account. */
+  .lz-from-tablet {
+    display: none;
+  }
+  .lz-top-mid {
+    justify-content: flex-end;
+  }
+  .lz-search-btn.lz-btn {
+    justify-content: center;
+    inline-size: var(--lozema-control-height);
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--lozema-header-icon);
+  }
+  .lz-search-btn > span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .lz-search-btn > kbd {
+    display: none;
+  }
+}
+@media print {
+  .lz-top,
+  .lz-side {
+    display: none !important /* lint-ok: paper has no menu */;
+  }
+  .lz-shell,
+  .lz-app .lz-in-content {
+    display: revert !important /* lint-ok: paper has no header that names the page */;
+  }
+}

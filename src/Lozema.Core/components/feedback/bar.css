@@ -1,0 +1,17 @@
+/* A filled bar: progress, a value against a limit, or a share. --lz-value is the filled part, from 0% to 100%. */
+.lz-bar {
+  block-size: var(--lozema-space-2);
+  border: var(--lozema-line) var(--lozema-mark-edge);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-track);
+  overflow: hidden;
+}
+.lz-bar::before {
+  content: "";
+  display: block;
+  inline-size: var(--lz-value, 0%);
+  block-size: 100%;
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-accent);
+  transition: inline-size var(--lozema-motion-base) var(--lozema-motion-ease-out);
+}

@@ -1,12 +1,14 @@
 # Lozema execution plan and task backlog
 
-Version 2, 2026-12-23. Prepared by Claude from the 13 instruction files in `study/v1` and the owner decisions of 2026-12-22 and 2026-12-23. **Nothing in it is approved, and no product code exists.** The owner-authored prompts are unchanged.
+Version 2, 2026-12-23. Prepared by Claude from the 13 instruction files in `study/v1` and the owner decisions of 2026-12-22 and 2026-12-23. **The owner approved this plan and the start of implementation on 2026-12-23, 05:11 UTC (gate G1).** The words are in approval-checklist.md; the live state of the build is in docs/IMPLEMENTATION-STATUS.md. The owner-authored prompts are unchanged.
+
+The owner's decisions of 2026-12-23 on repositories, addresses and servers, and what follows the build tasks, are in [ROADMAP.md](../../../docs/ROADMAP.md).
 
 ## Rules that apply to every task
 
-- Stages 1 to 7 are research, planning and a standalone HTML preview. Stages 8 to 10 stay **Blocked** until Husam approves both the preview and the implementation plan (gate G1).
+- Stages 1 to 7 are research, planning and a standalone HTML preview. Stages 8 to 10 are open since G1 was approved. A task marked Blocked by G1 below is now blocked only by its own dependencies.
 - Arabic and RTL are the starting point of every deliverable. English and LTR are fully supported.
-- Work goes directly on `main`. Nothing is pushed to GitHub unless Husam asks.
+- Work happens on `feature/*`, `fix/*` and `docs/*` branches with pull requests into `develop`. Every tested batch is pushed. Implementation goes into `main` only with the owner's own words.
 - Only original or compatibly licensed material enters this repository. Reference screenshots stay private.
 - Status values come from STRUCTURE.md: Proposed, Ready, In Progress, Review, Approved, Blocked. **Review** means Claude has finished and the owner has not yet approved. Only the owner sets Approved.
 - React and Serenity follow option A, the shared design system with a bridge. The free edition's own grids, forms and editors stay, and none is rebuilt without a written reason. This choice does not approve production work.
@@ -17,15 +19,15 @@ Version 2, 2026-12-23. Prepared by Claude from the 13 instruction files in `stud
 - Findings carry truthful statuses: Verified, Partially resolved, Deferred, Accepted difference, Pending production verification.
 - Approvals are separate. A yes to one decision never answers another.
 
-## Open owner decisions
+## Owner decisions
 
-All are open. The full list is in approval-checklist.md.
+O-1 to O-5 were answered on 2026-12-23; O-6 and O-7 are open, and so are the proposed product fields of O-4. The full list is in approval-checklist.md.
 
 | ID | Decision | What waits for it |
 | --- | --- | --- |
 | O-1 | Haly design: Haly Teal, Haly Red, logo use, header and side menu | PV-18, IM-01.8, IM-01.9 and, through the baseline, the build after IM-01.1 |
 | O-2 | Look of Haly White | IM-01.7 only |
-| O-3 | Default theme of the product. It stays Haly Blue until decided | QA-06.2 only |
+| O-3 | Default theme of the product. Decided: Haly Teal | QA-06.2 only |
 | O-4 | Product page: Classic, Tabbed or both, the default, and which proposed fields are real | IM-03.6 and AD-04.3 |
 | O-5 | Start of production, naming the preview revision and this plan. This is gate G1 | Every task in stages 8 to 10 |
 | O-6 | Design Freeze. Finding F-002 blocks it until it is proven in production | QA-04.1 |
@@ -610,9 +612,9 @@ Stage 1 sources, routes, features, versions
 | Source instructions | Owner rules of 2026-12-22, 17:27 and 21:32 UTC; STRUCTURE G1 |
 | Required deliverables | New preview revision with fingerprint; picture and speed baseline of all six themes |
 | Acceptance criteria | Logo comes from the files in logo/; opening a component page directly gives no script error; the two sample texts that name Serenity are replaced; the preview library shows all six themes; pictures of six themes in two languages and three sizes, taken twice and equal; 2,136 locked values equal. |
-| Status | Proposed |
-| Evidence | None. Not started: it waits for the owner's design decision O-1. |
-| Approval | The owner decides on the design (O-1) first. Preview work only, no production code. |
+| Status | Review |
+| Evidence | Revision P4: official logo files, #E52405, Haly Teal and Tabbed as defaults, no script error on a direct component page, sample texts replaced. 1,080 pictures taken twice, none changed; 27 speed measures within limits: haly-theme/baseline/README.md. 2,136 locked values equal. |
+| Approval | O-1 approved on 2026-12-23. The owner reviews the published revision. |
 
 ## Stage 7. Research review and implementation planning
 
@@ -651,9 +653,9 @@ Stage 1 sources, routes, features, versions
 | Source instructions | STRUCTURE G1; prompt 07; project instructions 8; owner review of 2026-12-22, part 6 |
 | Required deliverables | approval-checklist.md; handoff.md |
 | Acceptance criteria | Written approval names the preview revision and the implementation scope. |
-| Status | In Progress |
-| Evidence | P1: the owner did not accept the colors, 2026-12-22. P2 and the plan were approved at 12:22 UTC and put on hold at 12:26 UTC. P3 was submitted; before deciding, the owner asked for an audit and more themes (PV-10 to PV-16), so P3 is neither approved nor rejected. The Haly preview is now the version to review. Waiting for the owner. |
-| Approval | GATE G1. Only Husam can approve, in writing, both the preview and the plan. |
+| Status | Approved |
+| Evidence | Approved in writing on 2026-12-23, 05:11 UTC, for the plan at 5ba23ab. Words in approval-checklist.md. |
+| Approval | GATE G1 passed. It does not cover the Design Freeze, main, or any release. |
 
 ### RV-04 Plan update of 2026-12-23
 

@@ -1,0 +1,65 @@
+/* Quick search over the page. The field stays at the top and the results scroll under it. */
+.lz-search {
+  margin-block-start: var(--lozema-space-10);
+  max-block-size: calc(100dvh - 2 * var(--lozema-space-10));
+}
+.lz-search > .lz-box {
+  flex: none;
+  gap: var(--lozema-space-1);
+  padding: var(--lozema-space-1) var(--lozema-space-2);
+  border: 0;
+  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: 0;
+  background: none;
+}
+.lz-search-sign {
+  display: grid;
+  padding-inline-start: var(--lozema-space-2);
+  color: var(--lozema-text-secondary);
+}
+.lz-search .lz-input:focus {
+  outline: none;
+}
+.lz-found {
+  padding: 0 var(--lozema-space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.lz-found > :last-child {
+  padding-block-end: var(--lozema-space-2);
+}
+.lz-found-group {
+  padding: var(--lozema-space-3) var(--lozema-space-3) var(--lozema-space-1);
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+}
+.lz-found .lz-option {
+  min-block-size: max(var(--lozema-menu-item), 2.5rem);
+  font-weight: inherit;
+  scroll-margin-block: var(--lozema-space-8);
+}
+.lz-found .lz-option > .lz-icon {
+  flex: none;
+}
+.lz-found-text {
+  flex: 1;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lz-found-text > .lz-muted {
+  display: block;
+  font-size: var(--lozema-caption-size);
+}
+.lz-search-note {
+  display: grid;
+  gap: var(--lozema-space-1);
+  padding: var(--lozema-space-6);
+  text-align: center;
+}
+.lz-search-note:empty {
+  display: none;
+}
+.lz-found-failed {
+  color: var(--lozema-danger-text);
+}

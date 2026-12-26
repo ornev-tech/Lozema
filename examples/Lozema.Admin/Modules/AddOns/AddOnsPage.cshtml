@@ -1,0 +1,14 @@
+@using Lozema.Admin.AddOns
+@model Lozema.Modules.Hosting.ModuleOptions
+@{
+    ViewData["Title"] = AddOnTexts.Title.ToString(Texts);
+}
+@section Head {
+  <partial name="_LozemaBridge" />
+  <link rel="stylesheet" href="~/_content/Lozema/lozema-advanced-data.css" asp-append-version="true">
+  <script type="application/json" id="page-data">{"IsOn":@(Model.Enabled ? "true" : "false"),"AllowsUnsigned":@(Model.AllowUnsigned ? "true" : "false"),"LargestFile":@Lozema.Modules.ModulePackage.LargestFile}</script>
+  <script type="module" src="~/pages/AddOns/AddOnsPage.js" asp-append-version="true"></script>
+}
+<div class="host-record">
+  <div id="add-ons"></div>
+</div>

@@ -1,0 +1,248 @@
+/* A field: name, control, hint and error. The names lz-input and lz-box work on plain elements too, without React. */
+.lz-field {
+  display: grid;
+  align-content: start;
+  gap: var(--lozema-space-1);
+  min-inline-size: 0;
+}
+.lz-field > label {
+  font-weight: var(--lozema-weight-medium);
+}
+/* The framework gives a legend the full width and lets it float. Safari keeps that width when the window shrinks, and the page then moves sideways. A floating one
+   takes a row of its own, so that the control stands lower than that of the field beside it. */
+.lz-field > legend {
+  float: none;
+  inline-size: auto;
+  margin-block-end: var(--lozema-space-1);
+  padding: 0;
+  font-weight: var(--lozema-weight-medium);
+}
+/* In a group with a name, a name that is only heard takes no row. */
+.lz-field > .lz-field > label:has(> .lz-sr) {
+  position: absolute;
+}
+.lz-field-hint {
+  color: var(--lozema-text-muted);
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+}
+.lz-field-error {
+  display: flex;
+  gap: var(--lozema-space-1);
+  color: var(--lozema-danger-text);
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+}
+.lz-field-error > .lz-icon {
+  margin-block-start: 0.2em;
+}
+/* Worth a word, but not wrong. */
+.lz-field-error.lz-field-warning {
+  color: var(--lozema-warning-text);
+}
+.lz-box > :placeholder-shown ~ .lz-clear {
+  visibility: hidden;
+}
+/* The counter of a text area shares a line with the hint. */
+.lz-field-count {
+  justify-self: end;
+}
+.lz-field:not(.lz-field-start):has(> .lz-field-count) {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--lozema-space-3);
+}
+.lz-field:not(.lz-field-start) > .lz-field-count {
+  grid-area: 3 / 2;
+}
+.lz-field:not(.lz-field-start):has(> .lz-field-count) > :is(label, .lz-input) {
+  grid-column: 1 / -1;
+}
+.lz-field:not(.lz-field-start):has(> .lz-field-count) > :is(.lz-field-hint, .lz-field-error):not(.lz-field-count) {
+  grid-column: 1;
+}
+@media (min-width: 768px) {
+  .lz-field-start {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: var(--lozema-space-4);
+  }
+  .lz-field-start > label {
+    padding-block-start: calc((var(--lozema-control-height) - 1lh) / 2);
+  }
+  .lz-field-start > :not(label) {
+    grid-column: 2;
+  }
+}
+
+/* The edge is on the input, or on the box around an input with a unit, an icon or a button. */
+.lz-input,
+.lz-box {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--lozema-control-height);
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-field);
+  font-size: var(--lozema-control-font);
+}
+.lz-input {
+  /* As high as a button and a choice beside it, also with the taller lines of Arabic. */
+  padding: min(0.2rem, (var(--lozema-control-height) - 2 * var(--lozema-border-width) - 1lh) / 2) var(--lozema-field-pad);
+}
+textarea.lz-input {
+  display: block;
+  padding-block: 0.4rem;
+  resize: vertical;
+}
+.lz-box {
+  display: flex;
+  align-items: center;
+}
+.lz-box > .lz-input {
+  flex: 1 1 auto;
+  inline-size: 0;
+  min-block-size: calc(var(--lozema-control-height) - 2 * var(--lozema-border-width));
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+@media (max-width: 767px) {
+  /* Below 16px a phone zooms the page when a field takes the focus. */
+  .lz-input {
+    font-size: var(--lozema-section-size);
+  }
+}
+.lz-input::placeholder {
+  color: var(--lozema-text-placeholder);
+  opacity: 1;
+}
+.lz-input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+/* An address or a number is written from left to right. An empty or a read-only one starts where the page starts, below its name. */
+:dir(rtl) > .lz-input:dir(ltr):not([dir="auto"]:placeholder-shown):is(:placeholder-shown, :read-only:not(:disabled)) {
+  text-align: end;
+}
+/* Empty, with either language to come: browsers start from the left, and a long hint would lose its first letters. */
+:dir(rtl) > .lz-input[dir="auto"]:placeholder-shown {
+  direction: rtl;
+}
+.lz-input:hover:not(:disabled, :read-only, [aria-invalid="true"]),
+.lz-box:hover:not(:has(> .lz-input:is(:disabled, :read-only, [aria-invalid="true"]))) {
+  border-color: var(--lozema-border-control-hover);
+}
+.lz-input:is([aria-invalid="true"]),
+.lz-box:has(> .lz-input[aria-invalid="true"]) {
+  border-color: var(--lozema-danger-field);
+}
+.lz-input:focus-visible,
+.lz-box:has(> .lz-input:focus-visible) {
+  border-color: var(--lozema-field-focus-edge);
+  outline: var(--lozema-focus-width) solid transparent; /* shows in the high contrast mode of the system */
+  outline-offset: 0;
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field);
+}
+.lz-input[aria-invalid="true"]:focus-visible,
+.lz-box:has(> .lz-input[aria-invalid="true"]:focus-visible) {
+  border-color: var(--lozema-danger-field);
+  box-shadow: 0 0 0 var(--lozema-ring-width) var(--lozema-ring-field-invalid);
+}
+.lz-box > .lz-input:focus-visible {
+  outline: 0;
+  box-shadow: none;
+}
+.lz-input:disabled,
+.lz-box:has(> .lz-input:disabled) {
+  border-color: var(--lozema-disabled-border);
+  background: var(--lozema-disabled-bg);
+  color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+.lz-box > .lz-input:disabled {
+  background: none;
+}
+.lz-input:read-only:not(:disabled, [role="combobox"], select) {
+  padding-inline: 0;
+  border-color: transparent;
+  background: none;
+}
+.lz-box:has(> .lz-input:read-only:not(:disabled, [role="combobox"])) {
+  border-color: transparent;
+  background: none;
+}
+/* A sign at the start, such as that of a search. */
+.lz-box > .lz-icon:first-child {
+  margin-inline-start: var(--lozema-space-3);
+}
+.lz-unit {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding-inline: var(--lozema-space-3);
+  color: var(--lozema-text-muted);
+  white-space: nowrap;
+}
+.lz-unit:first-child {
+  padding-inline-end: 0;
+}
+.lz-unit:not(:first-child) {
+  padding-inline-start: 0;
+}
+.lz-box:has(> .lz-input:disabled) > .lz-unit {
+  color: inherit;
+}
+.lz-box > .lz-btn {
+  flex: none;
+  min-inline-size: calc(var(--lozema-control-height) - 2px);
+  min-block-size: calc(var(--lozema-control-height) - 2 * var(--lozema-border-width));
+  padding-inline: var(--lozema-space-2);
+  border: 0;
+  background: none;
+  color: var(--lozema-text-primary);
+}
+.lz-box > .lz-btn:not(:disabled):hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-box > .lz-btn[aria-pressed="true"] {
+  background: var(--lozema-bg-selected);
+}
+.lz-box > .lz-btn:disabled {
+  color: var(--lozema-text-disabled);
+}
+
+/* One box for each digit, always from left to right. */
+.lz-code-boxes {
+  direction: ltr;
+  display: inline-flex;
+  gap: var(--lozema-space-2);
+  justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.lz-code-boxes > .lz-input {
+  inline-size: var(--lozema-space-10);
+  min-inline-size: 0;
+  min-block-size: var(--lozema-target-touch);
+  padding: 0;
+  font-family: var(--lozema-font-number);
+  font-size: var(--lozema-dialog-title-size);
+  text-align: center;
+}
+.lz-rules {
+  display: grid;
+  gap: var(--lozema-space-1);
+  font-size: var(--lozema-caption-size);
+  line-height: var(--lozema-caption-line);
+}
+.lz-rules li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  color: var(--lozema-text-secondary);
+}
+.lz-rules li > .lz-icon {
+  color: var(--lozema-text-muted);
+}
+.lz-rules .lz-met > .lz-icon {
+  color: var(--lozema-success-text);
+}

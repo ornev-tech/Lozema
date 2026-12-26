@@ -1,0 +1,355 @@
+/* Fields that only some pages need, in lozema-advanced-forms.css, a file of its own beside lozema-core.css. */
+.lz-swatch {
+  flex: none;
+  inline-size: var(--lozema-space-5);
+  block-size: var(--lozema-space-5);
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lz-swatch);
+  forced-color-adjust: none;
+}
+.lz-swatch-start {
+  display: flex;
+  padding-inline-start: var(--lozema-space-2);
+}
+.lz-swatches {
+  display: grid;
+  min-inline-size: 11rem;
+}
+
+/* The handle is a native one, so keys, touch and the reading side come from the browser. */
+.lz-slider {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 8rem);
+  gap: var(--lozema-space-4);
+  align-items: center;
+}
+.lz-slider-range {
+  display: grid;
+  gap: var(--lozema-space-2);
+}
+.lz-slider-track {
+  position: relative;
+  display: grid;
+  align-items: center;
+  block-size: var(--lozema-control-height);
+}
+.lz-slider-track::before,
+.lz-slider-track::after {
+  position: absolute;
+  inset-inline: 0;
+  block-size: var(--lozema-space-1);
+  border-radius: var(--lozema-radius-full);
+  background: var(--lozema-border-control);
+  content: "";
+}
+.lz-slider-track::after {
+  inset-inline: var(--lz-min) auto;
+  inline-size: var(--lz-width);
+  background: var(--lozema-accent);
+}
+.lz-slider-track > input {
+  position: relative;
+  z-index: 1;
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  min-block-size: var(--lozema-target-min);
+  margin: 0;
+  border-radius: var(--lozema-radius-md);
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.lz-slider-track > input::-webkit-slider-thumb {
+  inline-size: var(--lozema-space-5);
+  block-size: var(--lozema-space-5);
+  border: 2px solid var(--lozema-accent);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--lozema-bg-surface);
+  pointer-events: auto;
+}
+.lz-slider-track > input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--lozema-space-5);
+  block-size: var(--lozema-space-5);
+  border: 2px solid var(--lozema-accent);
+  border-radius: 50%;
+  background: var(--lozema-bg-surface);
+  pointer-events: auto;
+}
+.lz-slider-track:has(> input:disabled)::after {
+  background: var(--lozema-text-disabled);
+}
+.lz-slider-track > input:disabled {
+  cursor: not-allowed;
+}
+/* Two inputs lie on each other. Only their handles take the pointer. */
+.lz-slider-pair > input {
+  pointer-events: none;
+}
+/* Each sign stands where the middle of the handle would be. */
+.lz-slider-track:has(> .lz-slider-marks) {
+  margin-block-end: var(--lozema-space-5);
+}
+.lz-slider-marks {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: calc(var(--lozema-space-5) / 2);
+}
+.lz-slider-marks > span {
+  position: absolute;
+  inset-inline-start: calc(var(--lz-value) * 100%);
+  display: grid;
+  grid-template-columns: 0;
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+  white-space: nowrap;
+}
+.lz-slider-marks > span > bdi {
+  inline-size: max-content;
+  translate: calc(var(--lz-value) * -100%);
+}
+/* From its own start at the beginning of the line to its own end at the end, so it never stands out. */
+:dir(rtl) > .lz-slider-marks > span > bdi {
+  translate: calc(var(--lz-value) * 100%);
+}
+.lz-slider-marks > span::before {
+  inline-size: 2px;
+  margin-inline-start: -1px;
+  block-size: var(--lozema-space-4);
+  background: var(--lozema-border-control);
+  content: "";
+}
+
+.lz-icon-picker,
+.lz-months {
+  display: grid;
+  gap: var(--lozema-space-2);
+  inline-size: min(17rem, 80vw);
+}
+.lz-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--lozema-space-9), 1fr));
+  gap: var(--lozema-space-1);
+  max-block-size: 14rem;
+  overflow-y: auto;
+}
+.lz-month-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--lozema-space-1);
+}
+.lz-month-grid [aria-current="date"] {
+  box-shadow: inset 0 0 0 1px var(--lozema-text-muted);
+}
+.lz-months .lz-cal-head > :nth-child(2) {
+  inline-size: auto;
+}
+.lz-dates {
+  display: grid;
+  gap: var(--lozema-space-2);
+  justify-items: start;
+}
+
+/* A text that shows that it can be changed when the pointer or the focus comes. */
+.lz-inline-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-2);
+  max-inline-size: 100%;
+  min-block-size: var(--lozema-control-height);
+  padding: 0 var(--lozema-space-2);
+  border: var(--lozema-line) transparent;
+  border-radius: var(--lozema-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.lz-inline-edit > bdi {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.lz-inline-edit > .lz-icon {
+  flex: none;
+  color: var(--lozema-text-muted);
+}
+.lz-inline-edit:hover:not(:disabled) {
+  border-color: var(--lozema-border-control);
+  background: var(--lozema-bg-field);
+}
+.lz-inline-edit:disabled {
+  cursor: default;
+}
+.lz-inline-edit:disabled > .lz-icon {
+  display: none;
+}
+
+/* A tree in a panel. Its rows look like those of a menu. */
+.lz-tree-panel {
+  display: grid;
+  gap: var(--lozema-space-2);
+  inline-size: min(22rem, 80vw);
+}
+.lz-tree {
+  max-block-size: 18rem;
+  overflow-y: auto;
+}
+.lz-tree > .lz-item {
+  padding-inline-start: var(--lozema-space-1);
+}
+.lz-tree > .lz-tree-2 {
+  padding-inline-start: var(--lozema-space-6);
+}
+.lz-tree > .lz-tree-3 {
+  padding-inline-start: calc(2 * var(--lozema-space-6));
+}
+.lz-tree > .lz-tree-4 {
+  padding-inline-start: calc(3 * var(--lozema-space-6));
+}
+.lz-tree > .lz-tree-5 {
+  padding-inline-start: calc(4 * var(--lozema-space-6));
+}
+.lz-tree-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--lozema-target-min);
+  block-size: var(--lozema-target-min);
+  transition: rotate var(--lozema-motion-fast);
+}
+[aria-expanded="true"] > .lz-tree-toggle {
+  rotate: 90deg;
+}
+[aria-expanded="true"] > .lz-tree-toggle:dir(rtl) {
+  rotate: -90deg;
+}
+.lz-tree-box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--lozema-space-4);
+  block-size: var(--lozema-space-4);
+  border: var(--lozema-line) var(--lozema-border-control);
+  border-radius: var(--lozema-radius-sm);
+  background: var(--lozema-bg-field);
+  color: var(--lozema-text-on-action);
+}
+:is([aria-checked="true"], [aria-checked="mixed"]) > .lz-tree-box {
+  border-color: var(--lozema-action-bg);
+  background: var(--lozema-action-bg);
+}
+[aria-checked="mixed"] > .lz-tree-box::before {
+  inline-size: 50%;
+  border-block-start: 2px solid;
+  content: "";
+}
+/* A path can be longer than a phone is wide. */
+.lz-tree-path > .lz-btn {
+  max-inline-size: 100%;
+  text-align: start;
+  white-space: normal;
+}
+.lz-tree-field {
+  display: grid;
+  gap: var(--lozema-space-2);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+/* Two lists with the buttons between them, on a phone above each other. */
+.lz-transfer {
+  display: grid;
+  gap: var(--lozema-space-3);
+}
+.lz-transfer-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lozema-space-2);
+  min-inline-size: 0;
+  padding: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+}
+.lz-transfer-side > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lz-transfer-side > ul {
+  block-size: 14rem;
+  margin: 0;
+  padding: var(--lozema-space-1) 0 0;
+  border-block-start: var(--lozema-line) var(--lozema-border-subtle);
+  overflow-y: auto;
+}
+.lz-transfer-side > p {
+  block-size: 14rem;
+}
+.lz-transfer-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--lozema-space-2);
+}
+@media (max-width: 767px) {
+  .lz-transfer-buttons .lz-icon {
+    rotate: 90deg;
+  }
+  .lz-transfer-buttons .lz-icon:dir(rtl) {
+    rotate: -90deg;
+  }
+}
+@media (min-width: 768px) {
+  .lz-transfer {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .lz-transfer-buttons {
+    flex-direction: column;
+  }
+}
+
+/* Conditions, one in each line. */
+.lz-rules-group {
+  display: grid;
+  gap: var(--lozema-space-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lz-rules-group .lz-rules-group {
+  padding: var(--lozema-space-3);
+  border: var(--lozema-line) var(--lozema-border-default);
+  border-inline-start: 3px solid var(--lozema-accent);
+  border-radius: var(--lozema-radius-md);
+}
+.lz-rules-list {
+  display: grid;
+  gap: var(--lozema-space-2);
+}
+.lz-rule,
+.lz-rules-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2);
+}
+.lz-rule {
+  align-items: flex-start;
+}
+.lz-rule > span {
+  line-height: var(--lozema-control-height);
+}
+.lz-rule > :is(.lz-input, .lz-rule-value) {
+  flex: 1 1 9rem;
+  max-inline-size: 18rem;
+}
+/* The name of the field is hidden, so it takes no room. */
+.lz-rule > .lz-rule-value {
+  gap: 0;
+  margin: 0;
+}

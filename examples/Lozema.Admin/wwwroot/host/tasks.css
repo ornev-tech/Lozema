@@ -1,0 +1,76 @@
+/* The pages of the tasks. Each of them links this file, and no other page does. */
+.task-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-4); align-content: start; padding: var(--lozema-space-4) var(--lozema-space-6) var(--lozema-space-8); }
+.task-page h1 { margin: 0; }
+.task-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-4); }
+.task-tools { display: flex; flex-wrap: wrap; gap: var(--lozema-space-3); align-items: center; justify-content: space-between; }
+.task-tools > .host-tabs { flex: 0 1 auto; min-inline-size: 0; max-inline-size: 100%; }
+.task-section > header { display: flex; gap: var(--lozema-space-2); align-items: center; padding-inline-start: var(--lozema-space-3); }
+.task-section h2 { margin: 0; font-size: var(--lozema-body-strong-size); }
+.task-section h2 > button { display: inline-flex; gap: var(--lozema-space-2); align-items: center; min-block-size: var(--lozema-control-height); padding: 0 var(--lozema-space-2); border: 0; border-radius: var(--lozema-radius-sm); background: none; color: var(--lozema-text-primary); font: inherit; font-weight: var(--lozema-body-strong-weight); cursor: pointer; }
+.task-section h2 > button:hover { background: var(--lozema-bg-hover); }
+.task-section h2 .lz-icon { transition: rotate var(--lozema-motion-fast); }
+.task-section h2 [aria-expanded='false'] .lz-icon { rotate: 90deg; }
+[dir='ltr'] .task-section h2 [aria-expanded='false'] .lz-icon { rotate: -90deg; }
+.task-count { color: var(--lozema-text-secondary); font-weight: var(--lozema-body-weight); }
+.task-section[data-period='Overdue'] h2 > button { color: var(--lozema-danger-text); }
+.task-list { margin: 0; padding: 0; border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-surface); list-style: none; }
+.task-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; gap: var(--lozema-space-1) var(--lozema-space-3); align-items: center; padding: var(--lozema-space-2) var(--lozema-space-3); }
+.task-row + .task-row { border-block-start: var(--lozema-line) var(--lozema-border-subtle); }
+.task-row:hover { background: var(--lozema-bg-hover); }
+.task-row:has(> .lz-check :checked) { background: var(--lozema-bg-selected); }
+.task-turn { display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; padding: 0; border: var(--lozema-line) var(--lozema-border-control); border-radius: var(--lozema-radius-full); background: var(--lozema-bg-surface); color: transparent; cursor: pointer; }
+.task-turn:hover:not(:disabled) { border-color: var(--lozema-success-solid); color: var(--lozema-success-text); }
+.task-turn[aria-pressed='true'] { border-color: transparent; background: var(--lozema-success-bg); color: var(--lozema-success-on-bg); }
+.task-turn:disabled { border-style: dashed; cursor: default; }
+.task-what { display: grid; min-inline-size: 0; }
+.task-title { overflow-wrap: anywhere; }
+.task-title a { color: var(--lozema-text-primary); font-weight: var(--lozema-body-strong-weight); text-decoration: none; }
+.task-title a:hover { color: var(--lozema-text-link-hover); }
+.task-row[data-done] .task-title a { color: var(--lozema-text-secondary); text-decoration: line-through; }
+.task-facts { display: flex; flex-wrap: wrap; gap: 0 var(--lozema-space-2); align-items: center; margin: 0; color: var(--lozema-text-secondary); }
+.task-facts > * + *::before { content: '·'; margin-inline-end: var(--lozema-space-2); }
+.task-facts > *, .task-about { overflow-wrap: anywhere; }
+.task-mark { display: inline-flex; gap: var(--lozema-space-1); align-items: center; }
+.task-state { display: flex; flex-wrap: wrap; gap: var(--lozema-space-1) var(--lozema-space-3); align-items: center; justify-content: end; }
+.task-due { display: inline-flex; gap: var(--lozema-space-1); align-items: center; color: var(--lozema-text-secondary); white-space: nowrap; }
+.task-late { color: var(--lozema-danger-text); }
+.task-about { margin-block: 0 var(--lozema-space-4); color: var(--lozema-text-secondary); }
+.task-loading { display: grid; gap: var(--lozema-space-3); }
+/* Stays in sight while the person looks for more tasks to choose. */
+.task-bulk { position: sticky; inset-block-start: 0; z-index: var(--lozema-layer-sticky); display: flex; flex-wrap: wrap; gap: var(--lozema-space-2); align-items: center; padding: var(--lozema-space-2) var(--lozema-space-3); border: var(--lozema-line) var(--lozema-border-default); border-radius: var(--lozema-radius-md); background: var(--lozema-bg-surface); box-shadow: var(--lozema-shadow-card); }
+/* An open task, in the panel and on its page. */
+.task-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-3); }
+.task-panel-head { display: flex; flex-wrap: wrap; gap: var(--lozema-space-2); align-items: center; }
+.task-panel-tools { display: flex; gap: var(--lozema-space-1); margin-inline-start: auto; }
+.task-favorite .lz-icon { fill: currentcolor; }
+.task-classic > div + .lz-section { margin-block-start: var(--lozema-space-4); }
+.task-label { margin: 0; font-size: inherit; font-weight: var(--lozema-body-strong-weight); }
+.task-description { display: grid; gap: var(--lozema-space-2); justify-items: start; }
+.task-text { overflow-wrap: anywhere; }
+.task-records { display: grid; gap: var(--lozema-space-2); margin: 0; padding: 0; list-style: none; }
+.task-records > li { display: flex; gap: var(--lozema-space-3); align-items: center; padding: var(--lozema-space-2) var(--lozema-space-3); border: var(--lozema-line) var(--lozema-border-subtle); border-radius: var(--lozema-radius-md); }
+.task-records > li > div { flex: 1 1 auto; min-inline-size: 0; overflow-wrap: anywhere; }
+.task-records p { margin: 0; color: var(--lozema-text-secondary); }
+.task-records a { color: var(--lozema-text-link); }
+@media (max-width: 767px) {
+  .task-page { padding-inline: var(--lozema-space-4); }
+  .task-row { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .task-state { grid-column: 3 / -1; grid-row: 2; justify-content: start; }
+}
+/* The first page of the tasks. */
+.task-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lozema-space-4); margin: 0; padding: 0; list-style: none; }
+.task-figures > li { display: grid; min-inline-size: 0; }
+@media (min-width: 768px) { .task-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .task-figures { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.task-halves > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lozema-space-4); }
+.task-halves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--lozema-space-4); align-items: start; }
+.task-brief { margin: 0; padding: 0; list-style: none; }
+.task-brief > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--lozema-space-1) var(--lozema-space-3); align-items: center; padding-block: var(--lozema-space-2); }
+.task-brief > li + li { border-block-start: var(--lozema-line) var(--lozema-border-subtle); }
+.task-brief > li > .lz-progress { min-inline-size: 11rem; }
+.task-brief a { color: var(--lozema-text-link); }
+.task-narrow { display: flex; flex-wrap: wrap; gap: var(--lozema-space-3); align-items: center; }
+.task-narrow h2 { margin: 0; }
+/* The card for a link to a task. */
+.task-preview:popover-open { display: grid; gap: var(--lozema-space-2); inline-size: 22rem; padding: var(--lozema-space-3); }
+.task-preview-words { display: -webkit-box; overflow: hidden; margin: 0; color: var(--lozema-text-secondary); -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }

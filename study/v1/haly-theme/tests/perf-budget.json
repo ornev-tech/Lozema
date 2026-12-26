@@ -1,0 +1,196 @@
+{
+ "rule": "The limit is the larger of: before + percent, or before + plus. fixed is used where there is no before. The numbers are limits for later builds, measured on the same machine in the same run.",
+ "why": {
+  "size": "The themes Haly Teal and Haly Red, the logo and the new header add code to the pilot. Growth above 20 percent needs a new decision.",
+  "times": "Changes below 10 ms are within the noise of this machine and are not visible to a person.",
+  "library": "The component library is documentation. In production it is a separate page and must not load with the application."
+ },
+ "budgets": [
+  {
+   "name": "Page code, compressed",
+   "unit": "KB",
+   "at": "size/*/pages/gzip",
+   "divide": 1024,
+   "percent": 20,
+   "plus": 0
+  },
+  {
+   "name": "Component library code, compressed",
+   "unit": "KB",
+   "at": "size/*/library/gzip",
+   "divide": 1024,
+   "percent": 40,
+   "plus": 0
+  },
+  {
+   "name": "Font files",
+   "unit": "KB",
+   "at": "size/*/fonts/raw",
+   "divide": 1024,
+   "percent": 0,
+   "plus": 0
+  },
+  {
+   "name": "First load, first paint, fast connection",
+   "unit": "ms",
+   "at": "load/fast/*/firstPaint/median",
+   "percent": 15,
+   "plus": 40
+  },
+  {
+   "name": "First load, page ready, fast connection",
+   "unit": "ms",
+   "at": "load/fast/*/ready/median",
+   "percent": 15,
+   "plus": 40
+  },
+  {
+   "name": "First load, first paint, slow phone",
+   "unit": "ms",
+   "at": "load/slow/*/firstPaint/median",
+   "percent": 15,
+   "plus": 0
+  },
+  {
+   "name": "First load, page ready, slow phone",
+   "unit": "ms",
+   "at": "load/slow/*/ready/median",
+   "percent": 15,
+   "plus": 0
+  },
+  {
+   "name": "First load, downloaded",
+   "unit": "KB",
+   "at": "load/fast/*/kilobytes/median",
+   "percent": 15,
+   "plus": 0
+  },
+  {
+   "name": "Open another page",
+   "unit": "ms",
+   "at": "work/*/navigation/median",
+   "percent": 25,
+   "plus": 10
+  },
+  {
+   "name": "Open another page, slowest 5 percent",
+   "unit": "ms",
+   "at": "work/*/navigation/p95",
+   "percent": 25,
+   "plus": 20
+  },
+  {
+   "name": "Search, each key",
+   "unit": "ms",
+   "at": "work/*/search/median",
+   "percent": 25,
+   "plus": 5
+  },
+  {
+   "name": "Search, each key, slowest 5 percent",
+   "unit": "ms",
+   "at": "work/*/search/p95",
+   "percent": 25,
+   "plus": 8
+  },
+  {
+   "name": "Table of 10,000 rows, first draw",
+   "unit": "ms",
+   "at": "work/*/table first/median",
+   "percent": 25,
+   "plus": 15
+  },
+  {
+   "name": "Table of 10,000 rows, sort",
+   "unit": "ms",
+   "at": "work/*/table sort/median",
+   "percent": 25,
+   "plus": 15
+  },
+  {
+   "name": "Table of 10,000 rows, page 60",
+   "unit": "ms",
+   "at": "work/*/table page/median",
+   "percent": 25,
+   "plus": 15
+  },
+  {
+   "name": "Table of 10,000 rows, filter",
+   "unit": "ms",
+   "at": "work/*/table filter/median",
+   "percent": 25,
+   "plus": 15
+  },
+  {
+   "name": "Table of 10,000 rows, select all",
+   "unit": "ms",
+   "at": "work/*/table selectAll/median",
+   "percent": 25,
+   "plus": 15
+  },
+  {
+   "name": "Memory after 110 pages",
+   "unit": "MB",
+   "at": "memory/*/after110pages/megabytes",
+   "percent": 25,
+   "plus": 0
+  },
+  {
+   "name": "Memory growth from page 10 to page 110",
+   "unit": "MB",
+   "at": "memory/*/growth",
+   "percent": 0,
+   "plus": 0.5
+  },
+  {
+   "name": "Page elements after 110 pages",
+   "unit": "",
+   "at": "memory/*/after110pages/nodes",
+   "percent": 40,
+   "plus": 0
+  },
+  {
+   "name": "Switch between the blue themes",
+   "unit": "ms",
+   "at": "work/*/theme switch/median",
+   "percent": 25,
+   "plus": 16
+  },
+  {
+   "name": "Switch to haly",
+   "unit": "ms",
+   "at": "work/*/theme switch to haly/median",
+   "fixed": 50
+  },
+  {
+   "name": "Switch to haly-red",
+   "unit": "ms",
+   "at": "work/*/theme switch to haly-red/median",
+   "fixed": 50
+  },
+  {
+   "name": "Switch to lozema-white",
+   "unit": "ms",
+   "at": "work/*/theme switch to lozema-white/median",
+   "fixed": 50
+  },
+  {
+   "name": "Switch to azure-accessible",
+   "unit": "ms",
+   "at": "work/*/theme switch to azure-accessible/median",
+   "fixed": 50
+  },
+  {
+   "name": "Switch to azure-classic",
+   "unit": "ms",
+   "at": "work/*/theme switch to azure-classic/median",
+   "fixed": 50
+  },
+  {
+   "name": "Switch to azure-dark",
+   "unit": "ms",
+   "at": "work/*/theme switch to azure-dark/median",
+   "fixed": 50
+  }
+ ]
+}

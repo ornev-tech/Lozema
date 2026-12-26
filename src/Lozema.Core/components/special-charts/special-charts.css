@@ -1,0 +1,303 @@
+/* Flows, areas, circles and the choice of a period, in lozema-special-charts.css. The page also loads lozema-charts.css. */
+.lz-chart-tip-at {
+  inset-block-start: var(--lz-row);
+  inset-inline-start: var(--lz-min);
+  max-inline-size: 11rem;
+}
+/* ---------- flows ---------- */
+.lz-flow-band {
+  fill: none;
+  opacity: 0.35;
+}
+.lz-flow-band:hover {
+  opacity: 0.6;
+}
+.lz-flow-dim {
+  opacity: 0.1;
+}
+.lz-flow-soft {
+  opacity: 0.4;
+}
+/* Readable over a band too. */
+.lz-flow text {
+  stroke: var(--lozema-bg-surface);
+  stroke-width: 3;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.lz-chart .lz-flow-name {
+  fill: var(--lozema-text-primary);
+}
+/* ---------- areas ---------- */
+.lz-treemap-box {
+  position: relative;
+  block-size: var(--lz-height);
+  overflow: hidden;
+}
+.lz-treemap-box ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-treemap-box li {
+  position: absolute;
+  inset-block-start: var(--lz-row);
+  inset-inline-start: var(--lz-min);
+  inline-size: var(--lz-width);
+  block-size: var(--lz-height);
+  border: var(--lozema-line) var(--lozema-bg-surface);
+  overflow: hidden;
+}
+.lz-treemap-leaf {
+  display: grid;
+  align-content: start;
+  padding: var(--lozema-space-1) var(--lozema-space-1-5);
+  font-size: var(--lozema-caption-size);
+}
+.lz-treemap-leaf > bdi {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-treemap-leaf > :first-child {
+  font-weight: var(--lozema-weight-medium);
+}
+.lz-treemap-group {
+  background: var(--lozema-bg-subtle);
+}
+.lz-treemap-group > button {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--lozema-space-2);
+  inline-size: 100%;
+  block-size: var(--lozema-space-7);
+  padding: 0 var(--lozema-space-1-5);
+  border: 0;
+  background: none;
+  color: var(--lozema-text-primary);
+  font: inherit;
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-weight-medium);
+  line-height: var(--lozema-space-7);
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lz-treemap-group > button > :first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lz-treemap-group > button:hover {
+  background: var(--lozema-bg-hover);
+}
+.lz-treemap-group > button:focus-visible {
+  outline-offset: -2px;
+}
+.lz-treemap-group > .lz-treemap-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  block-size: 100%;
+}
+.lz-treemap-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--lozema-space-2) var(--lozema-space-3);
+}
+.lz-treemap-1 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 6%, var(--lozema-bg-surface));
+}
+.lz-treemap-2 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 16%, var(--lozema-bg-surface));
+}
+.lz-treemap-3 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 28%, var(--lozema-bg-surface));
+}
+.lz-treemap-4 {
+  background: color-mix(in oklab, var(--lozema-action-bg) 42%, var(--lozema-bg-surface));
+}
+.lz-treemap-5 {
+  background: var(--lozema-action-bg);
+  color: var(--lozema-text-on-action);
+}
+.lz-treemap-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+}
+.lz-treemap-scale > :first-child,
+.lz-treemap-scale > bdi {
+  margin-inline-end: var(--lozema-space-2);
+}
+.lz-treemap-scale > bdi:last-child {
+  margin-inline: var(--lozema-space-2) 0;
+}
+.lz-treemap-scale > [class^="lz-treemap-"] {
+  inline-size: var(--lozema-space-6);
+  block-size: var(--lozema-space-3);
+  border-radius: var(--lozema-radius-sm);
+}
+/* ---------- circles ---------- */
+.lz-polar-ring {
+  fill: none;
+}
+.lz-polar-piece {
+  stroke: var(--lozema-bg-surface);
+  stroke-width: 1;
+}
+.lz-polar-tick {
+  stroke: var(--lozema-bg-surface);
+  stroke-width: 3;
+  paint-order: stroke;
+}
+/* ---------- the choice of a period ---------- */
+.lz-range {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+/* Often right below the chart that it is for. */
+.lz-chart + .lz-range {
+  margin-block-start: var(--lozema-space-4);
+}
+.lz-range-box {
+  position: relative;
+  display: grid;
+  margin-inline: var(--lozema-space-2);
+  touch-action: pan-y;
+}
+.lz-range-box > svg {
+  grid-area: 1 / 1;
+  display: block;
+  border-block-end: var(--lozema-line) var(--lozema-border-default);
+}
+.lz-range-area {
+  fill: var(--lozema-chart-1);
+  opacity: 0.15;
+}
+.lz-range-line {
+  stroke: var(--lozema-chart-1);
+  vector-effect: non-scaling-stroke;
+}
+.lz-range-off,
+.lz-range-window {
+  position: absolute;
+  inset-block: 0;
+}
+/* What is not chosen steps back behind the color of the page. */
+.lz-range-off {
+  inset-inline: 0 auto;
+  inline-size: var(--lz-min);
+  background: var(--lozema-bg-surface);
+  opacity: 0.7;
+}
+.lz-range-window ~ .lz-range-off {
+  inset-inline: calc(var(--lz-min) + var(--lz-width)) 0;
+  inline-size: auto;
+}
+.lz-range-window {
+  inset-inline-start: var(--lz-min);
+  inline-size: var(--lz-width);
+  border: var(--lozema-line) var(--lozema-accent);
+  border-radius: var(--lozema-radius-sm);
+  cursor: grab;
+}
+.lz-range-held {
+  cursor: grabbing;
+}
+/* Two inputs lie on each other and on the picture. Only their handles take the pointer. */
+.lz-range-box > input {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--lozema-space-2));
+  z-index: 1;
+  inline-size: calc(100% + 2 * var(--lozema-space-2));
+  block-size: 100%;
+  margin: 0;
+  border-radius: var(--lozema-radius-sm);
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.lz-range-box > input::-webkit-slider-thumb {
+  inline-size: var(--lozema-space-4);
+  block-size: var(--lozema-space-8);
+  border: 2px solid var(--lozema-accent);
+  border-radius: var(--lozema-radius-md);
+  appearance: none;
+  background: var(--lozema-bg-surface);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.lz-range-box > input::-moz-range-thumb {
+  box-sizing: border-box;
+  inline-size: var(--lozema-space-4);
+  block-size: var(--lozema-space-8);
+  border: 2px solid var(--lozema-accent);
+  border-radius: var(--lozema-radius-md);
+  background: var(--lozema-bg-surface);
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.lz-range-box > input:focus-visible::-webkit-slider-thumb {
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: 2px;
+}
+.lz-range-box > input:focus-visible::-moz-range-thumb {
+  outline: var(--lozema-focus-width) solid var(--lozema-border-focus);
+  outline-offset: 2px;
+}
+.lz-range:disabled .lz-range-window {
+  border-color: var(--lozema-border-default);
+  cursor: default;
+}
+.lz-range:disabled input::-webkit-slider-thumb {
+  border-color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+.lz-range:disabled input::-moz-range-thumb {
+  border-color: var(--lozema-text-disabled);
+  cursor: not-allowed;
+}
+.lz-range-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lozema-space-2);
+  min-block-size: var(--lozema-control-height);
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+}
+@media (forced-colors: active) {
+  .lz-treemap-box li {
+    border-color: CanvasText;
+  }
+  /* The tone says how strong a value is. The words on it stay readable, because both keep their colors. */
+  :is(.lz-treemap-leaf, .lz-treemap-scale > span) {
+    forced-color-adjust: none;
+  }
+  .lz-treemap-leaf:not(.lz-treemap-5) {
+    color: var(--lozema-text-primary);
+  }
+  .lz-range-window {
+    border: 2px solid Highlight;
+  }
+  .lz-range-off {
+    opacity: 0.6;
+  }
+}
+@media print {
+  .lz-treemap-box,
+  .lz-treemap-scale {
+    print-color-adjust: exact;
+  }
+}

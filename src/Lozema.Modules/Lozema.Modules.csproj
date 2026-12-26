@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>What a module of a Lozema application is written with: the module class, its context, the manifest and the package file.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Not every parameter needs a sentence, and Visual Basic is no reason for a longer name. -->
+    <NoWarn>$(NoWarn);CS1573;CA1710;CA1716</NoWarn>
+  </PropertyGroup>
+  <!-- No other package on purpose: whatever stands here would be forced on every module. -->
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

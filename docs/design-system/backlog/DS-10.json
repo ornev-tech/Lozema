@@ -1,0 +1,98 @@
+{
+  "id": "DS-10",
+  "title": "Foundations and design tokens",
+  "stream": "Tokens and theme editor",
+  "depends": [
+    "DS-01"
+  ],
+  "tasks": [
+    {
+      "id": "DS-10.1",
+      "title": "Classify fixed sizes in shared parts",
+      "done": [
+        "Each is a token or an intended constant"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/design-system/fixed-sizes.md",
+        "tests/design/fixed-sizes.mjs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-10.2",
+      "title": "Tokens for type, space, borders, elevation, sizes, density and motion",
+      "done": [
+        "The approved look does not change by one pixel"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/design-system/tokens.md",
+        "1,785 pictures of the real pages before and after are the same (pull request 202)"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-10.3",
+      "title": "Pages for the foundations",
+      "done": [
+        "Six entries with working examples"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        202
+      ],
+      "evidence": [
+        "docs/library/site/groups/foundations/",
+        "tests/browser/foundations.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-10.4",
+      "title": "Nothing is underlined",
+      "done": [
+        "A check fails for an underline"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        195
+      ],
+      "evidence": [
+        "tests/lib/underlines.mjs",
+        "tests/design/rules.mjs, rule no-underline"
+      ],
+      "left": []
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "DS-07",
+  "title": "Data Grid completion",
+  "stream": "Data grid and Kanban",
+  "depends": [
+    "DS-04"
+  ],
+  "tasks": [
+    {
+      "id": "DS-07.1",
+      "title": "Simple table",
+      "done": [
+        "Reusable, from data and columns, with its own page"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "src/Lozema.React/simple-table/SimpleTable.tsx",
+        "tests/browser/simple-table.test.ts",
+        "examples/Lozema.Admin/Modules/Sales/Orders/OrderLines.tsx"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-07.2",
+      "title": "Expandable rows",
+      "done": [
+        "Lazy, loading, empty, error, keyboard, nested"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "src/Lozema.Bridge/rows/details.ts",
+        "tests/browser/grid-parts.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-07.3",
+      "title": "Column chooser and pinning by the person",
+      "done": [
+        "Works by keyboard and is remembered"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "src/Lozema.React/grid-tools/ColumnChooser.tsx",
+        "tests/app/list-panels.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-07.4",
+      "title": "List and card switch on wide screens",
+      "done": [
+        "The choice is remembered"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "src/Lozema.Bridge/rows/cards.ts",
+        "tests/app/list-panels.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-07.5",
+      "title": "Export dialog",
+      "done": [
+        "Rows, columns, format, summaries; rights are checked on the server"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "src/Lozema.React/grid-tools/ExportDialog.tsx",
+        "tests/dotnet/Lozema.Admin.Tests/ExportTests.cs"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-07.6",
+      "title": "Chosen rows, bulk bar and totals as reusable parts",
+      "done": [
+        "Used by at least one real page"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "open",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203,
+        218
+      ],
+      "evidence": [
+        "src/Lozema.Bridge/rows/totals.ts",
+        "src/Lozema.React/grid-tools/ChosenBar.tsx",
+        "tests/browser/grid-parts.test.ts"
+      ],
+      "left": [
+        "The arrow keys reach the totals only in lists that move cell by cell"
+      ]
+    },
+    {
+      "id": "DS-07.7",
+      "title": "Grid section and grid playground in the library",
+      "done": [
+        "The real grid with small and large invented data"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "done",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "docs/library/site/groups/grid/catalog.mjs",
+        "tests/browser/library-grid.test.ts"
+      ],
+      "left": []
+    },
+    {
+      "id": "DS-07.8",
+      "title": "Measured limits",
+      "done": [
+        "Speed and memory with large data, written down"
+      ],
+      "state": {
+        "implemented": "done",
+        "tested": "none",
+        "merged": "done",
+        "deployed": "done",
+        "verified": "open"
+      },
+      "pull_requests": [
+        203
+      ],
+      "evidence": [
+        "docs/design-system/grid-limits.md",
+        "tests/budgets/grid-limits.mjs"
+      ],
+      "left": [
+        "Real phones, Firefox and WebKit"
+      ]
+    }
+  ]
+}

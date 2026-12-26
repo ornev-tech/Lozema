@@ -1,0 +1,78 @@
+{
+  "id": "TM-15",
+  "title": "Automation",
+  "stream": 5,
+  "tasks": [
+    {
+      "id": "TM-15.1",
+      "title": "Rules and their engine",
+      "size": "L",
+      "description": "Eleven triggers, conditions and ten actions, run by a job.",
+      "depends": [
+        "TM-02.4",
+        "TM-09.1",
+        "TM-10.1",
+        "TM-14.1"
+      ],
+      "acceptance": [
+        "A rule acts with the rights of its owner and stops when they lose them",
+        "A chain of rules ends, a circle is found, and nothing runs twice after a restart",
+        "No script and no message to the outside"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Automation/",
+        "docs/tasks/automation.md"
+      ],
+      "required_tests": [
+        "tests/dotnet/Lozema.Admin.Tests/TaskAutomationTests.cs"
+      ],
+      "states": {
+        "designed": "done",
+        "frontend": "open",
+        "backend": "done",
+        "database": "done",
+        "tests": "done",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [
+        "`TaskAutomationTests.cs`: 8 tests on PostgreSQL 18, 2026-12-24"
+      ],
+      "limitations": []
+    },
+    {
+      "id": "TM-15.2",
+      "title": "Pages of the rules",
+      "size": "M",
+      "description": "List, editor, ready rules, trial run and history.",
+      "depends": [
+        "TM-15.1",
+        "TM-04.1"
+      ],
+      "acceptance": [
+        "A trial changes nothing and says what would happen"
+      ],
+      "source": [
+        "examples/Lozema.Admin/Modules/Tasks/Automation/"
+      ],
+      "required_tests": [
+        "tests/app/tasks-automation.test.ts"
+      ],
+      "states": {
+        "designed": "open",
+        "frontend": "open",
+        "backend": "open",
+        "database": "open",
+        "tests": "open",
+        "merged": "open",
+        "staging": "open",
+        "verified": "open"
+      },
+      "pull_requests": [],
+      "evidence": [],
+      "limitations": []
+    }
+  ]
+}

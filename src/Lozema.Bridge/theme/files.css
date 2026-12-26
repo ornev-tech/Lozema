@@ -1,0 +1,56 @@
+/* Files and pictures of a record. */
+:is(.s-ImageUploadEditor, .s-MultipleImageUploadEditor) {
+  padding: var(--lozema-space-2);
+  border-color: var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  box-shadow: none;
+}
+.file-items {
+  padding: 0;
+}
+.file-item {
+  border: var(--lozema-line) var(--lozema-border-subtle);
+  border-radius: var(--lozema-radius-md);
+  color: var(--lozema-text-secondary);
+}
+.s-MultipleImageUploadEditor .file-items > li {
+  float: inline-start;
+  margin-inline: 0 var(--lozema-space-2);
+}
+.file-item .filename {
+  padding-inline: var(--lozema-space-1);
+  font-size: var(--lozema-caption-size);
+}
+.s-MultipleFileUploadEditor li .delete {
+  inset-inline: auto 0;
+  opacity: 1;
+}
+.file-download-link {
+  padding-inline: var(--lozema-space-6) 0;
+  opacity: 1;
+}
+.upload-progress {
+  border-color: var(--lozema-border-default);
+  background: var(--lozema-track);
+}
+.upload-progress div {
+  background: var(--lozema-accent);
+}
+:is(.file-drop-hint, .file-add-tile > button) {
+  border: var(--lozema-border-width) dashed var(--lozema-border-control);
+  border-radius: var(--lozema-radius-md);
+  color: var(--lozema-text-secondary);
+}
+:is(.file-drop-hint, .file-add-tile > button):is(:hover, :focus-visible),
+.drop-valid > .file-drop-hint {
+  border-color: var(--lozema-accent);
+  background: var(--lozema-bg-selected);
+}
+.drop-invalid > .file-drop-hint {
+  border-color: var(--lozema-danger-field);
+  background: var(--lozema-danger-bg);
+}
+.file-menu-toggle {
+  background: var(--lozema-bg-surface);
+  opacity: 1;
+}

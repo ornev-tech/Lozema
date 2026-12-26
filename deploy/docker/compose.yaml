@@ -1,0 +1,104 @@
+# Lozema with its database. install.sh beside it writes the passwords into .env and starts this.
+name: lozema
+
+services:
+  database:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run install.sh, it writes .env}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?}
+      APP_PASSWORD: ${APP_PASSWORD:?}
+    volumes:
+      - database:/var/lib/postgresql
+    configs:
+      - source: users
+        target: /docker-entrypoint-initdb.d/users.sh
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "lozema"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 120s
+      retries: 3
+
+  lozema:
+    image: ghcr.io/lozema/lozema:${LOZEMA_VERSION:-develop}
+    build:
+      context: ${LOZEMA_SOURCE:-https://github.com/Lozema/Lozema.git#develop}
+      dockerfile: deploy/docker/Dockerfile
+      args:
+        COMMIT: ${LOZEMA_COMMIT:-}
+    restart: unless-stopped
+    depends_on:
+      database: { condition: service_healthy }
+    environment:
+      # Without a domain it answers this computer only and needs no HTTPS. With one it is Production.
+      ASPNETCORE_ENVIRONMENT: ${LOZEMA_ENVIRONMENT:-Development}
+      ASPNETCORE_HTTPS_PORT: 443
+      # Only the web server below and this computer reach the port, so what they say about the visitor is believed.
+      ASPNETCORE_FORWARDEDHEADERS_ENABLED: ${LOZEMA_BEHIND_PROXY:-false}
+      Lozema_Database__MigrateOnStart: "true"
+      Lozema_Database__AllowDemoData: ${LOZEMA_DEMO:-false}
+      # The running application cannot change tables. Only the second user can.
+      Lozema_Data__Default__ConnectionString: Host=database;Database=lozema;Username=lozema_app;Password=${APP_PASSWORD};GSS Encryption Mode=Disable
+      Lozema_Data__Migrations__ConnectionString: Host=database;Database=lozema;Username=lozema_owner;Password=${OWNER_PASSWORD};GSS Encryption Mode=Disable
+    # Public keys of publishers of modules and further settings. The file may be missing.
+    env_file:
+      - path: settings.env
+        required: false
+    ports:
+      - "127.0.0.1:${LOZEMA_PORT:-5000}:8080"
+    volumes:
+      - files:/app/App_Data
+      - keys:/keys
+    healthcheck:
+      # The image has neither curl nor wget.
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /health/ready HTTP/1.0\r\nHost:localhost\r\nX-Forwarded-Proto:https\r\n\r\n' >&3; head -1 <&3 | grep -q ' 200 '
+      # Often until it is up, seldom afterwards: each look costs a few queries.
+      interval: 30s
+      start_interval: 2s
+      start_period: 180s
+      retries: 3
+
+  # Only with a domain: takes a free certificate and renews it.
+  web:
+    image: caddy:2
+    profiles: [domain]
+    restart: unless-stopped
+    depends_on:
+      lozema: { condition: service_healthy }
+    command: caddy reverse-proxy --from ${LOZEMA_DOMAIN:-localhost} --to lozema:8080
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - certificates:/data
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "443"]
+      interval: 30s
+      start_interval: 2s
+      start_period: 60s
+      retries: 3
+
+volumes:
+  database:
+  files:
+  keys:
+  certificates:
+
+configs:
+  users:
+    content: |
+      set -e
+      psql -v ON_ERROR_STOP=1 -U postgres -v owner="$$OWNER_PASSWORD" -v app="$$APP_PASSWORD" <<'SQL'
+      create role lozema_owner login createdb createrole password :'owner';
+      create role lozema_app login password :'app';
+      create database lozema owner lozema_owner;
+      \connect lozema
+      alter schema public owner to lozema_owner;
+      grant usage on schema public to lozema_app;
+      alter default privileges for role lozema_owner in schema public grant select, insert, update, delete on tables to lozema_app;
+      alter default privileges for role lozema_owner in schema public grant usage, select on sequences to lozema_app;
+      SQL
