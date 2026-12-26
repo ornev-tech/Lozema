@@ -1,5 +1,7 @@
 using System.Data;
 using Lozema.Admin.Host.Services;
+using Lozema.Admin.Marks;
+using Lozema.Admin.Settings;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Lozema.Admin.Sales;
@@ -88,13 +90,38 @@ public sealed class ProductEndpoint : ServiceEndpoint
 
 public interface IProductRetrieveHandler : IRetrieveHandlerAsync<ProductRow>;
 
-public sealed class ProductRetrieveHandler(IRequestContext context) : RetrieveRequestHandlerAsync<ProductRow>(context), IProductRetrieveHandler;
+public sealed class ProductRetrieveHandler(IRequestContext context) : RetrieveRequestHandlerAsync<ProductRow>(context), IProductRetrieveHandler
+{
+    protected override async Task OnReturnAsync(CancellationToken cancellationToken = default)
+    {
+        await base.OnReturnAsync(cancellationToken);
+        await ProductMarks.AddAsync(Connection, Context.User!, [Row], cancellationToken);
+    }
+}
 
 public interface IProductListHandler : IListHandlerAsync<ProductRow>;
 
 public sealed class ProductListHandler(IRequestContext context) : SearchListHandler<ProductRow>(context), IProductListHandler
 {
     protected override bool HasSearchText => true;
+
+    /// <summary>The marks stand in no column of the products.</summary>
+    protected override void ApplyFieldEqualityFilter(SqlQuery query, Field field, object? value)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        if (ReferenceEquals(field, ProductRow.Fields.Marks))
+            query.Where($"""T0."ProductId" IN ({RecordMarks.Marked(SavedViews.IdOf(Context.User!), ProductMarks.Subject, value as string ?? "")})""");
+        else
+            base.ApplyFieldEqualityFilter(query, field, value);
+    }
+
+    protected override async Task OnReturnAsync(CancellationToken cancellationToken = default)
+    {
+        await base.OnReturnAsync(cancellationToken);
+        // A file has no column for them.
+        if (Request is not WholeListRequest)
+            await ProductMarks.AddAsync(Connection, Context.User!, Response.Entities, cancellationToken);
+    }
 
     protected override IReadOnlyList<Together> AllTogether { get; } =
     [

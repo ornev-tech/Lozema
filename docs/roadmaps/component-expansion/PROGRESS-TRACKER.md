@@ -6,10 +6,10 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 41 |
+| Planned | 40 |
 | In progress | 0 |
-| Built, not merged | 6 |
-| Merged into develop | 3 |
+| Built, not merged | 4 |
+| Merged into develop | 6 |
 | Verified | 0 |
 | Blocked | 0 |
 
@@ -17,16 +17,16 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | Task | Component | State | Pull request | Evidence |
 | --- | --- | --- | --- | --- |
-| [CX-01](IMPLEMENTATION-TASKS.md#cx-01) | Icon | Built, not merged | [389](https://github.com/Lozema/Lozema/pull/389) | Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them |
+| [CX-01](IMPLEMENTATION-TASKS.md#cx-01) | Icon | Merged into develop | [389](https://github.com/Lozema/Lozema/pull/389) | Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them |
 | [CX-02](IMPLEMENTATION-TASKS.md#cx-02) | FilterBuilder | Merged into develop | [386](https://github.com/Lozema/Lozema/pull/386) | `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven |
 | [CX-03](IMPLEMENTATION-TASKS.md#cx-03) | DateRangePicker | Merged into develop | [386](https://github.com/Lozema/Lozema/pull/386) | `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels |
-| [CX-04](IMPLEMENTATION-TASKS.md#cx-04) | FilterBar | Built, not merged | [386](https://github.com/Lozema/Lozema/pull/386), [389](https://github.com/Lozema/Lozema/pull/389) | `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose |
-| [CX-05](IMPLEMENTATION-TASKS.md#cx-05) | SavedViews | Built, not merged | [389](https://github.com/Lozema/Lozema/pull/389) | `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before |
+| [CX-04](IMPLEMENTATION-TASKS.md#cx-04) | FilterBar | Merged into develop | [386](https://github.com/Lozema/Lozema/pull/386), [389](https://github.com/Lozema/Lozema/pull/389) | `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose |
+| [CX-05](IMPLEMENTATION-TASKS.md#cx-05) | SavedViews | Merged into develop | [389](https://github.com/Lozema/Lozema/pull/389) | `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before |
 | [CX-06](IMPLEMENTATION-TASKS.md#cx-06) | RecordPicker | Merged into develop | [388](https://github.com/Lozema/Lozema/pull/388) | `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only |
 | [CX-07](IMPLEMENTATION-TASKS.md#cx-07) | TreeView | Planned | - | - |
 | [CX-08](IMPLEMENTATION-TASKS.md#cx-08) | TreeGrid | Planned | - | - |
 | [CX-09](IMPLEMENTATION-TASKS.md#cx-09) | MessageCenter | Built, not merged | - | `tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels; `src/Lozema.React/messages/list.test.ts`: order, the same message once; `PageMessagesTests.cs`: the form that the page reads |
-| [CX-10](IMPLEMENTATION-TASKS.md#cx-10) | RecordMarks | Planned | - | - |
+| [CX-10](IMPLEMENTATION-TASKS.md#cx-10) | RecordMarks | Built, not merged | - | `tests/browser/record-marks.test.ts`: words and shapes, the person or none, the same mark in four places, a mark that fails and goes back, names in a list, the states of a module; `RecordMarkTests.cs`: marks of one person, the filter, records that may not be opened, the limit, a deleted product; `tests/app/list-panels.test.ts`: star and flag in the product list; One table holds both kinds of marks. The name of a person stands in a mark only when the page gives it, and the guide says that the server decides that |
 | [CX-11](IMPLEMENTATION-TASKS.md#cx-11) | NotificationCenter | Planned | - | - |
 | [CX-12](IMPLEMENTATION-TASKS.md#cx-12) | Dialog | Built, not merged | - | `tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone; `src/Lozema.React/work-dialog/place.test.ts`: limits of place and size |
 | [CX-13](IMPLEMENTATION-TASKS.md#cx-13) | RichTextEditor | Planned | - | - |

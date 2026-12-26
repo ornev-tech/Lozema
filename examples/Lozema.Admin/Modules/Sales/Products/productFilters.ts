@@ -11,18 +11,18 @@ export const productFields = (title: (field: string) => string, { Statuses, Stoc
 export const GROUPS = ['CategoryId', 'Status', 'StockState'];
 
 /** `q` is what stands in the search field, and `asked` is what it means. */
-export interface Filters { q: string; asked: Asked; category: string | null; status: string | null; stock: string | null; groups: string[] }
-export const NO_FILTERS: Filters = { q: '', asked: NOTHING, category: null, status: null, stock: null, groups: [] };
+export interface Filters { q: string; asked: Asked; category: string | null; status: string | null; stock: string | null; marks: string | null; groups: string[] }
+export const NO_FILTERS: Filters = { q: '', asked: NOTHING, category: null, status: null, stock: null, marks: null, groups: [] };
 /** Without `asked`, which needs the reader of conditions. */
 export function readFilters(address: string, { Statuses, StockStates }: Pick<PageData, 'Statuses' | 'StockStates'>): Filters {
   const given = new URLSearchParams(address);
   const one = (name: string, known: Record<string, string>) => { const value = given.get(name); return value && Object.hasOwn(known, value) ? value : null; };
   const category = given.get('category');
-  return { q: given.get('q') ?? '', asked: NOTHING, category: category && /^\d{1,9}$/.test(category) ? category : null, status: one('status', Statuses), stock: one('stock', StockStates), groups: [...new Set(given.get('groups')?.split(','))].filter(group => GROUPS.includes(group)) };
+  return { q: given.get('q') ?? '', asked: NOTHING, category: category && /^\d{1,9}$/.test(category) ? category : null, status: one('status', Statuses), stock: one('stock', StockStates), marks: one('marks', { flag: '', favorite: '' }), groups: [...new Set(given.get('groups')?.split(','))].filter(group => GROUPS.includes(group)) };
 }
-export const writeFilters = ({ q, category, status, stock, groups }: Filters): string => toAddress({ q, category, status, stock, groups: groups.join(',') });
+export const writeFilters = ({ q, category, status, stock, marks, groups }: Filters): string => toAddress({ q, category, status, stock, marks, groups: groups.join(',') });
 
-export function toRequest({ asked, category, status, stock }: Filters, zone: string): { ContainsText: string; EqualityFilter: Record<string, string | number>; Criteria?: ListCriteria } {
+export function toRequest({ asked, category, status, stock, marks }: Filters, zone: string): { ContainsText: string; EqualityFilter: Record<string, string | number>; Criteria?: ListCriteria } {
   const criteria = toCriteria(asked.filters, KINDS, zone);
-  return { ContainsText: asked.text, ...(criteria ? { Criteria: criteria } : {}), EqualityFilter: { ...(category ? { CategoryId: Number(category) } : {}), ...(status ? { Status: status } : {}), ...(stock ? { StockState: stock } : {}) } };
+  return { ContainsText: asked.text, ...(criteria ? { Criteria: criteria } : {}), EqualityFilter: { ...(category ? { CategoryId: Number(category) } : {}), ...(status ? { Status: status } : {}), ...(stock ? { StockState: stock } : {}), ...(marks ? { Marks: marks } : {}) } };
 }

@@ -1253,6 +1253,14 @@
       "NotKept": "The look of the list was not kept for the next time.",
       "MayNotShare": "You do not have the right to share views."
     },
+    "RecordMarks": {
+      "Gone": "This record no longer exists, or you may not open it.",
+      "TooMany": "You can put this mark on at most {0} records. Remove one that you do not need.",
+      "Label": "Marks",
+      "All": "All products",
+      "Favorites": "Favorites",
+      "Flagged": "Flagged"
+    },
     "Lists": {
       "TooSlow": "The list took longer than allowed. Narrow the search or the period, then try again."
     },

@@ -39,6 +39,7 @@
     "./filter-set.css": "./dist/lozema-filter-set.css",
     "./messages.css": "./dist/lozema-messages.css",
     "./work-dialog.css": "./dist/lozema-work-dialog.css",
+    "./record-marks.css": "./dist/lozema-record-marks.css",
     "./business-charts.css": "./dist/lozema-business-charts.css",
     "./tour.css": "./dist/lozema-tour.css",
     "./formula.css": "./dist/lozema-formula.css",

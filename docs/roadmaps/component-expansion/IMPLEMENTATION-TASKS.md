@@ -24,7 +24,7 @@
   - A module adds an icon and uses it in Button, menu and C#
   - The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes
   - The new icons stand beside the 57 in one picture for the owner
-- **State:** Built, not merged
+- **State:** Merged into develop
 - **Evidence:** [pull request 389](https://github.com/Lozema/Lozema/pull/389); Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
 
 <a id="cx-02"></a>
@@ -85,7 +85,7 @@
   - The line is read out when it changes
   - It works at 320 pixels and in both directions
   - The orders page uses it without a change of its addresses
-- **State:** Built, not merged
+- **State:** Merged into develop
 - **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); [pull request 389](https://github.com/Lozema/Lozema/pull/389); `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose
 
 <a id="cx-05"></a>
@@ -106,7 +106,7 @@
   - A person without the right cannot share, not by calling the service either
   - A field that a person may not read is left out when a shared view opens
   - Filters, order, groups, columns and widths come back
-- **State:** Built, not merged
+- **State:** Merged into develop
 - **Evidence:** [pull request 389](https://github.com/Lozema/Lozema/pull/389); `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before
 
 <a id="cx-06"></a>
@@ -201,7 +201,7 @@
 - **Solution:** A new entry `@lozema/react/record-marks`: `RecordMark` for the fixed ones, `MarkToggle` for flag and favorite, `defineStatuses` for the states of a module with name, tone, icon and order. On the server two tables hold flags and favorites of each person for any kind of record, with one service.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** [CX-01](IMPLEMENTATION-TASKS.md#cx-01)
-- **Where:** `src/Lozema.React/feedback/marks.tsx`, `src/Lozema.React/content/people.tsx`
+- **Where:** `src/Lozema.React/record-marks/record-marks.ts`, `examples/Lozema.Admin/Modules/Marks/RecordMarks.cs`, `examples/Lozema.Admin/Modules/Marks/IMarkSubject.cs`
 - **Elements:** Flag and Favorite, Object Display Components
 - **Accepted when:**
   - A mark is never only a color: it has an icon and words
@@ -210,8 +210,8 @@
   - A list can be filtered by favorites
   - A person cannot mark a record that they may not open
   - Who holds a lock is shown only to those who may see the person
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/record-marks.test.ts`: words and shapes, the person or none, the same mark in four places, a mark that fails and goes back, names in a list, the states of a module; `RecordMarkTests.cs`: marks of one person, the filter, records that may not be opened, the limit, a deleted product; `tests/app/list-panels.test.ts`: star and flag in the product list; One table holds both kinds of marks. The name of a person stands in a mark only when the page gives it, and the guide says that the server decides that
 
 <a id="cx-11"></a>
 

@@ -28,6 +28,8 @@ export interface Product {
   LastChanged: string;
   LastChangedBy?: string;
   Version?: number;
+  /** What the reader marked: flag, favorite, or both with a comma between them. */
+  Marks?: string;
 }
 export interface Category { CategoryId: number; ArabicName: string; EnglishName?: string }
 export interface StatusChange { ProductId: number; Status: string; WasStatus?: string }
@@ -44,6 +46,8 @@ export const STOCK_LOOK: Record<string, { tone: Tone; icon: IconName }> = { low:
 
 /** Without an English name the Arabic one is shown. */
 export const nameIn = (language: string, one: { ArabicName?: string | undefined; EnglishName?: string | undefined }): string => (language === 'en' ? one.EnglishName : undefined) ?? one.ArabicName ?? '';
+
+export const hasMark = ({ Marks = '' }: Product, kind: 'flag' | 'favorite'): boolean => Marks.split(',').includes(kind);
 
 /** The server takes 100 products in one request. */
 export const MOST = 100;

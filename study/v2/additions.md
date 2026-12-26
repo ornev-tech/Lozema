@@ -7,8 +7,8 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | Inventory | Entries | Built or different on purpose |
 | --- | --- | --- |
 | First | 172 | 172 |
-| Second | 32 | 32 |
-| Together, none counted twice | 204 | 204 |
+| Second | 33 | 33 |
+| Together, none counted twice | 205 | 205 |
 
 | Entry | Class | State | What it does | Closest entry of the 172 | Code | In other systems |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -44,6 +44,7 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | **LZ-ADD-30** Message center<br>مركز الرسائل | Recommended | Built | The errors, warnings and other messages of a page behind one button with their number, a list that leads to each field or record, and the same form for the messages of the server | LZ-FRM-04 lists only the errors of a form | [messages](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/messages) | – |
 | **LZ-ADD-31** Work dialog<br>نافذة العمل | Recommended | Built | A dialog that people move by its title, resize at its corner and fill the screen with, with the pointer and with the keyboard | LZ-OVL-01 has three fixed sizes and stands in the middle | [work-dialog](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/work-dialog) | – |
 | **LZ-ADD-32** Combination chart<br>رسم مركب | Recommended | Built | Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category | LZ-CHT-03 shows one kind on one axis | [business-charts](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/business-charts) | – |
+| **LZ-ADD-33** Marks on records<br>علامات السجلات | Recommended | Built | The same mark for a draft, a lock with its person, unsaved changes, a flag and a favorite in every place, buttons that put a flag or a star on a record, and the states of a module defined once | LZ-FBK-01 is a badge whose words, tone and icon each page chooses for itself | [record-marks](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/record-marks) | – |
 
 ## What is missing
 

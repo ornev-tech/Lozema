@@ -43,6 +43,7 @@ export const additions = [
   add(30, 'Message center', 'Lozema.React/messages', 'whole', 'open filtered details empty', 'The errors, warnings and other messages of a page behind one button with their number, a list that leads to each field or record, and the same form for the messages of the server', 'LZ-FRM-04 lists only the errors of a form'),
   add(31, 'Work dialog', 'Lozema.React/work-dialog', 'whole', 'open moved resized full unsaved', 'A dialog that people move by its title, resize at its corner and fill the screen with, with the pointer and with the keyboard', 'LZ-OVL-01 has three fixed sizes and stands in the middle'),
   add(32, 'Combination chart', 'Lozema.React/business-charts', 'whole', 'two axes, one axis, stacked, below zero, cut, reading, empty', 'Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category', 'LZ-CHT-03 shows one kind on one axis'),
+  add(33, 'Marks on records', 'Lozema.React/record-marks', 'whole', 'quiet failed small disabled unknown', 'The same mark for a draft, a lock with its person, unsaved changes, a flag and a favorite in every place, buttons that put a flag or a star on a record, and the states of a module defined once', 'LZ-FBK-01 is a badge whose words, tone and icon each page chooses for itself'),
 ];
 
 /** Which of them have no counterpart in the administration framework, by id, each with a reason of its own in Arabic and English. All others need an example for the framework or for C#. */

@@ -1003,5 +1003,31 @@
   "references": [],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-33",
+  "en": "Marks on records",
+  "ar": "علامات السجلات",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "A draft, a lock and a favorite look different on every page, because each page chooses a badge for them",
+  "required": {
+   "purpose": "The same mark for a draft, a lock with its person, unsaved changes, a flag and a favorite in every place, buttons that put a flag or a star on a record, and the states of a module defined once",
+   "shows": [
+    "quiet",
+    "failed",
+    "small",
+    "disabled",
+    "unknown"
+   ]
+  },
+  "near": "LZ-FBK-01 is a badge whose words, tone and icon each page chooses for itself",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/record-marks"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
  }
 ]

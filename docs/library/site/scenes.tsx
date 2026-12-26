@@ -33,11 +33,13 @@ import * as Documents from '@lozema/react/document-viewer';
 import * as Folders from '@lozema/react/file-manager';
 import * as Dates from '@lozema/react/dynamic-dates';
 import * as Filters from '@lozema/react/filter-set';
+import * as Marks from '@lozema/react/record-marks';
 import * as Messages from '@lozema/react/messages';
 import * as Reports from '@lozema/react/business-charts';
 import * as Work from '@lozema/react/work-dialog';
 import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
+import * as Tables from '@lozema/react/simple-table';
 import * as Special from '@lozema/react/special-charts';
 import { useEffect, useState } from 'react';
 import { pictures } from './data/pictures';
@@ -1275,3 +1277,81 @@ export const ComboLtr: Sample = ({ t }) => (
 );
 
 export const ComboEmpty: Sample = ({ t }) => <Reports.ComboChart title={t('المبيعات', 'Sales')} summary="" categoryName={t('الشهر', 'Month')} categories={[]} first={{ title: t('ر.س', 'SAR'), format: String }} series={[]} />;
+
+/* ---------- marks on records ---------- */
+export const MarksQuiet: Sample = ({ t }) => (
+  <div className="lz-actions"><strong>{t('عقد الصيانة', 'Maintenance contract')}</strong><Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /><Marks.RecordMark quiet kind="flagged" /></div>
+);
+
+export const MarksNameless: Sample = () => <Marks.RecordMark kind="locked" />;
+
+export const MarksPlaces: Sample = ({ t }) => {
+  const contracts = [{ id: '1', name: t('عقد الصيانة', 'Maintenance contract'), locked: true }, { id: '2', name: t('عقد التوريد', 'Supply contract'), locked: false }];
+  const nameCell = (one: (typeof contracts)[number]) => <span className="lz-actions">{one.name}{one.locked ? <Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /> : null}</span>;
+  return (
+    <>
+      <L.PageHeader title={t('عقد الصيانة', 'Maintenance contract')} status={<Marks.RecordMark kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} />} summary={t('شركة النور للتجارة', 'Al Noor Trading')} />
+      <Content.Card title={t('عقد الصيانة', 'Maintenance contract')} href="#contract" actions={<Marks.RecordMark kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} />}>{t('شركة النور للتجارة', 'Al Noor Trading')}</Content.Card>
+      <Tables.SimpleTable
+        label={t('العقود', 'Contracts')} rows={contracts} rowId={one => one.id} rowName={one => one.name}
+        columns={[{ id: 'name', title: t('العقد', 'Contract'), cell: nameCell }]}
+      />
+    </>
+  );
+};
+
+export const MarksPicker: Sample = ({ t }) => {
+  const [open, setOpen] = useState(false);
+  const contracts = [{ id: '1', name: t('عقد الصيانة', 'Maintenance contract'), locked: true }, { id: '2', name: t('عقد التوريد', 'Supply contract'), locked: false }];
+  const nameCell = (one: (typeof contracts)[number]) => <span className="lz-actions">{one.name}{one.locked ? <Marks.RecordMark kind="locked" /> : null}</span>;
+  return (
+    <>
+      <L.Button onClick={() => setOpen(true)}>{t('اختيار عقد', 'Choose a contract')}</L.Button>
+      <Pickers.RecordPicker<(typeof contracts)[number]>
+        open={open} title={t('اختيار عقد', 'Choose a contract')} onClose={() => setOpen(false)} onAnswer={() => setOpen(false)}
+        columns={[{ id: 'name', title: t('العقد', 'Contract'), show: nameCell }]}
+        keyOf={one => one.id} nameOf={one => one.name} onLoad={() => Promise.resolve({ records: contracts, total: contracts.length })}
+      />
+    </>
+  );
+};
+
+export const TogglesOff: Sample = () => (
+  <div className="lz-actions"><Marks.MarkToggle kind="favorite" on={false} onChange={nothing} /><Marks.MarkToggle kind="flag" on={false} onChange={nothing} /></div>
+);
+
+export const ToggleOff: Sample = () => (
+  <div className="lz-actions"><Marks.MarkToggle disabled kind="favorite" on onChange={nothing} /><Marks.MarkToggle disabled kind="flag" on={false} onChange={nothing} /></div>
+);
+
+export const ToggleFailed: Sample = ({ t }) => (
+  <Marks.MarkToggle kind="favorite" on={false} onChange={() => Promise.reject(new Error(t('انقطع الاتصال. لم تُحفظ العلامة.', 'The connection was lost. The mark was not kept.')))} />
+);
+
+export const TogglesInList: Sample = ({ t }) => {
+  const [stars, setStars] = useState(['2']);
+  const products = [{ id: '1', name: t('كرسي مكتب', 'Office chair') }, { id: '2', name: t('مصباح', 'Lamp') }];
+  const starCell = (one: (typeof products)[number]) => <Marks.MarkToggle size="sm" kind="favorite" of={one.name} on={stars.includes(one.id)} onChange={on => setStars(on ? [...stars, one.id] : stars.filter(id => id !== one.id))} />;
+  return (
+    <Tables.SimpleTable
+      label={t('المنتجات', 'Products')} rows={products} rowId={one => one.id} rowName={one => one.name}
+      columns={[{ id: 'star', title: t('مفضل', 'Favorite'), cell: starCell }, { id: 'name', title: t('الاسم', 'Name'), cell: one => one.name }]}
+    />
+  );
+};
+
+export const StatusesAll: Sample = () => {
+  const statuses = Marks.defineStatuses([
+    { id: 'new', name: { ar: 'جديد', en: 'New' }, tone: 'info', icon: 'plus' },
+    { id: 'waiting', name: { ar: 'بانتظار الاعتماد', en: 'Waiting for approval' }, tone: 'warning', icon: 'clock' },
+    { id: 'approved', name: { ar: 'معتمد', en: 'Approved' }, tone: 'success', icon: 'check' },
+    { id: 'refused', name: { ar: 'مرفوض', en: 'Refused' }, tone: 'danger', icon: 'x' },
+    { id: 'closed', name: { ar: 'مغلق', en: 'Closed' }, icon: 'stop' },
+  ]);
+  return <div className="lz-actions">{statuses.all.map(({ id }) => <Marks.StatusMark key={id} statuses={statuses} value={id} />)}</div>;
+};
+
+export const StatusUnknown: Sample = () => {
+  const statuses = Marks.defineStatuses([{ id: 'new', name: { ar: 'جديد', en: 'New' }, tone: 'info', icon: 'plus' }]);
+  return <Marks.StatusMark statuses={statuses} value="archived" />;
+};

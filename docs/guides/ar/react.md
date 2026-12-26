@@ -93,6 +93,7 @@ export function Pages({ page, open, children }: { page: string; open: (href: str
 | `@lozema/react/filter-set` | فلاتر يختارها المستخدم، للتضمين والاستبعاد | `@lozema/core/filter-set.css` |
 | `@lozema/react/messages` | رسائل الصفحة كلها في مكان واحد، تقود إلى حقولها. يرسلها الخادم بالصنف `PageMessages` من حزمة C# | `@lozema/core/messages.css` |
 | `@lozema/react/work-dialog` | نافذة يحركها الشخص ويغير حجمها ويملأ بها الشاشة | `@lozema/core/work-dialog.css` |
+| `@lozema/react/record-marks` | مسودة ومقفل ومعلَّم ومفضل وحالات وحدتك، بالشكل نفسه في كل مكان | `@lozema/core/record-marks.css` |
 | `@lozema/react/business-charts` | رسوم التقارير: أعمدة وخطوط بمحورين وأهداف | `@lozema/core/charts.css` و`@lozema/core/business-charts.css` |
 | `@lozema/react/view-content` | محتوى العرض المحفوظ: يُكتب نصًا للخادم ويُقرأ بأمان | - |
 | `@lozema/react/formula` | معادلات من الحقول والدوال. يحسبها الخادم بالصنف `Formula` من حزمة C# | `@lozema/core/formula.css` |

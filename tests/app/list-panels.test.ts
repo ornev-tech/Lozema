@@ -72,6 +72,36 @@ describe.each(LANGUAGES)('%s', lang => {
     await check(page, errors);
   });
 
+  test('products: a star and a flag are put on in the panel, stand in the row, and filter the list', async () => {
+    const page = await open(browser, person, '/products');
+    const errors = errorsOf(page);
+    await ready(page);
+    const [favorite, flag] = lang === 'ar' ? ['مفضل', 'علامة متابعة'] : ['Favorite', 'Flag'];
+    const row = page.locator('.slick-row').nth(1);
+    const name = await row.locator('.host-open').innerText();
+    await row.locator('.host-open').click();
+    const panel = page.getByRole('dialog', { name });
+    await panel.getByRole('button', { name: favorite, exact: true }).click();
+    await panel.locator('.lz-mark-toggle-favorite[aria-pressed="true"]').waitFor();
+    await row.locator('.lz-mark-favorite').waitFor();
+    /* A mark that the server did not keep goes back. */
+    await page.route('**/Marks/RecordMark/Set', route => route.abort());
+    await panel.getByRole('button', { name: flag, exact: true }).click();
+    await panel.locator('.lz-mark-toggle-flag[aria-pressed="false"]').waitFor();
+    await page.locator('.lz-tip').waitFor();
+    await page.unroute('**/Marks/RecordMark/Set');
+    expect(await row.locator('.lz-mark-flagged').count()).toBe(0);
+    await check(page, errors.filter(text => !text.includes('fetch')));
+
+    await page.goto('/products?marks=favorite');
+    await ready(page);
+    expect(await page.locator('.host-open').allInnerTexts()).toEqual([name]);
+    await page.locator('.host-open').click();
+    await panel.getByRole('button', { name: favorite, exact: true }).click();
+    await page.locator('.slick-row').waitFor({ state: 'detached' });
+    await page.close();
+  });
+
   test('products: the columns and the cards of a person are there again on the next visit', async () => {
     const page = await open(browser, person, '/products');
     const errors = errorsOf(page);
