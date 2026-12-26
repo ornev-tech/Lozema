@@ -51,7 +51,7 @@ A script in a folder of `web/` still writes `kit` beside itself: in `web/pages/t
 
 The colors, the fonts and the styles of `@lozema/react.js` are on every page already. A package of a module must not have a folder `web/kit` of its own.
 
-`document-viewer`, `file-manager`, `filter-set` and `formula` are not in the folder, because few modules need them and it has a limit of size. A module that does builds them from the package into its own script.
+`diagram`, `document-viewer`, `file-manager`, `formula` and `special-charts` are not in the folder, because few modules need them and it has a limit of size. A module that does builds them from the package into its own script.
 
 ## A list
 

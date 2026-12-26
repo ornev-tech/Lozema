@@ -31,6 +31,7 @@ import * as Documents from '@lozema/react/document-viewer';
 import * as Folders from '@lozema/react/file-manager';
 import * as Dates from '@lozema/react/dynamic-dates';
 import * as Filters from '@lozema/react/filter-set';
+import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
 import * as Special from '@lozema/react/special-charts';
 import { useState } from 'react';
@@ -1109,3 +1110,22 @@ export const ConditionEmpty = (({ t }) => <ConditionScene t={t} value={null} />)
 export const ConditionBetween = (({ t }) => <ConditionScene t={t} value={{ field: 'Total', operator: 'between', value: [500, 1500] }} />) satisfies Sample;
 export const ConditionOff = (({ t }) => <ConditionScene t={t} disabled value={{ field: 'Total', operator: 'more', value: 1500 }} />) satisfies Sample;
 export const FilterButtonOff = (({ t }) => <L.Field group label={t('المخزون', 'Stock')}><Filters.FilterButton disabled label={t('المخزون', 'Stock')} active={null}>{null}</Filters.FilterButton></L.Field>) satisfies Sample;
+
+export const PickerMore: Sample = ({ t }) => {
+  const [open, setOpen] = useState(false);
+  const products = [{ id: '001', name: t('مضخة', 'Pump') }, { id: '002', name: t('خرطوم', 'Hose') }, { id: '003', name: t('صمام', 'Valve') }];
+  const fields: Pickers.FilterField[] = [{ name: 'Name', text: t('الاسم', 'Name'), type: 'text' }];
+  return (
+    <>
+      <L.Button onClick={() => setOpen(true)}>{t('اختيار منتجات', 'Choose products')}</L.Button>
+      <Pickers.RecordPicker<(typeof products)[number]>
+        open={open} title={t('اختيار منتجات', 'Choose products')} onClose={() => setOpen(false)} onAnswer={() => setOpen(false)}
+        columns={[{ id: 'id', title: t('الرمز', 'Code'), show: one => one.id }, { id: 'name', title: t('الاسم', 'Name'), show: one => one.name }]}
+        keyOf={one => one.id} nameOf={one => one.name}
+        onLoad={({ skip, take }) => Promise.resolve({ records: products.slice(skip, skip + take), total: products.length })}
+        onFindCodes={codes => Promise.resolve(products.filter(one => codes.includes(one.id)).map(one => ({ code: one.id, record: one })))}
+        filterFields={fields} ruleFields={fields}
+      />
+    </>
+  );
+};

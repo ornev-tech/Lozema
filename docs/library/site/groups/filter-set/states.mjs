@@ -7,7 +7,7 @@ export const states = {
   ],
   ConditionFilter: [
     ['open', '.lz-filter-panel', { act: [press('.lz-filter-button')] }],
-    ['error', '.lz-filter-panel .lz-field-error', { name: ['قيمة ناقصة', 'A missing value'], draw: 'ConditionEmpty', act: [press('.lz-filter-button'), press('.lz-filter-panel [type=submit]')] }],
+    ['error', '.lz-filter-panel .lz-field-error', { name: ['قيمة ناقصة', 'A missing value'], draw: 'ConditionEmpty', act: [press('.lz-filter-button'), press('.lz-filter-panel > div:last-child button')] }],
     ['between', '.lz-filter-panel .lz-field:nth-child(3)', { name: ['بين رقمين', 'Between two numbers'], draw: 'ConditionBetween', act: [press('.lz-filter-button')] }],
     ['disabled', '.lz-filter-button:disabled', { draw: 'ConditionOff' }],
   ],

@@ -2,7 +2,7 @@
 
 Made by `node tests/design/fixed-sizes.mjs`. Do not edit it by hand.
 
-The shared style sheets take their sizes from [tokens](tokens.md). 385 sizes in 62 of 77 style sheets are numbers on purpose, for the reasons below. `pnpm check:design` fails for a number without a reason.
+The shared style sheets take their sizes from [tokens](tokens.md). 387 sizes in 62 of 77 style sheets are numbers on purpose, for the reasons below. `pnpm check:design` fails for a number without a reason.
 
 ## Width of the window or of a part
 
@@ -200,13 +200,13 @@ The nodes of a diagram stand on lines that are worked out in the same pixels, `W
 
 From here on a column moves to the next line, a list scrolls, or a menu stops growing. It depends on what stands inside, not on the theme, and is in rem, so it grows with the letters.
 
-107 places. Sizes: 5rem, 5.5rem, 6rem, 7rem, 7.5rem, 8rem, 9rem, 9.5rem, 10rem, 10.5rem, 11rem, 12rem, 13rem, 14rem, 16rem, 17rem, 18rem, 20rem, 22rem, 24rem, 28rem, 32rem, 36rem, 38rem, 40rem, 44rem.
+109 places. Sizes: 5rem, 5.5rem, 6rem, 7rem, 7.5rem, 8rem, 9rem, 9.5rem, 10rem, 10.5rem, 11rem, 12rem, 13rem, 14rem, 16rem, 17rem, 18rem, 20rem, 22rem, 24rem, 28rem, 32rem, 36rem, 38rem, 40rem, 44rem.
 
 | Style sheet | What |
 | --- | --- |
 | `Bridge/theme/form.css` | `--lz-caption: 9.5rem`<br>`flex-basis: 8rem` |
 | `Bridge/theme/rich-text.css` | `min-block-size: 10rem` |
-| `Core/components/advanced-data/advanced-data.css` | `flex: 1 1 14rem`<br>`min-inline-size: 12rem`<br>`max-inline-size: min(22rem, 90vw)`<br>`grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr))`<br>`max-block-size: 16rem`<br>`grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr))`<br>`max-block-size: 18rem`<br>`flex: 1 1 9rem` |
+| `Core/components/advanced-data/advanced-data.css` | `flex: 1 1 14rem`<br>`min-inline-size: 12rem`<br>`max-inline-size: min(22rem, 90vw)`<br>`grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr))`<br>`max-block-size: 16rem`<br>`grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr))`<br>`max-block-size: 18rem`<br>`flex: 1 1 9rem`<br>`grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr))`<br>`max-block-size: 9rem` |
 | `Core/components/advanced-data/viewer.css` | `block-size: min(60vh, 32rem)` |
 | `Core/components/advanced-forms/advanced-forms.css` | `min-inline-size: 11rem`<br>`grid-template-columns: minmax(0, 1fr) minmax(5.5rem, 8rem)`<br>`inline-size: min(17rem, 80vw)`<br>`max-block-size: 14rem`<br>`inline-size: min(22rem, 80vw)`<br>`max-block-size: 18rem`<br>`block-size: 14rem`<br>`flex: 1 1 9rem`<br>`max-inline-size: 18rem` |
 | `Core/components/arrange/arrange.css` | `grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr))` |

@@ -187,12 +187,16 @@ export function FileManager({ label, storage, root, accept, maxSize, view: first
     const some = id === undefined ? [] : moving(id);
     return some.length ? some.map(entry => entry.id) : null;
   });
+  /* The folder under the last place of the hand, which may not be drawn yet. */
+  const last = useRef<string | null>(null);
   const pulled = useEffectEvent((ids: readonly string[], { x, y }: Pulled) => {
     const over = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-folder]')?.dataset.folder;
-    setPull({ ids, x: reader.language === 'ar' ? window.innerWidth - x : x, y, over: over === undefined || ids.includes(over) || over === (folder ?? '') ? null : over });
+    last.current = over === undefined || ids.includes(over) || over === (folder ?? '') ? null : over;
+    setPull({ ids, x: reader.language === 'ar' ? window.innerWidth - x : x, y, over: last.current });
   });
   const dropped = useEffectEvent((ids: readonly string[], isDropped: boolean) => {
-    const over = pull?.over ?? null;
+    const over = last.current;
+    last.current = null;
     setPull(null);
     if (isDropped && over !== null) void move(entries.filter(entry => ids.includes(entry.id)), over || null, folderName(over));
   });

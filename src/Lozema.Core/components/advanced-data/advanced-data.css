@@ -560,6 +560,24 @@ button.lz-image-picture {
 .lz-pivot-number:hover {
   color: var(--lozema-text-primary);
 }
+.lz-picker-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--lozema-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.lz-picker-codes > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lz-picker-codes > pre {
+  max-block-size: 9rem;
+  margin: 0;
+  overflow: auto;
+}
 .lz-picker-rows {
   overflow-x: auto;
 }

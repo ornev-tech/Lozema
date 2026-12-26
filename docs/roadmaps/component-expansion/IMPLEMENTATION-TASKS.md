@@ -43,8 +43,8 @@
   - Each operator has a sentence in Arabic and English
   - The same condition gives the same criteria from all three components
   - The server refuses an unknown field or operator
-- **State:** Built, not merged
-- **Evidence:** `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven
+- **State:** Merged into develop
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven
 
 <a id="cx-03"></a>
 
@@ -64,8 +64,8 @@
   - TypeScript and C# give the same dates for every case
   - The sentence of a rule has every Arabic plural
   - DateRangePicker is unchanged for those who use it
-- **State:** Built, not merged
-- **Evidence:** `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels
+- **State:** Merged into develop
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels
 
 <a id="cx-04"></a>
 
@@ -115,7 +115,7 @@
 
 - **Status today:** Pages from the server, search, one or several, records that cannot be chosen with the reason, the chosen ones as tags, choosing a page, keyboard.
 - **Missing:** Pasting many codes. Include and exclude by condition. Filters by field. A view of all that is chosen.
-- **Solution:** Three optional parts: `onFindCodes(codes)` opens a paste tab, `filterFields` shows filters, `conditions` opens the tab of conditions. The text is split at lines, tabs, commas and semicolons in the browser, sent in parts of 500, and shown in three lists: found, twice, unknown. Each part loads when it is opened. With conditions the answer is `{ records, conditions }` through a new callback; `onChoose` stays.
+- **Solution:** Three optional parts: `onFindCodes(codes)` opens a paste tab, `filterFields` shows filters, `ruleFields` opens the tab of conditions. The text is split at lines, tabs, commas and semicolons in the browser, sent in parts of 500, and shown in three lists: found, twice, unknown. Each part loads when it is opened. With conditions the answer is `{ records, rule }` through `onAnswer`; `onChoose` stays.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** [CX-02](IMPLEMENTATION-TASKS.md#cx-02)
 - **Where:** `src/Lozema.React/record-picker/RecordPicker.tsx`
@@ -128,8 +128,8 @@
   - All chosen records can be looked through and removed
   - The whole way works with the keyboard
   - A list of 200,000 records opens as fast as before
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels; `codes.test.ts`: Arabic digits, zeros, spaces; Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only
 
 <a id="cx-07"></a>
 

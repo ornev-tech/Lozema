@@ -200,7 +200,7 @@ const own = [
     part('ImportDialog', 'نافذة الاستيراد', 'Import dialog', 'استيراد السجلات من Excel أو CSV: الملف، ثم مطابقة الأعمدة، ثم فحص كل صف قبل الحفظ. الخادم يقرأ الملف.', 'Brings records in from Excel or CSV: the file, its columns, then a check of every row before anything is saved. The server reads the file.'),
   ] },
   { id: 'record-picker', icon: 'search', from: '@lozema/react/record-picker', ar: 'اختيار سجلات', en: 'Record picker', tests: ['record-picker'], parts: [
-    part('RecordPicker', 'نافذة اختيار السجلات', 'Record picker dialog', 'اختيار سجل أو أكثر من قائمة طويلة على الخادم. ما تم اختياره يبقى مع البحث والتنقل بين الصفحات.', 'Chooses one or many records from a long list on the server. What is chosen stays chosen while searching and turning pages.'),
+    { ...part('RecordPicker', 'نافذة اختيار السجلات', 'Record picker dialog', 'اختيار سجل أو أكثر من قائمة طويلة على الخادم. ما تم اختياره يبقى مع البحث والتنقل بين الصفحات.', 'Chooses one or many records from a long list on the server. What is chosen stays chosen while searching and turning pages.'), later: true },
   ] },
   { id: 'pivot-table', icon: 'chart', from: '@lozema/react/pivot-table', ar: 'الجدول المحوري', en: 'Pivot table', tests: ['pivot-table'], parts: [
     part('PivotTable', 'الجدول المحوري', 'Pivot table', 'يلخص السجلات بالعدد أو المجموع حسب حقول يختارها المستخدم، مع تنزيل النتيجة.', 'Summarizes records by count or sum along fields that the person chooses, and downloads the result.'),

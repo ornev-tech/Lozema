@@ -21,7 +21,7 @@ export const tasks = [
     accept: ['Every icon has a group, words in both languages and a name that says what it shows', 'A page that uses three new icons loads no others; the size limits of the core stay', 'Arrows and other directions turn in Arabic, clocks and checks do not', 'A module adds an icon and uses it in Button, menu and C#', 'The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes', 'The new icons stand beside the 57 in one picture for the owner'],
   }),
   task('CX-02', 'FilterBuilder', '1.1', 'P1', '4.1', {
-    state: 'built', evidence: ['`src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before', '`SalesTests.cs`: the server refuses a field that it does not know', 'FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven'],
+    state: 'merged', pulls: [386], evidence: ['`src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before', '`SalesTests.cs`: the server refuses a field that it does not know', 'FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven'],
     files: ['src/Lozema.React/conditions/conditions.ts', 'src/Lozema.React/advanced-choices/FilterBuilder.tsx'],
     have: 'Conditions with "is not", "without" and "none of", groups with all or any, and the way to the criteria of the server.',
     missing: 'The conditions live inside one component. "Ends with" is missing, and nothing says a condition in words.',
@@ -29,7 +29,7 @@ export const tasks = [
     accept: ['FilterBuilder works as before with its old properties', 'Each operator has a sentence in Arabic and English', 'The same condition gives the same criteria from all three components', 'The server refuses an unknown field or operator'],
   }),
   task('CX-03', 'DateRangePicker', '1.1', 'P1', '4.2', {
-    state: 'built', evidence: ['`tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides', '`tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels'],
+    state: 'merged', pulls: [386], evidence: ['`tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides', '`tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels'],
     files: ['src/Lozema.React/dynamic-dates/rules.ts', 'src/Lozema.React/dynamic-dates/DynamicDateRange.tsx', 'src/Lozema.AspNetCore/dates/DateRule.cs'],
     have: 'Two dates, ready periods (today, last 7 and 30 days, this month) or those of the page, a longest period, two months. A ready period is turned into two fixed dates at once.',
     missing: 'A period kept as a rule. Last or next X days, weeks, months, quarters and years with a number that the person types. Week, quarter and year; since and until; year to date.',
@@ -52,10 +52,11 @@ export const tasks = [
     accept: ['Favorites come first and are kept for each person', 'A view with "last 30 days" opens with new dates', 'Views saved before still open', 'A person without the right cannot share, not by calling the service either', 'A field that a person may not read is left out when a shared view opens', 'Filters, order, groups, columns and widths come back'],
   }),
   task('CX-06', 'RecordPicker', '1.1', 'P1', '4.1', {
-    depends: ['CX-02'], files: ['src/Lozema.React/record-picker/RecordPicker.tsx'],
+    depends: ['CX-02'], state: 'built', evidence: ['`tests/browser/record-picker.test.ts`: 5,000 codes in parts with a failure in between, double, unknown and refused ones, conditions, filters, keyboard, 320 pixels', '`codes.test.ts`: Arabic digits, zeros, spaces', 'Its first load grew from 2.5 to 3 KB; the rest loads with the new parts only'],
+    files: ['src/Lozema.React/record-picker/RecordPicker.tsx'],
     have: 'Pages from the server, search, one or several, records that cannot be chosen with the reason, the chosen ones as tags, choosing a page, keyboard.',
     missing: 'Pasting many codes. Include and exclude by condition. Filters by field. A view of all that is chosen.',
-    solution: 'Three optional parts: `onFindCodes(codes)` opens a paste tab, `filterFields` shows filters, `conditions` opens the tab of conditions. The text is split at lines, tabs, commas and semicolons in the browser, sent in parts of 500, and shown in three lists: found, twice, unknown. Each part loads when it is opened. With conditions the answer is `{ records, conditions }` through a new callback; `onChoose` stays.',
+    solution: 'Three optional parts: `onFindCodes(codes)` opens a paste tab, `filterFields` shows filters, `ruleFields` opens the tab of conditions. The text is split at lines, tabs, commas and semicolons in the browser, sent in parts of 500, and shown in three lists: found, twice, unknown. Each part loads when it is opened. With conditions the answer is `{ records, rule }` through `onAnswer`; `onChoose` stays.',
     accept: ['A column copied from Excel with 5,000 codes is answered without a frozen page', 'Codes with Arabic digits, spaces and leading zeros are found', 'Double and unknown codes are named and can be copied', 'A code that the person may not see is reported as unknown', 'All chosen records can be looked through and removed', 'The whole way works with the keyboard', 'A list of 200,000 records opens as fast as before'],
   }),
   task('CX-07', 'TreeView', '1.1', 'P2', '4.4', {

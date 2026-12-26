@@ -18,13 +18,13 @@ export interface Scene {
 
 const settled = (page: Page) => page.waitForLoadState('networkidle');
 
-/** A job that runs every minute has another number of runs in each picture, so every job shows its first run only, and its next one lies ahead. */
+/** A job that runs every minute has another number of runs in each picture, so every job shows its first run only, which took a second, and its next one lies ahead. */
 const firstRuns = (page: Page) => page.route(/\/services\/jobs\/list$/i, async route => {
   const answer = await route.fetch();
-  const body = await answer.json() as { Jobs: { EveryMinutes: number; NextRun?: string; Runs: unknown[] }[] };
+  const body = await answer.json() as { Jobs: { EveryMinutes: number; NextRun?: string; Runs: { Started: string; Ended?: string }[] }[] };
   if (!body.Jobs.some(job => job.Runs.length)) throw new Error('No job has run.');
   for (const job of body.Jobs) {
-    job.Runs = job.Runs.slice(-1);
+    job.Runs = job.Runs.slice(-1).map(run => (run.Ended ? { ...run, Ended: new Date(Date.parse(run.Started) + 1000).toISOString() } : run));
     if (job.NextRun) job.NextRun = new Date(Date.now() + job.EveryMinutes * 60_000).toISOString();
   }
   await route.fulfill({ response: answer, json: body });

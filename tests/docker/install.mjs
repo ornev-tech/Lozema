@@ -12,7 +12,10 @@ const docker = (...given) => execFileSync('docker', given, { encoding: 'utf8' })
 if (docker('volume', 'ls', '--quiet', '--filter', 'name=lozema_')) throw new Error('Lozema is installed here with Docker. This test would remove it.');
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'lozema-docker-'));
-if (process.env['LOZEMA_COMPOSE_OVERRIDE']) fs.copyFileSync(process.env['LOZEMA_COMPOSE_OVERRIDE'], path.join(folder, 'compose.override.yaml'));
+/* The test asks on localhost only. The machines of GitHub have a program of their own on port 443 of another local address, so Docker could not take the port on all of them. */
+const override = path.join(folder, 'compose.override.yaml');
+fs.writeFileSync(override, 'services:\n  web:\n    ports: !override ["127.0.0.1:80:80", "127.0.0.1:443:443"]\n');
+if (process.env['LOZEMA_COMPOSE_OVERRIDE']) fs.copyFileSync(process.env['LOZEMA_COMPOSE_OVERRIDE'], override);
 const expect = (what, isTrue) => {
   if (!isTrue) throw new Error(`docker: ${what}`);
   console.log(`docker: ${what}`);
