@@ -26,6 +26,7 @@ No version has been released. The packages carry the number 0.1.0 while they are
 - 283 more icons for money, people, stock, transport, places, production, health and other subjects, with Arabic and English search words: `@lozema/core/icons`. Every part with an icon also takes a drawing of your own, a module can draw the icon of its line in the menu, and `IconPicker` can offer the whole library. `LozemaIcons` has them on the server.
 - Saved views have favorites, the name of whoever shared them, and a window with a search when there are many. A view can hold a moving period, the filters above the list and the columns with their widths: `readViewContent` and `writeViewContent` from `@lozema/react/view-content`. Views saved before still open. In the lists of the application a view now keeps its columns, and people choose the filters above the orders.
 - `MessageCenter` from `@lozema/react/messages`: one button for all errors, warnings and other messages of a page, with their number, a filter by kind, details, and the way to each field or record. `useMessages` keeps what the form and the server said apart. On the server `PageMessages` collects them in the same form.
+- `WorkDialog` from `@lozema/react/work-dialog`: a dialog for longer work. People move it by its title, resize it at its corner and fill the screen with it, with the pointer or the arrow keys, and it always stays in the window. `Dialog` is unchanged. `useCloseGuard`, which asks before unsaved work is lost, can now be used by a page as well.
 - The conditions of the filter builder can be used without it, from `@lozema/react/conditions`: a new operator "ends with", and `describeCondition`, which says a condition in words.
 
 - A role can open the own orders of a person, those of their teams, those of their warehouses, or all. Every role that could see orders before sees all of them until you change it. The warehouses of a person are chosen on the page of people.
@@ -33,6 +34,7 @@ No version has been released. The packages carry the number 0.1.0 while they are
 
 ### Changed
 
+- `TextArea` in a dialog now has the rows it was given from the start. It showed one until something was typed.
 - On a real installation an administrator sets up the second step, a code from a phone app, before anything else opens. `SecondStep:RequiredForAdministrators` turns that off. The trial on your own computer does not ask for it.
 - The application asks the database about half as much for each page, and much less while nobody uses it. A list answers with 1,000 rows and within 15 seconds at most.
 

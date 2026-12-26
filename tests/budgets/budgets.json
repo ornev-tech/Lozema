@@ -76,6 +76,7 @@
   "src/Lozema.React/dist/lozema-react-conditions.js": { "gzip": 2400 },
   "src/Lozema.React/dist/lozema-react-dynamic-dates.js": { "gzip": 4500 },
   "src/Lozema.React/dist/lozema-react-messages.js": { "gzip": 3000 },
+  "src/Lozema.React/dist/lozema-react-work-dialog.js": { "gzip": 2700 },
   "src/Lozema.React/dist/lozema-react-filter-set.js": { "gzip": 3300 },
   "src/Lozema.React/dist/lozema-react-choose-filters.js": { "gzip": 2100 },
   "src/Lozema.React/dist/lozema-react-view-content.js": { "gzip": 1900 },

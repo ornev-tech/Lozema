@@ -139,6 +139,8 @@ export function TextArea({ value, onChange, rows = 3, maxRows = 10, maxLength, c
   useEffect(() => {
     const element = area.current;
     if (!element) return undefined;
+    /* A dialog opens after its content is there. Until then nothing in it has a height. */
+    grow(element, maxRows);
     let width = element.clientWidth;
     let frame = 0;
     const observer = new ResizeObserver(() => {

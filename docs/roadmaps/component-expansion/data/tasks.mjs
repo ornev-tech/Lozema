@@ -96,7 +96,7 @@ export const tasks = [
     accept: ['An approval from the bell runs the same check of rights, state and second person as its page', 'Pressing twice, or after somebody else decided, changes nothing and says so', 'A rejection can ask for its reason', 'Groups open and close, and their unread number is right', 'Important ones come first without hiding the time', 'Old notices without the new fields look as before'],
   }),
   task('CX-12', 'Dialog', '1.1', 'P2', '4.9', {
-    files: ['src/Lozema.React/overlays/Dialog.tsx', 'src/Lozema.React/overlays/Modal.tsx'],
+    state: 'built', evidence: ['`tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone', '`src/Lozema.React/work-dialog/place.test.ts`: limits of place and size'], files: ['src/Lozema.React/work-dialog/WorkDialog.tsx', 'src/Lozema.React/work-dialog/usePlace.ts', 'src/Lozema.Core/components/work-dialog/work-dialog.css'],
     have: 'Three widths, the whole screen on phones, focus kept inside and given back, the question about unsaved work.',
     missing: 'Moving, resizing with a smallest and largest size, a full screen button.',
     solution: '`WorkDialog` in a file of its own around the same Modal, with `movable`, `resizable`, `minSize`, `maxSize` and `canFill`. Moving by the title, and with the arrow keys on it. On phones nothing of it shows. Dialog itself does not grow. The earlier decision against it (study/v2/capabilities.md) is replaced by the order.',

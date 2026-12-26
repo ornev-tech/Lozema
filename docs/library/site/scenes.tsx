@@ -34,6 +34,7 @@ import * as Folders from '@lozema/react/file-manager';
 import * as Dates from '@lozema/react/dynamic-dates';
 import * as Filters from '@lozema/react/filter-set';
 import * as Messages from '@lozema/react/messages';
+import * as Work from '@lozema/react/work-dialog';
 import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
 import * as Special from '@lozema/react/special-charts';
@@ -1204,3 +1205,16 @@ export const MessagesDialog = (({ t }) => {
     </>
   );
 }) satisfies Sample;
+export const WorkDialogSizes: Sample = ({ t }) => {
+  const [size, setSize] = useState<'sm' | 'md' | 'lg' | null>(null);
+  return (
+    <>
+      <L.ButtonGroup label={t('المقاس عند الفتح', 'Size at first')} joined>
+        <L.Button onClick={() => setSize('sm')}>{t('صغير', 'Small')}</L.Button>
+        <L.Button onClick={() => setSize('md')}>{t('متوسط', 'Medium')}</L.Button>
+        <L.Button onClick={() => setSize('lg')}>{t('كبير', 'Large')}</L.Button>
+      </L.ButtonGroup>
+      <Work.WorkDialog open={size !== null} size={size ?? 'md'} movable resizable title={t('الشروط', 'Terms')} onClose={() => setSize(null)} footer={<L.CloseButton />}>{t('يمكن الإرجاع خلال 14 يومًا.', 'Returns are possible for 14 days.')}</Work.WorkDialog>
+    </>
+  );
+};

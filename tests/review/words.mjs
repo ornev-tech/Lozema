@@ -9,7 +9,7 @@ export const SECTIONS = [
   ['الحقول والنماذج', /^(fields|forms|more-forms|advanced-forms|rich-text|combined-fields|dynamic-dates|filter-set|messages|automation)$/],
   ['الاختيار من قائمة', /^(choices|advanced-choices|record-picker)$/],
   ['التاريخ والتقويم', /^(dates|event-calendar|planning)$/],
-  ['الرسائل والنوافذ', /^(feedback|overlays)$/],
+  ['الرسائل والنوافذ', /^(feedback|overlays|work-dialog)$/],
   ['عرض المحتوى', /^(content|change|extras|image-manager|advanced-records|layout|qr-code|attachments|reading|overview)$/],
   ['الرسوم والتحليل', /^(charts|advanced-charts|pivot-table)$/],
   ['الجداول', /^(data-grid|grid-.*|simple-table)$/],

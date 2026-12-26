@@ -179,3 +179,6 @@ function OpenConfirm({ title, children, confirmText, cancelText, danger = false,
     </Modal>
   );
 }
+
+/** What dialogs of Lozema in files of their own are made of. It may change with every version: pages use `Dialog`. */
+export const dialogParts = { Modal, DialogFoot };

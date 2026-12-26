@@ -243,7 +243,7 @@
 - **Solution:** `WorkDialog` in a file of its own around the same Modal, with `movable`, `resizable`, `minSize`, `maxSize` and `canFill`. Moving by the title, and with the arrow keys on it. On phones nothing of it shows. Dialog itself does not grow. The earlier decision against it (study/v2/capabilities.md) is replaced by the order.
 - **Release:** 1.1. **Priority:** P2
 - **Depends on:** nothing
-- **Where:** `src/Lozema.React/overlays/Dialog.tsx`, `src/Lozema.React/overlays/Modal.tsx`
+- **Where:** `src/Lozema.React/work-dialog/WorkDialog.tsx`, `src/Lozema.React/work-dialog/usePlace.ts`, `src/Lozema.Core/components/work-dialog/work-dialog.css`
 - **Elements:** Dialog
 - **Accepted when:**
   - The title can never be moved out of the window, also after the window shrinks
@@ -252,8 +252,8 @@
   - Full screen and back keeps what was typed and the focus
   - The question about unsaved work comes from every way of closing
   - Dialog is unchanged
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone; `src/Lozema.React/work-dialog/place.test.ts`: limits of place and size
 
 <a id="cx-13"></a>
 

@@ -1,8 +1,7 @@
 /** @jsxImportSource react */
 import { arrowStep, formatNumber, isRtl, place, type Side } from '@lozema/core';
 import { useEffectEvent, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
-import { announce, Button, useReader } from '../index';
-import { Modal } from '../overlays/Modal';
+import { announce, Button, dialogParts, useReader } from '../index';
 import { useWords } from './words';
 
 export interface TourStep {
@@ -114,7 +113,7 @@ function OpenTour({ steps, onStep, onClose }: Omit<ProductTourProps, 'open'>) {
     go(at + by);
   };
   return (
-    <Modal className={light ? 'lz-tour' : 'lz-tour lz-tour-dark'} titleId={`${id}title`} onAsk={() => onClose(false)}>
+    <dialogParts.Modal className={light ? 'lz-tour' : 'lz-tour lz-tour-dark'} titleId={`${id}title`} onAsk={() => onClose(false)}>
       {light ? <div ref={hole} className="lz-tour-light" style={{ '--lz-min': `${light.start}px`, '--lz-row': `${light.top}px`, '--lz-width': `${light.width}px`, '--lz-height': `${light.height}px` }} /> : null}
       {/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the arrow keys are a shorter way to what the buttons do */}
       <div ref={panel} className={light ? 'lz-tour-words' : 'lz-tour-words lz-tour-middle'} onKeyDown={onKeyDown}>
@@ -127,6 +126,6 @@ function OpenTour({ steps, onStep, onClose }: Omit<ProductTourProps, 'open'>) {
           <Button ref={next} data-first="" size="sm" variant="main" onClick={() => go(at + 1)}>{isLast ? words.done : words.next}</Button>
         </div>
       </div>
-    </Modal>
+    </dialogParts.Modal>
   );
 }

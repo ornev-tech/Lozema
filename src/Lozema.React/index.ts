@@ -37,7 +37,7 @@ export { SettingRow, type SettingRowProps } from './forms/SettingRow';
 export { TranslationFields, type TranslationFieldsProps, type TranslationLanguage } from './forms/TranslationFields';
 export { useLeaveGuard } from './forms/useLeaveGuard';
 export { Wizard, type WizardProps, type WizardStep } from './forms/Wizard';
-export { CloseButton, ConfirmDialog, Dialog, type ConfirmDialogProps, type DialogProps } from './overlays/Dialog';
+export { CloseButton, ConfirmDialog, Dialog, dialogParts, useCloseGuard, type ConfirmDialogProps, type DialogProps } from './overlays/Dialog';
 export { RecordPanel, type RecordPanelProps } from './overlays/RecordPanel';
 export { SidePanel, type SidePanelProps } from './overlays/SidePanel';
 export { useAddress } from './overlays/useAddress';

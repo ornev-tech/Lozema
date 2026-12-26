@@ -946,5 +946,31 @@
   "references": [],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-31",
+  "en": "Work dialog",
+  "ar": "نافذة العمل",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Longer work in a dialog hides the list that it is about",
+  "required": {
+   "purpose": "A dialog that people move by its title, resize at its corner and fill the screen with, with the pointer and with the keyboard",
+   "shows": [
+    "open",
+    "moved",
+    "resized",
+    "full",
+    "unsaved"
+   ]
+  },
+  "near": "LZ-OVL-01 has three fixed sizes and stands in the middle",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/work-dialog"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
  }
 ]

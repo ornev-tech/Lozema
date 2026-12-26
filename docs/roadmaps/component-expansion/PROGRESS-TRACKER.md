@@ -6,9 +6,9 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 43 |
+| Planned | 42 |
 | In progress | 0 |
-| Built, not merged | 4 |
+| Built, not merged | 5 |
 | Merged into develop | 3 |
 | Verified | 0 |
 | Blocked | 0 |
@@ -28,7 +28,7 @@ A task is merged only with a pull request, and nothing is finished without evide
 | [CX-09](IMPLEMENTATION-TASKS.md#cx-09) | MessageCenter | Built, not merged | - | `tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels; `src/Lozema.React/messages/list.test.ts`: order, the same message once; `PageMessagesTests.cs`: the form that the page reads |
 | [CX-10](IMPLEMENTATION-TASKS.md#cx-10) | RecordMarks | Planned | - | - |
 | [CX-11](IMPLEMENTATION-TASKS.md#cx-11) | NotificationCenter | Planned | - | - |
-| [CX-12](IMPLEMENTATION-TASKS.md#cx-12) | Dialog | Planned | - | - |
+| [CX-12](IMPLEMENTATION-TASKS.md#cx-12) | Dialog | Built, not merged | - | `tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone; `src/Lozema.React/work-dialog/place.test.ts`: limits of place and size |
 | [CX-13](IMPLEMENTATION-TASKS.md#cx-13) | RichTextEditor | Planned | - | - |
 | [CX-14](IMPLEMENTATION-TASKS.md#cx-14) | RichText on the server | Planned | - | - |
 | [CX-15](IMPLEMENTATION-TASKS.md#cx-15) | ComboChart | Planned | - | - |
