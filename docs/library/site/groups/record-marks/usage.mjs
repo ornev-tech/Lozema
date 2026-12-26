@@ -3,8 +3,7 @@ export const usage = {
   RecordMark: {
     when: ['لما هو خاص بسجل واحد الآن: مسودة لم تُرسل، أو شخص آخر يعمل عليه، أو علامة وضعها القارئ.', 'For what is special about one record right now: a draft that was not sent, somebody else working on it, or a mark of the reader.'],
     not: ['لحالة السجل في سير العمل، مثل «معتمد»، استخدم `StatusMark`. ولخبر عن الصفحة كلها استخدم `Callout`.', 'For the state of a record in its process, such as "Approved", use `StatusMark`. For news about the whole page use `Callout`.'],
-    keys: [['Tab', 'لا يتوقف عندها، فهي نص.', 'Does not stop here: it is text.']],
-    reader: ['تُقرأ الكلمات، والأيقونة زينة. وكذلك مع `quiet`.', 'The words are read out and the icon is decoration, with `quiet` too.'],
+    reader: ['تُقرأ الكلمات، والأيقونة زينة. وكذلك حين تظهر الأيقونة وحدها.', 'The words are read out and the icon is decoration, also when only the icon shows.'],
     arabic: ['يُعزل اسم الشخص، فلا يقلب اسم لاتيني ترتيب الجملة.', 'The name of the person is kept apart, so that a Latin name does not turn the sentence around.'],
     anatomy: [['icon', 'شكل مختلف لكل علامة.', 'A different shape for each mark.'], ['text', 'اسم العلامة، ومعه الشخص عند معرفته.', 'What the mark means, with the person when known.']],
     responsive: ['ينزل النص إلى سطر جديد عند الحاجة.', 'The text wraps when it has to.'],
@@ -31,7 +30,6 @@ export const usage = {
   StatusMark: {
     when: ['لكل سجل يمر بحالات: طلب، أو عقد، أو طلب إجازة.', 'For every record that goes through states: an order, a contract, a request for leave.'],
     not: ['لوصف حر أو عدة أوصاف معًا استخدم `Tags`. ولمسار الخطوات كلها استخدم `FlowDiagram`.', 'For free words, or several at once, use `Tags`. For the whole way with its steps use `FlowDiagram`.'],
-    keys: [['Tab', 'لا يتوقف عندها، فهي نص.', 'Does not stop here: it is text.']],
     reader: ['يُقرأ الاسم، والأيقونة واللون زينة.', 'The name is read out. Icon and color are decoration.'],
     arabic: ['لكل حالة اسم بالعربية واسم بالإنجليزية، ويظهر اسم لغة الصفحة.', 'Each state has a name in Arabic and one in English. The one of the page is shown.'],
     anatomy: [['icon', 'أيقونة الحالة.', 'The icon of the state.'], ['name', 'اسمها بلغة الصفحة.', 'Its name in the language of the page.']],
