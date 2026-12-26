@@ -146,7 +146,7 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', lang => {
     await within.poll(() => error.textContent()).toBe(w.tooLong);
     await field.getByRole('button', { name: w.ready }).click();
     await page.getByRole('menuitemradio', { name: w.last7 }).click();
-    expect([(await values(page)).slice(FROM, TO + 1), await error.count(), await from.inputValue()]).toEqual([['2026-12-17', '2026-12-23'], 0, '17/12/2026']);
+    await within.poll(async () => [(await values(page)).slice(FROM, TO + 1), await error.count(), await from.inputValue()]).toEqual([['2026-12-17', '2026-12-23'], 0, '17/12/2026']);
     await page.close();
   });
 

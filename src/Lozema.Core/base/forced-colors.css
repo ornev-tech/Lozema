@@ -48,6 +48,11 @@
   :root .lz-side::before {
     border-inline-end: 1px solid CanvasText;
   }
+  /* The bar over the side menu and the page: one line below both. */
+  :root .lz-top,
+  :root .lz-side::after {
+    border-block-end: 1px solid CanvasText;
+  }
   :root .lz-carousel-thumbs button:not([aria-current]) {
     border-color: Canvas;
   }

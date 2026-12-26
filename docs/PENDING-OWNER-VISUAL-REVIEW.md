@@ -377,9 +377,9 @@ The owner reviews the whole application once, after the implementation (decided 
 ![Dashboard](review/49-dashboard-en.png) ![A list](review/49-orders-ar.png) ![On a phone](review/49-phone-ar.png)
 
 - **Where:** after the next publishing, every page of https://staging.lozema.com
-- **Approved already, on 2026-12-25:** the layout with the wider side menu, the colors, Haly Blue as the default theme and the gray of the page, #F5F6F8. The questions are only about what the pictures did not show.
+- **Approved already, on 2026-12-25:** the layout with the wider side menu, the colors, Haly Blue as the default theme and the gray of the page, #F5F6F8. On 2026-12-26: one blue bar without a line above the page and the side menu, two arrows at the foot of the app menu, and the side menu open from the start. The questions are only about what the pictures did not show.
 - **Question:** is it right that the menus stay white under the blue header, that a phone keeps the logo and the person in its header, and that the third line of a chart is yellow, which is weak on white?
-- **Built meanwhile:** exactly that. The app menu and the header are 56 pixels, 48 on a phone. On a window below 1382 pixels the side menu gets narrower, so that a list keeps its last column. The two arrows at the foot of the app menu are gone, because the panel has a button of its own.
+- **Built meanwhile:** exactly that. The app menu and the header are 56 pixels, 48 on a phone. On a window below 1382 pixels the side menu gets narrower, so that a list keeps its last column. The two arrows stand above the settings, show all the time and point to where the side menu goes. The bar has one arrow only, the way back before the icon of the page, as asked for on the same day. The dashboard has no pages of its own, so it keeps the full width, and there the arrows open the menu above it.
 - **Other way:** a darker yellow for lines only, and a blue app menu with `data-lz-header="menu"` and the tokens of the header.
 
 ### 50. The folder icon and the look of the file manager

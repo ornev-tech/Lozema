@@ -37,14 +37,16 @@ const open = async (address: string, width = 1300, options: BrowserContextOption
   return { page, context };
 };
 const words = {
-  ar: { menu: 'القائمة الجانبية', back: 'الرجوع إلى الصفحة السابقة', main: 'القائمة الرئيسية', sales: 'المبيعات', people: 'الأشخاص والصلاحيات', settings: 'الإعدادات', dashboard: 'لوحة التحكم', find: 'ابحث في الصفحات', none: 'لا توجد صفحة بهذا الاسم', close: 'إغلاق القائمة', products: 'المنتجات', typed: 'orders', orders: 'الطلبات', users: 'المستخدمون', audit: 'سجل التدقيق', account: 'حساب منى أحمد', theme: 'المظهر', red: 'هالي ريد', contrast: 'تباين عالٍ', device: 'مثل الجهاز', out: 'تسجيل الخروج' },
-  en: { menu: 'Side menu', back: 'Back to the previous page', main: 'Main menu', sales: 'Sales', people: 'People and rights', settings: 'Settings', dashboard: 'Dashboard', find: 'Find a page', none: 'No page has this name', close: 'Close the menu', products: 'Products', typed: 'الطلبات', orders: 'Orders', users: 'Users', audit: 'Audit log', account: 'Account of Mona Ahmed', theme: 'Theme', red: 'Haly Red', contrast: 'High contrast', device: 'Same as the device', out: 'Sign out' },
+  ar: { menu: 'القائمة الجانبية', back: 'الرجوع إلى الصفحة السابقة', main: 'القائمة الرئيسية', sales: 'المبيعات', people: 'الأشخاص والصلاحيات', settings: 'الإعدادات', dashboard: 'لوحة التحكم', find: 'ابحث في الصفحات', none: 'لا توجد صفحة بهذا الاسم', products: 'المنتجات', typed: 'orders', orders: 'الطلبات', users: 'المستخدمون', audit: 'سجل التدقيق', account: 'حساب منى أحمد', theme: 'المظهر', red: 'هالي ريد', contrast: 'تباين عالٍ', device: 'مثل الجهاز', out: 'تسجيل الخروج' },
+  en: { menu: 'Side menu', back: 'Back to the previous page', main: 'Main menu', sales: 'Sales', people: 'People and rights', settings: 'Settings', dashboard: 'Dashboard', find: 'Find a page', none: 'No page has this name', products: 'Products', typed: 'الطلبات', orders: 'Orders', users: 'Users', audit: 'Audit log', account: 'Account of Mona Ahmed', theme: 'Theme', red: 'Haly Red', contrast: 'High contrast', device: 'Same as the device', out: 'Sign out' },
 } as const;
 
 describe.concurrent.each(['ar', 'en'] as const)('%s', (lang: Lang) => {
   const w = words[lang];
   const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
   const menuButton = (page: Page) => page.locator('.lz-top [data-lz-toggle-side]');
+  const arrows = (page: Page) => page.locator('.lz-side-end > [data-lz-toggle-side]');
+  const isFocused = (one: ReturnType<Page['locator']>) => one.evaluate(e => e === document.activeElement);
   const sideWidth = (page: Page) => page.locator('.lz-shell > .lz-side').evaluate(e => e.getBoundingClientRect().width);
   const at = (page: Page) => new URL(page.url()).pathname.replace(/^\/(open|closed|list)-(ar|en)-/, '');
 
@@ -72,18 +74,63 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', (lang: Lang) => {
     }
   });
 
-  test('the panel closes with its own button, the header opens it again, and the choice is kept', async () => {
+  test('the two arrows at the foot close the panel and open it again, and the choice is kept', async () => {
     const { page, context } = await open(`open-${lang}-products`);
-    /* While the panel is open, the header does not repeat its button. */
-    expect(await menuButton(page).isVisible()).toBe(false);
-    await button(page, w.close).click();
-    expect([await sideWidth(page), await menuButton(page).getAttribute('aria-expanded'), await button(page, w.sales).evaluate(e => e === document.activeElement)]).toEqual([56, 'false', true]);
+    const saved = async () => (await context.cookies()).find(c => c.name === 'lozema-side')?.value;
+    /* The arrows stand between the sections and the settings, and the header does not repeat them. */
+    const [two, settings] = [(await arrows(page).boundingBox())!, (await button(page, w.settings).boundingBox())!];
+    expect([await menuButton(page).isVisible(), two.x, settings.y - two.y < 60, settings.y > two.y]).toEqual([false, settings.x, true, true]);
+    expect([await arrows(page).getAttribute('aria-expanded'), await arrows(page).getAttribute('aria-label')]).toEqual(['true', w.menu]);
+    const turned = () => arrows(page).locator('.lz-icon').first().evaluate(e => getComputedStyle(e).rotate);
+    expect(await turned()).toBe('none');
+    /* One arrow stands in the bar, the way back. The name of the section has none beside it. */
+    expect(await page.locator('.lz-area > header :is(button, a)').count()).toBe(0);
+    await arrows(page).click();
+    expect([await sideWidth(page), await arrows(page).getAttribute('aria-expanded'), await isFocused(arrows(page)), await menuButton(page).isVisible()]).toEqual([56, 'false', true, false]);
+    await expect.poll(turned).toBe('180deg');
     expect((await context.cookies()).find(c => c.name === 'lozema-side')).toMatchObject({ value: 'closed', sameSite: 'Lax', path: '/' });
-    await menuButton(page).click();
-    expect([await sideWidth(page) > 200, (await context.cookies()).find(c => c.name === 'lozema-side')?.value, await menuButton(page).getAttribute('aria-expanded')]).toEqual([true, 'open', 'true']);
-    /* The button that was pressed is gone now, and the focus is not lost with it. */
-    expect(await page.evaluate(() => document.activeElement!.getAttribute('aria-label'))).toBe(w.close);
+    await page.keyboard.press('Enter');
+    expect([await sideWidth(page) > 200, await saved(), await arrows(page).getAttribute('aria-expanded'), await isFocused(arrows(page))]).toEqual([true, 'open', 'true', true]);
+    await arrows(page).click();
+    expect([await sideWidth(page), await saved(), await isFocused(arrows(page))]).toEqual([56, 'closed', true]);
     await context.close();
+  });
+
+  test('the bar above the side menu and the header are one piece: one color, one height and no line between them', async () => {
+    for (const start of ['open', 'list']) {
+      const { page, context } = await open(`${start}-${lang}-products`);
+      if (start === 'list') await arrows(page).click();
+      expect(await sideWidth(page)).toBeGreaterThan(200);
+      for (const theme of ['azure-accessible', 'azure-classic', 'azure-dark', 'haly', 'haly-red', 'lozema-white', 'contrast']) {
+        for (const header of ['', 'menu']) {
+          await page.evaluate(([name, color]) => { document.documentElement.dataset['lzTheme'] = name; if (color) document.body.dataset['lzHeader'] = color; else delete document.body.dataset['lzHeader']; }, [theme, header]);
+          const seen = () => page.evaluate(() => {
+            const [side, top, nav] = [document.querySelector('.lz-side')!, document.querySelector('.lz-top')!, document.querySelector('.lz-nav')!];
+            const look = (style: CSSStyleDeclaration) => [style.backgroundColor, style.boxShadow, style.borderInlineEndWidth];
+            const [a, b] = [side.getBoundingClientRect(), top.getBoundingClientRect()];
+            return {
+              isOneLook: JSON.stringify(look(getComputedStyle(side, '::after'))) === JSON.stringify(look(getComputedStyle(top))),
+              gap: getComputedStyle(side).direction === 'rtl' ? a.left - b.right : b.left - a.right,
+              edge: getComputedStyle(side).borderInlineEndWidth,
+              /* The pages, with their line and their scroll bar, begin below it. */
+              pages: nav.getBoundingClientRect().top - b.bottom,
+            };
+          });
+          await expect.poll(seen, { message: `${start} ${theme} ${header}` }).toEqual({ isOneLook: true, gap: 0, edge: '0px', pages: 0 });
+        }
+      }
+      if (start === 'open') {
+        /* The name of the section stays there while its pages scroll. */
+        const place = await page.evaluate(() => {
+          document.querySelector<HTMLElement>('.lz-area:not([hidden]) > a')!.style.marginBlockEnd = '2000px';
+          document.querySelector('.lz-nav')!.scrollTop = 500;
+          const box = document.querySelector('.lz-area:not([hidden]) > header')!.getBoundingClientRect();
+          return [document.querySelector('.lz-nav')!.scrollTop, box.top, box.height, box.width];
+        });
+        expect(place).toEqual([500, 0, 56, await sideWidth(page) - 56]);
+      }
+      await context.close();
+    }
   });
 
   test('the rail has an icon for each section, and beside it stand the pages of one section only', async () => {
@@ -107,8 +154,8 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', (lang: Lang) => {
     expect([await sideWidth(page), await menu.isVisible(), (await context.cookies()).find(c => c.name === 'lozema-side')?.value]).toEqual([56, false, 'closed']);
     await icon(w.sales).click();
     expect([await names(), await sideWidth(page) > 200]).toEqual([[w.products, w.orders], true]);
-    await button(page, w.close).click();
-    expect([await sideWidth(page), await icon(w.sales).evaluate(e => e === document.activeElement)]).toEqual([56, true]);
+    await arrows(page).click();
+    expect([await sideWidth(page), await icon(w.sales).getAttribute('aria-expanded'), await isFocused(arrows(page))]).toEqual([56, 'false', true]);
     await context.close();
   });
 
@@ -146,6 +193,11 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', (lang: Lang) => {
     expect([await drawer.count(), await drawer.getByRole('link', { name: w.users }).isVisible(), await drawer.getByRole('link', { name: w.orders }).isVisible()]).toEqual([1, true, false]);
     await page.keyboard.press('Escape');
     expect([await drawer.count(), await button(page, w.sales).evaluate(e => e === document.activeElement), await mainWidth()]).toEqual([0, true, before]);
+    /* The arrows open and close the pages there too. */
+    await arrows(page).click();
+    expect([await drawer.count(), await arrows(page).getAttribute('aria-expanded'), await mainWidth()]).toEqual([1, 'true', before]);
+    await arrows(page).click();
+    expect([await drawer.count(), await arrows(page).getAttribute('aria-expanded'), await isFocused(arrows(page))]).toEqual([0, 'false', true]);
     /* It was not a choice about the other pages. */
     expect((await context.cookies()).find(c => c.name === 'lozema-side')).toBeUndefined();
     await button(page, w.sales).click();

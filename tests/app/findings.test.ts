@@ -154,7 +154,7 @@ describe.each(LANGUAGES)('%s', lang => {
 
   test('F-008: with the menu closed every page is still reached', async () => {
     const page = await visit('/products');
-    const close = page.locator('.lz-area:not([hidden]) [data-lz-toggle-side]');
+    const close = page.locator('.lz-side-end [data-lz-toggle-side]');
     const nav = page.locator('nav.lz-nav');
     const all = await page.locator('.lz-side nav a').evaluateAll(links => links.map(a => a.getAttribute('href')!));
     /* The script of the frame says so when it has started. */

@@ -132,8 +132,8 @@ const readApplication = root => fs.globSync(`${APPLICATION}/**/*.tsx`, { cwd: ro
 export const testsOf = source => [...source.matchAll(/^\s*test\((?:'((?:[^'\\]|\\.)+)'|"([^"]+)")/gm)].map(found => (found[1] ?? found[2]).replaceAll("\\'", "'"));
 
 const words = {
-  ar: { dir: 'rtl', title: 'مكتبة مكونات لوزيما', intro: 'كل مكوّن بمثاله الحي وحالاته وشيفرته وشكله في كل مظهر واختباراته.', status: 'قيد التطوير: لم يُنشر إصدار بعد.', skip: 'تجاوز إلى المحتوى', menu: 'القائمة الجانبية', sections: 'أقسام المكتبة', find: 'ابحث في الصفحات', noPage: 'لا توجد صفحة بهذا الاسم', close: 'إغلاق القائمة', back: 'الرجوع إلى الصفحة السابقة', search: 'ابحث عن مكوّن', language: 'اللغة', theme: 'المظهر', main: 'المكونات', guides: 'الأدلة', onPage: 'في هذه الصفحة', tools: 'الأدوات والسجلات', home: 'كل المكونات', editor: 'محرر المظهر', device: 'مثل الجهاز', contrast: 'تباين عالٍ', count: 'عدد المكونات', pages: 'عدد الصفحات' },
-  en: { dir: 'ltr', title: 'Lozema component library', intro: 'Every component with its live example, its states, its code, its look in every theme and its tests.', status: 'In development: nothing has been released yet.', skip: 'Skip to content', menu: 'Side menu', sections: 'Sections', find: 'Find a page', noPage: 'No page has this name', close: 'Close the menu', back: 'Back to the previous page', search: 'Find a component', language: 'Language', theme: 'Theme', main: 'Components', guides: 'Guides', onPage: 'On this page', tools: 'Tools and records', home: 'All components', editor: 'Theme editor', device: 'Same as the device', contrast: 'High contrast', count: 'Components', pages: 'Pages' },
+  ar: { dir: 'rtl', title: 'مكتبة مكونات لوزيما', intro: 'كل مكوّن بمثاله الحي وحالاته وشيفرته وشكله في كل مظهر واختباراته.', status: 'قيد التطوير: لم يُنشر إصدار بعد.', skip: 'تجاوز إلى المحتوى', menu: 'القائمة الجانبية', sections: 'أقسام المكتبة', find: 'ابحث في الصفحات', noPage: 'لا توجد صفحة بهذا الاسم', back: 'الرجوع إلى الصفحة السابقة', search: 'ابحث عن مكوّن', language: 'اللغة', theme: 'المظهر', main: 'المكونات', guides: 'الأدلة', onPage: 'في هذه الصفحة', tools: 'الأدوات والسجلات', home: 'كل المكونات', editor: 'محرر المظهر', device: 'مثل الجهاز', contrast: 'تباين عالٍ', count: 'عدد المكونات', pages: 'عدد الصفحات' },
+  en: { dir: 'ltr', title: 'Lozema component library', intro: 'Every component with its live example, its states, its code, its look in every theme and its tests.', status: 'In development: nothing has been released yet.', skip: 'Skip to content', menu: 'Side menu', sections: 'Sections', find: 'Find a page', noPage: 'No page has this name', back: 'Back to the previous page', search: 'Find a component', language: 'Language', theme: 'Theme', main: 'Components', guides: 'Guides', onPage: 'On this page', tools: 'Tools and records', home: 'All components', editor: 'Theme editor', device: 'Same as the device', contrast: 'High contrast', count: 'Components', pages: 'Pages' },
 };
 
 /* The guides are written in docs/guides and read by guides/guides.mjs. */
@@ -145,6 +145,9 @@ const guideArea = name => {
   if (!found) throw new Error(`The guide ${name} stands in no area of docs/library/site/areas.mjs`);
   return found;
 };
+
+/* These have an icon of their own and the whole width. */
+const isAlone = name => ['index', 'theme-editor'].includes(name);
 
 /* One icon for each area; its panel holds the page of the area, then its guides, groups and tools under a heading each. */
 const menuOf = ({ lang, name, up, icon }) => {
@@ -167,11 +170,11 @@ const menuOf = ({ lang, name, up, icon }) => {
   });
   const own = panels.find(({ files }) => files.includes(name));
   const opener = area => `<button type="button" ${button} data-lz-area aria-controls="menu-${area.id}" aria-expanded="false"${area === own ? ' aria-current="true"' : ''} data-lz-name><span class="lz-sr">${area.title}</span>${icon(area.icon)}</button>`;
-  const panel = area => `<div class="lz-area" id="menu-${area.id}"${area === (own ?? panels[0]) ? '' : ' hidden'}><header><div><h2>${area.title}</h2><p>${w.pages}: <bdi class="lz-num">${area.files.length}</bdi></p></div><button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-btn-sm" data-lz-toggle-side aria-expanded="false" aria-label="${w.close}">${icon('back')}</button></header><div class="lz-box">${icon('search')}<input class="lz-input" dir="auto" autocomplete="off" placeholder="${w.find}" aria-label="${w.find}" data-lz-find-page></div>${area.links}<p aria-live="polite" data-lz-no-page="${w.noPage}"></p></div>`;
+  const panel = area => `<div class="lz-area" id="menu-${area.id}"${area === (own ?? panels[0]) ? '' : ' hidden'}><header><div><h2>${area.title}</h2><p>${w.pages}: <bdi class="lz-num">${area.files.length}</bdi></p></div></header><div class="lz-box">${icon('search')}<input class="lz-input" dir="auto" autocomplete="off" placeholder="${w.find}" aria-label="${w.find}" data-lz-find-page></div>${area.links}<p aria-live="polite" data-lz-no-page="${w.noPage}"></p></div>`;
   return `<aside class="lz-side lz-side-areas" aria-label="${w.menu}"><a class="lz-logo lz-logo-header" href="${up}index.html" aria-label="Lozema"></a>
 <nav class="lz-areas" aria-label="${w.sections}">${alone('index', 'home', 'home')}${panels.map(opener).join('')}</nav>
 <nav class="lz-nav" aria-label="${w.main}">${panels.map(panel).join('')}</nav>
-<div class="lz-side-end"><nav aria-label="${w.editor}">${alone('theme-editor', 'gear', 'editor')}</nav></div></aside>`;
+<div class="lz-side-end"><button type="button" ${button} data-lz-toggle-side aria-expanded="${!isAlone(name)}" aria-label="${w.menu}" data-lz-name>${icon('back')}${icon('back')}</button><nav aria-label="${w.editor}">${alone('theme-editor', 'gear', 'editor')}</nav></div></aside>`;
 };
 
 /* The header names the area of the page. The theme editor puts its own title and buttons there, see PageHeader; other pages show examples of it, which must stay where they are. */
@@ -199,7 +202,7 @@ const page = ({ lang, name, title, body, icon, scripts = [], sheets = {} }) => {
 ${sheetTags(`${up}../`, sheets)}<link rel="stylesheet" media="print" href="${up}../assets/${assets.sheet('lozema-print')}">
 ${scriptTags(`${up}../`, ['site', ...scripts])}
 </head>
-<body class="lz-app" data-lz-side="${['index', 'theme-editor'].includes(name) ? 'none' : 'open'}">
+<body class="lz-app" data-lz-side="${isAlone(name) ? 'none' : 'open'}">
 <a class="lz-skip" href="#main">${w.skip}</a>
 <header class="lz-top">
 <button type="button" class="${button}" data-lz-toggle-side aria-expanded="false" aria-label="${w.menu}" data-lz-name>${icon('menu')}</button>

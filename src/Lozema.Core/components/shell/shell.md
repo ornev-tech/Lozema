@@ -7,10 +7,10 @@ App menu, side menu, header and content from plain HTML. The two menus are as ta
 | Page | `<body class="lz-app" data-lz-side="open">`. The server writes `closed` when the cookie `lozema-side` says so, so nothing jumps, and `none` for a page that is a section by itself |
 | First Tab stop | `<a class="lz-skip" href="#main">` and `<main class="lz-main" id="main" tabindex="-1">` |
 | Header | `<header class="lz-top">` with the menu button, the back arrow, `.lz-top-page`, `.lz-top-mid` for the search and `.lz-top-end` for the rest. `data-lz-own` holds how many buttons stand in `.lz-side-own`, which a phone shows at the end of the header |
-| Color of the header | the tokens `--lozema-bar-*`, which are the surface of the side menu unless the theme says otherwise. `data-lz-header="menu"` on the body gives it the color of the app menu |
+| Color of the header | the tokens `--lozema-bar-*`, for the header and for the bar above the side menu, which are one piece. They are the surface of the side menu unless the theme says otherwise. `data-lz-header="menu"` on the body gives it the color of the app menu |
 | Name of the page | `<div class="lz-top-page">` with the icon and an `<h1>`, or a link to the list on a page below it. A title in the header needs `data-lz-title="top"` on the body, and in the content a copy with `lz-in-content` for narrow screens and paper. The buttons of the page go into `<div class="lz-top-actions">` at the end of `.lz-top-end`, with a copy in the same way. React: `PageHeader` does it by itself where `AppShell`, or a page with `data-lz-page-title` and `data-lz-page-actions` in the header, gives it the places |
 | Button of the frame | `class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn"`. With `data-lz-name` its name shows beside it |
-| Menu buttons | `data-lz-toggle-side`: closes and opens the side menu; below 1200px it opens the drawer. The one in the header shows below 992px, while the side menu is closed, and always with `lz-stays`, for a menu without sections |
+| Menu buttons | `data-lz-toggle-side`: closes and opens the side menu; below 1200px it opens the drawer. The one in the header shows below 992px only. From there on two arrows at the foot of the app menu open and close it: a button in `.lz-side-end` that holds the icon `back` twice |
 | Back arrow | `data-lz-back="/"` holds the home page, `data-lz-back-skip="/account/sign-in"` the pages it never returns to, with a space between them |
 | Side menu | `<aside class="lz-side lz-side-areas" aria-label>` inside `<div class="lz-shell">`, with the logo `a.lz-logo.lz-logo-header`, `nav.lz-areas`, `nav.lz-nav`, `.lz-side-end` and `.lz-side-own` for the notices and the account. See below |
 | Page in the menu | `<a href aria-current="page">`, icon, `<span>name</span>`, and a `.lz-badge` when there is a number. Leave out pages the person may not open |
@@ -33,10 +33,10 @@ The rail `nav.lz-areas` holds one icon for each section. Pressing it shows the p
 | Icon of a section | `<button data-lz-area aria-controls="id" aria-expanded="false" data-lz-name>` with `<span class="lz-sr">name</span>` and the icon. `aria-current="true"` when the open page belongs to it |
 | Icon of a page that is a section by itself, such as the dashboard | the same as a link: `<a href data-lz-name>`, `aria-current="page"` when it is open. Write `data-lz-side="none"` on its page: it then has the full width, and the pages of a section open above it |
 | Pages of a section | `<div class="lz-area" id="id">`, all but one with `hidden`: the one of the open page shows, or else the first |
-| Its head | `<header>` with `<div><h2>name</h2><p>number of pages</p></div>` and a button `data-lz-toggle-side` that closes the menu |
+| Its head | `<header>` with `<div><h2>name</h2><p>number of pages</p></div>`. It stands in the bar of the header, above the pages, and does not scroll with them |
 | Field that finds a page | `<div class="lz-box">` with the icon and `<input class="lz-input" data-lz-find-page>`. It looks at the name, `data-lz-other` and `data-lz-words`. `<p aria-live="polite" data-lz-no-page="words">` at the end says when nothing fits |
 | Headings between the pages | `<h3>` |
-| Foot of the rail | `.lz-side-end` with the icon of the settings, then `.lz-side-own` |
+| Foot of the rail | `.lz-side-end` with the two arrows and the icon of the settings, then `.lz-side-own` |
 
 Leave out pages that the person may not open, and a section without pages. From 1200px the pages stand beside the content; on narrower screens they open above it, below 992px in the drawer.
 

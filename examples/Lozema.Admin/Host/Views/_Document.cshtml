@@ -45,7 +45,7 @@
     var isTop = marked is not null && MainMenu.IsAt(Url.Content(marked.Address)!, Context.Request.PathBase + Context.Request.Path) && (string?)ViewData["Title"] == marked.Name.ToString(Texts);
     var hasPanel = sections.Any(section => !section.IsPage && section.Pages.Contains(marked!));
 <body class="lz-app" data-lz-side="@(!hasPanel ? "none" : look.MenuCollapsed ? "closed" : "open")" data-lz-title="@(isTop ? "top" : null)" data-theme-choice="@ShellLook.ThemeChoice(look)">
-  <partial name="~/Host/Views/_Shell.cshtml" view-data="@(new ViewDataDictionary(ViewData) { ["Body"] = RenderBody(), ["Sections"] = sections, ["Marked"] = marked, ["IsTop"] = isTop, ["Digits"] = look.Digits })" />
+  <partial name="~/Host/Views/_Shell.cshtml" view-data="@(new ViewDataDictionary(ViewData) { ["Body"] = RenderBody(), ["IsSideOpen"] = hasPanel && !look.MenuCollapsed, ["Sections"] = sections, ["Marked"] = marked, ["IsTop"] = isTop, ["Digits"] = look.Digits })" />
   <script type="module" src="~/host/shell.js" asp-append-version="true"></script>
 </body>
 }

@@ -13,7 +13,6 @@ public static class ShellTexts
     public static readonly LocalText FindPage = "ابحث في الصفحات";
     public static readonly LocalText NoSuchPage = "لا توجد صفحة بهذا الاسم";
     public static readonly LocalText Version = "الإصدار";
-    public static readonly LocalText CloseMenu = "إغلاق القائمة";
     public static readonly LocalText Search = "ابحث عن صفحة أو أمر";
     public static readonly LocalText Sales = "المبيعات";
     public static readonly LocalText Modules = "الوحدات";

@@ -55,7 +55,7 @@ describe.concurrent.each(languages)('%s', language => {
     const { page } = await stage.open('AppShell', language);
     const width = () => page.locator('.lz-side').evaluate(one => one.getBoundingClientRect().width);
     const before = await width();
-    await page.locator('.lz-area:visible [data-lz-toggle-side]').click();
+    await page.locator('.lz-side-end [data-lz-toggle-side]').click();
     await within.poll(width).toBeLessThan(before / 2);
     await page.setViewportSize({ width: 390, height: 800 });
     await page.locator('.lz-top [data-lz-toggle-side]').click();

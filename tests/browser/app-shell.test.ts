@@ -159,7 +159,7 @@ describe.concurrent.each(['ar', 'en'] as const)('%s', lang => {
     await within.poll(count).toEqual(['0', true]);
     await within.poll(() => page.locator('.lz-notice-new').count()).toBe(0);
     await page.keyboard.press('Escape');
-    await page.locator('.lz-area:visible [data-lz-toggle-side]').click();
+    await page.locator('.lz-side-end [data-lz-toggle-side]').click();
     await within.poll(async () => (await root(page)).side).toBe('closed');
     /* It stays closed on the next page. */
     await page.getByRole('main').getByRole('link', { name: w.all }).click();

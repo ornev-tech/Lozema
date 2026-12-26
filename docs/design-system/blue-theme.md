@@ -8,7 +8,7 @@ The scheme gave the page a light blue, #F2F8FD. On the same day the owner chose 
 
 ## Rules of the scheme
 
-- The header is the primary blue. The app menu and the side menu are white.
+- The header is the primary blue and goes on above the side menu without a line. The app menu and the side menu are white.
 - Yellow is an accent: the main button in the header and the number of notices. Its text is navy.
 - Status colors are for a status only.
 - Charts: primary, dark navy, yellow, gray. A fifth series takes the gray again.
@@ -92,4 +92,4 @@ The yellow of the third series has 1.6:1 on white, below the 3:1 that WCAG asks 
 | #FFFFFF | primary | #0071DC | header-focus, rail-active-icon |
 | #FFFFFF | text-secondary | #68696F | header-search-text |
 
-`header-*` colors the app menu and `bar-*` the header beside it, see `src/Lozema.Core/components/shell/shell.md`.
+`header-*` colors the app menu and `bar-*` the header beside it with the bar above the side menu, see `src/Lozema.Core/components/shell/shell.md`.

@@ -101,8 +101,9 @@
   --lozema-text-muted: var(--lozema-text-muted-chosen);
 }
 
-/* The header beside the menus has colors of its own. With data-lz-header="menu" on the body it wears those of the app menu. */
-.lz-app:not([data-lz-header="menu"]) .lz-top {
+/* The header and the bar above the side menu, which is a part of it, have colors of their own. With data-lz-header="menu" on the body they wear those of the app menu. */
+.lz-app:not([data-lz-header="menu"]) :is(.lz-top, .lz-area > header),
+.lz-app:not([data-lz-header="menu"]) .lz-side::after {
   --lozema-header-bg: var(--lozema-bar-bg);
   --lozema-header-edge: var(--lozema-bar-edge);
   --lozema-header-text: var(--lozema-bar-text);

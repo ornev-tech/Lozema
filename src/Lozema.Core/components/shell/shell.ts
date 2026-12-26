@@ -97,9 +97,9 @@ export const startShell = (options: { search?: SearchOptions } = {}): (() => voi
   const ownArea = () => areaButtons().find(button => button.hasAttribute('aria-current')) ?? areaButtons()[0];
   let shownArea = areaButtons().find(button => areaOf(button)?.hidden === false) ?? ownArea();
   const showState = () => {
-    const isBeside = staysBeside() && !isClosed();
-    for (const button of buttons()) button.setAttribute('aria-expanded', String(isBeside));
-    for (const button of areaButtons()) button.setAttribute('aria-expanded', String(button === shownArea && (isBeside || closeDrawer !== null)));
+    const isOpen = closeDrawer !== null || (staysBeside() && !isClosed());
+    for (const button of buttons()) button.setAttribute('aria-expanded', String(isOpen));
+    for (const button of areaButtons()) button.setAttribute('aria-expanded', String(isOpen && button === shownArea));
   };
   const findPages = (area: Element | null | undefined) => {
     const query = area?.querySelector<HTMLInputElement>('[data-lz-find-page]')?.value ?? '';
@@ -156,12 +156,9 @@ export const startShell = (options: { search?: SearchOptions } = {}): (() => voi
     });
   };
   const setSide = (next: SideChoice) => {
-    const pressed = document.activeElement;
     app.dataset['lzSide'] = next;
     save('lozema-side', next);
     showState();
-    /* The button in the menu goes with it, and the one in the header when the menu comes. So the focus moves to the one that does the opposite. */
-    if (pressed && !pressed.checkVisibility()) (next === 'closed' ? shownArea : areaOf(shownArea)?.querySelector<HTMLElement>('[data-lz-toggle-side]'))?.focus();
     tell('lozema:side', next);
   };
   const toggleSide = (button: HTMLElement) => {

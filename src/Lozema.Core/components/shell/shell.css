@@ -207,6 +207,13 @@
   grid-area: 1 / 1 / 5;
   background: var(--lozema-header-bg);
 }
+/* The bar of the header goes on above the pages of the side menu, as one piece in one color. */
+.lz-side::after {
+  content: "";
+  grid-area: 1 / 2;
+  background: var(--lozema-header-bg);
+  box-shadow: inset 0 -1px var(--lozema-header-edge);
+}
 .lz-side > .lz-logo-header {
   grid-area: 1 / 1;
 }
@@ -229,6 +236,13 @@
 }
 .lz-side-end {
   grid-row: 3;
+}
+/* Two arrows, which point to where the side menu goes. */
+.lz-side-end .lz-icon + .lz-icon {
+  margin-inline-start: calc(-1 * var(--lozema-space-5));
+}
+.lz-side-end > [aria-expanded="false"][data-lz-toggle-side] > .lz-icon {
+  rotate: 180deg;
 }
 .lz-side-own {
   grid-row: 4;
@@ -272,7 +286,7 @@
   gap: 2px;
 }
 .lz-nav {
-  grid-area: 1 / 2 / 5;
+  grid-area: 2 / 2 / 5;
   padding: 0 var(--lozema-space-2) var(--lozema-space-2);
   border-inline-end: var(--lozema-line) var(--lozema-border-subtle);
   overflow-y: auto;
@@ -333,30 +347,24 @@
     min-block-size: var(--lozema-target-touch);
   }
 }
-/* The pages of one section: its name, how many there are, a field that finds one of them, and the pages. Its head goes on the line of the header. */
+/* The pages of one section: a field that finds one of them, and the pages. The name of the section and how many pages it has stand in the bar above them, which does not scroll. */
 .lz-area > header {
-  position: sticky;
+  position: absolute;
   inset-block-start: 0;
-  z-index: 1;
+  inset-inline: var(--lozema-rail-width) 0;
   display: flex;
-  flex: none;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--lozema-space-2);
   block-size: var(--lozema-header-height);
-  margin-inline: calc(-1 * var(--lozema-space-2));
-  padding-inline: calc(var(--lozema-space-2) + var(--lozema-space-2-5)) var(--lozema-space-2);
-  border-block-end: var(--lozema-line) var(--lozema-border-subtle);
-  background: var(--lozema-nav-bg);
+  padding-inline: calc(var(--lozema-space-2) + var(--lozema-space-2-5));
+  color: var(--lozema-header-text);
 }
 .lz-area h2 {
   padding: 0;
-  color: var(--lozema-text-primary);
+  color: inherit;
   font-size: var(--lozema-body-size);
   line-height: var(--lozema-caption-line);
   text-transform: none;
 }
-.lz-area > header p,
 .lz-area > [data-lz-no-page],
 .lz-area > .lz-box > .lz-icon {
   color: var(--lozema-text-muted);
@@ -418,8 +426,8 @@
     z-index: var(--lozema-layer-header);
     inline-size: var(--lz-side);
   }
-  /* The icons of the app menu open the pages. */
-  .lz-app:not([data-lz-side="closed"]) .lz-top > [data-lz-toggle-side]:not(.lz-stays),
+  /* The arrows at the foot of the app menu do the same. */
+  .lz-top > [data-lz-toggle-side],
   /* The header names the page. */
   [data-lz-title="top"] .lz-in-content {
     display: none;
@@ -437,6 +445,7 @@
     display: contents;
   }
   .lz-shell > .lz-side::before,
+  .lz-shell > .lz-side::after,
   .lz-shell > .lz-side > :is(.lz-areas, .lz-nav, .lz-side-end),
   .lz-top-page,
   .lz-top-actions {

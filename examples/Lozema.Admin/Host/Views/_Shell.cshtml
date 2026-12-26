@@ -94,7 +94,6 @@
         <div class="lz-area" id="shell-@area.Id" hidden="@(area != shown)">
           <header>
             <div><h2>@area.Name.ToString(Texts)</h2><p>@string.Format(System.Globalization.CultureInfo.CurrentCulture, ShellTexts.PageCount.ToString(Texts), ShellLook.Number(area.Pages.Count, (string?)ViewData["Digits"]))</p></div>
-            <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-btn-sm" data-lz-toggle-side aria-expanded="false" aria-label="@ShellTexts.CloseMenu.ToString(Texts)">@LozemaIcons.Of("back")</button>
           </header>
           <div class="lz-box">@LozemaIcons.Of("search")<input class="lz-input" dir="auto" autocomplete="off" placeholder="@ShellTexts.FindPage.ToString(Texts)" aria-label="@ShellTexts.FindPage.ToString(Texts)" data-lz-find-page></div>
           @foreach (var group in area.Pages.GroupBy(page => page.Section))
@@ -113,6 +112,7 @@
       }
     </nav>
     <div class="lz-side-end">
+      <button type="button" class="lz-btn lz-btn-quiet lz-btn-icon lz-frame-btn" data-lz-toggle-side aria-expanded="@(ViewData["IsSideOpen"] is true ? "true" : "false")" aria-label="@ShellTexts.SideMenu.ToString(Texts)" data-lz-name>@LozemaIcons.Of("back")@LozemaIcons.Of("back")</button>
       @foreach (var area in sections.Where(area => area.Id == MenuSection.Settings))
       {
         Icon(area);
