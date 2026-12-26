@@ -65,6 +65,13 @@ export const outside = [
   one('Polar chart', 'الرسم القطبي', 'large', 'Hours, months and shapes on a circle', 'D:PolarChart'),
   one('Range selector', 'محدد الفترة', 'large', 'A part of a long time, chosen below its chart', 'D:RangeSelector'),
   one('Chosen filters', 'فلاتر يختارها المستخدم', 'recommended', 'The filter bar shows all its filters to everybody and does not name the active ones', 'F:FilterItem,ViewSettingsDialog'),
+  one('Message center', 'مركز الرسائل', 'recommended', 'Errors, warnings and notes of one page stand in different places, and only the errors lead to their fields', ''),
+  one('Work dialog', 'نافذة العمل', 'recommended', 'Longer work in a dialog hides the list that it is about', ''),
+  one('Marks on records', 'علامات السجلات', 'recommended', 'A draft, a lock and a favorite look different on every page, because each page chooses a badge for them', ''),
+  one('Waterfall chart', 'رسم الشلال', 'recommended', 'Reports of sales and profit explain how one number becomes another. A table alone does not show which step matters', ''),
+  one('Bullet chart', 'رسم الأداء مقابل الهدف', 'recommended', 'Branches and people are measured against targets. The meter shows one value and says no difference', ''),
+  one('Scatter and bubble chart', 'رسم النقاط والفقاعات', 'recommended', 'Which products are expensive and still sell well, or which customers buy much and pay late, needs two values of one record in one picture', ''),
+  one('Combination chart', 'رسم مركب', 'recommended', 'Sales with their margin, and planned beside actual, are asked of every report', ''),
   one('Dynamic date range', 'فترة متحركة', 'recommended', 'The ready periods of the date range turn into two fixed dates at once, so a saved filter grows old', 'F:DynamicDateRange'),
   one('Free arrangement by dragging', 'ترتيب بالسحب', 'recommended', 'Dashboard editor, image manager and Kanban each have their own; one shared part would keep the keyboard way the same', 'D:Draggable,Sortable F:DropIndicator'),
 ];

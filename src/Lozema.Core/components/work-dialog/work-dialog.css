@@ -1,0 +1,73 @@
+/* A dialog that people move, resize and fill the screen with. Looks and phones come from dialog.css. */
+.lz-work-title {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: inherit;
+  cursor: move;
+  touch-action: none;
+}
+/* The corner at the end, with two lines across it. */
+.lz-work-size {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: var(--lozema-target-min);
+  block-size: var(--lozema-target-min);
+  padding: 0;
+  border: 0;
+  border-end-end-radius: var(--lozema-radius-dialog);
+  background: none;
+  color: var(--lozema-text-secondary);
+  cursor: nwse-resize;
+  touch-action: none;
+  outline-offset: calc(-1 * var(--lozema-focus-width));
+}
+.lz-work-size:dir(rtl) {
+  cursor: nesw-resize;
+}
+.lz-work-size::before {
+  /* A border and no background: the high contrast of Windows keeps it. */
+  content: "";
+  position: absolute;
+  inset-block-end: var(--lozema-space-1);
+  inset-inline-end: var(--lozema-space-1);
+  inline-size: var(--lozema-space-2);
+  block-size: var(--lozema-space-2);
+  border: 0 solid currentColor;
+  border-block-end-width: var(--lozema-focus-width);
+  border-inline-end-width: var(--lozema-focus-width);
+}
+.lz-work-size:hover {
+  color: var(--lozema-text-primary);
+}
+/* What stands above the corner keeps clear of it. */
+.lz-dialog-foot:has(~ .lz-work-size) {
+  padding-inline-end: max(var(--lozema-dialog-pad), var(--lozema-target-min));
+}
+.lz-dialog-body:has(+ .lz-work-size) {
+  margin-block-end: var(--lozema-target-min);
+}
+/* The place that the person chose. A smaller window pushes it in, and a larger one gives it back. */
+.lz-work-placed {
+  --lz-top: max(0px, min(var(--lz-y), 100% - var(--lz-tall)));
+  inset-block: var(--lz-top) auto;
+  inset-inline: max(0px, min(var(--lz-x), 100% - var(--lz-wide))) auto;
+  inline-size: min(var(--lz-wide), 100%);
+  block-size: var(--lz-high, auto);
+  max-block-size: calc(100% - var(--lz-top));
+  margin: 0;
+}
+.lz-work-full {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}

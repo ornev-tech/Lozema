@@ -66,8 +66,8 @@ function ProductsTop() {
 
   return (
     <>
-      <FilterBar search={filters.q} query={<ListQuery fields={fields} value={filters.q} hint={say('Site.Products.SearchHint')} onChange={change} />} count={[filters.category, filters.status, filters.stock].filter(Boolean).length}
-        onClear={() => change({ q: '', asked: NOTHING, category: null, status: null, stock: null })} tools={(
+      <FilterBar search={filters.q} query={<ListQuery fields={fields} value={filters.q} hint={say('Site.Products.SearchHint')} onChange={change} />} count={[filters.category, filters.status, filters.stock, filters.marks].filter(Boolean).length}
+        onClear={() => change({ q: '', asked: NOTHING, category: null, status: null, stock: null, marks: null })} tools={(
           <>
             {isWide ? <ListGroups columns={groupColumns} value={filters.groups} onChange={groups => change({ groups })} /> : null}
             <ListViews list="products" grid={grid} data={page.Views!} fields={fields} view={view} shown={{ address: writeFilters(filters), sort }} tidy={address => writeFilters(readFilters(address, page))} onView={(id, shown) => void openView(id, shown)} />
@@ -80,10 +80,11 @@ function ProductsTop() {
         <Field label={say('Db.Sales.Product.CategoryId')}><Select items={categories.map(one => ({ value: String(one.CategoryId), text: nameIn(reader.language, one) }))} value={filters.category} placeholder={say('Site.Products.AllCategories')} onChange={category => change({ category })} /></Field>
         <Field label={say('Db.Sales.Product.Status')}><Select items={list(page.Statuses)} value={filters.status} placeholder={say('Site.Products.AllStatuses')} onChange={status => change({ status })} /></Field>
         <Field label={say('Site.Products.Stock')}><Select items={list(page.StockStates)} value={filters.stock} placeholder={say('Site.Products.AllStock')} onChange={stock => change({ stock })} /></Field>
+        <Field label={say('Site.RecordMarks.Label')}><Select items={[{ value: 'favorite', text: say('Site.RecordMarks.Favorites') }, { value: 'flag', text: say('Site.RecordMarks.Flagged') }]} value={filters.marks} placeholder={say('Site.RecordMarks.All')} onChange={marks => change({ marks })} /></Field>
       </FilterBar>
       {page.MayEdit || page.MayDelete ? <Suspense><ChosenProducts page={page} grid={grid} chosen={chosen} onOpen={product => setOpened(product.ProductId)} /></Suspense> : null}
       {isImporting ? <Suspense><ProductImport fields={page.ImportFields!} onSaved={() => grid.refresh()} onClose={() => setImporting(false)} /></Suspense> : null}
-      {opened === null ? null : <Suspense><ProductPanel key={opened} page={page} id={opened} onClose={() => setOpened(null)} /></Suspense>}
+      {opened === null ? null : <Suspense><ProductPanel key={opened} page={page} id={opened} onMarked={() => grid.refresh()} onClose={() => setOpened(null)} /></Suspense>}
       <ListColumnFilters grid={grid} fields={fields} asked={filters.asked} onChange={change} />
       <Toasts />
     </>

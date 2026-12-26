@@ -921,5 +921,183 @@
   ],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-30",
+  "en": "Message center",
+  "ar": "مركز الرسائل",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Errors, warnings and notes of one page stand in different places, and only the errors lead to their fields",
+  "required": {
+   "purpose": "The errors, warnings and other messages of a page behind one button with their number, a list that leads to each field or record, and the same form for the messages of the server",
+   "shows": [
+    "open",
+    "filtered",
+    "details"
+   ]
+  },
+  "near": "LZ-FRM-04 lists only the errors of a form",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/messages"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-31",
+  "en": "Work dialog",
+  "ar": "نافذة العمل",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Longer work in a dialog hides the list that it is about",
+  "required": {
+   "purpose": "A dialog that people move by its title, resize at its corner and fill the screen with, with the pointer and with the keyboard",
+   "shows": [
+    "open",
+    "moved",
+    "resized",
+    "full",
+    "unsaved"
+   ]
+  },
+  "near": "LZ-OVL-01 has three fixed sizes and stands in the middle",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/work-dialog"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-32",
+  "en": "Combination chart",
+  "ar": "رسم مركب",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Sales with their margin, and planned beside actual, are asked of every report",
+  "required": {
+   "purpose": "Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category",
+   "shows": [
+    "stacked",
+    "one-axis",
+    "below-zero",
+    "cut",
+    "reading",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-03 shows one kind on one axis",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-33",
+  "en": "Marks on records",
+  "ar": "علامات السجلات",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "A draft, a lock and a favorite look different on every page, because each page chooses a badge for them",
+  "required": {
+   "purpose": "The same mark for a draft, a lock with its person, unsaved changes, a flag and a favorite in every place, buttons that put a flag or a star on a record, and the states of a module defined once",
+   "shows": [
+    "quiet",
+    "failed",
+    "small",
+    "disabled",
+    "unknown"
+   ]
+  },
+  "near": "LZ-FBK-01 is a badge whose words, tone and icon each page chooses for itself",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/record-marks"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-34",
+  "en": "Waterfall chart",
+  "ar": "رسم الشلال",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Reports of sales and profit explain how one number becomes another. A table alone does not show which step matters",
+  "required": {
+   "purpose": "Steps from one value to another with totals that the chart adds up exactly, a rise and a fall told apart without color, and values below zero",
+   "shows": [
+    "below-zero",
+    "opens",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-03 compares values that do not build on each other",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-35",
+  "en": "Bullet chart",
+  "ar": "رسم الأداء مقابل الهدف",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Branches and people are measured against targets. The meter shows one value and says no difference",
+  "required": {
+   "purpose": "Many values against their targets with the period before, up to three ranges, and the difference in words",
+   "shows": [
+    "below-zero",
+    "opens",
+    "empty"
+   ]
+  },
+  "near": "The meter shows one value with its limits",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
+ },
+ {
+  "id": "LZ-ADD-36",
+  "en": "Scatter and bubble chart",
+  "ar": "رسم النقاط والفقاعات",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Which products are expensive and still sell well, or which customers buy much and pay late, needs two values of one record in one picture",
+  "required": {
+   "purpose": "Records by two values with a third as their area, a shape for each group, every point read with the keyboard, and points in one place named together",
+   "shows": [
+    "reading",
+    "bubbles",
+    "together",
+    "many",
+    "opens",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-03 shows values over categories, not two values against each other",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
  }
 ]

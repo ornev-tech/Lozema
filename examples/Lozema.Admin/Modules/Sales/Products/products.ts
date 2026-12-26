@@ -28,6 +28,8 @@ export interface Product {
   LastChanged: string;
   LastChangedBy?: string;
   Version?: number;
+  /** What the reader marked: flag, favorite, or both with a comma between them. */
+  Marks?: string;
 }
 export interface Category { CategoryId: number; ArabicName: string; EnglishName?: string }
 export interface StatusChange { ProductId: number; Status: string; WasStatus?: string }

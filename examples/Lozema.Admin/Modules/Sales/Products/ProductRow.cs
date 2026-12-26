@@ -97,6 +97,10 @@ public sealed class ProductRow : LoggingRow<ProductRow.RowFields>, IIdRow, IName
     [MinSelectLevel(SelectLevel.Details)]
     public string? LastChangedBy { get => fields.LastChangedBy[this]; set => fields.LastChangedBy[this] = value; }
 
+    /// <summary>What the reader marked: flag, favorite or both with a comma between them. As a filter it is one of the two. See <see cref="ProductMarks"/>.</summary>
+    [DisplayText("العلامات"), NotMapped, Insertable(false), Updatable(false), Audited(false), MinSelectLevel(SelectLevel.Never)]
+    public string? Marks { get => fields.Marks[this]; set => fields.Marks[this] = value; }
+
     Field IConcurrencyVersionRow.ConcurrencyVersionField => fields.Version;
 
     public sealed class RowFields : LoggingRowFields
@@ -123,5 +127,6 @@ public sealed class ProductRow : LoggingRow<ProductRow.RowFields>, IIdRow, IName
         public Int32Field Version = null!;
         public DateTimeField LastChanged = null!;
         public StringField LastChangedBy = null!;
+        public StringField Marks = null!;
     }
 }

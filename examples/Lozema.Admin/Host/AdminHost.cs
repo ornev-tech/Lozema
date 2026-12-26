@@ -12,6 +12,7 @@ using Lozema.Admin.Host.Jobs;
 using Lozema.Admin.Host.Services;
 using Lozema.Admin.Inventory;
 using Lozema.Admin.Jobs;
+using Lozema.Admin.Marks;
 using Lozema.Admin.Sales;
 using Lozema.Admin.Settings;
 using Lozema.Admin.Tasks;
@@ -175,6 +176,8 @@ public static class AdminHost
         services.AddLozemaThemes();
         services.AddSingleton<Preferences>();
         services.AddSingleton<SavedViews>();
+        services.AddSingleton<RecordMarks>();
+        services.AddSingleton<IMarkSubject, ProductMarks>();
         services.AddSingleton<DashboardBoards>();
         services.AddUserProvider<UserAccessor, UserRetrieveService>();
         services.AddHttpContextItemsAccessor();

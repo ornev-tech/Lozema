@@ -6,10 +6,10 @@ Read property by property and event by event from the public types of all five s
 
 | Verdict | Number |
 | --- | --- |
-| Added since the comparison | 38 |
+| Added since the comparison | 40 |
 | Will be added | 0 |
 | Useful, not needed yet | 3 |
-| Left out on purpose | 15 |
+| Left out on purpose | 13 |
 
 ## Added since the comparison
 
@@ -47,12 +47,14 @@ Read property by property and event by event from the public types of all five s
 | LZ-LST-07 | **Deleting a comment**<br>حذف التعليق | A record of work should keep what was said: the text goes, the place, the author and the time stay, and the server decides what it keeps<br>يجب أن يحتفظ سجل العمل بما قيل: يختفي النص ويبقى المكان والاسم والوقت، ويقرر الخادم ما يحتفظ به | DevExtreme: `Chat.onMessageDeleted` |
 | LZ-LST-11 | **Told when a part opens**<br>حدث عند فتح جزء | A page cannot load the content of a part when it is opened<br>لا تستطيع الصفحة تحميل المحتوى عند الفتح | Ant Design: `Collapse.onChange`<br>SAP Fiori: `Panel.on:toggle`<br>Microsoft Fluent UI: `Accordion.onToggle` |
 | LZ-FBK-07 | **Waits a moment before it appears**<br>ينتظر لحظة قبل الظهور | Fast answers make it flash<br>يومض مع الردود السريعة | Ant Design: `Spin.delay`<br>SAP Fiori: `BusyIndicator.delay`<br>Microsoft Fluent UI: `Spinner.delay`<br>DevExtreme: `LoadPanel.delay` |
+| LZ-OVL-01 | **Moved and stretched by the person**<br>نافذة يحركها المستخدم ويغير حجمها | A dialog of its own does it, LZ-ADD-31, with keys for both. Dialog keeps its three sizes<br>تؤديه نافذة مستقلة LZ-ADD-31 ومعها أسهم لوحة المفاتيح، وتبقى Dialog بأحجامها الثلاثة | SAP Fiori: `Dialog.draggable,resizable`<br>DevExtreme: `Popup.dragEnabled,resizeEnabled` |
 | LZ-OVL-01 | **The first field that gets the focus**<br>الحقل الذي يبدأ عنده التركيز | Not always the first field is the one to fill in<br>ليس الحقل الأول دائمًا هو المطلوب ملؤه | SAP Fiori: `Dialog.initialFocus`<br>IBM Carbon: `Modal.selectorPrimaryFocus` |
 | LZ-OVL-03 | **Width changed by the person**<br>عرض يغيره المستخدم | The splitter, LZ-ADD-02, brings the handle and its keys. A pinned panel then stands in it; a panel over the page keeps its width, since nothing behind it can be used<br>يوفر المقسّم LZ-ADD-02 المقبض ومفاتيحه، فتوضع اللوحة المثبتة داخله. أما اللوحة فوق الصفحة فيبقى عرضها ثابتًا لأن ما خلفها لا يُستخدم | Ant Design: `Drawer.resizable`<br>IBM Carbon: `SidePanel.resizable` |
 | LZ-OVL-05 | **Menu by right click**<br>قائمة بالنقر الأيمن | The grid has it as a shortcut to the menu of the row, with the menu key and a long press as well: `RowMenu` and `hearRowMenu`<br>موجودة في الجدول كاختصار لقائمة الصف، ومعها مفتاح القائمة والضغط المطوّل: `RowMenu` و`hearRowMenu` | Microsoft Fluent UI: `Menu.openOnContext`<br>DevExtreme: `ContextMenu.showEvent` |
 | LZ-CHT-01 | **Tile while it loads**<br>بطاقة رقم أثناء التحميل | As with cards<br>كما في البطاقات | Ant Design: `Statistic.loading` |
 | LZ-CHT-02 | **Line for a target**<br>خط الهدف | Sales against a goal is the first question to such a chart<br>مقارنة المبيعات بالهدف هي أول سؤال على هذا الرسم | DevExtreme: `Chart.valueAxis` |
 | LZ-CHT-02 | **Notes on a point**<br>ملاحظات على نقطة | To explain a jump, such as a campaign<br>لتفسير قفزة مثل حملة إعلانية | DevExtreme: `Chart.annotations` |
+| LZ-CHT-03 | **A second axis**<br>محور ثانٍ | The combination chart has one, LZ-ADD-32: with a name and unit, and its zero at the height of the first. Its page says when two charts are better<br>يوجد في الرسم المركب LZ-ADD-32، باسمه ووحدته وصفره عند ارتفاع صفر الأول. وتقول صفحته متى يكون رسمان أفضل | DevExtreme: `Chart.synchronizeMultiAxes` |
 
 ## Will be added
 
@@ -84,8 +86,6 @@ Read property by property and event by event from the public types of all five s
 | LZ-LST-02 | **Pull to load again and swipe to delete**<br>السحب للتحديث والتمرير للحذف | Gestures that nobody sees and a keyboard cannot do<br>إيماءات غير ظاهرة ولا تؤديها لوحة المفاتيح | DevExtreme: `List.pullRefreshEnabled,itemDeleteMode` |
 | LZ-LST-10 | **Boxes to choose several**<br>مربعات لاختيار عدة عناصر | Tree multi-select does this as a field<br>يؤديه حقل الاختيار المتعدد من شجرة | Ant Design: `Tree.checkable`<br>IBM Carbon: `TreeView.multiselect`<br>DevExtreme: `TreeView.showCheckBoxesMode` |
 | LZ-FBK-07 | **Cover over a part while it loads**<br>غطاء فوق جزء أثناء التحميل | Skeletons show the shape that comes and leave the rest usable<br>تعرض الهياكل المؤقتة شكل المحتوى وتترك الباقي قابلًا للاستخدام | IBM Carbon: `Loading.withOverlay`<br>DevExtreme: `LoadPanel.container` |
-| LZ-OVL-01 | **Moved and stretched by the person**<br>نافذة يحركها المستخدم ويغير حجمها | Three sizes and the full screen on phones are enough; a moved dialog has no way for the keyboard<br>تكفي ثلاثة أحجام وملء شاشة الهاتف، ولا طريقة لتحريكها من لوحة المفاتيح | SAP Fiori: `Dialog.draggable,resizable`<br>DevExtreme: `Popup.dragEnabled,resizeEnabled` |
-| LZ-CHT-03 | **A second axis**<br>محور ثانٍ | Two scales in one picture suggest a relation that is not there; draw two charts<br>مقياسان في رسم واحد يوحيان بعلاقة غير موجودة، والأفضل رسمان | DevExtreme: `Chart.synchronizeMultiAxes` |
 
 ## The 22 that were put off, weighed again
 

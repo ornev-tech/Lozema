@@ -24,8 +24,8 @@
   - A module adds an icon and uses it in Button, menu and C#
   - The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes
   - The new icons stand beside the 57 in one picture for the owner
-- **State:** Built, not merged
-- **Evidence:** Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
+- **State:** Merged into develop
+- **Evidence:** [pull request 389](https://github.com/Lozema/Lozema/pull/389); Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business; `src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons; `LozemaIconsTests.cs`: the same icons and own ones on the server; The page Icons of the library shows all 283 with a search; the 57 stand above them
 
 <a id="cx-02"></a>
 
@@ -85,8 +85,8 @@
   - The line is read out when it changes
   - It works at 320 pixels and in both directions
   - The orders page uses it without a change of its addresses
-- **State:** Built, not merged
-- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose
+- **State:** Merged into develop
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); [pull request 389](https://github.com/Lozema/Lozema/pull/389); `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; `tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose
 
 <a id="cx-05"></a>
 
@@ -106,8 +106,8 @@
   - A person without the right cannot share, not by calling the service either
   - A field that a person may not read is left out when a shared view opens
   - Filters, order, groups, columns and widths come back
-- **State:** Built, not merged
-- **Evidence:** `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before
+- **State:** Merged into develop
+- **Evidence:** [pull request 389](https://github.com/Lozema/Lozema/pull/389); `tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels; `content.test.ts`: what a person may not see is left out and said, broken and older content; `SavedViewTests.cs`: a favorite belongs to one person, rights; `tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before
 
 <a id="cx-06"></a>
 
@@ -180,7 +180,7 @@
 - **Solution:** A new entry `@lozema/react/messages`: `useMessages` keeps the messages of a page, fields join by their id, `MessageCenter` shows a button with the number and the worst kind, and the list behind it. The way to a field can open a tab or a section first through `onReveal`. ErrorSummary stays. A C# type gives the messages of a service in the same form.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** nothing
-- **Where:** `src/Lozema.React/forms/ErrorSummary.tsx`, `src/Lozema.React/fields/Field.tsx`
+- **Where:** `src/Lozema.React/messages/MessageCenter.tsx`, `src/Lozema.AspNetCore/messages/PageMessages.cs`, `src/Lozema.React/shared/reveal.ts`
 - **Elements:** Message Popover
 - **Accepted when:**
   - The button shows the number and the worst kind, in words too
@@ -189,8 +189,8 @@
   - Solved messages leave the list, and the new number is read out
   - Messages of the server and of the fields stand together
   - It works inside a dialog
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels; `src/Lozema.React/messages/list.test.ts`: order, the same message once; `PageMessagesTests.cs`: the form that the page reads
 
 <a id="cx-10"></a>
 
@@ -201,7 +201,7 @@
 - **Solution:** A new entry `@lozema/react/record-marks`: `RecordMark` for the fixed ones, `MarkToggle` for flag and favorite, `defineStatuses` for the states of a module with name, tone, icon and order. On the server two tables hold flags and favorites of each person for any kind of record, with one service.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** [CX-01](IMPLEMENTATION-TASKS.md#cx-01)
-- **Where:** `src/Lozema.React/feedback/marks.tsx`, `src/Lozema.React/content/people.tsx`
+- **Where:** `src/Lozema.React/record-marks/record-marks.ts`, `examples/Lozema.Admin/Modules/Marks/RecordMarks.cs`, `examples/Lozema.Admin/Modules/Marks/IMarkSubject.cs`
 - **Elements:** Flag and Favorite, Object Display Components
 - **Accepted when:**
   - A mark is never only a color: it has an icon and words
@@ -210,8 +210,8 @@
   - A list can be filtered by favorites
   - A person cannot mark a record that they may not open
   - Who holds a lock is shown only to those who may see the person
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/record-marks.test.ts`: words and shapes, the person or none, the same mark in four places, a mark that fails and goes back, names in a list, the states of a module; `RecordMarkTests.cs`: marks of one person, the filter, records that may not be opened, the limit, a deleted product; `tests/app/list-panels.test.ts`: star and flag in the product list; One table holds both kinds of marks. The name of a person stands in a mark only when the page gives it, and the guide says that the server decides that
 
 <a id="cx-11"></a>
 
@@ -243,7 +243,7 @@
 - **Solution:** `WorkDialog` in a file of its own around the same Modal, with `movable`, `resizable`, `minSize`, `maxSize` and `canFill`. Moving by the title, and with the arrow keys on it. On phones nothing of it shows. Dialog itself does not grow. The earlier decision against it (study/v2/capabilities.md) is replaced by the order.
 - **Release:** 1.1. **Priority:** P2
 - **Depends on:** nothing
-- **Where:** `src/Lozema.React/overlays/Dialog.tsx`, `src/Lozema.React/overlays/Modal.tsx`
+- **Where:** `src/Lozema.React/work-dialog/WorkDialog.tsx`, `src/Lozema.React/work-dialog/usePlace.ts`, `src/Lozema.Core/components/work-dialog/work-dialog.css`
 - **Elements:** Dialog
 - **Accepted when:**
   - The title can never be moved out of the window, also after the window shrinks
@@ -252,8 +252,8 @@
   - Full screen and back keeps what was typed and the focus
   - The question about unsaved work comes from every way of closing
   - Dialog is unchanged
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone; `src/Lozema.React/work-dialog/place.test.ts`: limits of place and size
 
 <a id="cx-13"></a>
 
@@ -301,7 +301,7 @@
 
 - **Status today:** Line, area, column, stacked and bar charts, a target line, notes, up to five series, a table for each chart.
 - **Missing:** Columns and lines in one chart. A second axis. A target for each category.
-- **Solution:** `ComboChart` in the group of special charts, on the same geometry and table. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.
+- **Solution:** `ComboChart` in a file of its own, `@lozema/react/business-charts`, on the same geometry and table: the group of special charts is near its size limit. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** nothing
 - **Where:** `src/Lozema.React/charts/Chart.tsx`, `src/Lozema.React/charts/geometry.ts`, `src/Lozema.React/charts/ChartTable.tsx`
@@ -312,8 +312,8 @@
   - It works in both directions, and with `chartsLtr`
   - A target for each month stands beside the actual value
   - Six themes, high contrast and print
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/business-charts.test.ts`: sides of the axes, units, goals, zeros at one height, time from left to right, a phone; `src/Lozema.React/business-charts/axes.test.ts` and `refuse.test.ts`: scales, and pictures that would mislead
 
 <a id="cx-16"></a>
 
@@ -321,18 +321,18 @@
 
 - **Status today:** Meter shows one value with limits. Column charts have one target line.
 - **Missing:** A waterfall with subtotals. A bullet chart with target, comparison and ranges for many rows.
-- **Solution:** Two charts in the group of special charts. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.
+- **Solution:** Two charts beside ComboChart in `@lozema/react/business-charts`. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.
 - **Release:** 1.1. **Priority:** P2
 - **Depends on:** [CX-15](IMPLEMENTATION-TASKS.md#cx-15)
-- **Where:** `src/Lozema.React/special-charts/special-charts.ts`, `src/Lozema.React/charts/figures.tsx`
+- **Where:** `src/Lozema.React/business-charts/business-charts.ts`, `src/Lozema.React/charts/figures.tsx`
 - **Elements:** Bullet Chart, Cumulation (Waterfall Chart)
 - **Accepted when:**
   - The end of a waterfall equals the sum of its steps, tested with decimals
   - Gain, loss and total differ by more than color
   - Values below zero work in both
   - A bullet row says the value, the target and the difference in words
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `src/Lozema.React/business-charts/sums.test.ts`: exact sums with decimals and below zero; `tests/browser/waterfall-bullet.test.ts`: where the bars start and end in both directions, words and patterns, the table, steps and rows that open, a phone
 
 <a id="cx-17"></a>
 
@@ -343,15 +343,15 @@
 - **Solution:** One component with an optional size, drawn as SVG up to 1,000 points. Above that it asks for fewer. The area of a bubble carries the value, not its radius.
 - **Release:** 1.1. **Priority:** P3
 - **Depends on:** [CX-15](IMPLEMENTATION-TASKS.md#cx-15)
-- **Where:** `src/Lozema.React/special-charts/special-charts.ts`
+- **Where:** `src/Lozema.React/business-charts/business-charts.ts`
 - **Elements:** Chart (VizFrame)
 - **Accepted when:**
   - Groups have a shape as well as a color
   - Each point can be reached with the keyboard, in the order of the horizontal axis
   - Points that lie on each other can all be read
   - 1,000 points are drawn in less than 200 ms on the test machine
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/scatter.test.ts`: order of reading, shapes, areas, points in one place, a press and Enter, a phone, 1,000 points in less than 200 ms; `src/Lozema.React/business-charts/shapes.test.ts`: the area carries the value
 
 <a id="cx-18"></a>
 

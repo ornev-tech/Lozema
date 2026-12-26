@@ -25,6 +25,13 @@ No version has been released. The packages carry the number 0.1.0 while they are
 - `RecordPicker` can also find a pasted column of codes, choose by condition, filter its list, and show all that is chosen. A plain picker stays as it was.
 - 283 more icons for money, people, stock, transport, places, production, health and other subjects, with Arabic and English search words: `@lozema/core/icons`. Every part with an icon also takes a drawing of your own, a module can draw the icon of its line in the menu, and `IconPicker` can offer the whole library. `LozemaIcons` has them on the server.
 - Saved views have favorites, the name of whoever shared them, and a window with a search when there are many. A view can hold a moving period, the filters above the list and the columns with their widths: `readViewContent` and `writeViewContent` from `@lozema/react/view-content`. Views saved before still open. In the lists of the application a view now keeps its columns, and people choose the filters above the orders.
+- `MessageCenter` from `@lozema/react/messages`: one button for all errors, warnings and other messages of a page, with their number, a filter by kind, details, and the way to each field or record. `useMessages` keeps what the form and the server said apart. On the server `PageMessages` collects them in the same form.
+- `WorkDialog` from `@lozema/react/work-dialog`: a dialog for longer work. People move it by its title, resize it at its corner and fill the screen with it, with the pointer or the arrow keys, and it always stays in the window. `Dialog` is unchanged. `useCloseGuard`, which asks before unsaved work is lost, can now be used by a page as well.
+- `ComboChart` from `@lozema/react/business-charts`: columns and lines in one chart, a second axis for another unit, and a goal for each category. Each series says in words which axis it uses.
+- `WaterfallChart` and `BulletChart` from the same address: how a value becomes another one step by step, with totals that the chart adds up exactly, and many values against their targets with the difference in words.
+- `ScatterChart`, also there: up to 1,000 records by two values, a third one as the area of a bubble, and a shape for each group. Points in one place are named together.
+- `RecordMark`, `MarkToggle` and `StatusMark` from `@lozema/react/record-marks`: one look for a draft, a locked record and who holds it, unsaved changes, a flag and a favorite, and `defineStatuses` for the states of a module with their names, tones, icons and order. In the application each person flags products and keeps favorites, and the list can show only those. A module of your own registers an `IMarkSubject` for its records.
+- The files of the guided tour are no longer in the folder that modules get, because it has a size limit. A module that uses it brings `@lozema/react/tour` itself.
 - The conditions of the filter builder can be used without it, from `@lozema/react/conditions`: a new operator "ends with", and `describeCondition`, which says a condition in words.
 
 - A role can open the own orders of a person, those of their teams, those of their warehouses, or all. Every role that could see orders before sees all of them until you change it. The warehouses of a person are chosen on the page of people.
@@ -32,6 +39,7 @@ No version has been released. The packages carry the number 0.1.0 while they are
 
 ### Changed
 
+- `TextArea` in a dialog now has the rows it was given from the start. It showed one until something was typed.
 - On a real installation an administrator sets up the second step, a code from a phone app, before anything else opens. `SecondStep:RequiredForAdministrators` turns that off. The trial on your own computer does not ask for it.
 - The application asks the database about half as much for each page, and much less while nobody uses it. A list answers with 1,000 rows and within 15 seconds at most.
 

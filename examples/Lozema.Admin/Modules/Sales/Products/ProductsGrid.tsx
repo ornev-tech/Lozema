@@ -76,6 +76,8 @@ export class ProductsGrid extends ListGrid<Product, Filters, Options> {
         open.setAttribute('aria-haspopup', 'dialog');
         open.textContent = nameIn(reader.language, item);
         open.addEventListener('click', () => onOpen(item));
+        /* Loaded with the first product that has a mark. */
+        if (item.Marks) void import('./rowMarks.tsx').then(({ rowMarks }) => open.after(' ', rowMarks(item)));
         return open;
       } },
       { field: 'Code', name: productTitle('Code'), width: 130, minWidth: 112, format: ({ item }) => drawn(<span className="lz-num" dir="ltr">{item?.Code}</span>) },

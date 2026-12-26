@@ -14,7 +14,7 @@ const task = (id, name, release, priority, order, more) => ({ id, name, release,
 
 export const tasks = [
   task('CX-01', 'Icon', '1.1', 'P1', '4.8', {
-    state: 'built', evidence: ['Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business', '`src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons', '`LozemaIconsTests.cs`: the same icons and own ones on the server', 'The page Icons of the library shows all 283 with a search; the 57 stand above them'],
+    state: 'merged', pulls: [389], evidence: ['Tabler Icons was taken: one MIT license, where Lucide carries a second one for its older part, only paths, and more subjects of business', '`src/Lozema.Core/icons/icon.test.ts`: groups, words, names, direction, own icons', '`LozemaIconsTests.cs`: the same icons and own ones on the server', 'The page Icons of the library shows all 283 with a search; the 57 stand above them'],
     files: ['src/Lozema.Core/icons/paths.ts', 'src/Lozema.Core/icons/library/icons.txt', 'build/icons.mjs', 'src/Lozema.React/shared/Icon.tsx', 'src/Lozema.React/advanced-forms/IconPicker.tsx', 'src/Lozema.AspNetCore/icons/LozemaIcons.cs'],
     have: '57 own line icons on a grid of 24, three sizes, arrows that turn in Arabic, a picker, and the same icons in C#.',
     missing: 'Icons for most modules (money, people, transport, documents, places, production). Icons of a module itself. A page to search them by word and group.',
@@ -38,7 +38,7 @@ export const tasks = [
     accept: ['A saved rule gives new dates on the next day, tested with a held clock', 'The first day of the week and the time zone come from the settings', 'The end of a month, leap years and the change of the year are among the shared cases', 'TypeScript and C# give the same dates for every case', 'The sentence of a rule has every Arabic plural', 'DateRangePicker is unchanged for those who use it'],
   }),
   task('CX-04', 'FilterBar', '1.1', 'P1', '4.3', {
-    depends: ['CX-02', 'CX-03'], state: 'built', pulls: [386], evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', '`tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose'],
+    depends: ['CX-02', 'CX-03'], state: 'merged', pulls: [386, 389], evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', '`tests/app/views.test.ts`: the orders page with it, its old addresses, and the filters each person chose'],
     files: ['src/Lozema.React/filter-set/FilterSet.tsx', 'src/Lozema.React/filter-set/ConditionFilter.tsx'],
     have: 'Search, the filters as children, clear all, a panel on phones with the number of active filters, values kept in the address.',
     missing: 'Choosing which filters show. Active filters in words, each with its own button to remove it. Exclude.',
@@ -46,7 +46,7 @@ export const tasks = [
     accept: ['A person shows, hides and orders filters; a required one cannot be hidden', 'A hidden filter with a value is still named in the line', 'Each filter can be removed alone, and all at once; the focus stays in the bar', 'The line is read out when it changes', 'It works at 320 pixels and in both directions', 'The orders page uses it without a change of its addresses'],
   }),
   task('CX-05', 'SavedViews', '1.1', 'P1', '4.13', {
-    depends: ['CX-03', 'CX-04'], state: 'built', evidence: ['`tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels', '`content.test.ts`: what a person may not see is left out and said, broken and older content', '`SavedViewTests.cs`: a favorite belongs to one person, rights', '`tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before'], files: ['src/Lozema.React/grid-tools/SavedViews.tsx', 'src/Lozema.React/view-content/content.ts', 'examples/Lozema.Admin/Modules/Settings/SavedViews.cs'],
+    depends: ['CX-03', 'CX-04'], state: 'merged', pulls: [389], evidence: ['`tests/browser/grid-tools.test.ts`: favorites, 24 views with a search, a mark that fails, 320 pixels', '`content.test.ts`: what a person may not see is left out and said, broken and older content', '`SavedViewTests.cs`: a favorite belongs to one person, rights', '`tests/app/views.test.ts`: a moving period, columns and filters after a reload, a view from before'], files: ['src/Lozema.React/grid-tools/SavedViews.tsx', 'src/Lozema.React/view-content/content.ts', 'examples/Lozema.Admin/Modules/Settings/SavedViews.cs'],
     have: 'Own and shared views, the first view, rename and delete, a right to share, a mark for changes. The page writes filters, order and columns into the view.',
     missing: 'Favorites, search in many views, who made a view. A version in the stored content, and rules of dates in it.',
     solution: 'Add `favorite`, `owner` and `onFavorite`, all optional. A type `ViewContent` with a version holds filters, date rules, order, groups and columns; old content is read as version 0. One migration adds a table of favorites, because a favorite belongs to a person and a shared view to all.',
@@ -75,14 +75,14 @@ export const tasks = [
     accept: ['A tree of 100,000 records opens with one request', 'Two people who move the same row: the second is told', 'The server refuses a circle and a move without the right', 'The page of categories works as before'],
   }),
   task('CX-09', 'MessageCenter', '1.1', 'P1', '4.5', {
-    files: ['src/Lozema.React/forms/ErrorSummary.tsx', 'src/Lozema.React/fields/Field.tsx'],
+    state: 'built', evidence: ['`tests/browser/messages.test.ts`: the number in words, the filter, a field in a closed tab, solved messages, a dialog, 320 pixels', '`src/Lozema.React/messages/list.test.ts`: order, the same message once', '`PageMessagesTests.cs`: the form that the page reads'], files: ['src/Lozema.React/messages/MessageCenter.tsx', 'src/Lozema.AspNetCore/messages/PageMessages.cs', 'src/Lozema.React/shared/reveal.ts'],
     have: 'ErrorSummary lists errors with links to their fields. Field shows an error or a warning. Callout and Toasts show single messages.',
     missing: 'One place for errors, warnings, information and success of a page, with their number, a filter, details, and the way to a field or a record.',
     solution: 'A new entry `@lozema/react/messages`: `useMessages` keeps the messages of a page, fields join by their id, `MessageCenter` shows a button with the number and the worst kind, and the list behind it. The way to a field can open a tab or a section first through `onReveal`. ErrorSummary stays. A C# type gives the messages of a service in the same form.',
     accept: ['The button shows the number and the worst kind, in words too', 'A filter by kind; it is hidden when there is only one kind', 'Going to a field in a closed tab opens the tab and sets the focus', 'Solved messages leave the list, and the new number is read out', 'Messages of the server and of the fields stand together', 'It works inside a dialog'],
   }),
   task('CX-10', 'RecordMarks', '1.1', 'P1', '4.6', {
-    depends: ['CX-01'], files: ['src/Lozema.React/feedback/marks.tsx', 'src/Lozema.React/content/people.tsx'],
+    depends: ['CX-01'], state: 'built', evidence: ['`tests/browser/record-marks.test.ts`: words and shapes, the person or none, the same mark in four places, a mark that fails and goes back, names in a list, the states of a module', '`RecordMarkTests.cs`: marks of one person, the filter, records that may not be opened, the limit, a deleted product', '`tests/app/list-panels.test.ts`: star and flag in the product list', 'One table holds both kinds of marks. The name of a person stands in a mark only when the page gives it, and the guide says that the server decides that'], files: ['src/Lozema.React/record-marks/record-marks.ts', 'examples/Lozema.Admin/Modules/Marks/RecordMarks.cs', 'examples/Lozema.Admin/Modules/Marks/IMarkSubject.cs'],
     have: 'Badge and StatusDot with five tones, chosen by each page for itself.',
     missing: 'Ready marks for draft, locked and by whom, unsaved and by whom, flagged, favorite. One list of business states for a module.',
     solution: 'A new entry `@lozema/react/record-marks`: `RecordMark` for the fixed ones, `MarkToggle` for flag and favorite, `defineStatuses` for the states of a module with name, tone, icon and order. On the server two tables hold flags and favorites of each person for any kind of record, with one service.',
@@ -96,7 +96,7 @@ export const tasks = [
     accept: ['An approval from the bell runs the same check of rights, state and second person as its page', 'Pressing twice, or after somebody else decided, changes nothing and says so', 'A rejection can ask for its reason', 'Groups open and close, and their unread number is right', 'Important ones come first without hiding the time', 'Old notices without the new fields look as before'],
   }),
   task('CX-12', 'Dialog', '1.1', 'P2', '4.9', {
-    files: ['src/Lozema.React/overlays/Dialog.tsx', 'src/Lozema.React/overlays/Modal.tsx'],
+    state: 'built', evidence: ['`tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone', '`src/Lozema.React/work-dialog/place.test.ts`: limits of place and size'], files: ['src/Lozema.React/work-dialog/WorkDialog.tsx', 'src/Lozema.React/work-dialog/usePlace.ts', 'src/Lozema.Core/components/work-dialog/work-dialog.css'],
     have: 'Three widths, the whole screen on phones, focus kept inside and given back, the question about unsaved work.',
     missing: 'Moving, resizing with a smallest and largest size, a full screen button.',
     solution: '`WorkDialog` in a file of its own around the same Modal, with `movable`, `resizable`, `minSize`, `maxSize` and `canFill`. Moving by the title, and with the arrow keys on it. On phones nothing of it shows. Dialog itself does not grow. The earlier decision against it (study/v2/capabilities.md) is replaced by the order.',
@@ -117,21 +117,24 @@ export const tasks = [
     accept: ['Attack texts from the public lists come out harmless', 'An image from another server, `data:` or SVG is left out', 'An image is shown only to those who may see its record', 'The list of the editor and that of the server are compared by a test'],
   }),
   task('CX-15', 'ComboChart', '1.1', 'P1', '4.11', {
+    state: 'built', evidence: ['`tests/browser/business-charts.test.ts`: sides of the axes, units, goals, zeros at one height, time from left to right, a phone', '`src/Lozema.React/business-charts/axes.test.ts` and `refuse.test.ts`: scales, and pictures that would mislead'],
     files: ['src/Lozema.React/charts/Chart.tsx', 'src/Lozema.React/charts/geometry.ts', 'src/Lozema.React/charts/ChartTable.tsx'],
     have: 'Line, area, column, stacked and bar charts, a target line, notes, up to five series, a table for each chart.',
     missing: 'Columns and lines in one chart. A second axis. A target for each category.',
-    solution: '`ComboChart` in the group of special charts, on the same geometry and table. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.',
+    solution: '`ComboChart` in a file of its own, `@lozema/react/business-charts`, on the same geometry and table: the group of special charts is near its size limit. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.',
     accept: ['Each axis has its title and unit, and each series says which one it uses, also without color', 'The table has every value with its unit', 'It works in both directions, and with `chartsLtr`', 'A target for each month stands beside the actual value', 'Six themes, high contrast and print'],
   }),
   task('CX-16', 'WaterfallChart and BulletChart', '1.1', 'P2', '4.11', {
-    depends: ['CX-15'], files: ['src/Lozema.React/special-charts/special-charts.ts', 'src/Lozema.React/charts/figures.tsx'],
+    state: 'built', evidence: ['`src/Lozema.React/business-charts/sums.test.ts`: exact sums with decimals and below zero', '`tests/browser/waterfall-bullet.test.ts`: where the bars start and end in both directions, words and patterns, the table, steps and rows that open, a phone'],
+    depends: ['CX-15'], files: ['src/Lozema.React/business-charts/business-charts.ts', 'src/Lozema.React/charts/figures.tsx'],
     have: 'Meter shows one value with limits. Column charts have one target line.',
     missing: 'A waterfall with subtotals. A bullet chart with target, comparison and ranges for many rows.',
-    solution: 'Two charts in the group of special charts. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.',
+    solution: 'Two charts beside ComboChart in `@lozema/react/business-charts`. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.',
     accept: ['The end of a waterfall equals the sum of its steps, tested with decimals', 'Gain, loss and total differ by more than color', 'Values below zero work in both', 'A bullet row says the value, the target and the difference in words'],
   }),
   task('CX-17', 'ScatterChart and BubbleChart', '1.1', 'P3', '4.11', {
-    depends: ['CX-15'], files: ['src/Lozema.React/special-charts/special-charts.ts'],
+    state: 'built', evidence: ['`tests/browser/scatter.test.ts`: order of reading, shapes, areas, points in one place, a press and Enter, a phone, 1,000 points in less than 200 ms', '`src/Lozema.React/business-charts/shapes.test.ts`: the area carries the value'],
+    depends: ['CX-15'], files: ['src/Lozema.React/business-charts/business-charts.ts'],
     have: 'Nothing.', missing: 'Points by two values, with a third as their size, and groups.',
     solution: 'One component with an optional size, drawn as SVG up to 1,000 points. Above that it asks for fewer. The area of a bubble carries the value, not its radius.',
     accept: ['Groups have a shape as well as a color', 'Each point can be reached with the keyboard, in the order of the horizontal axis', 'Points that lie on each other can all be read', '1,000 points are drawn in less than 200 ms on the test machine'],

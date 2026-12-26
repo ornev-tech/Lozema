@@ -1,5 +1,6 @@
 using System.Data;
 using Lozema.Admin.Inventory;
+using Lozema.Admin.Marks;
 
 namespace Lozema.Admin.Sales;
 
@@ -145,5 +146,6 @@ public sealed class ProductDeleteHandler(IRequestContext context, StockLedger le
         // The ledger keeps the last word: what was still there goes out with the product.
         foreach (var level in StockLedger.Lock(Connection, [Row.ProductId!.Value]).Where(level => level.OnHand > 0 || level.Quarantined > 0))
             ledger.Move(Connection, new(MovementKind.Removed, level.ProductId, level.WarehouseId, -level.OnHand, 0) { Quarantine = -level.Quarantined });
+        RecordMarks.Forget(Connection, ProductMarks.Subject, Row.ProductId!.Value);
     }
 }

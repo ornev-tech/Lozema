@@ -1,0 +1,34 @@
+/* Marks beside the name of a record, in lozema-record-marks.css. */
+.lz-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+  color: var(--lz-mark, var(--lozema-text-secondary));
+  vertical-align: middle;
+  font-size: var(--lozema-caption-size);
+  font-weight: var(--lozema-body-weight);
+}
+.lz-mark-locked,
+.lz-mark-unsaved,
+.lz-mark-favorite,
+.lz-mark-toggle-favorite {
+  --lz-mark: var(--lozema-warning-text);
+}
+.lz-mark-flagged,
+.lz-mark-toggle-flag {
+  --lz-mark: var(--lozema-danger-text);
+}
+/* The filled drawing says that it is on, so a row of a list needs no frame around it. */
+.lz-btn.lz-mark-toggle[aria-pressed='true'] {
+  border-color: transparent;
+  background: transparent;
+}
+.lz-mark-toggle[aria-pressed='true'] > .lz-icon {
+  color: var(--lz-mark);
+}
+/* Filled, so that on and off differ by more than the color. */
+.lz-mark-flagged > .lz-icon,
+.lz-mark-favorite > .lz-icon,
+.lz-mark-toggle[aria-pressed='true'] > .lz-icon {
+  fill: currentColor;
+}

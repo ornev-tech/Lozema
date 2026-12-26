@@ -33,8 +33,13 @@ import * as Documents from '@lozema/react/document-viewer';
 import * as Folders from '@lozema/react/file-manager';
 import * as Dates from '@lozema/react/dynamic-dates';
 import * as Filters from '@lozema/react/filter-set';
+import * as Marks from '@lozema/react/record-marks';
+import * as Messages from '@lozema/react/messages';
+import * as Reports from '@lozema/react/business-charts';
+import * as Work from '@lozema/react/work-dialog';
 import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
+import * as Tables from '@lozema/react/simple-table';
 import * as Special from '@lozema/react/special-charts';
 import { useEffect, useState } from 'react';
 import { pictures } from './data/pictures';
@@ -1173,4 +1178,274 @@ export const PickerMore: Sample = ({ t }) => {
       />
     </>
   );
+};
+
+export const MessagesErrors = (({ t }) => (
+  <>
+    <Messages.MessageCenter messages={[{ message: t('اكتب اسم المنتج.', 'Enter the name of the product.'), fieldId: 'only-name' }, { message: t('اختر التصنيف.', 'Choose a category.') }]} />
+    <L.Field id="only-name" label={t('الاسم', 'Name')} error={t('اكتب اسم المنتج.', 'Enter the name of the product.')}><L.TextInput defaultValue="" /></L.Field>
+  </>
+)) satisfies Sample;
+export const MessagesGood = (({ t }) => {
+  const [messages, setMessages] = useState<readonly Messages.PageMessage[]>([{ tone: 'success', message: t('تم استيراد 38 منتجًا.', '38 products were imported.') }, { tone: 'info', message: t('تُحدَّث الأسعار الليلة.', 'The prices are updated tonight.') }]);
+  return <Messages.MessageCenter messages={messages} onDismiss={gone => setMessages(messages.filter(one => one.message !== gone.message))} />;
+}) satisfies Sample;
+export const MessagesDialog = (({ t }) => {
+  const [isOpen, setOpen] = useState(false);
+  const [code, setCode] = useState('A-7');
+  const { messages, put, remove } = Messages.useMessages();
+  /* Each source replaces only what it said itself. */
+  const save = () => {
+    put('form', code ? [] : [{ message: t('اكتب الكود.', 'Enter the code.'), fieldId: 'warehouse-code' }]);
+    put('server', [{ tone: 'warning', message: t('المخزن المجاور فيه أصناف بلا كود.', 'The next warehouse has items without a code.') }]);
+  };
+  return (
+    <>
+      <L.Button onClick={() => setOpen(true)}>{t('مخزن جديد', 'New warehouse')}</L.Button>
+      <L.Dialog open={isOpen} title={t('مخزن جديد', 'New warehouse')} onClose={() => setOpen(false)} footer={<><Messages.MessageCenter messages={messages} onDismiss={remove} /><L.Button variant="main" onClick={save}>{t('حفظ', 'Save')}</L.Button></>}>
+        <L.Field id="warehouse-code" label={t('الكود', 'Code')} {...Messages.fieldMessage(messages, 'warehouse-code')}><L.TextInput value={code} onChange={setCode} /></L.Field>
+      </L.Dialog>
+    </>
+  );
+}) satisfies Sample;
+export const WorkDialogSizes: Sample = ({ t }) => {
+  const [size, setSize] = useState<'sm' | 'md' | 'lg' | null>(null);
+  return (
+    <>
+      <L.ButtonGroup label={t('المقاس عند الفتح', 'Size at first')} joined>
+        <L.Button onClick={() => setSize('sm')}>{t('صغير', 'Small')}</L.Button>
+        <L.Button onClick={() => setSize('md')}>{t('متوسط', 'Medium')}</L.Button>
+        <L.Button onClick={() => setSize('lg')}>{t('كبير', 'Large')}</L.Button>
+      </L.ButtonGroup>
+      <Work.WorkDialog open={size !== null} size={size ?? 'md'} movable resizable title={t('الشروط', 'Terms')} onClose={() => setSize(null)} footer={<L.CloseButton />}>{t('يمكن الإرجاع خلال 14 يومًا.', 'Returns are possible for 14 days.')}</Work.WorkDialog>
+    </>
+  );
+};
+
+/* ---------- charts for reports ---------- */
+export const ComboStacked: Sample = ({ t }) => (
+  <Reports.ComboChart
+    stacked title={t('الطلبات حسب القناة', 'Orders by channel')} summary={t('أكثر الطلبات من المتجر، وارتفع متوسط الطلب.', 'Most orders come from the shop, and the average order rose.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]}
+    first={{ title: t('عدد الطلبات', 'Number of orders'), format: value => t(`${value} طلبًا`, `${value} orders`) }}
+    second={{ title: t('متوسط الطلب بالريال', 'Average order in SAR'), format: value => t(`${value} ر.س`, `SAR ${value}`) }}
+    series={[
+      { id: 'shop', name: t('المتجر', 'Shop'), values: [120, 140, 150, 170], goals: [200, 210, 220, 230] },
+      { id: 'phone', name: t('الهاتف', 'Phone'), values: [60, 55, 70, 80] },
+      { id: 'average', name: t('متوسط الطلب', 'Average order'), as: 'line', axis: 'second', values: [310, 330, 325, 360] },
+    ]}
+  />
+);
+
+export const ComboOneAxis: Sample = ({ t }) => (
+  <Reports.ComboChart
+    title={t('الإيراد والتكلفة', 'Income and cost')} summary={t('التكلفة تحت الإيراد كل شهر.', 'The cost is below the income in every month.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]} first={{ title: t('بالألف ر.س', 'In thousand SAR'), format: value => t(`${value} ألف ر.س`, `SAR ${value}K`) }}
+    series={[{ id: 'income', name: t('الإيراد', 'Income'), values: [80, 95, 90, 120] }, { id: 'cost', name: t('التكلفة', 'Cost'), as: 'line', values: [60, 71, 74, null] }]}
+    notes={[{ at: 3, text: t('التكلفة لم تُقفل بعد.', 'The cost is not closed yet.') }]}
+  />
+);
+
+export const ComboBelowZero: Sample = ({ t }) => (
+  <Reports.ComboChart
+    title={t('التغير في المخزون', 'Change of the stock')} summary={t('نقص المخزون في فبراير ومارس.', 'The stock fell in February and March.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]}
+    first={{ title: t('قطع', 'Pieces'), format: value => t(`${value} قطعة`, `${value} pieces`) }} second={{ title: t('نسبة التغير', 'Change in percent'), format: value => `${value}%` }}
+    series={[{ id: 'pieces', name: t('القطع', 'Pieces'), values: [40, -25, -60, 80] }, { id: 'share', name: t('النسبة', 'Share'), as: 'line', axis: 'second', values: [4, -2.5, -6.2, 8.8] }]}
+  />
+);
+
+export const ComboCut: Sample = ({ t }) => (
+  <Reports.ComboChart
+    title={t('جودة التسليم', 'Quality of delivery')} summary={t('تحسنت النسبة نقطتين.', 'The share is two points better.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]}
+    first={{ title: t('عدد الشحنات', 'Number of shipments'), format: value => t(`${value} شحنة`, `${value} shipments`) }} second={{ title: t('سُلّم في موعده', 'Delivered in time'), format: value => `${value}%`, cut: true }}
+    series={[{ id: 'sent', name: t('الشحنات', 'Shipments'), values: [420, 460, 455, 510] }, { id: 'share', name: t('في الموعد', 'In time'), as: 'line', axis: 'second', values: [96.4, 97.1, 97.9, 98.6], goals: [97, 97, 98, 98] }]}
+  />
+);
+
+/* For people who are used to time from left to right in Arabic too. */
+export const ComboLtr: Sample = ({ t }) => (
+  <L.LozemaProvider language={t('ar', 'en') as 'ar' | 'en'} dates={{ chartsLtr: true }}>
+    <Reports.ComboChart
+      time title={t('المبيعات اليومية', 'Sales by day')} summary={t('ارتفعت المبيعات في آخر يومين.', 'Sales rose in the last two days.')}
+      categoryName={t('اليوم', 'Day')} categories={['2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22']}
+      first={{ title: t('ر.س', 'SAR'), format: value => t(`${value} ر.س`, `SAR ${value}`) }} second={{ title: t('طلبات', 'Orders'), format: value => t(`${value} طلبًا`, `${value} orders`) }}
+      series={[{ id: 'sales', name: t('المبيعات', 'Sales'), values: [900, 850, 1200, 1350] }, { id: 'orders', name: t('الطلبات', 'Orders'), as: 'line', axis: 'second', values: [11, 12, 15, 16] }]}
+    />
+  </L.LozemaProvider>
+);
+
+export const ComboEmpty: Sample = ({ t }) => <Reports.ComboChart title={t('المبيعات', 'Sales')} summary="" categoryName={t('الشهر', 'Month')} categories={[]} first={{ title: t('ر.س', 'SAR'), format: String }} series={[]} />;
+
+export const WaterfallBelowZero: Sample = ({ t }) => (
+  <Reports.WaterfallChart
+    title={t('النقد في الربع الأول', 'Cash in the first quarter')} summary={t('نزل الرصيد تحت الصفر بعد الإيجار ثم عاد.', 'The balance fell below zero after the rent and came back.')} format={value => t(`${value} ألف ر.س`, `SAR ${value}K`)}
+    steps={[{ id: 'start', name: t('أول الربع', 'Start of the quarter'), value: 40 }, { id: 'pay', name: t('الرواتب', 'Salaries'), value: -65 }, { id: 'rent', name: t('الإيجار', 'Rent'), value: -30 }, { id: 'low', name: t('الرصيد في فبراير', 'Balance in February'), total: true }, { id: 'in', name: t('تحصيل العملاء', 'Paid by customers'), value: 90 }, { id: 'end', name: t('آخر الربع', 'End of the quarter'), total: true }]}
+  />
+);
+
+export const WaterfallCosts: Sample = ({ t }) => (
+  <Reports.WaterfallChart
+    better="down" title={t('تكلفة الشحن هذا العام', 'Cost of shipping this year')} summary={t('خفّض العقد الجديد التكلفة أكثر مما زادها الوقود.', 'The new contract saved more than the fuel added.')} format={value => t(`${value} ألف ر.س`, `SAR ${value}K`)}
+    steps={[{ id: 'before', name: t('العام الماضي', 'Last year'), value: 120 }, { id: 'fuel', name: t('الوقود', 'Fuel'), value: 14 }, { id: 'contract', name: t('العقد الجديد', 'New contract'), value: -31 }, { id: 'now', name: t('هذا العام', 'This year'), total: true }]}
+  />
+);
+
+export const WaterfallOpens: Sample = ({ t }) => {
+  const [step, setStep] = useState('');
+  return (
+    <>
+      <Reports.WaterfallChart onSelect={setStep} title={t('حركة المخزون', 'Movements of the stock')} summary={t('زاد المخزون بعد الاستلام.', 'The stock grew after the delivery.')} steps={[{ id: 'open', name: t('الرصيد الأول', 'Opening stock'), value: 300 }, { id: 'in', name: t('استلام', 'Received'), value: 180 }, { id: 'out', name: t('صرف', 'Sold'), value: -140 }, { id: 'close', name: t('الرصيد الأخير', 'Closing stock'), total: true }]} />
+      <output>{step ? t(`فُتح البند ${step}`, `Opened ${step}`) : t('لم يُفتح بند بعد', 'Nothing is open yet')}</output>
+    </>
+  );
+};
+
+export const WaterfallEmpty: Sample = ({ t }) => <Reports.WaterfallChart title={t('الربح', 'Profit')} summary="" steps={[]} />;
+
+export const BulletUnits: Sample = ({ t }) => (
+  <Reports.BulletChart
+    scale="row" title={t('مؤشرات المتجر', 'Figures of the shop')} summary={t('التسليم أبطأ من الهدف، وبقية المؤشرات عنده أو أفضل.', 'Delivery is slower than its target, the other figures are on it or better.')}
+    rows={[{ id: 'orders', name: t('الطلبات', 'Orders'), value: 1240, target: 1200 }, { id: 'days', name: t('أيام التسليم', 'Days to deliver'), value: 3.4, target: 2.5, better: 'down', format: value => t(`${value} يوم`, `${value} days`) }, { id: 'returns', name: t('المرتجعات', 'Returns'), value: 38, target: 50, better: 'down' }, { id: 'rating', name: t('تقييم العملاء', 'Rating of customers'), value: 4.5, target: 4.5 }]}
+  />
+);
+
+export const BulletBelowZero: Sample = ({ t }) => (
+  <Reports.BulletChart
+    title={t('ربح الأقسام', 'Profit of the departments')} summary={t('قسم الإلكترونيات خاسر هذا الشهر.', 'Electronics made a loss this month.')} comparison={t('الشهر الماضي', 'Last month')} format={value => t(`${value} ألف ر.س`, `SAR ${value}K`)}
+    rows={[{ id: 'home', name: t('المنزل', 'Home'), value: 42, target: 40, compare: 35 }, { id: 'tech', name: t('الإلكترونيات', 'Electronics'), value: -18, target: 15, compare: -5 }, { id: 'toys', name: t('الألعاب', 'Toys'), value: 9, compare: 12 }]}
+  />
+);
+
+export const BulletOpens: Sample = ({ t }) => {
+  const [row, setRow] = useState('');
+  return (
+    <>
+      <Reports.BulletChart onSelect={setRow} title={t('زيارات المندوبين', 'Visits of the sales team')} summary={t('سارة أقرب إلى هدفها.', 'Sara is closer to her target.')} rows={[{ id: 'sara', name: t('سارة', 'Sara'), value: 46, target: 50 }, { id: 'omar', name: t('عمر', 'Omar'), value: 31, target: 50 }]} />
+      <output>{row ? t(`فُتح الصف ${row}`, `Opened ${row}`) : t('لم يُفتح صف بعد', 'Nothing is open yet')}</output>
+    </>
+  );
+};
+
+export const BulletEmpty: Sample = ({ t }) => <Reports.BulletChart title={t('الأهداف', 'Targets')} summary="" rows={[]} />;
+
+export const ScatterBubbles: Sample = ({ t }) => (
+  <Reports.ScatterChart
+    title={t('العملاء', 'Customers')} summary={t('أكبر العملاء يطلب كثيرًا ويتأخر في السداد.', 'The largest customer orders often and pays late.')} pointName={t('العميل', 'Customer')}
+    x={{ title: t('الطلبات في السنة', 'Orders in a year') }} y={{ title: t('أيام السداد', 'Days until paid'), format: value => t(`${value} يومًا`, `${value} days`) }} size={{ title: t('المبيعات بالألف ر.س', 'Sales in thousand SAR') }}
+    points={[{ id: 'a', name: t('الأفق', 'Horizon'), x: 48, y: 52, size: 900 }, { id: 'b', name: t('النخبة', 'Elite'), x: 30, y: 28, size: 400 }, { id: 'c', name: t('الواحة', 'Oasis'), x: 22, y: 31, size: 225 }, { id: 'd', name: t('المدار', 'Orbit'), x: 12, y: 18, size: 100 }, { id: 'e', name: t('السنابل', 'Harvest'), x: 28, y: 26, size: 36 }]}
+  />
+);
+
+export const ScatterTogether: Sample = ({ t }) => (
+  <Reports.ScatterChart
+    title={t('تقييم الموردين', 'Rating of the suppliers')} summary={t('ثلاثة موردين لهم التقييم والالتزام نفسه.', 'Three suppliers have the same rating and the same reliability.')} pointName={t('المورد', 'Supplier')}
+    x={{ title: t('في الموعد', 'In time'), format: value => `${value}%`, tick: value => `${value}%` }} y={{ title: t('التقييم من 5', 'Rating out of 5') }}
+    points={[{ id: 'a', name: t('الشرق', 'East'), x: 92, y: 4.5 }, { id: 'b', name: t('الغرب', 'West'), x: 92, y: 4.5 }, { id: 'c', name: t('الشمال', 'North'), x: 92, y: 4.5 }, { id: 'd', name: t('الجنوب', 'South'), x: 81, y: 3.9 }, { id: 'e', name: t('الوسط', 'Center'), x: 97, y: 4.8 }]}
+  />
+);
+
+export const ScatterOpens: Sample = ({ t }) => {
+  const [point, setPoint] = useState('');
+  return (
+    <>
+      <Reports.ScatterChart
+        height={220} onSelect={setPoint} title={t('الفروع', 'Branches')} summary={t('الفرع الأكبر أكثر ربحًا.', 'The larger branch earns more.')} pointName={t('الفرع', 'Branch')} x={{ title: t('المساحة بالمتر المربع', 'Area in square meters') }} y={{ title: t('الربح بالألف ر.س', 'Profit in thousand SAR') }}
+        points={[{ id: 'riyadh', name: t('الرياض', 'Riyadh'), x: 420, y: 96 }, { id: 'jeddah', name: t('جدة', 'Jeddah'), x: 310, y: 61 }, { id: 'abha', name: t('أبها', 'Abha'), x: 150, y: -12 }]}
+      />
+      <output>{point ? t(`فُتح الفرع ${point}`, `Opened ${point}`) : t('لم يُفتح فرع بعد', 'Nothing is open yet')}</output>
+    </>
+  );
+};
+
+/* As many as it takes. The numbers are always the same ones. */
+export const ScatterMany: Sample = ({ t }) => {
+  const many = Array.from({ length: 1000 }, (_, at) => ({ id: String(at), name: `#${at + 1}`, x: 20 + ((at * 7919) % 997) / 2, y: 10 + ((at * at * 31 + at * 17) % 401) / 4 + ((at * 7919) % 997) / 12, group: at % 3 ? 'open' : 'paid' }));
+  return (
+    <Reports.ScatterChart
+      title={t('ألف فاتورة', 'A thousand invoices')} summary={t('الفواتير الأكبر تُسدد متأخرة.', 'Larger invoices are paid later.')} pointName={t('الفاتورة', 'Invoice')} x={{ title: t('المبلغ بالألف ر.س', 'Amount in thousand SAR') }} y={{ title: t('أيام السداد', 'Days until paid') }}
+      groups={[{ id: 'open', name: t('مفتوحة', 'Open') }, { id: 'paid', name: t('مسددة', 'Paid') }]} points={many}
+    />
+  );
+};
+
+export const ScatterEmpty: Sample = ({ t }) => <Reports.ScatterChart title={t('المنتجات', 'Products')} summary="" pointName={t('المنتج', 'Product')} x={{ title: t('السعر', 'Price') }} y={{ title: t('المبيعات', 'Sales') }} points={[]} />;
+
+/* ---------- marks on records ---------- */
+export const MarksQuiet: Sample = ({ t }) => (
+  <div className="lib-row"><strong>{t('عقد الصيانة', 'Maintenance contract')}</strong><Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /><Marks.RecordMark quiet kind="flagged" /></div>
+);
+
+export const MarksNameless: Sample = () => <Marks.RecordMark kind="locked" />;
+
+export const MarksPlaces: Sample = ({ t }) => {
+  const contracts = [{ id: '1', name: t('عقد الصيانة', 'Maintenance contract'), locked: true }, { id: '2', name: t('عقد التوريد', 'Supply contract'), locked: false }];
+  const nameCell = (one: (typeof contracts)[number]) => <>{one.name}{' '}{one.locked ? <Marks.RecordMark quiet kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} /> : null}</>;
+  return (
+    <>
+      <L.PageHeader title={t('عقد الصيانة', 'Maintenance contract')} status={<Marks.RecordMark kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} />} summary={t('شركة النور للتجارة', 'Al Noor Trading')} />
+      <Content.Card title={t('عقد الصيانة', 'Maintenance contract')} href="#contract" actions={<Marks.RecordMark kind="locked" by={t('سارة أحمد', 'Sara Ahmed')} />}>{t('شركة النور للتجارة', 'Al Noor Trading')}</Content.Card>
+      <Tables.SimpleTable
+        label={t('العقود', 'Contracts')} rows={contracts} rowId={one => one.id} rowName={one => one.name}
+        columns={[{ id: 'name', title: t('العقد', 'Contract'), cell: nameCell }]}
+      />
+    </>
+  );
+};
+
+export const MarksPicker: Sample = ({ t }) => {
+  const [open, setOpen] = useState(false);
+  const contracts = [{ id: '1', name: t('عقد الصيانة', 'Maintenance contract'), locked: true }, { id: '2', name: t('عقد التوريد', 'Supply contract'), locked: false }];
+  const nameCell = (one: (typeof contracts)[number]) => <>{one.name}{' '}{one.locked ? <Marks.RecordMark kind="locked" /> : null}</>;
+  return (
+    <>
+      <L.Button onClick={() => setOpen(true)}>{t('اختيار عقد', 'Choose a contract')}</L.Button>
+      <Pickers.RecordPicker<(typeof contracts)[number]>
+        open={open} title={t('اختيار عقد', 'Choose a contract')} onClose={() => setOpen(false)} onAnswer={() => setOpen(false)}
+        columns={[{ id: 'name', title: t('العقد', 'Contract'), show: nameCell }]}
+        keyOf={one => one.id} nameOf={one => one.name} onLoad={() => Promise.resolve({ records: contracts, total: contracts.length })}
+      />
+    </>
+  );
+};
+
+export const TogglesOff: Sample = () => (
+  <div className="lib-row"><Marks.MarkToggle kind="favorite" on={false} onChange={nothing} /><Marks.MarkToggle kind="flag" on={false} onChange={nothing} /></div>
+);
+
+export const ToggleOff: Sample = () => (
+  <div className="lib-row"><Marks.MarkToggle disabled kind="favorite" on onChange={nothing} /><Marks.MarkToggle disabled kind="flag" on={false} onChange={nothing} /></div>
+);
+
+export const ToggleFailed: Sample = ({ t }) => (
+  <Marks.MarkToggle kind="favorite" on={false} onChange={() => Promise.reject(new Error(t('انقطع الاتصال. لم تُحفظ العلامة.', 'The connection was lost. The mark was not kept.')))} />
+);
+
+export const TogglesInList: Sample = ({ t }) => {
+  const [stars, setStars] = useState(['2']);
+  const products = [{ id: '1', name: t('كرسي مكتب', 'Office chair') }, { id: '2', name: t('مصباح', 'Lamp') }];
+  const starCell = (one: (typeof products)[number]) => <Marks.MarkToggle size="sm" kind="favorite" of={one.name} on={stars.includes(one.id)} onChange={on => setStars(on ? [...stars, one.id] : stars.filter(id => id !== one.id))} />;
+  return (
+    <Tables.SimpleTable
+      label={t('المنتجات', 'Products')} rows={products} rowId={one => one.id} rowName={one => one.name}
+      columns={[{ id: 'star', title: t('مفضل', 'Favorite'), cell: starCell }, { id: 'name', title: t('الاسم', 'Name'), cell: one => one.name }]}
+    />
+  );
+};
+
+export const StatusesAll: Sample = () => {
+  const statuses = Marks.defineStatuses([
+    { id: 'new', name: { ar: 'جديد', en: 'New' }, tone: 'info', icon: 'plus' },
+    { id: 'waiting', name: { ar: 'بانتظار الاعتماد', en: 'Waiting for approval' }, tone: 'warning', icon: 'clock' },
+    { id: 'approved', name: { ar: 'معتمد', en: 'Approved' }, tone: 'success', icon: 'check' },
+    { id: 'refused', name: { ar: 'مرفوض', en: 'Refused' }, tone: 'danger', icon: 'x' },
+    { id: 'closed', name: { ar: 'مغلق', en: 'Closed' }, icon: 'stop' },
+  ]);
+  return <div className="lib-row">{statuses.all.map(({ id }) => <Marks.StatusMark key={id} statuses={statuses} value={id} />)}</div>;
+};
+
+export const StatusUnknown: Sample = () => {
+  const statuses = Marks.defineStatuses([{ id: 'new', name: { ar: 'جديد', en: 'New' }, tone: 'info', icon: 'plus' }]);
+  return <Marks.StatusMark statuses={statuses} value="archived" />;
 };

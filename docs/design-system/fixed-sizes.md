@@ -2,13 +2,13 @@
 
 Made by `node tests/design/fixed-sizes.mjs`. Do not edit it by hand.
 
-The shared style sheets take their sizes from [tokens](tokens.md). 387 sizes in 62 of 77 style sheets are numbers on purpose, for the reasons below. `pnpm check:design` fails for a number without a reason.
+The shared style sheets take their sizes from [tokens](tokens.md). 391 sizes in 64 of 81 style sheets are numbers on purpose, for the reasons below. `pnpm check:design` fails for a number without a reason.
 
 ## Width of the window or of a part
 
 A media or container query cannot read a token. 768 and 767 pixels part phone and tablet, 992 and 1200 are the steps of the layout grid.
 
-41 places. Sizes: 2.5rem, 6rem, 6.1rem, 15rem, 20rem, 26rem, 32rem, 40rem, 600px, 640px, 760px, 767px, 767.98px, 768px, 991px, 992px, 1200px.
+42 places. Sizes: 2.5rem, 6rem, 6.1rem, 15rem, 20rem, 26rem, 30rem, 32rem, 40rem, 600px, 640px, 760px, 767px, 767.98px, 768px, 991px, 992px, 1200px.
 
 | Style sheet | What |
 | --- | --- |
@@ -19,6 +19,7 @@ A media or container query cannot read a token. 768 and 767 pixels part phone an
 | `Core/components/actions/button.css` | `@media (max-width: 767px)` |
 | `Core/components/advanced-data/advanced-data.css` | `@media (max-width: 640px)` |
 | `Core/components/advanced-forms/advanced-forms.css` | `@media (max-width: 767px)`<br>`@media (min-width: 768px)` |
+| `Core/components/business-charts/business-charts.css` | `@container (max-width: 30rem)` |
 | `Core/components/comparison/comparison.css` | `@media (max-width: 767px)` |
 | `Core/components/content/content.css` | `@container (min-width: 20rem)`<br>`@container (min-width: 32rem)` |
 | `Core/components/event-calendar/event-calendar.css` | `@media screen and (max-width: 767px)`<br>`@container (max-height: 2.5rem)`<br>`@media (min-width: 768px)` |
@@ -118,7 +119,7 @@ One to three pixels: a stripe at the edge, the sign inside a box, the distance o
 
 In em, so it grows with the text beside it.
 
-55 places. Sizes: -0.2em, 0.2em, 0.3em, 0.35em, 0.5em, 0.6em, 0.65em, 0.8em, 0.9em, 1em, 1.1em, 1.15em, 1.2em, 1.25em, 1.4em, 1.5em, 1.6em, 1.7em, 2.75em, 3em, 3.5em, 4em, 5em, 6em, 16em, 20em, 24em, 50em.
+56 places. Sizes: -0.2em, 0.2em, 0.3em, 0.35em, 0.5em, 0.6em, 0.65em, 0.8em, 0.9em, 1em, 1.1em, 1.15em, 1.2em, 1.25em, 1.4em, 1.5em, 1.6em, 1.7em, 2.75em, 3em, 3.5em, 4em, 5em, 6em, 16em, 20em, 24em, 50em.
 
 | Style sheet | What |
 | --- | --- |
@@ -141,6 +142,7 @@ In em, so it grows with the text beside it.
 | `Core/components/fields/choice/check.css` | `inline-size: 0.35em`<br>`block-size: 0.65em`<br>`inline-size: 0.65em`<br>`inline-size: 0.5em`<br>`block-size: 0.5em` |
 | `Core/components/fields/text/field.css` | `margin-block-start: 0.2em` |
 | `Core/components/file-manager/file-manager.css` | `inline-size: 2.75em`<br>`inline-size: 3.5em` |
+| `Core/components/messages/messages.css` | `margin-block-start: 0.2em` |
 | `Core/components/shell/shell.css` | `margin-block-start: 0.2em` |
 | `Core/icons/icon.css` | `vertical-align: -0.2em` |
 
@@ -200,7 +202,7 @@ The nodes of a diagram stand on lines that are worked out in the same pixels, `W
 
 From here on a column moves to the next line, a list scrolls, or a menu stops growing. It depends on what stands inside, not on the theme, and is in rem, so it grows with the letters.
 
-109 places. Sizes: 5rem, 5.5rem, 6rem, 7rem, 7.5rem, 8rem, 9rem, 9.5rem, 10rem, 10.5rem, 11rem, 12rem, 13rem, 14rem, 16rem, 17rem, 18rem, 20rem, 22rem, 24rem, 28rem, 32rem, 36rem, 38rem, 40rem, 44rem.
+111 places. Sizes: 5rem, 5.5rem, 6rem, 7rem, 7.5rem, 8rem, 9rem, 9.5rem, 10rem, 10.5rem, 11rem, 12rem, 13rem, 14rem, 16rem, 17rem, 18rem, 20rem, 22rem, 24rem, 26rem, 28rem, 32rem, 36rem, 38rem, 40rem, 44rem.
 
 | Style sheet | What |
 | --- | --- |
@@ -227,6 +229,7 @@ From here on a column moves to the next line, a list scrolls, or a menu stops gr
 | `Core/components/forms/form.css` | `grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`<br>`scroll-padding-block-end: 8rem`<br>`grid-template-columns: minmax(0, 1fr) minmax(0, 16rem)`<br>`grid-template-columns: minmax(10rem, 1fr) 3fr` |
 | `Core/components/grid-panels/grid-panels.css` | `max-block-size: min(24rem, 50vh)`<br>`min-inline-size: 8rem`<br>`min-inline-size: 12rem`<br>`max-block-size: 12rem`<br>`grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr))`<br>`contain-intrinsic-size: auto 11rem` |
 | `Core/components/kanban/kanban.css` | `flex: 1 0 17rem`<br>`inline-size: 17rem`<br>`max-inline-size: 24rem`<br>`max-block-size: 9rem`<br>`min-block-size: 6rem`<br>`contain-intrinsic-block-size: auto 7rem`<br>`max-block-size: calc(100dvh - 8rem)`<br>`flex: 0 0 min(80vw, 20rem)` |
+| `Core/components/messages/messages.css` | `inline-size: min(26rem, 100vw - 5 * var(--lozema-space-4))`<br>`max-block-size: min(22rem, 60dvh)` |
 | `Core/components/overlays/dialog.css` | `grid-template-columns: minmax(0, 1fr) minmax(0, 18rem)` |
 | `Core/components/planning/planning.css` | `flex: 1 1 12rem`<br>`min-inline-size: calc(10rem + var(--lz-columns) * 2 * var(--lozema-space-9))`<br>`min-inline-size: calc(10rem + var(--lz-columns) * 8rem)`<br>`inline-size: 10rem`<br>`min-inline-size: 14rem`<br>`max-block-size: 40rem`<br>`inline-size: calc(18rem + 1px + var(--lz-width))`<br>`inline-size: 18rem`<br>`inset-inline-start: calc(18rem + 1px)` |
 | `Core/components/rich-text/rich-text.css` | `flex: 0 1 10rem`<br>`inline-size: min(20rem, 80vw)`<br>`min-block-size: 10rem` |
