@@ -176,11 +176,17 @@ describe.each(LANGUAGES)('%s', lang => {
     const page = await open(browser, person, '/orders', { viewport: { width: 1440, height: 900 } });
     const errors = errorsOf(page);
     await ready(page);
+    /* The list opens without the style of a table, which it needs only here. */
+    const styles = page.locator('head > link[href*="lozema-simple-table.css"]');
+    expect(await styles.count()).toBe(0);
     const toggle = page.getByRole('button', { name: new RegExp(`^${w.products}`) }).first();
     await toggle.press('Enter');
     const table = page.getByRole('group', { name: new RegExp(`^${w.products}`) }).getByRole('table');
     await table.waitFor();
     expect(await table.getByRole('row').count()).toBeGreaterThan(1);
+    expect(await styles.count()).toBe(1);
+    /* Without the style of the package a cell has the padding of the browser, 1 pixel. */
+    expect(await table.getByRole('cell').first().evaluate(cell => Number.parseFloat(getComputedStyle(cell).paddingInlineStart))).toBeGreaterThan(4);
     expect(await toggle.getAttribute('aria-expanded')).toBe('true');
     await check(page, errors);
     await page.setViewportSize({ width: 1440, height: 900 });
