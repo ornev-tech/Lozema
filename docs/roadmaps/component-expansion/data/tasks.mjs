@@ -21,7 +21,7 @@ export const tasks = [
     accept: ['Every icon has a group, words in both languages and a name that says what it shows', 'A page that uses three new icons loads no others; the size limits of the core stay', 'Arrows and other directions turn in Arabic, clocks and checks do not', 'A module adds an icon and uses it in Button, menu and C#', 'The license stands in THIRD-PARTY-NOTICES.md and `pnpm check:licenses` passes', 'The new icons stand beside the 57 in one picture for the owner'],
   }),
   task('CX-02', 'FilterBuilder', '1.1', 'P1', '4.1', {
-    state: 'built', evidence: ['`src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before', '`SalesTests.cs`: the server refuses a field that it does not know', 'FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven'],
+    state: 'merged', pulls: [386], evidence: ['`src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before', '`SalesTests.cs`: the server refuses a field that it does not know', 'FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven'],
     files: ['src/Lozema.React/conditions/conditions.ts', 'src/Lozema.React/advanced-choices/FilterBuilder.tsx'],
     have: 'Conditions with "is not", "without" and "none of", groups with all or any, and the way to the criteria of the server.',
     missing: 'The conditions live inside one component. "Ends with" is missing, and nothing says a condition in words.',
@@ -29,7 +29,7 @@ export const tasks = [
     accept: ['FilterBuilder works as before with its old properties', 'Each operator has a sentence in Arabic and English', 'The same condition gives the same criteria from all three components', 'The server refuses an unknown field or operator'],
   }),
   task('CX-03', 'DateRangePicker', '1.1', 'P1', '4.2', {
-    state: 'built', evidence: ['`tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides', '`tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels'],
+    state: 'merged', pulls: [386], evidence: ['`tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides', '`tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels'],
     files: ['src/Lozema.React/dynamic-dates/rules.ts', 'src/Lozema.React/dynamic-dates/DynamicDateRange.tsx', 'src/Lozema.AspNetCore/dates/DateRule.cs'],
     have: 'Two dates, ready periods (today, last 7 and 30 days, this month) or those of the page, a longest period, two months. A ready period is turned into two fixed dates at once.',
     missing: 'A period kept as a rule. Last or next X days, weeks, months, quarters and years with a number that the person types. Week, quarter and year; since and until; year to date.',

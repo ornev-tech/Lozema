@@ -22,7 +22,7 @@ What Lozema still needs so that the author of a module does not have to build co
 
 | Release | Tasks | Merged |
 | --- | --- | --- |
-| 1.1 Enterprise component expansion | 27 | 0 |
+| 1.1 Enterprise component expansion | 27 | 2 |
 | 1.2 Advanced analytics | 4 | 0 |
 | 1.3 Planning and resources | 7 | 0 |
 | 1.4 Smart components | 6 | 0 |

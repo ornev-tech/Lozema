@@ -43,8 +43,8 @@
   - Each operator has a sentence in Arabic and English
   - The same condition gives the same criteria from all three components
   - The server refuses an unknown field or operator
-- **State:** Built, not merged
-- **Evidence:** `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven
+- **State:** Merged into develop
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `src/Lozema.React/conditions/conditions.test.ts` and `advanced-choices/choices.test.ts`: every operator in both languages, the same criteria as before; `SalesTests.cs`: the server refuses a field that it does not know; FilterBar and RecordPicker take the conditions over with CX-04 and CX-06, where the third acceptance is proven
 
 <a id="cx-03"></a>
 
@@ -64,8 +64,8 @@
   - TypeScript and C# give the same dates for every case
   - The sentence of a rule has every Arabic plural
   - DateRangePicker is unchanged for those who use it
-- **State:** Built, not merged
-- **Evidence:** `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels
+- **State:** Merged into develop
+- **Evidence:** [pull request 386](https://github.com/Lozema/Lozema/pull/386); `tests/dates/cases.json`, read by `rules.test.ts` and `DateRuleTests.cs`: the same dates on both sides; `tests/browser/dynamic-dates.test.ts`: keyboard, a day that ends while the page is open, errors, 320 pixels
 
 <a id="cx-04"></a>
 
