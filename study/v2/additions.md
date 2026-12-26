@@ -7,8 +7,8 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | Inventory | Entries | Built or different on purpose |
 | --- | --- | --- |
 | First | 172 | 172 |
-| Second | 31 | 31 |
-| Together, none counted twice | 203 | 203 |
+| Second | 32 | 32 |
+| Together, none counted twice | 204 | 204 |
 
 | Entry | Class | State | What it does | Closest entry of the 172 | Code | In other systems |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -43,6 +43,7 @@ Ordered by the owner on 2026-12-24 and, from LZ-ADD-19 on, on 2026-12-26, after 
 | **LZ-ADD-29** Chosen filters<br>فلاتر يختارها المستخدم | Recommended | Built | Filters that each person shows, hides and puts in order, conditions that include or leave out, and every active one in words with its own way out | LZ-GRD-04 shows the same filters to everybody | [filter-set](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/filter-set) | [SAP Fiori: FilterItem](https://ui5.github.io/webcomponents/components/)<br>[SAP Fiori: ViewSettingsDialog](https://ui5.github.io/webcomponents/components/) |
 | **LZ-ADD-30** Message center<br>مركز الرسائل | Recommended | Built | The errors, warnings and other messages of a page behind one button with their number, a list that leads to each field or record, and the same form for the messages of the server | LZ-FRM-04 lists only the errors of a form | [messages](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/messages) | – |
 | **LZ-ADD-31** Work dialog<br>نافذة العمل | Recommended | Built | A dialog that people move by its title, resize at its corner and fill the screen with, with the pointer and with the keyboard | LZ-OVL-01 has three fixed sizes and stands in the middle | [work-dialog](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/work-dialog) | – |
+| **LZ-ADD-32** Combination chart<br>رسم مركب | Recommended | Built | Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category | LZ-CHT-03 shows one kind on one axis | [business-charts](https://github.com/Lozema/Lozema/tree/develop/src/Lozema.React/business-charts) | – |
 
 ## What is missing
 

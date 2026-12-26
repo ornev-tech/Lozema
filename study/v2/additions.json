@@ -972,5 +972,36 @@
   "references": [],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-32",
+  "en": "Combination chart",
+  "ar": "رسم مركب",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "Sales with their margin, and planned beside actual, are asked of every report",
+  "required": {
+   "purpose": "Columns and lines over the same categories, a second axis with a name of its own, and a goal for each category",
+   "shows": [
+    "two",
+    "axes,",
+    "one",
+    "axis,",
+    "stacked,",
+    "below",
+    "zero,",
+    "cut,",
+    "reading,",
+    "empty"
+   ]
+  },
+  "near": "LZ-CHT-03 shows one kind on one axis",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/business-charts"
+  ],
+  "references": [],
+  "gaps": [],
+  "wanted": []
  }
 ]

@@ -1,10 +1,14 @@
+/** The round step next above a size: 1, 2, 2.5 or 5 of its tens. */
+export const stepFor = (raw: number): number => {
+  const power = 10 ** Math.floor(Math.log10(raw));
+  return ([1, 2, 2.5, 5].find(size => size * power >= raw * (1 - 1e-9)) ?? 10) * power;
+};
+
 /** Round numbers for the value axis. Zero is always among them: a cut axis makes small differences look large. */
 export const scaleFor = (values: readonly number[], steps = 4): number[] => {
   const low = Math.min(0, ...values);
   const high = Math.max(0, ...values) || (low ? 0 : 1);
-  const raw = (high - low) / steps;
-  const power = 10 ** Math.floor(Math.log10(raw));
-  const step = ([1, 2, 2.5, 5].find(size => size * power >= raw * (1 - 1e-9)) ?? 10) * power;
+  const step = stepFor((high - low) / steps);
   const [first, last] = [Math.floor(low / step + 1e-9), Math.ceil(high / step - 1e-9)];
   return Array.from({ length: last - first + 1 }, (_, index) => Number(((first + index) * step).toPrecision(12)));
 };

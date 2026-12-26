@@ -93,6 +93,7 @@ Common components are in `@lozema/react`. Larger ones have a file of their own, 
 | `@lozema/react/filter-set` | Filters that people choose, include and exclude by | `@lozema/core/filter-set.css` |
 | `@lozema/react/messages` | All messages of a page in one place, each leading to its field. The server sends them with `PageMessages` of the C# package | `@lozema/core/messages.css` |
 | `@lozema/react/work-dialog` | A dialog that people move, resize and fill the screen with | `@lozema/core/work-dialog.css` |
+| `@lozema/react/business-charts` | Charts for reports: columns and lines with two axes and goals | `@lozema/core/charts.css`, `@lozema/core/business-charts.css` |
 | `@lozema/react/view-content` | What a saved view holds, written as text for the server and read back safely | - |
 | `@lozema/react/formula` | Formulas from fields and functions. The server works them out with `Formula` of the C# package | `@lozema/core/formula.css` |
 | `@lozema/react/file-manager` | Folders and files of a server, see `MapLozemaFiles` in the [C# guide](csharp.md) | `@lozema/core/file-manager.css` |

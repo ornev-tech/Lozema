@@ -1,0 +1,20 @@
+/* Charts for reports, in lozema-business-charts.css. The page also loads lozema-charts.css. */
+/* The names of the axes above their ends. */
+.lz-combo-axes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: var(--lozema-space-4);
+  color: var(--lozema-text-secondary);
+  font-size: var(--lozema-caption-size);
+}
+.lz-combo-goal {
+  fill: none;
+  stroke: var(--lozema-text-primary);
+  stroke-width: 2;
+}
+/* A rim in the color of the page, below a line that crosses columns. */
+.lz-chart .lz-combo-halo {
+  stroke: var(--lozema-bg-surface);
+  stroke-width: 5;
+}

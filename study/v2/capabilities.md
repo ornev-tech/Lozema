@@ -6,10 +6,10 @@ Read property by property and event by event from the public types of all five s
 
 | Verdict | Number |
 | --- | --- |
-| Added since the comparison | 39 |
+| Added since the comparison | 40 |
 | Will be added | 0 |
 | Useful, not needed yet | 3 |
-| Left out on purpose | 14 |
+| Left out on purpose | 13 |
 
 ## Added since the comparison
 
@@ -54,6 +54,7 @@ Read property by property and event by event from the public types of all five s
 | LZ-CHT-01 | **Tile while it loads**<br>بطاقة رقم أثناء التحميل | As with cards<br>كما في البطاقات | Ant Design: `Statistic.loading` |
 | LZ-CHT-02 | **Line for a target**<br>خط الهدف | Sales against a goal is the first question to such a chart<br>مقارنة المبيعات بالهدف هي أول سؤال على هذا الرسم | DevExtreme: `Chart.valueAxis` |
 | LZ-CHT-02 | **Notes on a point**<br>ملاحظات على نقطة | To explain a jump, such as a campaign<br>لتفسير قفزة مثل حملة إعلانية | DevExtreme: `Chart.annotations` |
+| LZ-CHT-03 | **A second axis**<br>محور ثانٍ | The combination chart has one, LZ-ADD-32: with a name and unit, and its zero at the height of the first. Its page says when two charts are better<br>يوجد في الرسم المركب LZ-ADD-32، باسمه ووحدته وصفره عند ارتفاع صفر الأول. وتقول صفحته متى يكون رسمان أفضل | DevExtreme: `Chart.synchronizeMultiAxes` |
 
 ## Will be added
 
@@ -85,7 +86,6 @@ Read property by property and event by event from the public types of all five s
 | LZ-LST-02 | **Pull to load again and swipe to delete**<br>السحب للتحديث والتمرير للحذف | Gestures that nobody sees and a keyboard cannot do<br>إيماءات غير ظاهرة ولا تؤديها لوحة المفاتيح | DevExtreme: `List.pullRefreshEnabled,itemDeleteMode` |
 | LZ-LST-10 | **Boxes to choose several**<br>مربعات لاختيار عدة عناصر | Tree multi-select does this as a field<br>يؤديه حقل الاختيار المتعدد من شجرة | Ant Design: `Tree.checkable`<br>IBM Carbon: `TreeView.multiselect`<br>DevExtreme: `TreeView.showCheckBoxesMode` |
 | LZ-FBK-07 | **Cover over a part while it loads**<br>غطاء فوق جزء أثناء التحميل | Skeletons show the shape that comes and leave the rest usable<br>تعرض الهياكل المؤقتة شكل المحتوى وتترك الباقي قابلًا للاستخدام | IBM Carbon: `Loading.withOverlay`<br>DevExtreme: `LoadPanel.container` |
-| LZ-CHT-03 | **A second axis**<br>محور ثانٍ | Two scales in one picture suggest a relation that is not there; draw two charts<br>مقياسان في رسم واحد يوحيان بعلاقة غير موجودة، والأفضل رسمان | DevExtreme: `Chart.synchronizeMultiAxes` |
 
 ## The 22 that were put off, weighed again
 

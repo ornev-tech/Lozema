@@ -6,9 +6,9 @@ A task is merged only with a pull request, and nothing is finished without evide
 
 | State | Tasks |
 | --- | --- |
-| Planned | 42 |
+| Planned | 41 |
 | In progress | 0 |
-| Built, not merged | 5 |
+| Built, not merged | 6 |
 | Merged into develop | 3 |
 | Verified | 0 |
 | Blocked | 0 |
@@ -31,7 +31,7 @@ A task is merged only with a pull request, and nothing is finished without evide
 | [CX-12](IMPLEMENTATION-TASKS.md#cx-12) | Dialog | Built, not merged | - | `tests/browser/work-dialog.test.ts`: keys and pointer in both directions, the edges of the window, a window that shrinks, the whole screen and back, the question about unsaved work, a phone; `src/Lozema.React/work-dialog/place.test.ts`: limits of place and size |
 | [CX-13](IMPLEMENTATION-TASKS.md#cx-13) | RichTextEditor | Planned | - | - |
 | [CX-14](IMPLEMENTATION-TASKS.md#cx-14) | RichText on the server | Planned | - | - |
-| [CX-15](IMPLEMENTATION-TASKS.md#cx-15) | ComboChart | Planned | - | - |
+| [CX-15](IMPLEMENTATION-TASKS.md#cx-15) | ComboChart | Built, not merged | - | `tests/browser/business-charts.test.ts`: sides of the axes, units, goals, zeros at one height, time from left to right, a phone; `src/Lozema.React/business-charts/axes.test.ts` and `refuse.test.ts`: scales, and pictures that would mislead |
 | [CX-16](IMPLEMENTATION-TASKS.md#cx-16) | WaterfallChart and BulletChart | Planned | - | - |
 | [CX-17](IMPLEMENTATION-TASKS.md#cx-17) | ScatterChart and BubbleChart | Planned | - | - |
 | [CX-18](IMPLEMENTATION-TASKS.md#cx-18) | ChartFrame | Planned | - | - |

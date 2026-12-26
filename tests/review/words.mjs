@@ -11,7 +11,7 @@ export const SECTIONS = [
   ['التاريخ والتقويم', /^(dates|event-calendar|planning)$/],
   ['الرسائل والنوافذ', /^(feedback|overlays|work-dialog)$/],
   ['عرض المحتوى', /^(content|change|extras|image-manager|advanced-records|layout|qr-code|attachments|reading|overview)$/],
-  ['الرسوم والتحليل', /^(charts|advanced-charts|pivot-table)$/],
+  ['الرسوم والتحليل', /^(charts|advanced-charts|business-charts|pivot-table)$/],
   ['الجداول', /^(data-grid|grid-.*|simple-table)$/],
   ['اللوحة والمهام', /^kanban$/],
   ['صفحات كاملة', /^patterns$/],

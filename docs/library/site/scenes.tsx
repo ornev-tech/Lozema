@@ -34,6 +34,7 @@ import * as Folders from '@lozema/react/file-manager';
 import * as Dates from '@lozema/react/dynamic-dates';
 import * as Filters from '@lozema/react/filter-set';
 import * as Messages from '@lozema/react/messages';
+import * as Reports from '@lozema/react/business-charts';
 import * as Work from '@lozema/react/work-dialog';
 import * as Pickers from '@lozema/react/record-picker';
 import * as Formulas from '@lozema/react/formula';
@@ -1218,3 +1219,59 @@ export const WorkDialogSizes: Sample = ({ t }) => {
     </>
   );
 };
+
+/* ---------- charts for reports ---------- */
+export const ComboStacked: Sample = ({ t }) => (
+  <Reports.ComboChart
+    stacked title={t('الطلبات حسب القناة', 'Orders by channel')} summary={t('أكثر الطلبات من المتجر، وارتفع متوسط الطلب.', 'Most orders come from the shop, and the average order rose.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]}
+    first={{ title: t('عدد الطلبات', 'Number of orders'), format: value => t(`${value} طلبًا`, `${value} orders`) }}
+    second={{ title: t('متوسط الطلب بالريال', 'Average order in SAR'), format: value => t(`${value} ر.س`, `SAR ${value}`) }}
+    series={[
+      { id: 'shop', name: t('المتجر', 'Shop'), values: [120, 140, 150, 170], goals: [200, 210, 220, 230] },
+      { id: 'phone', name: t('الهاتف', 'Phone'), values: [60, 55, 70, 80] },
+      { id: 'average', name: t('متوسط الطلب', 'Average order'), as: 'line', axis: 'second', values: [310, 330, 325, 360] },
+    ]}
+  />
+);
+
+export const ComboOneAxis: Sample = ({ t }) => (
+  <Reports.ComboChart
+    title={t('الإيراد والتكلفة', 'Income and cost')} summary={t('التكلفة تحت الإيراد كل شهر.', 'The cost is below the income in every month.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]} first={{ title: t('بالألف ر.س', 'In thousand SAR'), format: value => t(`${value} ألف ر.س`, `SAR ${value}K`) }}
+    series={[{ id: 'income', name: t('الإيراد', 'Income'), values: [80, 95, 90, 120] }, { id: 'cost', name: t('التكلفة', 'Cost'), as: 'line', values: [60, 71, 74, null] }]}
+    notes={[{ at: 3, text: t('التكلفة لم تُقفل بعد.', 'The cost is not closed yet.') }]}
+  />
+);
+
+export const ComboBelowZero: Sample = ({ t }) => (
+  <Reports.ComboChart
+    title={t('التغير في المخزون', 'Change of the stock')} summary={t('نقص المخزون في فبراير ومارس.', 'The stock fell in February and March.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]}
+    first={{ title: t('قطع', 'Pieces'), format: value => t(`${value} قطعة`, `${value} pieces`) }} second={{ title: t('نسبة التغير', 'Change in percent'), format: value => `${value}%` }}
+    series={[{ id: 'pieces', name: t('القطع', 'Pieces'), values: [40, -25, -60, 80] }, { id: 'share', name: t('النسبة', 'Share'), as: 'line', axis: 'second', values: [4, -2.5, -6.2, 8.8] }]}
+  />
+);
+
+export const ComboCut: Sample = ({ t }) => (
+  <Reports.ComboChart
+    title={t('جودة التسليم', 'Quality of delivery')} summary={t('تحسنت النسبة نقطتين.', 'The share is two points better.')}
+    categoryName={t('الشهر', 'Month')} categories={[t('يناير', 'Jan'), t('فبراير', 'Feb'), t('مارس', 'Mar'), t('أبريل', 'Apr')]}
+    first={{ title: t('عدد الشحنات', 'Number of shipments'), format: value => t(`${value} شحنة`, `${value} shipments`) }} second={{ title: t('سُلّم في موعده', 'Delivered in time'), format: value => `${value}%`, cut: true }}
+    series={[{ id: 'sent', name: t('الشحنات', 'Shipments'), values: [420, 460, 455, 510] }, { id: 'share', name: t('في الموعد', 'In time'), as: 'line', axis: 'second', values: [96.4, 97.1, 97.9, 98.6], goals: [97, 97, 98, 98] }]}
+  />
+);
+
+/* For people who are used to time from left to right in Arabic too. */
+export const ComboLtr: Sample = ({ t }) => (
+  <L.LozemaProvider language={t('ar', 'en') as 'ar' | 'en'} dates={{ chartsLtr: true }}>
+    <Reports.ComboChart
+      time title={t('المبيعات اليومية', 'Sales by day')} summary={t('ارتفعت المبيعات في آخر يومين.', 'Sales rose in the last two days.')}
+      categoryName={t('اليوم', 'Day')} categories={['2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22']}
+      first={{ title: t('ر.س', 'SAR'), format: value => t(`${value} ر.س`, `SAR ${value}`) }} second={{ title: t('طلبات', 'Orders'), format: value => t(`${value} طلبًا`, `${value} orders`) }}
+      series={[{ id: 'sales', name: t('المبيعات', 'Sales'), values: [900, 850, 1200, 1350] }, { id: 'orders', name: t('الطلبات', 'Orders'), as: 'line', axis: 'second', values: [11, 12, 15, 16] }]}
+    />
+  </L.LozemaProvider>
+);
+
+export const ComboEmpty: Sample = ({ t }) => <Reports.ComboChart title={t('المبيعات', 'Sales')} summary="" categoryName={t('الشهر', 'Month')} categories={[]} first={{ title: t('ر.س', 'SAR'), format: String }} series={[]} />;

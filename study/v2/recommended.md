@@ -8,7 +8,7 @@ What the owner asked to look at on 2026-12-24, and what the reference systems ha
 | --- | --- |
 | Lozema has it | 22 |
 | Essential for the core | 4 |
-| Recommended reusable part | 18 |
+| Recommended reusable part | 19 |
 | Large, ordered on 2026-12-26 | 9 |
 | Belongs to a business module | 2 |
 | Out of scope | 7 |
@@ -69,6 +69,7 @@ What the owner asked to look at on 2026-12-24, and what the reference systems ha
 | **Chosen filters**<br>فلاتر يختارها المستخدم | The filter bar shows all its filters to everybody and does not name the active ones | [SAP Fiori: FilterItem](https://ui5.github.io/webcomponents/components/)<br>[SAP Fiori: ViewSettingsDialog](https://ui5.github.io/webcomponents/components/) |
 | **Message center**<br>مركز الرسائل | Errors, warnings and notes of one page stand in different places, and only the errors lead to their fields | – |
 | **Work dialog**<br>نافذة العمل | Longer work in a dialog hides the list that it is about | – |
+| **Combination chart**<br>رسم مركب | Sales with their margin, and planned beside actual, are asked of every report | – |
 | **Dynamic date range**<br>فترة متحركة | The ready periods of the date range turn into two fixed dates at once, so a saved filter grows old | [SAP Fiori: DynamicDateRange](https://ui5.github.io/webcomponents/components/DynamicDateRange/) |
 | **Free arrangement by dragging**<br>ترتيب بالسحب | Dashboard editor, image manager and Kanban each have their own; one shared part would keep the keyboard way the same | [DevExtreme: Draggable](https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Scheduler/DragAndDrop/)<br>[DevExtreme: Sortable](https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/Sortable/Kanban/)<br>[SAP Fiori: DropIndicator](https://ui5.github.io/webcomponents/components/) |
 

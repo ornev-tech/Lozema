@@ -301,7 +301,7 @@
 
 - **Status today:** Line, area, column, stacked and bar charts, a target line, notes, up to five series, a table for each chart.
 - **Missing:** Columns and lines in one chart. A second axis. A target for each category.
-- **Solution:** `ComboChart` in the group of special charts, on the same geometry and table. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.
+- **Solution:** `ComboChart` in a file of its own, `@lozema/react/business-charts`, on the same geometry and table: the group of special charts is near its size limit. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** nothing
 - **Where:** `src/Lozema.React/charts/Chart.tsx`, `src/Lozema.React/charts/geometry.ts`, `src/Lozema.React/charts/ChartTable.tsx`
@@ -312,8 +312,8 @@
   - It works in both directions, and with `chartsLtr`
   - A target for each month stands beside the actual value
   - Six themes, high contrast and print
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** Built, not merged
+- **Evidence:** `tests/browser/business-charts.test.ts`: sides of the axes, units, goals, zeros at one height, time from left to right, a phone; `src/Lozema.React/business-charts/axes.test.ts` and `refuse.test.ts`: scales, and pictures that would mislead
 
 <a id="cx-16"></a>
 
@@ -321,7 +321,7 @@
 
 - **Status today:** Meter shows one value with limits. Column charts have one target line.
 - **Missing:** A waterfall with subtotals. A bullet chart with target, comparison and ranges for many rows.
-- **Solution:** Two charts in the group of special charts. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.
+- **Solution:** Two charts beside ComboChart in `@lozema/react/business-charts`. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.
 - **Release:** 1.1. **Priority:** P2
 - **Depends on:** [CX-15](IMPLEMENTATION-TASKS.md#cx-15)
 - **Where:** `src/Lozema.React/special-charts/special-charts.ts`, `src/Lozema.React/charts/figures.tsx`

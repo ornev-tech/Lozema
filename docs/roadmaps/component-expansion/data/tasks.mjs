@@ -117,17 +117,18 @@ export const tasks = [
     accept: ['Attack texts from the public lists come out harmless', 'An image from another server, `data:` or SVG is left out', 'An image is shown only to those who may see its record', 'The list of the editor and that of the server are compared by a test'],
   }),
   task('CX-15', 'ComboChart', '1.1', 'P1', '4.11', {
+    state: 'built', evidence: ['`tests/browser/business-charts.test.ts`: sides of the axes, units, goals, zeros at one height, time from left to right, a phone', '`src/Lozema.React/business-charts/axes.test.ts` and `refuse.test.ts`: scales, and pictures that would mislead'],
     files: ['src/Lozema.React/charts/Chart.tsx', 'src/Lozema.React/charts/geometry.ts', 'src/Lozema.React/charts/ChartTable.tsx'],
     have: 'Line, area, column, stacked and bar charts, a target line, notes, up to five series, a table for each chart.',
     missing: 'Columns and lines in one chart. A second axis. A target for each category.',
-    solution: '`ComboChart` in the group of special charts, on the same geometry and table. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.',
+    solution: '`ComboChart` in a file of its own, `@lozema/react/business-charts`, on the same geometry and table: the group of special charts is near its size limit. The second axis is there only when a series asks for it, has a title of its own, and both axes start at zero unless told otherwise. The earlier decision against a second axis is replaced by the order; the page of the component says when two charts are better.',
     accept: ['Each axis has its title and unit, and each series says which one it uses, also without color', 'The table has every value with its unit', 'It works in both directions, and with `chartsLtr`', 'A target for each month stands beside the actual value', 'Six themes, high contrast and print'],
   }),
   task('CX-16', 'WaterfallChart and BulletChart', '1.1', 'P2', '4.11', {
     depends: ['CX-15'], files: ['src/Lozema.React/special-charts/special-charts.ts', 'src/Lozema.React/charts/figures.tsx'],
     have: 'Meter shows one value with limits. Column charts have one target line.',
     missing: 'A waterfall with subtotals. A bullet chart with target, comparison and ranges for many rows.',
-    solution: 'Two charts in the group of special charts. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.',
+    solution: 'Two charts beside ComboChart in `@lozema/react/business-charts`. The waterfall takes steps with `value` or `total: true` and calculates the rest, so the picture cannot contradict the figures.',
     accept: ['The end of a waterfall equals the sum of its steps, tested with decimals', 'Gain, loss and total differ by more than color', 'Values below zero work in both', 'A bullet row says the value, the target and the difference in words'],
   }),
   task('CX-17', 'ScatterChart and BubbleChart', '1.1', 'P3', '4.11', {
