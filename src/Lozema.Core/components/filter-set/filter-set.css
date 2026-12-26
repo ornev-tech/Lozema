@@ -1,0 +1,56 @@
+/* Filters that people choose, in lozema-filter-set.css. The bar itself is in filters.css. */
+.lz-filter-set {
+  display: grid;
+  gap: var(--lozema-space-3);
+}
+/* It stands for a field, so it looks like one, with its value at the start. */
+.lz-filter-button:not(:disabled, :hover, [aria-expanded="true"]) {
+  border-color: var(--lozema-border-control);
+  color: var(--lozema-text-primary);
+}
+.lz-filter-button {
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lz-filter-panel {
+  display: grid;
+  gap: var(--lozema-space-3);
+  min-inline-size: min(16rem, 100vw - 4 * var(--lozema-space-4));
+  text-align: start;
+}
+.lz-filter-panel > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--lozema-space-2);
+}
+.lz-choose-filters {
+  display: grid;
+  gap: var(--lozema-space-3);
+  justify-items: start;
+}
+.lz-choose-filters > :is(ul, .lz-field) {
+  justify-self: stretch;
+}
+.lz-choose-filters > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lz-choose-filters li {
+  display: flex;
+  align-items: center;
+  gap: var(--lozema-space-1);
+}
+.lz-choose-filters li > :first-child {
+  flex: 1;
+  min-inline-size: 0;
+}
+/* They keep the focus at the first and last place, so they are not switched off for the keyboard. */
+.lz-choose-filters [aria-disabled="true"] {
+  color: var(--lozema-text-disabled);
+  cursor: default;
+}

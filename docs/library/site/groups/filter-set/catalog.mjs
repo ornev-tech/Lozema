@@ -1,0 +1,8 @@
+/* Filters that people choose for themselves. */
+export const groups = [{
+  id: 'filter-set', order: 103, icon: 'filter', area: 'forms', from: '@lozema/react/filter-set', ar: 'فلاتر يختارها المستخدم', en: 'Chosen filters', tests: ['filter-set'], parts: [
+    { name: 'FilterSet', later: true, ar: 'مجموعة الفلاتر', en: 'Filter set', use: { ar: 'فلاتر فوق القائمة يختار كل مستخدم ما يظهر منها، وتحتها كل فلتر مطبق في كلمات ومعه زر يزيله.', en: 'Filters above a list. Each person chooses which ones show, and every active one stands below in words with a button that removes it.' }, adds: ['LZ-ADD-29'], words: 'filter bar adapt filters active chips tags hide show order include exclude شريط تصفية فلاتر إظهار إخفاء ترتيب تضمين استبعاد', uses: ['FilterBar', 'Tags', 'Dialog', 'Checkbox', 'Field'] },
+    { name: 'ConditionFilter', later: true, ar: 'فلتر بشرط', en: 'Condition filter', use: { ar: 'حقل واحد للتضمين أو الاستبعاد: يحتوي أو لا يحتوي، واحد من قيم أو ليس منها، أكبر أو أصغر أو بين.', en: 'One field to include or exclude by: contains or not, one of some values or none of them, more, less or between.' }, adds: ['LZ-ADD-29'], words: 'include exclude operator contains between not شرط تضمين استبعاد يحتوي بين', uses: ['PopoverButton', 'Select', 'TextInput', 'NumberInput', 'DatePicker', 'MultiSelect'] },
+    { name: 'FilterButton', later: true, ar: 'زر الفلتر', en: 'Filter button', use: { ar: 'فلتر يحتاج إلى مساحة أكبر من مكانه: الزر يعرض القيمة، واللوحة تعرض الحقول.', en: 'A filter that needs more room than its place: the button shows the value, and the panel holds the controls.' }, adds: ['LZ-ADD-29'], words: 'filter popover panel button زر فلتر لوحة', uses: ['PopoverButton'] },
+  ],
+}];

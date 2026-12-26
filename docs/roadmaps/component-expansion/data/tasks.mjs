@@ -37,7 +37,8 @@ export const tasks = [
     accept: ['A saved rule gives new dates on the next day, tested with a held clock', 'The first day of the week and the time zone come from the settings', 'The end of a month, leap years and the change of the year are among the shared cases', 'TypeScript and C# give the same dates for every case', 'The sentence of a rule has every Arabic plural', 'DateRangePicker is unchanged for those who use it'],
   }),
   task('CX-04', 'FilterBar', '1.1', 'P1', '4.3', {
-    depends: ['CX-02', 'CX-03'], files: ['src/Lozema.React/filters/FilterBar.tsx', 'src/Lozema.React/filters/useFilters.ts'],
+    depends: ['CX-02', 'CX-03'], state: 'active', evidence: ['`tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions', 'Open: the orders page takes it over together with the saved views of CX-05, which keep what a person chose'],
+    files: ['src/Lozema.React/filter-set/FilterSet.tsx', 'src/Lozema.React/filter-set/ConditionFilter.tsx'],
     have: 'Search, the filters as children, clear all, a panel on phones with the number of active filters, values kept in the address.',
     missing: 'Choosing which filters show. Active filters in words, each with its own button to remove it. Exclude.',
     solution: '`FilterSet` in a file of its own: it takes a list of fields, draws the FilterBar, a line of active filters as `Tags`, and a dialog to choose and order the filters. What is chosen is a plain object that SavedViews keeps. FilterBar with children stays as it is.',

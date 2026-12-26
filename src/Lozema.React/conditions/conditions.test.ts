@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { describeCondition, firstValue, isFilterComplete, operatorsOf, toCriteria, type FilterCondition, type FilterField, type FilterGroup } from './conditions';
+import { describeCondition, firstValue, isFilterComplete, operatorsOf, readConditions, toCriteria, type FilterCondition, type FilterField, type FilterGroup } from './conditions';
 
 const fields: FilterField[] = [{ name: 'Name', text: 'Name', type: 'text' }, { name: 'Total', text: 'Total', type: 'number' }, { name: 'Date', text: 'Date', type: 'date' }, { name: 'Status', text: 'Status', type: 'choice', items: [{ value: 1, text: 'New' }, { value: 2, text: 'Paid' }] }, { name: 'IsPaid', text: 'Paid', type: 'yesNo' }];
 const all = (...rules: FilterGroup['rules']): FilterGroup => ({ match: 'all', rules });
@@ -63,5 +63,24 @@ describe('a condition in words', () => {
   });
   test('a field that is not in the list is refused', () => {
     expect(() => say('en', 'Password', 'filled')).toThrow('Password');
+  });
+});
+
+describe('conditions that were saved', () => {
+  const known: FilterField[] = [
+    { name: 'Name', text: 'Name', type: 'text' }, { name: 'Total', text: 'Total', type: 'number' }, { name: 'Date', text: 'Date', type: 'date' },
+    { name: 'Status', text: 'Status', type: 'choice', items: [{ value: 'new', text: 'New' }] }, { name: 'Paid', text: 'Paid', type: 'yesNo' },
+  ];
+  test('come back as they were', () => {
+    const saved: FilterCondition[] = [
+      { field: 'Name', operator: 'without', value: 'Noor' }, { field: 'Total', operator: 'between', value: [1, 5] }, { field: 'Date', operator: 'after', value: '2026-12-22' },
+      { field: 'Status', operator: 'noneOf', value: ['new'] }, { field: 'Paid', operator: 'is', value: false }, { field: 'Name', operator: 'empty', value: null },
+    ];
+    expect(readConditions(JSON.stringify(saved), known)).toEqual(saved);
+    expect(readConditions(saved, known)).toEqual(saved);
+  });
+  test('lose what is broken or no longer offered', () => {
+    for (const saved of ['{', 'null', '3', [null], [{ field: 'Gone', operator: 'is', value: 'a' }], [{ field: 'Name', operator: 'more', value: 'a' }], [{ field: 'Name', operator: 'is', value: 3 }], [{ field: 'Total', operator: 'is', value: '3' }], [{ field: 'Total', operator: 'between', value: [1] }], [{ field: 'Total', operator: 'between', value: [5, 1] }], [{ field: 'Date', operator: 'on', value: '2026-99-99' }], [{ field: 'Status', operator: 'oneOf', value: ['old'] }], [{ field: 'Status', operator: 'oneOf', value: 'new' }], [{ field: 'Name', operator: 'is' }]])
+      expect(readConditions(saved, known), JSON.stringify(saved)).toEqual([]);
   });
 });

@@ -882,5 +882,44 @@
   ],
   "gaps": [],
   "wanted": []
+ },
+ {
+  "id": "LZ-ADD-29",
+  "en": "Chosen filters",
+  "ar": "فلاتر يختارها المستخدم",
+  "category": "Beyond the 172",
+  "priority": "Recommended",
+  "why": "The filter bar shows all its filters to everybody and does not name the active ones",
+  "required": {
+   "purpose": "Filters that each person shows, hides and puts in order, conditions that include or leave out, and every active one in words with its own way out",
+   "shows": [
+    "choosing",
+    "hidden",
+    "empty",
+    "error",
+    "disabled"
+   ]
+  },
+  "near": "LZ-GRD-04 shows the same filters to everybody",
+  "build": "whole",
+  "code": [
+   "src/Lozema.React/filter-set"
+  ],
+  "references": [
+   {
+    "system": "SAP Fiori",
+    "name": "FilterItem",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   },
+   {
+    "system": "SAP Fiori",
+    "name": "ViewSettingsDialog",
+    "href": "https://ui5.github.io/webcomponents/components/",
+    "own": false
+   }
+  ],
+  "gaps": [],
+  "wanted": []
  }
 ]

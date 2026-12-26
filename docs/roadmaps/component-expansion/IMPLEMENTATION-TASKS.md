@@ -76,7 +76,7 @@
 - **Solution:** `FilterSet` in a file of its own: it takes a list of fields, draws the FilterBar, a line of active filters as `Tags`, and a dialog to choose and order the filters. What is chosen is a plain object that SavedViews keeps. FilterBar with children stays as it is.
 - **Release:** 1.1. **Priority:** P1
 - **Depends on:** [CX-02](IMPLEMENTATION-TASKS.md#cx-02), [CX-03](IMPLEMENTATION-TASKS.md#cx-03)
-- **Where:** `src/Lozema.React/filters/FilterBar.tsx`, `src/Lozema.React/filters/useFilters.ts`
+- **Where:** `src/Lozema.React/filter-set/FilterSet.tsx`, `src/Lozema.React/filter-set/ConditionFilter.tsx`
 - **Elements:** Filter Bar, Infobar
 - **Accepted when:**
   - A person shows, hides and orders filters; a required one cannot be hidden
@@ -85,8 +85,8 @@
   - The line is read out when it changes
   - It works at 320 pixels and in both directions
   - The orders page uses it without a change of its addresses
-- **State:** Planned
-- **Evidence:** none yet
+- **State:** In progress
+- **Evidence:** `tests/browser/filter-set.test.ts`: choosing, ordering, leaving out, removing, focus, 320 pixels, both directions; Open: the orders page takes it over together with the saved views of CX-05, which keep what a person chose
 
 <a id="cx-05"></a>
 

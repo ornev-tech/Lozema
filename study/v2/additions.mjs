@@ -39,6 +39,7 @@ export const additions = [
   add(27, 'Document viewer', 'Lozema.React/document-viewer', 'whole', 'sheets slides picture text loading broken error too-large unsupported empty', 'PDF, pictures and text inside the page, and the content of Word, Excel and PowerPoint files, read in the browser without a server', 'LZ-ADD-03 opens pictures and PDF of one record'),
   /* Ordered on 2026-12-26 with the expansion of the components. */
   add(28, 'Dynamic date range', 'Lozema.React/dynamic-dates', 'whole', 'fixed two-dates own error disabled read-only', 'A period kept as a rule, such as the last 30 days or this quarter, with the dates that it gives today, and the same rule on the server', 'LZ-DAT-02 keeps two fixed dates'),
+  add(29, 'Chosen filters', 'Lozema.React/filter-set', 'whole', 'choosing hidden empty error disabled', 'Filters that each person shows, hides and puts in order, conditions that include or leave out, and every active one in words with its own way out', 'LZ-GRD-04 shows the same filters to everybody'),
 ];
 
 /** Which of them have no counterpart in the administration framework, by id, each with a reason of its own in Arabic and English. All others need an example for the framework or for C#. */

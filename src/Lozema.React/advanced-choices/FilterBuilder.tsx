@@ -1,8 +1,9 @@
 /** @jsxImportSource react */
 import { formatNumber } from '@lozema/core';
-import { useEffect, useRef, type ReactNode } from 'react';
-import { Button, DatePicker, Field, IconButton, MultiSelect, NumberInput, Select, TextInput, useReader } from '../index';
+import { useEffect, useRef } from 'react';
+import { Button, IconButton, Select, useReader } from '../index';
 import { firstValue, isConditionComplete, isGroup, needsValue, operatorNames, operatorsOf, type FilterCondition, type FilterField, type FilterGroup, type FilterValue, type Operator } from '../conditions/conditions';
+import { ConditionValue } from './ConditionValue';
 import { useWords } from './words';
 
 export interface FilterBuilderProps {
@@ -31,27 +32,11 @@ function ConditionRow({ fields, condition, number, hasProblem, onChange, onRemov
   const { operator, value } = condition;
   const named = words.condition.replace('#', number);
   const set = (next: FilterValue) => onChange({ ...condition, value: next });
-  /* Each value is a field of its own, so that its name, its own message and the missing value are read out with it. */
-  const part = (name: string, control: ReactNode, isLast = true) => (
-    <Field key={name} className="lz-rule-value" label={<span className="lz-sr">{`${named}, ${name}`}</span>} error={hasProblem && isLast ? words.fill : null}>{control}</Field>
-  );
-  const one = (name: string, current: unknown, put: (next: string | number | null) => void, isLast = true) =>
-    part(name, field.type === 'number' ? <NumberInput decimals={6} value={typeof current === 'number' ? current : null} onChange={put} />
-      : field.type === 'date' ? <DatePicker value={typeof current === 'string' && current ? current : null} onChange={put} />
-        : <TextInput dir="auto" value={typeof current === 'string' ? current : ''} onChange={put} />, isLast);
   const input = () => {
+    const { type } = field;
     if (!needsValue(operator)) return null;
-    if (operator === 'between') {
-      const [from = null, to = null] = Array.isArray(value) ? (value as (string | number | null)[]) : [];
-      return <>{one(words.value, from, next => set([next, to]), false)}<span>{words.upTo}</span>{one(words.upTo, to, next => set([from, next]))}</>;
-    }
-    if (field.type === 'yesNo') return <Select aria-label={`${named}, ${words.value}`} value={value === false ? 'no' : 'yes'} items={[{ value: 'yes', text: words.yes }, { value: 'no', text: words.no }]} onChange={next => set(next === 'yes')} />;
-    if (field.type === 'choice') {
-      const items = field.items ?? [];
-      const chosen = Array.isArray(value) ? (value as (string | number)[]) : [];
-      return part(words.value, <MultiSelect items={items.map(item => ({ value: String(item.value), text: item.text }))} value={chosen.map(String)} onChange={next => set(items.filter(item => next.includes(String(item.value))).map(item => item.value))} />);
-    }
-    return one(words.value, value, set);
+    if (type === 'yesNo') return <Select aria-label={`${named}, ${words.value}`} value={value === false ? 'no' : 'yes'} items={[{ value: 'yes', text: words.yes }, { value: 'no', text: words.no }]} onChange={next => set(next === 'yes')} />;
+    return <ConditionValue field={{ ...field, type }} condition={condition} names={words} className="lz-rule-value" hiddenName={named} middle={<span>{words.upTo}</span>} error={hasProblem ? words.fill : null} onChange={set} />;
   };
   return (
     // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- the name of each field says the number, so no legend is shown
